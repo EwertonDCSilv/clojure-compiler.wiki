@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/refer_functions.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [refer_functions.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs) · **Language:** Rust · **Lines:** 77 · **Functions:** 2 (2 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [refer_functions.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs) · **Language:** Rust · **Lines:** 77 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -20,16 +20,16 @@ Clojure/JVM 1.12.5 with the fixture directory on the classpath.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L17) | fn | `project` | Writes the library tree and `main` into an isolated project directory. |
-| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L29) | fn | `build` | Builds `main.clj` of `dir` into `dir/app`. |
-| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L40) | test | `referred_functions_and_vars_resolve_like_the_jvm` | *test; its name states the checked behavior* |
-| [68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L68) | test | `a_referred_name_the_target_does_not_define_is_diagnosed` | *test; its name states the checked behavior* |
+| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L17) | fn | `project` | Writes the library tree and `main` into an isolated project directory. |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L29) | fn | `build` | Builds `main.clj` of `dir` into `dir/app`. |
+| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L40) | test | `referred_functions_and_vars_resolve_like_the_jvm` | *test; its name states the checked behavior* |
+| [68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L68) | test | `a_referred_name_the_target_does_not_define_is_diagnosed` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `project`
 
-**fn** · `private` · [lines 17–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L17-L26)
+**fn** · `private` · [lines 17–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L17-L26)
 
 ```rust
 fn project(name: &str, main: &str) -> PathBuf
@@ -39,7 +39,7 @@ Writes the library tree and `main` into an isolated project directory.
 
 ### `build`
 
-**fn** · `private` · [lines 29–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L29-L37)
+**fn** · `private` · [lines 29–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L29-L37)
 
 ```rust
 fn build(dir: &Path) -> Output
@@ -49,7 +49,7 @@ Builds `main.clj` of `dir` into `dir/app`.
 
 ### `referred_functions_and_vars_resolve_like_the_jvm`
 
-**test** · `private` · [lines 40–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L40-L65)
+**test** · `private` · [lines 40–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L40-L65)
 
 ```rust
 fn referred_functions_and_vars_resolve_like_the_jvm()
@@ -59,7 +59,7 @@ fn referred_functions_and_vars_resolve_like_the_jvm()
 
 ### `a_referred_name_the_target_does_not_define_is_diagnosed`
 
-**test** · `private` · [lines 68–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/refer_functions.rs#L68-L77)
+**test** · `private` · [lines 68–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/refer_functions.rs#L68-L77)
 
 ```rust
 fn a_referred_name_the_target_does_not_define_is_diagnosed()

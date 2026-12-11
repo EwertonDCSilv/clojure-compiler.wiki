@@ -1,8 +1,8 @@
 # `scripts/pre-commit.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [scripts](scripts) · **Source:** [pre-commit.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh) · **Language:** Shell · **Lines:** 187 · **Functions:** 2 (0 documented)
+**Folder:** [scripts](scripts) · **Source:** [pre-commit.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh) · **Language:** Shell · **Lines:** 190 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -16,31 +16,32 @@ Orchestrate repository checks based on the files staged for commit.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L133) | shell function | `run_step` | *undocumented* |
-| [145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L145) | shell function | `lint_shell_files` | *undocumented* |
+| [135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L135) | shell function | `run_step` | Runs a labelled check ($1, then the command), printing ok or failed; a failure sets `status`. |
+| [148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L148) | shell function | `lint_shell_files` | Syntax-checks each selected shell file with `bash -n`. |
 
 ## Items
 
 ### `run_step`
 
-**shell function** · [lines 133–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L133-L143)
+**shell function** · [lines 135–145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L135-L145)
 
 ```bash
 run_step()
 ```
 
-*undocumented.*
+Runs a labelled check ($1, then the command), printing ok or failed; a
+failure sets `status`.
 
-**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L153))  
+**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L156))  
 
 ### `lint_shell_files`
 
-**shell function** · [lines 145–151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L145-L151)
+**shell function** · [lines 148–154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L148-L154)
 
 ```bash
 lint_shell_files()
 ```
 
-*undocumented.*
+Syntax-checks each selected shell file with `bash -n`.
 
-**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L164))
+**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/pre-commit.sh#L167))

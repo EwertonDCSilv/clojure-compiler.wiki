@@ -1,8 +1,8 @@
 # `benchmarks/refresh-native-comparison.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks](benchmarks) · **Source:** [refresh-native-comparison.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/refresh-native-comparison.sh) · **Language:** Shell · **Lines:** 187 · **Functions:** 1 (0 documented)
+**Folder:** [benchmarks](benchmarks) · **Source:** [refresh-native-comparison.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/refresh-native-comparison.sh) · **Language:** Shell · **Lines:** 188 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -16,16 +16,16 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/refresh-native-comparison.sh#L11) | shell function | `usage` | *undocumented* |
+| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/refresh-native-comparison.sh#L12) | shell function | `usage` | Prints the Portuguese usage text. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 11–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/refresh-native-comparison.sh#L11-L23)
+**shell function** · [lines 12–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/refresh-native-comparison.sh#L12-L24)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.

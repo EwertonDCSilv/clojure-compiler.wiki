@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/host_classes/java_nio.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src/host_classes](clojure-analyzer-src-host_classes) · **Source:** [java_nio.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs) · **Language:** Rust · **Lines:** 77 · **Functions:** 0 (0 documented)
+**Folder:** [src/compiler/clojure-analyzer/src/host_classes](clojure-analyzer-src-host_classes) · **Source:** [java_nio.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs) · **Language:** Rust · **Lines:** 81 · **Functions:** 0 (0 documented)
 
 ## Overview
 
@@ -29,65 +29,65 @@ host object whose slot 0 is the canonical name, and any other name throws
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L17) | const | `BYTE_BUFFER` | *undocumented* |
-| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L18) | const | `WRITABLE_CHANNEL` | *undocumented* |
-| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L19) | const | `READABLE_CHANNEL` | *undocumented* |
-| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L20) | const | `CHARSET` | *undocumented* |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L23) | static | `CLASSES` | The `java.nio` classes of the registry, roots before subclasses. |
+| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L18) | const | `BYTE_BUFFER` | `java.nio.ByteBuffer`, named by the classes below. |
+| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L20) | const | `WRITABLE_CHANNEL` | The writable byte-channel interface. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L22) | const | `READABLE_CHANNEL` | The readable byte-channel interface. |
+| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L24) | const | `CHARSET` | `java.nio.charset.Charset`, named by the classes below. |
+| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L27) | static | `CLASSES` | The `java.nio` classes of the registry, roots before subclasses. |
 
 ## Items
 
 ### `BYTE_BUFFER`
 
-**const** · `pub(in ::host_classes::java_nio)` · [lines 17–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L17)
+**const** · `pub(in ::host_classes::java_nio)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L18)
 
 ```rust
 const BYTE_BUFFER: &str
 ```
 
-*undocumented.*
+`java.nio.ByteBuffer`, named by the classes below.
 
-**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L25))  
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L29))  
 
 ### `WRITABLE_CHANNEL`
 
-**const** · `pub(in ::host_classes::java_nio)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L18)
+**const** · `pub(in ::host_classes::java_nio)` · [lines 20–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L20)
 
 ```rust
 const WRITABLE_CHANNEL: &str
 ```
 
-*undocumented.*
+The writable byte-channel interface.
 
-**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L45))  
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L49))  
 
 ### `READABLE_CHANNEL`
 
-**const** · `pub(in ::host_classes::java_nio)` · [lines 19–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L19)
+**const** · `pub(in ::host_classes::java_nio)` · [lines 22–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L22)
 
 ```rust
 const READABLE_CHANNEL: &str
 ```
 
-*undocumented.*
+The readable byte-channel interface.
 
-**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L54))  
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L58))  
 
 ### `CHARSET`
 
-**const** · `pub(in ::host_classes::java_nio)` · [lines 20–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L20)
+**const** · `pub(in ::host_classes::java_nio)` · [lines 24–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L24)
 
 ```rust
 const CHARSET: &str
 ```
 
-*undocumented.*
+`java.nio.charset.Charset`, named by the classes below.
 
-**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L70))  
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L74))  
 
 ### `CLASSES`
 
-**static** · `pub(in ::host_classes)` · [lines 23–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L23-L76)
+**static** · `pub(in ::host_classes)` · [lines 27–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L27-L80)
 
 ```rust
 pub(super) static CLASSES: [HostClass; 10]

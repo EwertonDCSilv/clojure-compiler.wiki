@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [src/compiler/clojure-native-cli](clojure-native-cli) · **Source:** [src/compiler/clojure-native-cli/tests](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests) · **Files:** 104 · **Functions:** 100 (73 documented)
+**Parent:** [src/compiler/clojure-native-cli](clojure-native-cli) · **Source:** [src/compiler/clojure-native-cli/tests](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests) · **Files:** 104 · **Functions:** 102 (75 documented)
 
 ## Folders
 
@@ -37,7 +37,7 @@
 | [gensym_macros.rs](clojure-native-cli-tests-gensym_macros_rs) | 65 | 2 (2 doc) | `gensym` in build-time macros of several namespaces (#247). |
 | [host_interop.rs](clojure-native-cli-tests-host_interop_rs) | 384 | 3 (3 doc) | Java interop through the closed host-class registry (ADR-0021, #323). |
 | [http_bind_host.rs](clojure-native-cli-tests-http_bind_host_rs) | 116 | 4 (4 doc) | HTTP listener bind address (#645). |
-| [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) | 229 | 10 (9 doc) | Persistent HTTP connections of the native provider (ADR-0025, #678). |
+| [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) | 248 | 12 (11 doc) | Persistent HTTP connections of the native provider (ADR-0025, #678). |
 | [http_multi_value_headers.rs](clojure-native-cli-tests-http_multi_value_headers_rs) | 71 | 1 (1 doc) | Multi-value response headers (#646). |
 | [java_io_file.rs](clojure-native-cli-tests-java_io_file_rs) | 82 | 2 (2 doc) | `java.io.File` over native paths and `instance? |
 | [jvm_bridge.rs](clojure-native-cli-tests-jvm_bridge_rs) | 146 | 3 (3 doc) | Generic JVM bridge, `build --jvm-interop` (ADR-0024 amendment, #459). |

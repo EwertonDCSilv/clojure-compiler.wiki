@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/tests/unit/reify/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/tests/unit/reify](clojure-analyzer-tests-unit-reify) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs) · **Language:** Rust · **Lines:** 80 · **Functions:** 1 (0 documented)
+**Folder:** [src/compiler/clojure-analyzer/tests/unit/reify](clojure-analyzer-tests-unit-reify) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs) · **Language:** Rust · **Lines:** 80 · **Functions:** 1 (0 documented)
 
 ## Overview
 
@@ -17,17 +17,17 @@ Unit tests for reify.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L6) | fn | `expanded` | *undocumented* |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L22) | test | `a_reduce_init_reify_is_a_host_object_holding_its_method` | *test; its name states the checked behavior* |
-| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L35) | test | `a_method_using_this_reads_the_object_from_a_cell` | *test; its name states the checked behavior* |
-| [45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L45) | test | `the_unsupported_message_names_the_interface` | *test; its name states the checked behavior* |
-| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L61) | test | `other_interfaces_and_shapes_are_left_alone` | *test; its name states the checked behavior* |
+| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L6) | fn | `expanded` | *undocumented* |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L22) | test | `a_reduce_init_reify_is_a_host_object_holding_its_method` | *test; its name states the checked behavior* |
+| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L35) | test | `a_method_using_this_reads_the_object_from_a_cell` | *test; its name states the checked behavior* |
+| [45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L45) | test | `the_unsupported_message_names_the_interface` | *test; its name states the checked behavior* |
+| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L61) | test | `other_interfaces_and_shapes_are_left_alone` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `expanded`
 
-**fn** · `private` · [lines 6–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L6-L19)
+**fn** · `private` · [lines 6–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L6-L19)
 
 ```rust
 fn expanded(source: &str) -> Option<String>
@@ -39,7 +39,7 @@ fn expanded(source: &str) -> Option<String>
 
 ### `a_reduce_init_reify_is_a_host_object_holding_its_method`
 
-**test** · `private` · [lines 22–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L22-L32)
+**test** · `private` · [lines 22–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L22-L32)
 
 ```rust
 fn a_reduce_init_reify_is_a_host_object_holding_its_method()
@@ -49,7 +49,7 @@ fn a_reduce_init_reify_is_a_host_object_holding_its_method()
 
 ### `a_method_using_this_reads_the_object_from_a_cell`
 
-**test** · `private` · [lines 35–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L35-L42)
+**test** · `private` · [lines 35–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L35-L42)
 
 ```rust
 fn a_method_using_this_reads_the_object_from_a_cell()
@@ -59,7 +59,7 @@ fn a_method_using_this_reads_the_object_from_a_cell()
 
 ### `the_unsupported_message_names_the_interface`
 
-**test** · `private` · [lines 45–58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L45-L58)
+**test** · `private` · [lines 45–58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L45-L58)
 
 ```rust
 fn the_unsupported_message_names_the_interface()
@@ -71,7 +71,7 @@ fn the_unsupported_message_names_the_interface()
 
 ### `other_interfaces_and_shapes_are_left_alone`
 
-**test** · `private` · [lines 61–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L61-L80)
+**test** · `private` · [lines 61–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L61-L80)
 
 ```rust
 fn other_interfaces_and_shapes_are_left_alone()

@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/symbols.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [symbols.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs) · **Language:** Rust · **Lines:** 115 · **Functions:** 5 (5 documented)
+**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [symbols.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs) · **Language:** Rust · **Lines:** 115 · **Functions:** 5 (5 documented)
 
 ## Overview
 
@@ -26,17 +26,17 @@ runtime entry by arity. ABI: see the symbol fields of `crate::runtime_abi::Runti
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L23) | method | `crate::FnGen::gen_named_constant` | Loads the keyword or symbol literal `name`, pushing it as a temporary root to keep the stack accounting of every other value-producing form. |
-| [34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L34) | method | `crate::FnGen::named_value` | Loads the cached keyword or symbol `name`, building and registering it on the first evaluation (#472). |
-| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L47) | method | `crate::FnGen::cached_constant` | Loads constant-cache slot `id`, or builds its value with `build`, registers it in the slot and returns it when the slot is still empty. |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L77) | method | `crate::FnGen::build_named` | Builds a new keyword or symbol from the static bytes registered for `name`. |
-| [96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L96) | method | `crate::FnGen::gen_symbol_prim` | Lowers `symbol?`, `symbol`, `keyword`, `name` and `namespace` to their runtime entries. |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L23) | method | `crate::FnGen::gen_named_constant` | Loads the keyword or symbol literal `name`, pushing it as a temporary root to keep the stack accounting of every other value-producing form. |
+| [34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L34) | method | `crate::FnGen::named_value` | Loads the cached keyword or symbol `name`, building and registering it on the first evaluation (#472). |
+| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L47) | method | `crate::FnGen::cached_constant` | Loads constant-cache slot `id`, or builds its value with `build`, registers it in the slot and returns it when the slot is still empty. |
+| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L77) | method | `crate::FnGen::build_named` | Builds a new keyword or symbol from the static bytes registered for `name`. |
+| [96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L96) | method | `crate::FnGen::gen_symbol_prim` | Lowers `symbol?`, `symbol`, `keyword`, `name` and `namespace` to their runtime entries. |
 
 ## Items
 
 ### `crate::FnGen::gen_named_constant`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 23–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L23-L27)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 23–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L23-L27)
 
 ```rust
 pub(crate) fn gen_named_constant(&mut self, name: &str, kind: NamedKind) -> CValue
@@ -45,12 +45,12 @@ pub(crate) fn gen_named_constant(&mut self, name: &str, kind: NamedKind) -> CVal
 Loads the keyword or symbol literal `name`, pushing it as a temporary root
 to keep the stack accounting of every other value-producing form.
 
-**Used by** (1): `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1475))  
+**Used by** (1): `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1565](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L1565))  
 **Calls** (3): [`NamedKind`](clojure-codegen-src-constants_rs), [`gc_push_val`](clojure-codegen-src-lib_rs), [`named_value`](clojure-codegen-src-symbols_rs)  
 
 ### `crate::FnGen::named_value`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 34–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L34-L39)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 34–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L34-L39)
 
 ```rust
 pub(crate) fn named_value(&mut self, name: &str, kind: NamedKind) -> CValue
@@ -62,12 +62,12 @@ the first evaluation (#472). Does not push the result.
 GC: a registered value is a permanent root of `cljn_const_cache`; only
 the first evaluation allocates.
 
-**Used by** (2): `make_kw_value` in [lib.rs](clojure-codegen-src-lib_rs) ([L1810](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1810)), `gen_named_constant` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L24))  
+**Used by** (2): `make_kw_value` in [lib.rs](clojure-codegen-src-lib_rs) ([L1909](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L1909)), `gen_named_constant` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L24))  
 **Calls** (4): [`NamedKind`](clojure-codegen-src-constants_rs), [`named`](clojure-codegen-src-constants_rs), [`build_named`](clojure-codegen-src-symbols_rs), [`cached_constant`](clojure-codegen-src-symbols_rs)  
 
 ### `crate::FnGen::cached_constant`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 47–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L47-L74)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 47–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L47-L74)
 
 ```rust
 pub(crate) fn cached_constant(
@@ -84,12 +84,12 @@ Does not push the result.
 GC: `cljn_const_register` makes the built value a permanent root, so it
 needs no temporary root after the merge.
 
-**Used by** (2): `function_constant` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L59)), `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L38))  
+**Used by** (2): `function_constant` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/function_constants.rs#L59)), `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L38))  
 **Calls** (3): [`call_void`](clojure-codegen-src-lib_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)  
 
 ### `crate::FnGen::build_named`
 
-**method** · `pub(in ::symbols)` · in `impl crate::FnGen` · [lines 77–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L77-L87)
+**method** · `pub(in ::symbols)` · in `impl crate::FnGen` · [lines 77–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L77-L87)
 
 ```rust
 fn build_named(&mut self, name: &str, kind: NamedKind) -> CValue
@@ -97,12 +97,12 @@ fn build_named(&mut self, name: &str, kind: NamedKind) -> CValue
 
 Builds a new keyword or symbol from the static bytes registered for `name`.
 
-**Used by** (1): `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L36))  
+**Used by** (1): `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L36))  
 **Calls** (2): [`NamedKind`](clojure-codegen-src-constants_rs), [`call2`](clojure-codegen-src-lib_rs)  
 
 ### `crate::FnGen::gen_symbol_prim`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 96–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L96-L113)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 96–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/symbols.rs#L96-L113)
 
 ```rust
 pub(crate) fn gen_symbol_prim(
@@ -120,5 +120,5 @@ entries.
 Propagates operand lowering failures. Arity was validated by the analyzer;
 a non-symbol primitive is an internal error (E0120).
 
-**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2959](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2959))  
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L3100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L3100))  
 **Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`single_d`](clojure-codegen-src-diagnostics_rs), [`bin`](clojure-codegen-src-lib_rs), [`una`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)

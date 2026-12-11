@@ -1,8 +1,8 @@
 # `examples/protobuffer/jvm/cljn/io.clj`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [examples/protobuffer/jvm/cljn](examples-protobuffer-jvm-cljn) · **Source:** [io.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj) · **Language:** Clojure · **Lines:** 27 · **Functions:** 5 (0 documented)
+**Folder:** [examples/protobuffer/jvm/cljn](examples-protobuffer-jvm-cljn) · **Source:** [io.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj) · **Language:** Clojure · **Lines:** 27 · **Functions:** 5 (0 documented)
 
 ## Overview
 
@@ -18,17 +18,17 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L6) | defn | `bytes` | *undocumented* |
-| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L10) | defn | `string->bytes` | *undocumented* |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L15) | defn | `bytes->vector` | *undocumented* |
-| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L20) | defn | `byte-count` | *undocumented* |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L23) | defn | `bytes->string` | *undocumented* |
+| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L6) | defn | `bytes` | *undocumented* |
+| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L10) | defn | `string->bytes` | *undocumented* |
+| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L15) | defn | `bytes->vector` | *undocumented* |
+| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L20) | defn | `byte-count` | *undocumented* |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L23) | defn | `bytes->string` | *undocumented* |
 
 ## Items
 
 ### `bytes`
 
-**defn** · `public` · [lines 6–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L6-L8)
+**defn** · `public` · [lines 6–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L6-L8)
 
 ```clojure
 (defn bytes [values])
@@ -40,7 +40,7 @@
 
 ### `string->bytes`
 
-**defn** · `public` · [lines 10–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L10-L13)
+**defn** · `public` · [lines 10–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L10-L13)
 
 ```clojure
 (defn string->bytes [value])
@@ -50,7 +50,7 @@
 
 ### `bytes->vector`
 
-**defn** · `public` · [lines 15–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L15-L18)
+**defn** · `public` · [lines 15–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L15-L18)
 
 ```clojure
 (defn bytes->vector [value])
@@ -60,7 +60,7 @@
 
 ### `byte-count`
 
-**defn** · `public` · [lines 20–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L20-L21)
+**defn** · `public` · [lines 20–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L20-L21)
 
 ```clojure
 (defn byte-count [value])
@@ -72,7 +72,7 @@
 
 ### `bytes->string`
 
-**defn** · `public` · [lines 23–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L23-L26)
+**defn** · `public` · [lines 23–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn/io.clj#L23-L26)
 
 ```clojure
 (defn bytes->string [value])

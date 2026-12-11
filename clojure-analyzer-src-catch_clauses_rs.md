@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/catch_clauses.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [catch_clauses.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs) · **Language:** Rust · **Lines:** 292 · **Functions:** 6 (6 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [catch_clauses.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs) · **Language:** Rust · **Lines:** 292 · **Functions:** 6 (6 documented)
 
 ## Overview
 
@@ -39,23 +39,23 @@ their JVM counterparts, exceptions of other classes, would.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L33) | const | `CAUGHT` | Name of the handler parameter that holds the thrown value while the clauses test it. |
-| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L36) | const | `NATIVE_IO_ERROR` | The `catch` class of native I/O errors, which are maps thrown directly. |
-| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L40) | struct | `CatchClause` | One `(catch Class binding body...)` clause. |
-| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L53) | struct | `TryParts` | A `try` form split into its parts, in source order. |
-| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L64) | enum | `CatchMatch` | How a `catch` class selects thrown values. |
-| [81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L81) | fn | `clause_head` | The operator name of `form` when it is a list headed by an unqualified symbol. |
-| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92) | fn | `parse_catch` | Parses `(catch Class binding body...)`, given as its list items. |
-| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126) | fn | `split_try` | Splits the arguments of `(try ...)` at `span` into body, catches and finally. |
-| [162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162) | fn | `catch_match` | The values a `catch` of `class` selects, or `None` for a name that is neither registered nor `NATIVE_IO_ERROR`. |
-| [186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L186) | fn | `dispatch` | Builds the dispatch over `catches`, whose selections are `matches`, for the thrown value in [`CAUGHT`]: each clause binds the value and runs its body when its… |
-| [258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L258) | fn | `catch_handler` | The single handler for `catches` as `(parameter, body)`, or `None` without clauses. |
+| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L33) | const | `CAUGHT` | Name of the handler parameter that holds the thrown value while the clauses test it. |
+| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L36) | const | `NATIVE_IO_ERROR` | The `catch` class of native I/O errors, which are maps thrown directly. |
+| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L40) | struct | `CatchClause` | One `(catch Class binding body...)` clause. |
+| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L53) | struct | `TryParts` | A `try` form split into its parts, in source order. |
+| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L64) | enum | `CatchMatch` | How a `catch` class selects thrown values. |
+| [81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L81) | fn | `clause_head` | The operator name of `form` when it is a list headed by an unqualified symbol. |
+| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92) | fn | `parse_catch` | Parses `(catch Class binding body...)`, given as its list items. |
+| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126) | fn | `split_try` | Splits the arguments of `(try ...)` at `span` into body, catches and finally. |
+| [162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162) | fn | `catch_match` | The values a `catch` of `class` selects, or `None` for a name that is neither registered nor `NATIVE_IO_ERROR`. |
+| [186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L186) | fn | `dispatch` | Builds the dispatch over `catches`, whose selections are `matches`, for the thrown value in [`CAUGHT`]: each clause binds the value and runs its body when its… |
+| [258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L258) | fn | `catch_handler` | The single handler for `catches` as `(parameter, body)`, or `None` without clauses. |
 
 ## Items
 
 ### `CAUGHT`
 
-**const** · `pub(in ::catch_clauses)` · [lines 33–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L33)
+**const** · `pub(in ::catch_clauses)` · [lines 33–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L33)
 
 ```rust
 const CAUGHT: &str
@@ -64,11 +64,11 @@ const CAUGHT: &str
 Name of the handler parameter that holds the thrown value while the clauses
 test it. The `__cljn` prefix keeps it out of user code's namespace.
 
-**Used by** (2): `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L196)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L283))  
+**Used by** (2): `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L196)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L283))  
 
 ### `NATIVE_IO_ERROR`
 
-**const** · `pub(in ::catch_clauses)` · [lines 36–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L36)
+**const** · `pub(in ::catch_clauses)` · [lines 36–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L36)
 
 ```rust
 const NATIVE_IO_ERROR: &str
@@ -76,11 +76,11 @@ const NATIVE_IO_ERROR: &str
 
 The `catch` class of native I/O errors, which are maps thrown directly.
 
-**Used by** (2): `catch_match` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L163)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L275](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L275))  
+**Used by** (2): `catch_match` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L163)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L275](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L275))  
 
 ### `CatchClause`
 
-**struct** · `pub(crate)` · [lines 40–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L40-L49)
+**struct** · `pub(crate)` · [lines 40–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L40-L49)
 
 ```rust
 pub(crate) struct CatchClause
@@ -88,7 +88,7 @@ pub(crate) struct CatchClause
 
 One `(catch Class binding body...)` clause.
 
-**Used by** (4): `TryParts` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L57)), `parse_catch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92)), `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L187)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L259))  
+**Used by** (4): `TryParts` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L57)), `parse_catch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92)), `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L187)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L259))  
 **Calls** (2): [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 | Member | Description |
@@ -100,7 +100,7 @@ One `(catch Class binding body...)` clause.
 
 ### `TryParts`
 
-**struct** · `pub(crate)` · [lines 53–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L53-L60)
+**struct** · `pub(crate)` · [lines 53–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L53-L60)
 
 ```rust
 pub(crate) struct TryParts
@@ -108,9 +108,9 @@ pub(crate) struct TryParts
 
 A `try` form split into its parts, in source order.
 
-**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126))  
+**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126))  
 **Calls** (2): [`CatchClause`](clojure-analyzer-src-catch_clauses_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (1): `split` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L11))  
+**Exercised by tests** (1): `split` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L11))  
 
 | Member | Description |
 | --- | --- |
@@ -120,7 +120,7 @@ A `try` form split into its parts, in source order.
 
 ### `CatchMatch`
 
-**enum** · `pub(crate)` · [lines 64–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L64-L78)
+**enum** · `pub(crate)` · [lines 64–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L64-L78)
 
 ```rust
 pub(crate) enum CatchMatch
@@ -128,8 +128,8 @@ pub(crate) enum CatchMatch
 
 How a `catch` class selects thrown values.
 
-**Used by** (3): `catch_match` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162)), `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L188](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L188)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L268))  
-**Exercised by tests** (3): `catch_classes_select_by_registered_hierarchy` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L84)), `native_io_errors_are_the_values_thrown_directly` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L118)), `imported_class_names_resolve_through_the_resolver` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L199))  
+**Used by** (3): `catch_match` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162)), `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L188](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L188)), `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L268))  
+**Exercised by tests** (3): `catch_classes_select_by_registered_hierarchy` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L84)), `native_io_errors_are_the_values_thrown_directly` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L118)), `imported_class_names_resolve_through_the_resolver` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L199))  
 
 | Member | Description |
 | --- | --- |
@@ -139,7 +139,7 @@ How a `catch` class selects thrown values.
 
 ### `clause_head`
 
-**fn** · `pub(in ::catch_clauses)` · [lines 81–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L81-L89)
+**fn** · `pub(in ::catch_clauses)` · [lines 81–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L81-L89)
 
 ```rust
 fn clause_head(form: &SForm) -> Option<&str>
@@ -147,12 +147,12 @@ fn clause_head(form: &SForm) -> Option<&str>
 
 The operator name of `form` when it is a list headed by an unqualified symbol.
 
-**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L137))  
+**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L137))  
 **Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `parse_catch`
 
-**fn** · `pub(in ::catch_clauses)` · [lines 92–118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92-L118)
+**fn** · `pub(in ::catch_clauses)` · [lines 92–118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L92-L118)
 
 ```rust
 fn parse_catch(items: &[SForm], span: Span) -> Result<CatchClause, Diagnostic>
@@ -160,12 +160,12 @@ fn parse_catch(items: &[SForm], span: Span) -> Result<CatchClause, Diagnostic>
 
 Parses `(catch Class binding body...)`, given as its list items.
 
-**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L139))  
+**Used by** (1): `split_try` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L139))  
 **Calls** (8): [`CatchClause`](clojure-analyzer-src-catch_clauses_rs), [`malformed`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `split_try`
 
-**fn** · `pub(crate)` · [lines 126–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126-L155)
+**fn** · `pub(crate)` · [lines 126–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L126-L155)
 
 ```rust
 pub(crate) fn split_try(args: &[SForm], span: Span) -> Result<TryParts, Diagnostic>
@@ -178,13 +178,13 @@ Splits the arguments of `(try ...)` at `span` into body, catches and finally.
 E0100 for a malformed `catch`, a second `finally`, or an expression after a
 `catch`/`finally` clause.
 
-**Used by** (1): `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L725](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L725))  
+**Used by** (1): `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L753))  
 **Calls** (9): [`TryParts`](clojure-analyzer-src-catch_clauses_rs), [`clause_head`](clojure-analyzer-src-catch_clauses_rs), [`parse_catch`](clojure-analyzer-src-catch_clauses_rs), [`malformed`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (1): `split` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L16))  
+**Exercised by tests** (1): `split` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L16))  
 
 ### `catch_match`
 
-**fn** · `pub(crate)` · [lines 162–177](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162-L177)
+**fn** · `pub(crate)` · [lines 162–177](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L162-L177)
 
 ```rust
 pub(crate) fn catch_match(class: &str, resolve: ClassResolver<'_>) -> Option<CatchMatch>
@@ -196,13 +196,13 @@ registered classes catch their own instances and those of their registered
 subclasses, and `Exception` also catches values thrown directly, which have no
 host class; the native I/O error class catches only those values.
 
-**Used by** (1): `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L267))  
+**Used by** (1): `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L267))  
 **Calls** (4): [`CatchMatch`](clojure-analyzer-src-catch_clauses_rs), [`NATIVE_IO_ERROR`](clojure-analyzer-src-catch_clauses_rs), [`subclasses_of`](clojure-analyzer-src-host_classes_rs), [`ClassResolver`](clojure-analyzer-src-interop_rs)  
-**Exercised by tests** (3): `catch_classes_select_by_registered_hierarchy` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L84)), `native_io_errors_are_the_values_thrown_directly` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L117)), `imported_class_names_resolve_through_the_resolver` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L198))  
+**Exercised by tests** (3): `catch_classes_select_by_registered_hierarchy` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L84)), `native_io_errors_are_the_values_thrown_directly` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L117)), `imported_class_names_resolve_through_the_resolver` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L198))  
 
 ### `dispatch`
 
-**fn** · `pub(in ::catch_clauses)` · [lines 186–248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L186-L248)
+**fn** · `pub(in ::catch_clauses)` · [lines 186–248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L186-L248)
 
 ```rust
 fn dispatch(
@@ -221,12 +221,12 @@ the value is rethrown.
 `bridged` holds, per clause, the Java name of its class when the build uses
 the JVM bridge: a Java exception handle of that class then matches too.
 
-**Used by** (1): `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L284](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L284))  
+**Used by** (1): `catch_handler` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L284](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L284))  
 **Calls** (13): [`CAUGHT`](clojure-analyzer-src-catch_clauses_rs), [`CatchClause`](clojure-analyzer-src-catch_clauses_rs), [`CatchMatch`](clojure-analyzer-src-catch_clauses_rs), [`JvmOp`](clojure-analyzer-src-jvm_interop_rs), [`bridge_call`](clojure-analyzer-src-jvm_interop_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `catch_handler`
 
-**fn** · `pub(crate)` · [lines 258–287](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L258-L287)
+**fn** · `pub(crate)` · [lines 258–287](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/catch_clauses.rs#L258-L287)
 
 ```rust
 pub(crate) fn catch_handler(
@@ -246,6 +246,6 @@ clauses. One catch-all clause keeps its own binding and body unchanged.
 E0140 at the class symbol of the first clause whose class is unknown and,
 without `java` (the JVM bridge namer, #459), unregistered.
 
-**Used by** (1): `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L730](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L730))  
+**Used by** (1): `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L758](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L758))  
 **Calls** (14): [`CAUGHT`](clojure-analyzer-src-catch_clauses_rs), [`CatchClause`](clojure-analyzer-src-catch_clauses_rs), [`CatchMatch`](clojure-analyzer-src-catch_clauses_rs), [`NATIVE_IO_ERROR`](clojure-analyzer-src-catch_clauses_rs), [`catch_match`](clojure-analyzer-src-catch_clauses_rs), [`dispatch`](clojure-analyzer-src-catch_clauses_rs), [`ClassResolver`](clojure-analyzer-src-interop_rs), [`JavaNamer`](clojure-analyzer-src-interop_rs), [`unsupported_class`](clojure-analyzer-src-interop_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (2): `handler` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L23)), `handler_error` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L35))
+**Exercised by tests** (2): `handler` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L23)), `handler_error` in [mod.rs](clojure-analyzer-tests-unit-catch_clauses-mod_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/catch_clauses/mod.rs#L35))

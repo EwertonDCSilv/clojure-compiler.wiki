@@ -1,8 +1,8 @@
 # `tests/scripts/pedestal-upstream-audit.py`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [tests/scripts](tests-scripts) · **Source:** [pedestal-upstream-audit.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py) · **Language:** Python · **Lines:** 465 · **Functions:** 38 (1 documented)
+**Folder:** [tests/scripts](tests-scripts) · **Source:** [pedestal-upstream-audit.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py) · **Language:** Python · **Lines:** 469 · **Functions:** 5 (5 documented)
 
 ## Overview
 
@@ -10,227 +10,227 @@ Offline integrity contracts for the Pedestal source/dependency inventory.
 
 ## At a glance
 
-- **Defines:** 3 class, 38 py function
-- **Entry points** (public or exported): `setUp`, `digest`, `write`, `test_valid_lock_and_source`, `test_changed_source_is_rejected`, `test_unpinned_artifact_dependency_is_rejected`, `test_unsafe_source_path_is_rejected`, `test_duplicate_coordinates_are_rejected`, `test_unrecorded_namespace_edge_is_rejected`, `test_missing_source_is_rejected`, `test_cached_archive_and_its_source_are_verified`, `test_gap_diagnostic_is_preserved_and_path_normalized`, `test_crash_and_timeout_are_tool_failures`, `test_versioned_corpus_integrity_and_baseline`, `test_ring_artifacts_are_pinned_with_their_mit_licenses` and 23 more
-- **Depends on:** [pre-release-check.py](scripts-pre-release-check_py) (4), [pedestal-upstream-audit.py](scripts-pedestal-upstream-audit_py) (1)
+- **Defines:** 5 py function, 36 test
+- **Entry points** (public or exported): `digest`, `write`, `dependency_lock`, `fake_run`, `hygiene`
+- **Depends on:** [pre-release-check.py](scripts-pre-release-check_py) (4), [xref.py](scripts-wiki_reference-xref_py) (3), [pedestal-upstream-audit.py](scripts-pedestal-upstream-audit_py) (1)
 
 ## Contents
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L25) | class | `Integrity` | *undocumented* |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L26) | py function | `setUp` | *undocumented* |
-| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L43) | py function | `digest` | *undocumented* |
-| [46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L46) | py function | `write` | *undocumented* |
-| [49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L49) | py function | `test_valid_lock_and_source` | *undocumented* |
-| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L53) | py function | `test_changed_source_is_rejected` | *undocumented* |
-| [59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L59) | py function | `test_unpinned_artifact_dependency_is_rejected` | *undocumented* |
-| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L65) | py function | `test_unsafe_source_path_is_rejected` | *undocumented* |
-| [71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L71) | py function | `test_duplicate_coordinates_are_rejected` | *undocumented* |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L77) | py function | `test_unrecorded_namespace_edge_is_rejected` | *undocumented* |
-| [83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L83) | py function | `test_missing_source_is_rejected` | *undocumented* |
-| [89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L89) | py function | `test_cached_archive_and_its_source_are_verified` | *undocumented* |
-| [107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L107) | py function | `test_gap_diagnostic_is_preserved_and_path_normalized` | *undocumented* |
-| [115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L115) | py function | `test_crash_and_timeout_are_tool_failures` | *undocumented* |
-| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L126) | py function | `test_versioned_corpus_integrity_and_baseline` | *undocumented* |
-| [158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L158) | py function | `test_ring_artifacts_are_pinned_with_their_mit_licenses` | *undocumented* |
-| [165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L165) | py function | `dependency_lock` | A manifest whose entry requires one Pedestal and one external namespace. |
-| [196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L196) | py function | `test_pin_sources_extracts_only_verified_pedestal_dependencies` | *undocumented* |
-| [205](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L205) | py function | `test_pin_sources_rejects_archive_bytes_that_differ_from_the_manifest` | *undocumented* |
-| [211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L211) | py function | `test_boundaries_classify_unpinned_reachable_namespaces` | *undocumented* |
-| [218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L218) | py function | `test_native_java_io_is_not_a_platform_boundary` | *undocumented* |
-| [227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L227) | py function | `test_build_uses_the_corpus_as_source_root` | *undocumented* |
-| [229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L229) | py function | `fake_run` | *undocumented* |
-| [236](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L236) | py function | `hygiene` | *undocumented* |
-| [243](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L243) | py function | `test_pinned_source_keeps_its_original_whitespace` | *undocumented* |
-| [247](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L247) | py function | `test_pinned_ring_source_keeps_its_original_whitespace` | *undocumented* |
-| [251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L251) | py function | `test_pinned_source_still_rejects_conflict_markers` | *undocumented* |
-| [256](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L256) | py function | `test_corpus_documentation_still_checks_whitespace` | *undocumented* |
-| [305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L305) | class | `GapInventory` | *undocumented* |
-| [306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L306) | py function | `test_every_error_is_extracted_with_the_subject_at_its_span` | *undocumented* |
-| [320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L320) | py function | `test_missing_namespaces_are_classified_by_their_boundary` | *undocumented* |
-| [329](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L329) | py function | `test_repeated_errors_are_counted_once_per_subject` | *undocumented* |
-| [334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L334) | py function | `test_interop_types_and_regex_helpers_are_not_language_gaps` | *undocumented* |
-| [353](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L353) | py function | `test_host_registry_diagnostics_are_host_gaps_named_as_written` | *undocumented* |
-| [378](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L378) | py function | `test_summary_counts_sources_per_subject_and_lists_language_first` | *undocumented* |
-| [396](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L396) | py function | `test_measure_records_gaps_from_the_untruncated_diagnostic` | *undocumented* |
-| [405](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L405) | class | `LicensedPins` | Third-party sources are pinned only together with their license text. |
-| [408](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L408) | py function | `setUp` | *undocumented* |
-| [437](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L437) | py function | `test_licensed_external_sources_are_pinned_with_their_license` | *undocumented* |
-| [451](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L451) | py function | `test_a_licensed_artifact_without_its_license_file_is_not_pinned` | *undocumented* |
-| [457](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L457) | py function | `test_unlisted_external_artifacts_stay_external` | *undocumented* |
+| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L25) | test | `Integrity` | *test; its name states the checked behavior* |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L26) | test | `setUp` | *test; its name states the checked behavior* |
+| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L43) | py function | `digest` | SHA-256 of the fixture source. |
+| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L47) | py function | `write` | Write the fixture manifest. |
+| [51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L51) | test | `test_valid_lock_and_source` | *test; its name states the checked behavior* |
+| [55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L55) | test | `test_changed_source_is_rejected` | *test; its name states the checked behavior* |
+| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L61) | test | `test_unpinned_artifact_dependency_is_rejected` | *test; its name states the checked behavior* |
+| [67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L67) | test | `test_unsafe_source_path_is_rejected` | *test; its name states the checked behavior* |
+| [73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L73) | test | `test_duplicate_coordinates_are_rejected` | *test; its name states the checked behavior* |
+| [79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L79) | test | `test_unrecorded_namespace_edge_is_rejected` | *test; its name states the checked behavior* |
+| [85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L85) | test | `test_missing_source_is_rejected` | *test; its name states the checked behavior* |
+| [91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L91) | test | `test_cached_archive_and_its_source_are_verified` | *test; its name states the checked behavior* |
+| [109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L109) | test | `test_gap_diagnostic_is_preserved_and_path_normalized` | *test; its name states the checked behavior* |
+| [117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L117) | test | `test_crash_and_timeout_are_tool_failures` | *test; its name states the checked behavior* |
+| [128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L128) | test | `test_versioned_corpus_integrity_and_baseline` | *test; its name states the checked behavior* |
+| [160](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L160) | test | `test_ring_artifacts_are_pinned_with_their_mit_licenses` | *test; its name states the checked behavior* |
+| [167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L167) | py function | `dependency_lock` | A manifest whose entry requires one Pedestal and one external namespace. |
+| [198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L198) | test | `test_pin_sources_extracts_only_verified_pedestal_dependencies` | *test; its name states the checked behavior* |
+| [207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L207) | test | `test_pin_sources_rejects_archive_bytes_that_differ_from_the_manifest` | *test; its name states the checked behavior* |
+| [213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L213) | test | `test_boundaries_classify_unpinned_reachable_namespaces` | *test; its name states the checked behavior* |
+| [220](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L220) | test | `test_native_java_io_is_not_a_platform_boundary` | *test; its name states the checked behavior* |
+| [229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L229) | test | `test_build_uses_the_corpus_as_source_root` | *test; its name states the checked behavior* |
+| [231](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L231) | py function | `fake_run` | Record `command` instead of running it. |
+| [239](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L239) | py function | `hygiene` | Write `text` at `relative` and run the file hygiene check on it. |
+| [247](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L247) | test | `test_pinned_source_keeps_its_original_whitespace` | *test; its name states the checked behavior* |
+| [251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L251) | test | `test_pinned_ring_source_keeps_its_original_whitespace` | *test; its name states the checked behavior* |
+| [255](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L255) | test | `test_pinned_source_still_rejects_conflict_markers` | *test; its name states the checked behavior* |
+| [260](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L260) | test | `test_corpus_documentation_still_checks_whitespace` | *test; its name states the checked behavior* |
+| [309](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L309) | test | `GapInventory` | *test; its name states the checked behavior* |
+| [310](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L310) | test | `test_every_error_is_extracted_with_the_subject_at_its_span` | *test; its name states the checked behavior* |
+| [324](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L324) | test | `test_missing_namespaces_are_classified_by_their_boundary` | *test; its name states the checked behavior* |
+| [333](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L333) | test | `test_repeated_errors_are_counted_once_per_subject` | *test; its name states the checked behavior* |
+| [338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L338) | test | `test_interop_types_and_regex_helpers_are_not_language_gaps` | *test; its name states the checked behavior* |
+| [357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L357) | test | `test_host_registry_diagnostics_are_host_gaps_named_as_written` | *test; its name states the checked behavior* |
+| [382](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L382) | test | `test_summary_counts_sources_per_subject_and_lists_language_first` | *test; its name states the checked behavior* |
+| [400](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L400) | test | `test_measure_records_gaps_from_the_untruncated_diagnostic` | *test; its name states the checked behavior* |
+| [409](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L409) | test | `LicensedPins` | Third-party sources are pinned only together with their license text. |
+| [412](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L412) | test | `setUp` | *test; its name states the checked behavior* |
+| [441](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L441) | test | `test_licensed_external_sources_are_pinned_with_their_license` | *test; its name states the checked behavior* |
+| [455](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L455) | test | `test_a_licensed_artifact_without_its_license_file_is_not_pinned` | *test; its name states the checked behavior* |
+| [461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L461) | test | `test_unlisted_external_artifacts_stay_external` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `Integrity`
 
-**class** · `public` · [lines 25–259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L25-L259)
+**test** · `public` · [lines 25–263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L25-L263)
 
 ```python
 class Integrity(unittest.TestCase):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `setUp`
 
-**py function** · `public` · [lines 26–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L26-L41)
+**test** · `public` · [lines 26–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L26-L41)
 
 ```python
 def setUp(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `digest`
 
-**py function** · `public` · [lines 43–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L43-L44)
+**py function** · `public` · [lines 43–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L43-L45)
 
 ```python
 def digest(self):
 ```
 
-*undocumented.*
+SHA-256 of the fixture source.
 
 ### `write`
 
-**py function** · `public` · [lines 46–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L46-L47)
+**py function** · `public` · [lines 47–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L47-L49)
 
 ```python
 def write(self):
 ```
 
-*undocumented.*
+Write the fixture manifest.
 
 ### `test_valid_lock_and_source`
 
-**py function** · `public` · [lines 49–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L49-L51)
+**test** · `public` · [lines 51–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L51-L53)
 
 ```python
 def test_valid_lock_and_source(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_changed_source_is_rejected`
 
-**py function** · `public` · [lines 53–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L53-L57)
+**test** · `public` · [lines 55–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L55-L59)
 
 ```python
 def test_changed_source_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_unpinned_artifact_dependency_is_rejected`
 
-**py function** · `public` · [lines 59–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L59-L63)
+**test** · `public` · [lines 61–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L61-L65)
 
 ```python
 def test_unpinned_artifact_dependency_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_unsafe_source_path_is_rejected`
 
-**py function** · `public` · [lines 65–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L65-L69)
+**test** · `public` · [lines 67–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L67-L71)
 
 ```python
 def test_unsafe_source_path_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_duplicate_coordinates_are_rejected`
 
-**py function** · `public` · [lines 71–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L71-L75)
+**test** · `public` · [lines 73–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L73-L77)
 
 ```python
 def test_duplicate_coordinates_are_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_unrecorded_namespace_edge_is_rejected`
 
-**py function** · `public` · [lines 77–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L77-L81)
+**test** · `public` · [lines 79–83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L79-L83)
 
 ```python
 def test_unrecorded_namespace_edge_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_missing_source_is_rejected`
 
-**py function** · `public` · [lines 83–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L83-L87)
+**test** · `public` · [lines 85–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L85-L89)
 
 ```python
 def test_missing_source_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_cached_archive_and_its_source_are_verified`
 
-**py function** · `public` · [lines 89–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L89-L105)
+**test** · `public` · [lines 91–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L91-L107)
 
 ```python
 def test_cached_archive_and_its_source_are_verified(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_gap_diagnostic_is_preserved_and_path_normalized`
 
-**py function** · `public` · [lines 107–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L107-L113)
+**test** · `public` · [lines 109–115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L109-L115)
 
 ```python
 def test_gap_diagnostic_is_preserved_and_path_normalized(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 **Calls** (1): [`run`](scripts-pre-release-check_py)  
 
 ### `test_crash_and_timeout_are_tool_failures`
 
-**py function** · `public` · [lines 115–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L115-L124)
+**test** · `public` · [lines 117–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L117-L126)
 
 ```python
 def test_crash_and_timeout_are_tool_failures(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
-**Calls** (1): [`run`](scripts-pre-release-check_py)  
+**Calls** (2): [`run`](scripts-pre-release-check_py), [`build`](scripts-wiki_reference-xref_py)  
 
 ### `test_versioned_corpus_integrity_and_baseline`
 
-**py function** · `public` · [lines 126–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L126-L156)
+**test** · `public` · [lines 128–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L128-L158)
 
 ```python
 def test_versioned_corpus_integrity_and_baseline(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 **Calls** (1): [`boundaries`](scripts-pedestal-upstream-audit_py)  
 
 ### `test_ring_artifacts_are_pinned_with_their_mit_licenses`
 
-**py function** · `public` · [lines 158–163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L158-L163)
+**test** · `public` · [lines 160–165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L160-L165)
 
 ```python
 def test_ring_artifacts_are_pinned_with_their_mit_licenses(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `dependency_lock`
 
-**py function** · `public` · [lines 165–194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L165-L194)
+**py function** · `public` · [lines 167–196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L167-L196)
 
 ```python
 def dependency_lock(self, dependency_source):
@@ -240,201 +240,201 @@ A manifest whose entry requires one Pedestal and one external namespace.
 
 ### `test_pin_sources_extracts_only_verified_pedestal_dependencies`
 
-**py function** · `public` · [lines 196–203](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L196-L203)
+**test** · `public` · [lines 198–205](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L198-L205)
 
 ```python
 def test_pin_sources_extracts_only_verified_pedestal_dependencies(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_pin_sources_rejects_archive_bytes_that_differ_from_the_manifest`
 
-**py function** · `public` · [lines 205–209](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L205-L209)
+**test** · `public` · [lines 207–211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L207-L211)
 
 ```python
 def test_pin_sources_rejects_archive_bytes_that_differ_from_the_manifest(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_boundaries_classify_unpinned_reachable_namespaces`
 
-**py function** · `public` · [lines 211–216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L211-L216)
+**test** · `public` · [lines 213–218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L213-L218)
 
 ```python
 def test_boundaries_classify_unpinned_reachable_namespaces(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_native_java_io_is_not_a_platform_boundary`
 
-**py function** · `public` · [lines 218–225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L218-L225)
+**test** · `public` · [lines 220–227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L220-L227)
 
 ```python
 def test_native_java_io_is_not_a_platform_boundary(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_build_uses_the_corpus_as_source_root`
 
-**py function** · `public` · [lines 227–234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L227-L234)
+**test** · `public` · [lines 229–237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L229-L237)
 
 ```python
 def test_build_uses_the_corpus_as_source_root(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
-**Calls** (1): [`run`](scripts-pre-release-check_py)  
+**Calls** (2): [`run`](scripts-pre-release-check_py), [`build`](scripts-wiki_reference-xref_py)  
 
 ### `fake_run`
 
-**py function** · `public` · [lines 229–231](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L229-L231)
+**py function** · `public` · [lines 231–234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L231-L234)
 
 ```python
 def fake_run(command, **_):
 ```
 
-*undocumented.*
+Record `command` instead of running it.
 
 ### `hygiene`
 
-**py function** · `public` · [lines 236–241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L236-L241)
+**py function** · `public` · [lines 239–245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L239-L245)
 
 ```python
 def hygiene(self, relative, text):
 ```
 
-*undocumented.*
+Write `text` at `relative` and run the file hygiene check on it.
 
 ### `test_pinned_source_keeps_its_original_whitespace`
 
-**py function** · `public` · [lines 243–245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L243-L245)
+**test** · `public` · [lines 247–249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L247-L249)
 
 ```python
 def test_pinned_source_keeps_its_original_whitespace(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_pinned_ring_source_keeps_its_original_whitespace`
 
-**py function** · `public` · [lines 247–249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L247-L249)
+**test** · `public` · [lines 251–253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L251-L253)
 
 ```python
 def test_pinned_ring_source_keeps_its_original_whitespace(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_pinned_source_still_rejects_conflict_markers`
 
-**py function** · `public` · [lines 251–254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L251-L254)
+**test** · `public` · [lines 255–258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L255-L258)
 
 ```python
 def test_pinned_source_still_rejects_conflict_markers(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_corpus_documentation_still_checks_whitespace`
 
-**py function** · `public` · [lines 256–259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L256-L259)
+**test** · `public` · [lines 260–263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L260-L263)
 
 ```python
 def test_corpus_documentation_still_checks_whitespace(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `GapInventory`
 
-**class** · `public` · [lines 305–402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L305-L402)
+**test** · `public` · [lines 309–406](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L309-L406)
 
 ```python
 class GapInventory(unittest.TestCase):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_every_error_is_extracted_with_the_subject_at_its_span`
 
-**py function** · `public` · [lines 306–318](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L306-L318)
+**test** · `public` · [lines 310–322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L310-L322)
 
 ```python
 def test_every_error_is_extracted_with_the_subject_at_its_span(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_missing_namespaces_are_classified_by_their_boundary`
 
-**py function** · `public` · [lines 320–327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L320-L327)
+**test** · `public` · [lines 324–331](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L324-L331)
 
 ```python
 def test_missing_namespaces_are_classified_by_their_boundary(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_repeated_errors_are_counted_once_per_subject`
 
-**py function** · `public` · [lines 329–332](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L329-L332)
+**test** · `public` · [lines 333–336](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L333-L336)
 
 ```python
 def test_repeated_errors_are_counted_once_per_subject(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_interop_types_and_regex_helpers_are_not_language_gaps`
 
-**py function** · `public` · [lines 334–351](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L334-L351)
+**test** · `public` · [lines 338–355](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L338-L355)
 
 ```python
 def test_interop_types_and_regex_helpers_are_not_language_gaps(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_host_registry_diagnostics_are_host_gaps_named_as_written`
 
-**py function** · `public` · [lines 353–376](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L353-L376)
+**test** · `public` · [lines 357–380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L357-L380)
 
 ```python
 def test_host_registry_diagnostics_are_host_gaps_named_as_written(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_summary_counts_sources_per_subject_and_lists_language_first`
 
-**py function** · `public` · [lines 378–394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L378-L394)
+**test** · `public` · [lines 382–398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L382-L398)
 
 ```python
 def test_summary_counts_sources_per_subject_and_lists_language_first(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_measure_records_gaps_from_the_untruncated_diagnostic`
 
-**py function** · `public` · [lines 396–402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L396-L402)
+**test** · `public` · [lines 400–406](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L400-L406)
 
 ```python
 def test_measure_records_gaps_from_the_untruncated_diagnostic(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
-**Calls** (1): [`run`](scripts-pre-release-check_py)  
+**Calls** (2): [`run`](scripts-pre-release-check_py), [`build`](scripts-wiki_reference-xref_py)  
 
 ### `LicensedPins`
 
-**class** · `public` · [lines 405–460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L405-L460)
+**test** · `public` · [lines 409–464](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L409-L464)
 
 ```python
 class LicensedPins(unittest.TestCase):
@@ -444,40 +444,40 @@ Third-party sources are pinned only together with their license text.
 
 ### `setUp`
 
-**py function** · `public` · [lines 408–435](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L408-L435)
+**test** · `public` · [lines 412–439](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L412-L439)
 
 ```python
 def setUp(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_licensed_external_sources_are_pinned_with_their_license`
 
-**py function** · `public` · [lines 437–449](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L437-L449)
+**test** · `public` · [lines 441–453](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L441-L453)
 
 ```python
 def test_licensed_external_sources_are_pinned_with_their_license(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_a_licensed_artifact_without_its_license_file_is_not_pinned`
 
-**py function** · `public` · [lines 451–455](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L451-L455)
+**test** · `public` · [lines 455–459](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L455-L459)
 
 ```python
 def test_a_licensed_artifact_without_its_license_file_is_not_pinned(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_unlisted_external_artifacts_stay_external`
 
-**py function** · `public` · [lines 457–460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L457-L460)
+**test** · `public` · [lines 461–464](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/pedestal-upstream-audit.py#L461-L464)
 
 ```python
 def test_unlisted_external_artifacts_stay_external(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*

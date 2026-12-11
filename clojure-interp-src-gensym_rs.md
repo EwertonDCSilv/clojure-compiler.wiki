@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/gensym.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [gensym.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs) · **Language:** Rust · **Lines:** 81 · **Functions:** 3 (3 documented)
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [gensym.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs) · **Language:** Rust · **Lines:** 81 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -27,16 +27,16 @@ counter, so a build's expansion is deterministic.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L22) | struct | `GensymCounter` | Source of generated-name numbers; clones share the same sequence. |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L26) | method | `GensymCounter::next` | Returns the next number of the shared sequence, starting at 1. |
-| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L43) | method | `crate::Interp::with_core_and_gensym` | Creates an interpreter with the bootstrap core whose `gensym` and internal expansions draw numbers from `counter`. |
-| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L61) | fn | `gensym` | `(gensym)` and `(gensym prefix)`: a fresh unqualified symbol. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L22) | struct | `GensymCounter` | Source of generated-name numbers; clones share the same sequence. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L26) | method | `GensymCounter::next` | Returns the next number of the shared sequence, starting at 1. |
+| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L43) | method | `crate::Interp::with_core_and_gensym` | Creates an interpreter with the bootstrap core whose `gensym` and internal expansions draw numbers from `counter`. |
+| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L61) | fn | `gensym` | `(gensym)` and `(gensym prefix)`: a fresh unqualified symbol. |
 
 ## Items
 
 ### `GensymCounter`
 
-**struct** · `pub` · [lines 22–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L22)
+**struct** · `pub` · [lines 22–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L22)
 
 ```rust
 pub struct GensymCounter(Rc<Cell<u64>>);
@@ -48,8 +48,8 @@ INVARIANT: `GensymCounter::next` never returns the same number twice for
 clones of one counter. The interpreter is single-threaded, so `Rc<Cell<_>>`
 suffices.
 
-**Used by** (13): `(top level)` in [gensym.rs](clojure-interp-src-gensym_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L24)), `with_core_and_gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L43)), `gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L61)), `(top level)` in [lib.rs](clojure-interp-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L24)), `Interp` in [lib.rs](clojure-interp-src-lib_rs) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L87)), `new` in [lib.rs](clojure-interp-src-lib_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L102)), `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L106)), `with_core` in [lib.rs](clojure-interp-src-lib_rs) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L144)), `(top level)` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L39)), `expand_user_macros` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L70)), `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L100)), `(top level)` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L7)) and 1 more  
-**Exercised by tests** (4): `(top level)` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L3](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L3)), `interpreters_sharing_a_gensym_counter_never_repeat_a_name` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L111)), `clones_share_one_increasing_sequence` in [mod.rs](clojure-interp-tests-unit-gensym-mod_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/gensym/mod.rs#L8)), `gensym_names_follow_the_jvm_shapes` in [mod.rs](clojure-interp-tests-unit-gensym-mod_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/gensym/mod.rs#L17))  
+**Used by** (13): `(top level)` in [gensym.rs](clojure-interp-src-gensym_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L24)), `with_core_and_gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L43)), `gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L61)), `(top level)` in [lib.rs](clojure-interp-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L24)), `Interp` in [lib.rs](clojure-interp-src-lib_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L90)), `new` in [lib.rs](clojure-interp-src-lib_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L105)), `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L109)), `with_core` in [lib.rs](clojure-interp-src-lib_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L147)), `(top level)` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L39)), `expand_user_macros` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L70)), `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L100)), `(top level)` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L7)) and 1 more  
+**Exercised by tests** (4): `(top level)` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L3](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L3)), `interpreters_sharing_a_gensym_counter_never_repeat_a_name` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L111)), `clones_share_one_increasing_sequence` in [mod.rs](clojure-interp-tests-unit-gensym-mod_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/gensym/mod.rs#L8)), `gensym_names_follow_the_jvm_shapes` in [mod.rs](clojure-interp-tests-unit-gensym-mod_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/gensym/mod.rs#L17))  
 
 | Member | Description |
 | --- | --- |
@@ -57,7 +57,7 @@ suffices.
 
 ### `GensymCounter::next`
 
-**method** · `pub` · in `impl GensymCounter` · [lines 26–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L26-L30)
+**method** · `pub` · in `impl GensymCounter` · [lines 26–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L26-L30)
 
 ```rust
 pub fn next(&self) -> u64
@@ -67,7 +67,7 @@ Returns the next number of the shared sequence, starting at 1.
 
 ### `crate::Interp::with_core_and_gensym`
 
-**method** · `pub` · in `impl crate::Interp` · [lines 43–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L43-L50)
+**method** · `pub` · in `impl crate::Interp` · [lines 43–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L43-L50)
 
 ```rust
 pub fn with_core_and_gensym(counter: GensymCounter) -> Result<Interp, String>
@@ -83,13 +83,13 @@ repeat across them.
 
 Returns the user-facing message from a failure in the embedded core.
 
-**Used by** (2): `with_core` in [lib.rs](clojure-interp-src-lib_rs) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L144)), `new` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L31))  
+**Used by** (2): `with_core` in [lib.rs](clojure-interp-src-lib_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L147)), `new` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L31))  
 **Calls** (7): [`GensymCounter`](clojure-interp-src-gensym_rs), [`CORE_CLJ`](clojure-interp-src-lib_rs), [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_gensym`](clojure-interp-src-lib_rs), [`set_namespace`](clojure-interp-src-namespace_rs), [`load_bootstrap`](clojure-interp-src-strings_rs)  
-**Exercised by tests** (1): `interpreters_sharing_a_gensym_counter_never_repeat_a_name` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L112))  
+**Exercised by tests** (1): `interpreters_sharing_a_gensym_counter_never_repeat_a_name` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L112))  
 
 ### `gensym`
 
-**fn** · `pub(crate)` · [lines 61–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L61-L76)
+**fn** · `pub(crate)` · [lines 61–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L61-L76)
 
 ```rust
 pub(crate) fn gensym(counter: &GensymCounter, args: &[Value]) -> Result<Value, String>

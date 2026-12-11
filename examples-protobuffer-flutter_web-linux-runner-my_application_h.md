@@ -1,8 +1,8 @@
 # `examples/protobuffer/flutter_web/linux/runner/my_application.h`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [examples/protobuffer/flutter_web/linux/runner](examples-protobuffer-flutter_web-linux-runner) · **Source:** [my_application.h](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/linux/runner/my_application.h) · **Language:** C · **Lines:** 22 · **Functions:** 0 (0 documented)
+**Folder:** [examples/protobuffer/flutter_web/linux/runner](examples-protobuffer-flutter_web-linux-runner) · **Source:** [my_application.h](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/linux/runner/my_application.h) · **Language:** C · **Lines:** 22 · **Functions:** 0 (0 documented)
 
 ## Overview
 

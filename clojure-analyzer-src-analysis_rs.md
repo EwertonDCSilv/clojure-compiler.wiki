@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/analysis.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [analysis.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs) · **Language:** Rust · **Lines:** 844 · **Functions:** 22 (11 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [analysis.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs) · **Language:** Rust · **Lines:** 872 · **Functions:** 22 (22 documented)
 
 ## Overview
 
@@ -21,36 +21,36 @@ module rather than split further across private-field boundaries.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L19) | struct | `Frame` | Lexical frame for one function or lambda analysis. |
-| [30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L30) | method | `Frame::new` | *undocumented* |
-| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L43) | struct | `Analyzer` | *undocumented* |
-| [67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L67) | fn | `arity_accepts` | Returns whether any declared arity accepts `n` arguments. |
-| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L74) | method | `Analyzer::top` | *undocumented* |
-| [78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L78) | method | `Analyzer::push_local` | *undocumented* |
-| [91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L91) | method | `Analyzer::resolve_from` | Resolves `name` in frame `i` as a local, capture, or missing value. |
-| [111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L111) | method | `Analyzer::resolve` | *undocumented* |
-| [116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L116) | method | `Analyzer::analyze_body` | *undocumented* |
-| [137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L137) | method | `Analyzer::analyze` | *undocumented* |
-| [181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L181) | method | `Analyzer::analyze_symbol_value` | Resolves a symbol in value position to a local, capture, or function ref. |
-| [252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L252) | method | `Analyzer::analyze_list` | *undocumented* |
-| [383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L383) | method | `Analyzer::resolve_top` | Resolves a top-level reference to its mangled linker symbol (ADR-0013). |
-| [426](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L426) | method | `Analyzer::core_extremum_call` | Lowers a binary `max`/`min` call to `Prim::Max`/`Prim::Min` (#471) when the name means the `clojure.core` function: neither a local nor a global of another nam… |
-| [451](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L451) | method | `Analyzer::resolve_call` | Resolves a call operator: primitive, local/capture (indirect), top-level function, or a `def` global holding a callable. |
-| [521](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L521) | method | `Analyzer::analyze_seq` | *undocumented* |
-| [525](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L525) | method | `Analyzer::analyze_let` | *undocumented* |
-| [564](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L564) | method | `Analyzer::analyze_loop` | *undocumented* |
-| [611](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L611) | method | `Analyzer::analyze_recur` | *undocumented* |
-| [641](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L641) | method | `Analyzer::analyze_methods` | Analyzes function arities in a dedicated lexical frame. |
-| [694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L694) | method | `Analyzer::make_lambda` | Creates a single fixed-arity lambda and its explicit capture expression. |
-| [724](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L724) | method | `Analyzer::analyze_try` | Lowers `try`, its `catch` clauses, and optional `finally` into thunks. |
-| [754](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L754) | method | `Analyzer::analyze_with_open` | Lowers `with-open` to nested bindings and `try/finally` cleanup. |
-| [804](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L804) | method | `Analyzer::analyze_fn` | Analyzes named, anonymous, single-, or multi-arity function syntax. |
+| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L19) | struct | `Frame` | Lexical frame for one function or lambda analysis. |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L32) | method | `Frame::new` | An empty frame; `is_lambda` marks a closure body, whose free locals become captures. |
+| [51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L51) | struct | `Analyzer` | Expression analyzer for one top-level form. |
+| [75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L75) | fn | `arity_accepts` | Returns whether any declared arity accepts `n` arguments. |
+| [83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L83) | method | `Analyzer::top` | The innermost frame. |
+| [88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L88) | method | `Analyzer::push_local` | Binds `name` to the next slot of the innermost frame and returns that slot. |
+| [101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L101) | method | `Analyzer::resolve_from` | Resolves `name` in frame `i` as a local, capture, or missing value. |
+| [122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L122) | method | `Analyzer::resolve` | Resolves `name` from the innermost frame, as `resolve_from` does. |
+| [129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L129) | method | `Analyzer::analyze_body` | Analyzes a body; only its last form keeps the `tail` position. |
+| [154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L154) | method | `Analyzer::analyze` | Analyzes one form. |
+| [198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L198) | method | `Analyzer::analyze_symbol_value` | Resolves a symbol in value position to a local, capture, or function ref. |
+| [272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L272) | method | `Analyzer::analyze_list` | Analyzes a call form. |
+| [403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L403) | method | `Analyzer::resolve_top` | Resolves a top-level reference to its mangled linker symbol (ADR-0013). |
+| [446](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L446) | method | `Analyzer::core_extremum_call` | Lowers a binary `max`/`min` call to `Prim::Max`/`Prim::Min` (#471) when the name means the `clojure.core` function: neither a local nor a global of another nam… |
+| [471](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L471) | method | `Analyzer::resolve_call` | Resolves a call operator: primitive, local/capture (indirect), top-level function, or a `def` global holding a callable. |
+| [542](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L542) | method | `Analyzer::analyze_seq` | Analyzes `forms` in order, none in tail position. |
+| [549](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L549) | method | `Analyzer::analyze_let` | `let`/`let*` with simple-symbol bindings, since patterns were expanded earlier. |
+| [590](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L590) | method | `Analyzer::analyze_loop` | `loop`/`loop*` as `analyze_let`. |
+| [639](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L639) | method | `Analyzer::analyze_recur` | `recur`: E0107 outside a loop or fn, E0108 outside tail position and E0109 for an arity mismatch. |
+| [669](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L669) | method | `Analyzer::analyze_methods` | Analyzes function arities in a dedicated lexical frame. |
+| [722](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L722) | method | `Analyzer::make_lambda` | Creates a single fixed-arity lambda and its explicit capture expression. |
+| [752](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L752) | method | `Analyzer::analyze_try` | Lowers `try`, its `catch` clauses, and optional `finally` into thunks. |
+| [782](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L782) | method | `Analyzer::analyze_with_open` | Lowers `with-open` to nested bindings and `try/finally` cleanup. |
+| [832](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L832) | method | `Analyzer::analyze_fn` | Analyzes named, anonymous, single-, or multi-arity function syntax. |
 
 ## Items
 
 ### `Frame`
 
-**struct** · `pub(crate)` · [lines 19–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L19-L27)
+**struct** · `pub(crate)` · [lines 19–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L19-L27)
 
 ```rust
 pub(crate) struct Frame
@@ -58,7 +58,7 @@ pub(crate) struct Frame
 
 Lexical frame for one function or lambda analysis.
 
-**Used by** (6): `(top level)` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L29)), `new` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L31)), `Analyzer` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L59)), `top` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L74)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L647](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L647)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L153))  
+**Used by** (6): `(top level)` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L29)), `new` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L33)), `Analyzer` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L67)), `top` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L83)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L675](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L675)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/top_level.rs#L157))  
 **Calls** (1): [`Ast`](clojure-analyzer-src-ast_rs)  
 
 | Member | Description |
@@ -73,27 +73,33 @@ Lexical frame for one function or lambda analysis.
 
 ### `Frame::new`
 
-**method** · `pub(crate)` · in `impl Frame` · [lines 30–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L30-L40)
+**method** · `pub(crate)` · in `impl Frame` · [lines 32–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L32-L42)
 
 ```rust
 pub(crate) fn new(is_lambda: bool) -> Self
 ```
 
-*undocumented.*
+An empty frame; `is_lambda` marks a closure body, whose free locals become
+captures.
 
 **Calls** (1): [`Frame`](clojure-analyzer-src-analysis_rs)  
 
 ### `Analyzer`
 
-**struct** · `pub(crate)` · [lines 43–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L43-L64)
+**struct** · `pub(crate)` · [lines 51–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L51-L72)
 
 ```rust
 pub(crate) struct Analyzer<'a>
 ```
 
-*undocumented.*
+Expression analyzer for one top-level form.
 
-**Used by** (12): `(top level)` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L73)), `(top level)` in [binding.rs](clojure-analyzer-src-binding_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L12)), `(top level)` in [interop.rs](clojure-analyzer-src-interop_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/interop.rs#L16)), `(top level)` in [prim_values.rs](clojure-analyzer-src-prim_values_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/prim_values.rs#L13)), `(top level)` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/protocol_interop.rs#L18)), `(top level)` in [queries.rs](clojure-analyzer-src-queries_rs) ([L10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/queries.rs#L10)), `(top level)` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L13)), `(top level)` in [refers.rs](clojure-analyzer-src-refers_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/refers.rs#L19)), `(top level)` in [reflection.rs](clojure-analyzer-src-reflection_rs) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reflection.rs#L21)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L134)), `(top level)` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L17)), `(top level)` in [var_objects.rs](clojure-analyzer-src-var_objects_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/var_objects.rs#L24))  
+It borrows the program tables of the first pass (`sigs`: the `(fixed,
+variadic)` arities of each mangled function name; `protos`: each protocol
+method's id and arity; `records`: the record names), keeps a stack of lexical
+`frames`, and collects the lifted lambdas in `functions`, numbered by `lam`.
+
+**Used by** (12): `(top level)` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L81)), `(top level)` in [binding.rs](clojure-analyzer-src-binding_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/binding.rs#L12)), `(top level)` in [interop.rs](clojure-analyzer-src-interop_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/interop.rs#L16)), `(top level)` in [prim_values.rs](clojure-analyzer-src-prim_values_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/prim_values.rs#L13)), `(top level)` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/protocol_interop.rs#L18)), `(top level)` in [queries.rs](clojure-analyzer-src-queries_rs) ([L10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/queries.rs#L10)), `(top level)` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L13)), `(top level)` in [refers.rs](clojure-analyzer-src-refers_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/refers.rs#L19)), `(top level)` in [reflection.rs](clojure-analyzer-src-reflection_rs) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/reflection.rs#L21)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/top_level.rs#L138)), `(top level)` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/type_names.rs#L17)), `(top level)` in [var_objects.rs](clojure-analyzer-src-var_objects_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/var_objects.rs#L24))  
 **Calls** (2): [`Frame`](clojure-analyzer-src-analysis_rs), [`NamespaceRefers`](clojure-analyzer-src-refers_rs)  
 
 | Member | Description |
@@ -114,7 +120,7 @@ pub(crate) struct Analyzer<'a>
 
 ### `arity_accepts`
 
-**fn** · `pub(crate)` · [lines 67–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L67-L71)
+**fn** · `pub(crate)` · [lines 75–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L75-L79)
 
 ```rust
 pub(crate) fn arity_accepts(arities: &[(usize, bool)], n: usize) -> bool
@@ -122,37 +128,37 @@ pub(crate) fn arity_accepts(arities: &[(usize, bool)], n: usize) -> bool
 
 Returns whether any declared arity accepts `n` arguments.
 
-**Used by** (2): `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L496](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L496)), `analyze_protocol_interface_call` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/protocol_interop.rs#L82))  
+**Used by** (2): `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L516](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L516)), `analyze_protocol_interface_call` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/protocol_interop.rs#L82))  
 
 ### `Analyzer::top`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 74–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L74-L76)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 83–85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L83-L85)
 
 ```rust
 pub(crate) fn top(&mut self) -> &mut Frame
 ```
 
-*undocumented.*
+The innermost frame.
 
-**Used by** (5): `push_local` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L79)), `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L542](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L542)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L581](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L581)), `analyze_recur` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L617](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L617)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L662](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L662))  
+**Used by** (5): `push_local` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L89)), `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L566](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L566)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L607](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L607)), `analyze_recur` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L645](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L645)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L690](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L690))  
 **Calls** (1): [`Frame`](clojure-analyzer-src-analysis_rs)  
 
 ### `Analyzer::push_local`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 78–85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L78-L85)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 88–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L88-L95)
 
 ```rust
 pub(crate) fn push_local(&mut self, name: String) -> u32
 ```
 
-*undocumented.*
+Binds `name` to the next slot of the innermost frame and returns that slot.
 
-**Used by** (3): `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L551](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L551)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L590](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L590)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L665](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L665))  
+**Used by** (3): `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L575](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L575)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L616](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L616)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L693](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L693))  
 **Calls** (1): [`top`](clojure-analyzer-src-analysis_rs)  
 
 ### `Analyzer::resolve_from`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 91–109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L91-L109)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 101–119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L101-L119)
 
 ```rust
 pub(crate) fn resolve_from(&mut self, i: usize, name: &str) -> Option<Ast>
@@ -163,24 +169,24 @@ Resolves `name` in frame `i` as a local, capture, or missing value.
 Crossing lambda boundaries records transitive captures in deterministic
 first-use order.
 
-**Used by** (1): `resolve` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L113))  
+**Used by** (1): `resolve` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L124))  
 **Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `Analyzer::resolve`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 111–114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L111-L114)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 122–125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L122-L125)
 
 ```rust
 pub(crate) fn resolve(&mut self, name: &str) -> Option<Ast>
 ```
 
-*undocumented.*
+Resolves `name` from the innermost frame, as `resolve_from` does.
 
 **Calls** (3): [`resolve_from`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `Analyzer::analyze_body`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 116–135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L116-L135)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 129–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L129-L148)
 
 ```rust
 pub(crate) fn analyze_body(
@@ -191,26 +197,30 @@ pub(crate) fn analyze_body(
 ) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+Analyzes a body; only its last form keeps the `tail` position. An empty body
+is nil and a single form is returned without a `Do` node.
 
-**Used by** (6): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L304)), `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L554](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L554)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L597](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L597)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L672](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L672)), `analyze_with_open` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L796](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L796)), `analyze_binding` in [binding.rs](clojure-analyzer-src-binding_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L69))  
+**Used by** (6): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L324](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L324)), `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L578](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L578)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L623](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L623)), `analyze_methods` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L700](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L700)), `analyze_with_open` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L824](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L824)), `analyze_binding` in [binding.rs](clojure-analyzer-src-binding_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/binding.rs#L69))  
 **Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 137–178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L137-L178)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 154–195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L154-L195)
 
 ```rust
 pub(crate) fn analyze(&mut self, f: &SForm, tail: bool) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+Analyzes one form. Literals become constant nodes (a character becomes a
+`char` call), symbols resolve to locals, captures or globals, collection
+literals analyze their items, lists go through `analyze_list`, and a regex is
+checked against the ADR-0022 dialect. `recur` is allowed only where `tail`.
 
 **Calls** (15): [`analyze_list`](clojure-analyzer-src-analysis_rs), [`analyze_symbol_value`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`unsupported_literal`](clojure-analyzer-src-primitives_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`literal_form`](clojure-analyzer-src-regex_dialect_rs), [`keyword_text`](clojure-analyzer-src-top_level_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_symbol_value`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 181–250](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L181-L250)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 198–267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L198-L267)
 
 ```rust
 pub(crate) fn analyze_symbol_value(
@@ -223,12 +233,12 @@ pub(crate) fn analyze_symbol_value(
 
 Resolves a symbol in value position to a local, capture, or function ref.
 
-**Used by** (1): `analyze` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L152))  
+**Used by** (1): `analyze` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L169))  
 **Calls** (19): [`resolve_top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`dyn_var_id`](clojure-analyzer-src-ast_rs), [`is_core`](clojure-analyzer-src-core_names_rs), [`analyze_static_field`](clojure-analyzer-src-interop_rs), [`analyze_prim_value`](clojure-analyzer-src-prim_values_rs), [`prim_value_lambda`](clojure-analyzer-src-prim_values_rs), [`variadic_value_source`](clojure-analyzer-src-prim_values_rs), [`prim_of`](clojure-analyzer-src-primitives_rs), [`prim_value_arity`](clojure-analyzer-src-primitives_rs), [`unresolved_message`](clojure-analyzer-src-refers_rs), [`analyze_class_value`](clojure-analyzer-src-type_names_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `Analyzer::analyze_list`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 252–375](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L252-L375)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 272–395](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L272-L395)
 
 ```rust
 pub(crate) fn analyze_list(
@@ -239,14 +249,16 @@ pub(crate) fn analyze_list(
 ) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+Analyzes a call form. A keyword head becomes `get`; special forms and the
+supported macros dispatch to their analyzers; any other head resolves to a
+primitive, a direct top-level call or an indirect call.
 
-**Used by** (1): `analyze` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L172))  
+**Used by** (1): `analyze` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L189))  
 **Calls** (33): [`analyze_body`](clojure-analyzer-src-analysis_rs), [`analyze_fn`](clojure-analyzer-src-analysis_rs), [`analyze_let`](clojure-analyzer-src-analysis_rs), [`analyze_loop`](clojure-analyzer-src-analysis_rs), [`analyze_recur`](clojure-analyzer-src-analysis_rs), [`analyze_seq`](clojure-analyzer-src-analysis_rs), [`analyze_try`](clojure-analyzer-src-analysis_rs), [`analyze_with_open`](clojure-analyzer-src-analysis_rs), [`make_lambda`](clojure-analyzer-src-analysis_rs), [`resolve_call`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`analyze_binding`](clojure-analyzer-src-binding_rs), [`analyze_set_global`](clojure-analyzer-src-binding_rs), [`is_core`](clojure-analyzer-src-core_names_rs), [`definition_error`](clojure-analyzer-src-destructure_rs), [`analyze_satisfies`](clojure-analyzer-src-queries_rs), [`quote_operands`](clojure-analyzer-src-quote_rs), [`analyze_reflection`](clojure-analyzer-src-reflection_rs) and 13 more  
 
 ### `Analyzer::resolve_top`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 383–417](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L383-L417)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 403–437](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L403-L437)
 
 ```rust
 pub(crate) fn resolve_top(&self, ns: Option<&str>, name: &str) -> Option<String>
@@ -259,12 +271,12 @@ project-global protocol/multimethod/record name, then the auto-referred
 `clojure.core`. Qualified names resolve the alias (or literal namespace) to
 its target and mangle there.
 
-**Used by** (4): `analyze_symbol_value` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L201)), `core_extremum_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L437](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L437)), `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L486](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L486)), `global_index` in [binding.rs](clojure-analyzer-src-binding_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L147))  
+**Used by** (4): `analyze_symbol_value` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L218)), `core_extremum_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L457](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L457)), `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L506](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L506)), `global_index` in [binding.rs](clojure-analyzer-src-binding_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/binding.rs#L147))  
 **Calls** (2): [`referred`](clojure-analyzer-src-refers_rs), [`mangle`](clojure-analyzer-src-top_level_rs)  
 
 ### `Analyzer::core_extremum_call`
 
-**method** · `pub(in ::analysis)` · in `impl Analyzer` · [lines 426–446](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L426-L446)
+**method** · `pub(in ::analysis)` · in `impl Analyzer` · [lines 446–466](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L446-L466)
 
 ```rust
 fn core_extremum_call(
@@ -283,12 +295,12 @@ global of another namespace. Returns `None` to keep the ordinary call.
 
 Propagates argument analysis failures.
 
-**Used by** (1): `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L459](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L459))  
+**Used by** (1): `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L479))  
 **Calls** (10): [`analyze_seq`](clojure-analyzer-src-analysis_rs), [`resolve_top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`binary_extremum`](clojure-analyzer-src-primitives_rs), [`mangle`](clojure-analyzer-src-top_level_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::resolve_call`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 451–519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L451-L519)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 471–539](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L471-L539)
 
 ```rust
 pub(crate) fn resolve_call(
@@ -304,25 +316,25 @@ Resolves a call operator: primitive, local/capture (indirect), top-level
 function, or a `def` global holding a callable. `ns` is the operator's
 namespace qualifier, if any.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L285](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L285))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L305))  
 **Calls** (21): [`analyze_seq`](clojure-analyzer-src-analysis_rs), [`arity_accepts`](clojure-analyzer-src-analysis_rs), [`core_extremum_call`](clojure-analyzer-src-analysis_rs), [`resolve_top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`is_core`](clojure-analyzer-src-core_names_rs), [`analyze_interop`](clojure-analyzer-src-interop_rs), [`comparison_call`](clojure-analyzer-src-prim_values_rs), [`conj_call_form`](clojure-analyzer-src-prim_values_rs), [`check_prim_arity`](clojure-analyzer-src-primitives_rs), [`prim_of`](clojure-analyzer-src-primitives_rs), [`unresolved_message`](clojure-analyzer-src-refers_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs) and 1 more  
 
 ### `Analyzer::analyze_seq`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 521–523](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L521-L523)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 542–544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L542-L544)
 
 ```rust
 pub(crate) fn analyze_seq(&mut self, forms: &[SForm]) -> Result<Vec<Ast>, Diagnostic>
 ```
 
-*undocumented.*
+Analyzes `forms` in order, none in tail position.
 
-**Used by** (6): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L276](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L276)), `core_extremum_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L441](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L441)), `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L471](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L471)), `analyze_recur` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L634](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L634)), `comparison_call` in [prim_values.rs](clojure-analyzer-src-prim_values_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/prim_values.rs#L126)), `analyze_protocol_interface_call` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/protocol_interop.rs#L86))  
+**Used by** (6): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L296](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L296)), `core_extremum_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L461)), `resolve_call` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L491](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L491)), `analyze_recur` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L662](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L662)), `comparison_call` in [prim_values.rs](clojure-analyzer-src-prim_values_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/prim_values.rs#L126)), `analyze_protocol_interface_call` in [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/protocol_interop.rs#L86))  
 **Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_let`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 525–562](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L525-L562)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 549–586](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L549-L586)
 
 ```rust
 pub(crate) fn analyze_let(
@@ -333,14 +345,16 @@ pub(crate) fn analyze_let(
 ) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+`let`/`let*` with simple-symbol bindings, since patterns were expanded
+earlier. Each init is analyzed before its name gets a fresh slot; the slots
+are released after the body.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L305))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L325))  
 **Calls** (14): [`analyze_body`](clojure-analyzer-src-analysis_rs), [`push_local`](clojure-analyzer-src-analysis_rs), [`top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`binding_error`](clojure-analyzer-src-destructure_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_loop`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 564–609](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L564-L609)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 590–635](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L590-L635)
 
 ```rust
 pub(crate) fn analyze_loop(
@@ -351,14 +365,15 @@ pub(crate) fn analyze_loop(
 ) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+`loop`/`loop*` as `analyze_let`. The body is a tail context for a `recur` of
+the loop's arity, whatever the position of the loop itself.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L306))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L326))  
 **Calls** (14): [`analyze_body`](clojure-analyzer-src-analysis_rs), [`push_local`](clojure-analyzer-src-analysis_rs), [`top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`binding_error`](clojure-analyzer-src-destructure_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_recur`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 611–635](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L611-L635)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 639–663](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L639-L663)
 
 ```rust
 pub(crate) fn analyze_recur(
@@ -369,14 +384,15 @@ pub(crate) fn analyze_recur(
 ) -> Result<Ast, Diagnostic>
 ```
 
-*undocumented.*
+`recur`: E0107 outside a loop or fn, E0108 outside tail position and E0109
+for an arity mismatch.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L307](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L307))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L327))  
 **Calls** (10): [`analyze_seq`](clojure-analyzer-src-analysis_rs), [`top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_methods`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 641–689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L641-L689)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 669–717](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L669-L717)
 
 ```rust
 pub(crate) fn analyze_methods(
@@ -392,12 +408,12 @@ Analyzes function arities in a dedicated lexical frame.
 Returns methods, maximum slot count, and captures. All arities of a
 lambda share one capture layout.
 
-**Used by** (3): `make_lambda` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L702](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L702)), `analyze_fn` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L814](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L814)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L171](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L171))  
+**Used by** (3): `make_lambda` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L730](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L730)), `analyze_fn` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L842](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L842)), `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/top_level.rs#L175))  
 **Calls** (10): [`Frame`](clojure-analyzer-src-analysis_rs), [`analyze_body`](clojure-analyzer-src-analysis_rs), [`push_local`](clojure-analyzer-src-analysis_rs), [`top`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`MethodOptimization`](clojure-analyzer-src-ast_rs), [`MethodDecl`](clojure-analyzer-src-top_level_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `Analyzer::make_lambda`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 694–717](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L694-L717)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 722–745](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L722-L745)
 
 ```rust
 pub(crate) fn make_lambda(
@@ -412,12 +428,12 @@ Creates a single fixed-arity lambda and its explicit capture expression.
 
 This common path is used by source `fn` and synthesized `try` thunks.
 
-**Used by** (2): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L314](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L314)), `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L736](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L736))  
+**Used by** (2): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L334)), `analyze_try` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L764](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L764))  
 **Calls** (7): [`analyze_methods`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_try`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 724–749](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L724-L749)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 752–777](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L752-L777)
 
 ```rust
 pub(crate) fn analyze_try(&mut self, args: &[SForm], span: Span) -> Result<Ast, Diagnostic>
@@ -429,12 +445,12 @@ Body, handler, and cleanup become capture-aware lambdas passed to
 `Prim::Try`. The clauses become one handler that selects by host class
 and rethrows when none matches (see `catch_handler`).
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L311))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L331](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L331))  
 **Calls** (12): [`make_lambda`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`catch_handler`](clojure-analyzer-src-catch_clauses_rs), [`split_try`](clojure-analyzer-src-catch_clauses_rs), [`JavaNamer`](clojure-analyzer-src-interop_rs), [`host_class`](clojure-analyzer-src-interop_rs), [`java_class_name`](clojure-analyzer-src-interop_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_with_open`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 754–798](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L754-L798)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 782–826](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L782-L826)
 
 ```rust
 pub(crate) fn analyze_with_open(
@@ -448,12 +464,12 @@ Lowers `with-open` to nested bindings and `try/finally` cleanup.
 
 Resources close in reverse acquisition order, including exceptional exit.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L321](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L321))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L341](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L341))  
 **Calls** (8): [`analyze_body`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `Analyzer::analyze_fn`
 
-**method** · `pub(crate)` · in `impl Analyzer` · [lines 804–830](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L804-L830)
+**method** · `pub(crate)` · in `impl Analyzer` · [lines 832–858](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L832-L858)
 
 ```rust
 pub(crate) fn analyze_fn(&mut self, args: &[SForm], span: Span) -> Result<Ast, Diagnostic>
@@ -464,5 +480,5 @@ Analyzes named, anonymous, single-, or multi-arity function syntax.
 The result is a generated lambda function plus `Ast::MakeFn` containing
 capture expressions evaluated in the enclosing frame.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L308](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L308))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L328](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L328))  
 **Calls** (12): [`analyze_methods`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`fn_form_error`](clojure-analyzer-src-destructure_rs), [`parse_methods`](clojure-analyzer-src-top_level_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

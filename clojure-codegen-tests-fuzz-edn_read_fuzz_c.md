@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/tests/fuzz](clojure-codegen-tests-fuzz) · **Source:** [edn_read_fuzz.c](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c) · **Language:** C · **Lines:** 31 · **Functions:** 1 (0 documented)
+**Folder:** [src/compiler/clojure-codegen/tests/fuzz](clojure-codegen-tests-fuzz) · **Source:** [edn_read_fuzz.c](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c) · **Language:** C · **Lines:** 31 · **Functions:** 1 (0 documented)
 
 ## Overview
 
@@ -25,13 +25,13 @@ cases live in `tests/c/runtime_unit.c`.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c#L13) | c function | `LLVMFuzzerTestOneInput` | *undocumented* |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c#L13) | c function | `LLVMFuzzerTestOneInput` | *undocumented* |
 
 ## Items
 
 ### `LLVMFuzzerTestOneInput`
 
-**c function** · `extern` · [lines 13–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c#L13-L30)
+**c function** · `extern` · [lines 13–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/fuzz/edn_read_fuzz.c#L13-L30)
 
 ```c
 int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)

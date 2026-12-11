@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/tests/unit/named_fn](clojure-analyzer-tests-unit-named_fn) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs) · **Language:** Rust · **Lines:** 37 · **Functions:** 1 (0 documented)
+**Folder:** [src/compiler/clojure-analyzer/tests/unit/named_fn](clojure-analyzer-tests-unit-named_fn) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs) · **Language:** Rust · **Lines:** 37 · **Functions:** 1 (0 documented)
 
 ## Overview
 
@@ -17,15 +17,15 @@ Unit tests for named_fn.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L5) | fn | `expanded` | *undocumented* |
-| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L21) | test | `a_self_referring_named_fn_goes_through_a_cell` | *test; its name states the checked behavior* |
-| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L33) | test | `unused_names_and_unnamed_fns_are_left_alone` | *test; its name states the checked behavior* |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L5) | fn | `expanded` | *undocumented* |
+| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L21) | test | `a_self_referring_named_fn_goes_through_a_cell` | *test; its name states the checked behavior* |
+| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L33) | test | `unused_names_and_unnamed_fns_are_left_alone` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `expanded`
 
-**fn** · `private` · [lines 5–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L5-L18)
+**fn** · `private` · [lines 5–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L5-L18)
 
 ```rust
 fn expanded(source: &str) -> Option<String>
@@ -37,7 +37,7 @@ fn expanded(source: &str) -> Option<String>
 
 ### `a_self_referring_named_fn_goes_through_a_cell`
 
-**test** · `private` · [lines 21–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L21-L30)
+**test** · `private` · [lines 21–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L21-L30)
 
 ```rust
 fn a_self_referring_named_fn_goes_through_a_cell()
@@ -47,7 +47,7 @@ fn a_self_referring_named_fn_goes_through_a_cell()
 
 ### `unused_names_and_unnamed_fns_are_left_alone`
 
-**test** · `private` · [lines 33–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L33-L37)
+**test** · `private` · [lines 33–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/named_fn/mod.rs#L33-L37)
 
 ```rust
 fn unused_names_and_unnamed_fns_are_left_alone()

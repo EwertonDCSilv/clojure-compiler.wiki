@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/quote.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [quote.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs) · **Language:** Rust · **Lines:** 84 · **Functions:** 3 (2 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [quote.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs) · **Language:** Rust · **Lines:** 85 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -26,15 +26,15 @@ and regex literals are rejected until a native regex value exists.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L23) | fn | `quote_operands` | Builds the data denoted by the single operand of `(quote form)`. |
-| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L42) | fn | `quoted` | Builds the data denoted by one quoted form, recursively. |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L77) | fn | `all_quoted` | *undocumented* |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L23) | fn | `quote_operands` | Builds the data denoted by the single operand of `(quote form)`. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L42) | fn | `quoted` | Builds the data denoted by one quoted form, recursively. |
+| [78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L78) | fn | `all_quoted` | Quotes each of `items` as data. |
 
 ## Items
 
 ### `quote_operands`
 
-**fn** · `pub(crate)` · [lines 23–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L23-L35)
+**fn** · `pub(crate)` · [lines 23–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L23-L35)
 
 ```rust
 pub(crate) fn quote_operands(args: &[SForm], span: Span) -> Result<Ast, Diagnostic>
@@ -47,13 +47,13 @@ Builds the data denoted by the single operand of `(quote form)`.
 Returns E0105 at `span` unless exactly one operand is given, as the JVM
 rejects other arities, and E0100 for a quoted regex literal.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L361](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L361))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L381](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L381))  
 **Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`with_span`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (1): `quote_operands_follow_jvm_arity_and_reject_regex` in [mod.rs](clojure-analyzer-tests-unit-quote-mod_rs) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/quote/mod.rs#L47))  
+**Exercised by tests** (1): `quote_operands_follow_jvm_arity_and_reject_regex` in [mod.rs](clojure-analyzer-tests-unit-quote-mod_rs) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/quote/mod.rs#L47))  
 
 ### `quoted`
 
-**fn** · `pub(crate)` · [lines 42–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L42-L75)
+**fn** · `pub(crate)` · [lines 42–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L42-L75)
 
 ```rust
 pub(crate) fn quoted(form: &SForm) -> Result<Ast, Diagnostic>
@@ -69,13 +69,13 @@ Returns E0100 for a regex literal anywhere inside `form`.
 
 ### `all_quoted`
 
-**fn** · `pub(in ::quote)` · [lines 77–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L77-L79)
+**fn** · `pub(in ::quote)` · [lines 78–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L78-L80)
 
 ```rust
 fn all_quoted(items: &[SForm]) -> Result<Vec<Ast>, Diagnostic>
 ```
 
-*undocumented.*
+Quotes each of `items` as data.
 
-**Used by** (1): `quoted` in [quote.rs](clojure-analyzer-src-quote_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/quote.rs#L57))  
+**Used by** (1): `quoted` in [quote.rs](clojure-analyzer-src-quote_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/quote.rs#L57))  
 **Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

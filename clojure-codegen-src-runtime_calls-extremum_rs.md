@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/runtime_calls/extremum.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src/runtime_calls](clojure-codegen-src-runtime_calls) · **Source:** [extremum.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs) · **Language:** Rust · **Lines:** 59 · **Functions:** 1 (1 documented)
+**Folder:** [src/compiler/clojure-codegen/src/runtime_calls](clojure-codegen-src-runtime_calls) · **Source:** [extremum.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs) · **Language:** Rust · **Lines:** 59 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -29,13 +29,13 @@ chosen; the slow path does not allocate.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs#L26) | method | `crate::FnGen::gen_extremum` | Lowers a binary `Prim::Max` or `Prim::Min` call. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs#L26) | method | `crate::FnGen::gen_extremum` | Lowers a binary `Prim::Max` or `Prim::Min` call. |
 
 ## Items
 
 ### `crate::FnGen::gen_extremum`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 26–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs#L26-L57)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 26–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/extremum.rs#L26-L57)
 
 ```rust
 pub(crate) fn gen_extremum(&mut self, prim: Prim, args: &[Ast]) -> Result<CValue, Diagnostic>
@@ -47,5 +47,5 @@ Lowers a binary `Prim::Max` or `Prim::Min` call.
 
 Propagates operand lowering failures.
 
-**Used by** (1): `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L34))  
+**Used by** (1): `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L34))  
 **Calls** (8): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`call2`](clojure-codegen-src-lib_rs), [`fix_both_guard`](clojure-codegen-src-lib_rs), [`gc_popn`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)

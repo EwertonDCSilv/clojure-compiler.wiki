@@ -1,8 +1,8 @@
 # `examples/protobuffer/jvm/cljn/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [examples/protobuffer/jvm](examples-protobuffer-jvm) · **Source:** [examples/protobuffer/jvm/cljn](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn) · **Files:** 3 · **Functions:** 14 (0 documented)
+**Parent:** [examples/protobuffer/jvm](examples-protobuffer-jvm) · **Source:** [examples/protobuffer/jvm/cljn](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/jvm/cljn) · **Files:** 3 · **Functions:** 14 (0 documented)
 
 ## Folders
 

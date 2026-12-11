@@ -1,8 +1,8 @@
 # `src/compiler/clojure-reader/src/form_reader.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-reader/src](clojure-reader-src) · **Source:** [form_reader.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs) · **Language:** Rust · **Lines:** 126 · **Functions:** 6 (6 documented)
+**Folder:** [src/compiler/clojure-reader/src](clojure-reader-src) · **Source:** [form_reader.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs) · **Language:** Rust · **Lines:** 126 · **Functions:** 6 (6 documented)
 
 ## Overview
 
@@ -38,19 +38,19 @@ returns it again on every later call instead of resuming mid-form.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L41) | struct | `FormReader` | Reader of top-level forms from one UTF-8 source buffer. |
-| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L54) | method | `FormReader::new` | Creates a structural reader over `text`, as `crate::read_all` reads it. |
-| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L64) | method | `FormReader::with_context` | Creates a reader with the fixed `context`, as `crate::read_all_with_context` reads; the snapshot is copied once. |
-| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L74) | method | `FormReader::for_source` | Creates a reader that applies static namespace declarations between forms, starting from `initial`, as `crate::read_source` reads. |
-| [87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L87) | method | `FormReader::read_one` | Reads the next top-level form, or `None` at end of input. |
-| [100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L100) | method | `FormReader::offset` | Returns the byte offset of the cursor: just after the last form read, zero before the first read, and the source length at end of input. |
-| [106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L106) | method | `FormReader::next_form` | Skips trivia and reads one form, updating the namespace snapshot after it in source mode. |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L41) | struct | `FormReader` | Reader of top-level forms from one UTF-8 source buffer. |
+| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L54) | method | `FormReader::new` | Creates a structural reader over `text`, as `crate::read_all` reads it. |
+| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L64) | method | `FormReader::with_context` | Creates a reader with the fixed `context`, as `crate::read_all_with_context` reads; the snapshot is copied once. |
+| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L74) | method | `FormReader::for_source` | Creates a reader that applies static namespace declarations between forms, starting from `initial`, as `crate::read_source` reads. |
+| [87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L87) | method | `FormReader::read_one` | Reads the next top-level form, or `None` at end of input. |
+| [100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L100) | method | `FormReader::offset` | Returns the byte offset of the cursor: just after the last form read, zero before the first read, and the source length at end of input. |
+| [106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L106) | method | `FormReader::next_form` | Skips trivia and reads one form, updating the namespace snapshot after it in source mode. |
 
 ## Items
 
 ### `FormReader`
 
-**struct** · `pub` · [lines 41–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L41-L47)
+**struct** · `pub` · [lines 41–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L41-L47)
 
 ```rust
 pub struct FormReader<'a>
@@ -71,9 +71,9 @@ assert!(reader.read_one().unwrap().is_some());
 assert!(reader.read_one().unwrap().is_none());
 ```
 
-**Used by** (7): `(top level)` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L49)), `new` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L55)), `(top level)` in [lib.rs](clojure-reader-src-lib_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L52)), `read_all` in [lib.rs](clojure-reader-src-lib_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L78)), `read_all_with_context` in [lib.rs](clojure-reader-src-lib_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L96)), `read_source` in [lib.rs](clojure-reader-src-lib_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L116)), `read_forms` in [lib.rs](clojure-reader-src-lib_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L120))  
+**Used by** (7): `(top level)` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L49)), `new` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L55)), `(top level)` in [lib.rs](clojure-reader-src-lib_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L52)), `read_all` in [lib.rs](clojure-reader-src-lib_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L78)), `read_all_with_context` in [lib.rs](clojure-reader-src-lib_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L96)), `read_source` in [lib.rs](clojure-reader-src-lib_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L116)), `read_forms` in [lib.rs](clojure-reader-src-lib_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L120))  
 **Calls** (3): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Resolver`](clojure-reader-src-context_rs), [`Reader`](clojure-reader-src-lib_rs)  
-**Exercised by tests** (11): `(top level)` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L11)), `read_incrementally` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L75)), `drain` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L9)), `sequential_reads_match_read_all` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L36)), `end_of_input_is_distinct_from_a_nil_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L44)), `cursor_stops_right_after_each_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L66)), `input_ending_inside_a_form_is_an_error_not_end_of_input` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L88)), `a_failed_reader_repeats_its_error` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L95)), `spans_keep_line_and_column_across_line_endings` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L105)), `source_mode_applies_namespace_declarations_between_reads` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L118)), `explicit_context_resolves_auto_keywords` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L128))  
+**Exercised by tests** (11): `(top level)` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L11)), `read_incrementally` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L75)), `drain` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L9)), `sequential_reads_match_read_all` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L36)), `end_of_input_is_distinct_from_a_nil_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L44)), `cursor_stops_right_after_each_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L66)), `input_ending_inside_a_form_is_an_error_not_end_of_input` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L88)), `a_failed_reader_repeats_its_error` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L95)), `spans_keep_line_and_column_across_line_endings` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L105)), `source_mode_applies_namespace_declarations_between_reads` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L118)), `explicit_context_resolves_auto_keywords` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L128))  
 
 | Member | Description |
 | --- | --- |
@@ -83,7 +83,7 @@ assert!(reader.read_one().unwrap().is_none());
 
 ### `FormReader::new`
 
-**method** · `pub` · in `impl FormReader` · [lines 54–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L54-L60)
+**method** · `pub` · in `impl FormReader` · [lines 54–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L54-L60)
 
 ```rust
 pub fn new(src: SourceId, text: &'a str) -> Self
@@ -98,7 +98,7 @@ source map.
 
 ### `FormReader::with_context`
 
-**method** · `pub` · in `impl FormReader` · [lines 64–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L64-L70)
+**method** · `pub` · in `impl FormReader` · [lines 64–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L64-L70)
 
 ```rust
 pub fn with_context(src: SourceId, text: &'a str, context: ReaderContext<'_>) -> Self
@@ -107,13 +107,13 @@ pub fn with_context(src: SourceId, text: &'a str, context: ReaderContext<'_>) ->
 Creates a reader with the fixed `context`, as
 `crate::read_all_with_context` reads; the snapshot is copied once.
 
-**Used by** (2): `for_source` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L75)), `read_all_with_context` in [lib.rs](clojure-reader-src-lib_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L96))  
+**Used by** (2): `for_source` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L75)), `read_all_with_context` in [lib.rs](clojure-reader-src-lib_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L96))  
 **Calls** (2): [`ReaderContext`](clojure-reader-src-context_rs), [`SourceId`](clojure-span-src-lib_rs)  
-**Exercised by tests** (1): `explicit_context_resolves_auto_keywords` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L128))  
+**Exercised by tests** (1): `explicit_context_resolves_auto_keywords` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L128))  
 
 ### `FormReader::for_source`
 
-**method** · `pub` · in `impl FormReader` · [lines 74–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L74-L79)
+**method** · `pub` · in `impl FormReader` · [lines 74–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L74-L79)
 
 ```rust
 pub fn for_source(src: SourceId, text: &'a str, initial: &Resolver) -> Self
@@ -122,13 +122,13 @@ pub fn for_source(src: SourceId, text: &'a str, initial: &Resolver) -> Self
 Creates a reader that applies static namespace declarations between
 forms, starting from `initial`, as `crate::read_source` reads.
 
-**Used by** (1): `read_source` in [lib.rs](clojure-reader-src-lib_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L116))  
+**Used by** (1): `read_source` in [lib.rs](clojure-reader-src-lib_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L116))  
 **Calls** (5): [`ReaderContext`](clojure-reader-src-context_rs), [`Resolver`](clojure-reader-src-context_rs), [`current_namespace`](clojure-reader-src-context_rs), [`with_context`](clojure-reader-src-form_reader_rs), [`SourceId`](clojure-span-src-lib_rs)  
-**Exercised by tests** (1): `source_mode_applies_namespace_declarations_between_reads` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L118))  
+**Exercised by tests** (1): `source_mode_applies_namespace_declarations_between_reads` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L118))  
 
 ### `FormReader::read_one`
 
-**method** · `pub` · in `impl FormReader` · [lines 87–96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L87-L96)
+**method** · `pub` · in `impl FormReader` · [lines 87–96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L87-L96)
 
 ```rust
 pub fn read_one(&mut self) -> Result<Option<SForm>, Diagnostic>
@@ -141,13 +141,13 @@ Reads the next top-level form, or `None` at end of input.
 Returns the first lexical, structural, or resolution error, including an
 input that ends inside a form; every later call returns it again.
 
-**Used by** (1): `read_forms` in [lib.rs](clojure-reader-src-lib_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L122))  
+**Used by** (1): `read_forms` in [lib.rs](clojure-reader-src-lib_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L122))  
 **Calls** (3): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`next_form`](clojure-reader-src-form_reader_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (5): `read_incrementally` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L77)), `drain` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L11)), `end_of_input_is_distinct_from_a_nil_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L45)), `cursor_stops_right_after_each_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L68)), `a_failed_reader_repeats_its_error` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L96))  
+**Exercised by tests** (5): `read_incrementally` in [invariants.rs](clojure-reader-tests-fuzz-invariants_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/fuzz/invariants.rs#L77)), `drain` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L11)), `end_of_input_is_distinct_from_a_nil_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L45)), `cursor_stops_right_after_each_form` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L68)), `a_failed_reader_repeats_its_error` in [mod.rs](clojure-reader-tests-unit-form_reader-mod_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/form_reader/mod.rs#L96))  
 
 ### `FormReader::offset`
 
-**method** · `pub` · in `impl FormReader` · [lines 100–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L100-L102)
+**method** · `pub` · in `impl FormReader` · [lines 100–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L100-L102)
 
 ```rust
 pub fn offset(&self) -> u32
@@ -158,7 +158,7 @@ zero before the first read, and the source length at end of input.
 
 ### `FormReader::next_form`
 
-**method** · `pub(in ::form_reader)` · in `impl FormReader` · [lines 106–120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L106-L120)
+**method** · `pub(in ::form_reader)` · in `impl FormReader` · [lines 106–120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L106-L120)
 
 ```rust
 fn next_form(&mut self) -> Result<Option<SForm>, Diagnostic>
@@ -167,5 +167,5 @@ fn next_form(&mut self) -> Result<Option<SForm>, Diagnostic>
 Skips trivia and reads one form, updating the namespace snapshot after
 it in source mode.
 
-**Used by** (1): `read_one` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/form_reader.rs#L91))  
+**Used by** (1): `read_one` in [form_reader.rs](clojure-reader-src-form_reader_rs) ([L91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/form_reader.rs#L91))  
 **Calls** (7): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`at_eof`](clojure-reader-src-lib_rs), [`read_form`](clojure-reader-src-lib_rs), [`skip_trivia`](clojure-reader-src-lib_rs), [`after_form`](clojure-reader-src-source_context_rs), [`as_ref`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src/runtime_calls](clojure-codegen-src-runtime_calls) · **Source:** [type_tests.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs) · **Language:** Rust · **Lines:** 99 · **Functions:** 4 (4 documented)
+**Folder:** [src/compiler/clojure-codegen/src/runtime_calls](clojure-codegen-src-runtime_calls) · **Source:** [type_tests.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs) · **Language:** Rust · **Lines:** 99 · **Functions:** 4 (4 documented)
 
 ## Overview
 
@@ -34,16 +34,16 @@ by `FnGen::operand` until the condition is computed.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L33) | method | `crate::FnGen::gen_type_test` | Lowers a call of the inline type-test primitive `prim` to `true` or `false` without a runtime call. |
-| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L48) | method | `crate::FnGen::type_test_condition` | The branch condition of an `if` whose `test` is an inline type test, or `None` for any other test, which the caller evaluates as a value. |
-| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L64) | method | `crate::FnGen::type_test_operand` | Evaluates `arg` and returns an `i8` that is nonzero when it is a heap object whose type byte is one of `tags`. |
-| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L90) | method | `crate::FnGen::type_byte_in` | Whether the loaded type byte `ty` equals one of `tags` (non-empty). |
+| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L33) | method | `crate::FnGen::gen_type_test` | Lowers a call of the inline type-test primitive `prim` to `true` or `false` without a runtime call. |
+| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L48) | method | `crate::FnGen::type_test_condition` | The branch condition of an `if` whose `test` is an inline type test, or `None` for any other test, which the caller evaluates as a value. |
+| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L64) | method | `crate::FnGen::type_test_operand` | Evaluates `arg` and returns an `i8` that is nonzero when it is a heap object whose type byte is one of `tags`. |
+| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L90) | method | `crate::FnGen::type_byte_in` | Whether the loaded type byte `ty` equals one of `tags` (non-empty). |
 
 ## Items
 
 ### `crate::FnGen::gen_type_test`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 33–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L33-L40)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 33–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L33-L40)
 
 ```rust
 pub(crate) fn gen_type_test(&mut self, prim: Prim, args: &[Ast]) -> Result<CValue, Diagnostic>
@@ -56,12 +56,12 @@ Lowers a call of the inline type-test primitive `prim` to `true` or
 
 Propagates operand lowering failures.
 
-**Used by** (2): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2962](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2962)), `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L45))  
+**Used by** (2): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L3103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L3103)), `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L45))  
 **Calls** (8): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`FALSEV`](clojure-codegen-src-constants_rs), [`TRUEV`](clojure-codegen-src-constants_rs), [`type_test_tags`](clojure-codegen-src-constants_rs), [`konst`](clojure-codegen-src-lib_rs), [`type_test_operand`](clojure-codegen-src-runtime_calls-type_tests_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
 
 ### `crate::FnGen::type_test_condition`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 48–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L48-L60)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 48–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L48-L60)
 
 ```rust
 pub(crate) fn type_test_condition(&mut self, test: &Ast) -> Result<Option<CValue>, Diagnostic>
@@ -74,12 +74,12 @@ The branch condition of an `if` whose `test` is an inline type test, or
 
 Propagates operand lowering failures.
 
-**Used by** (1): `if_condition` in [lib.rs](clojure-codegen-src-lib_rs) ([L1925](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1925))  
+**Used by** (1): `if_condition` in [lib.rs](clojure-codegen-src-lib_rs) ([L2024](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L2024))  
 **Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`type_test_tags`](clojure-codegen-src-constants_rs), [`type_test_operand`](clojure-codegen-src-runtime_calls-type_tests_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
 
 ### `crate::FnGen::type_test_operand`
 
-**method** · `pub(in ::runtime_calls::type_tests)` · in `impl crate::FnGen` · [lines 64–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L64-L87)
+**method** · `pub(in ::runtime_calls::type_tests)` · in `impl crate::FnGen` · [lines 64–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L64-L87)
 
 ```rust
 fn type_test_operand(&mut self, arg: &Ast, tags: &[i64]) -> Result<CValue, Diagnostic>
@@ -88,12 +88,12 @@ fn type_test_operand(&mut self, arg: &Ast, tags: &[i64]) -> Result<CValue, Diagn
 Evaluates `arg` and returns an `i8` that is nonzero when it is a heap
 object whose type byte is one of `tags`.
 
-**Used by** (2): `gen_type_test` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L36)), `type_test_condition` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L59))  
+**Used by** (2): `gen_type_test` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L36)), `type_test_condition` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L59))  
 **Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`gc_popn`](clojure-codegen-src-lib_rs), [`type_byte_in`](clojure-codegen-src-runtime_calls-type_tests_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)  
 
 ### `crate::FnGen::type_byte_in`
 
-**method** · `pub(in ::runtime_calls::type_tests)` · in `impl crate::FnGen` · [lines 90–97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L90-L97)
+**method** · `pub(in ::runtime_calls::type_tests)` · in `impl crate::FnGen` · [lines 90–97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L90-L97)
 
 ```rust
 fn type_byte_in(&mut self, ty: CValue, tags: &[i64]) -> CValue
@@ -101,4 +101,4 @@ fn type_byte_in(&mut self, ty: CValue, tags: &[i64]) -> CValue
 
 Whether the loaded type byte `ty` equals one of `tags` (non-empty).
 
-**Used by** (1): `type_test_operand` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L81))
+**Used by** (1): `type_test_operand` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L81))

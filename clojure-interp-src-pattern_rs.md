@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/pattern.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [pattern.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs) · **Language:** Rust · **Lines:** 81 · **Functions:** 3 (3 documented)
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [pattern.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs) · **Language:** Rust · **Lines:** 81 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -28,17 +28,17 @@ code points; callers slice the subject's `char`s with them.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L20) | struct | `Pattern` | A compiled build-time pattern. |
-| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L27) | type | `Match` | One match: the whole span and each group's span, `None` when it did not participate. |
-| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L35) | method | `Pattern::compile` | Parses `source`. |
-| [45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L45) | method | `Pattern::find` | The leftmost match starting at or after `from`, if any. |
-| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L63) | method | `Pattern::find_all` | Every successive match, as `re-seq` and `Matcher.find` enumerate them: after an empty match the search resumes one code point later. |
+| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L20) | struct | `Pattern` | A compiled build-time pattern. |
+| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L27) | type | `Match` | One match: the whole span and each group's span, `None` when it did not participate. |
+| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L35) | method | `Pattern::compile` | Parses `source`. |
+| [45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L45) | method | `Pattern::find` | The leftmost match starting at or after `from`, if any. |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L63) | method | `Pattern::find_all` | Every successive match, as `re-seq` and `Matcher.find` enumerate them: after an empty match the search resumes one code point later. |
 
 ## Items
 
 ### `Pattern`
 
-**struct** · `pub(crate)` · [lines 20–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L20-L23)
+**struct** · `pub(crate)` · [lines 20–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L20-L23)
 
 ```rust
 pub(crate) struct Pattern
@@ -46,7 +46,7 @@ pub(crate) struct Pattern
 
 A compiled build-time pattern.
 
-**Used by** (5): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L29)), `compile` in [pattern.rs](clojure-interp-src-pattern_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L35)), `(top level)` in [strings.rs](clojure-interp-src-strings_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L17)), `compiled` in [strings.rs](clojure-interp-src-strings_rs) ([L150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L150)), `split_pieces` in [strings.rs](clojure-interp-src-strings_rs) ([L183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L183))  
+**Used by** (5): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L29)), `compile` in [pattern.rs](clojure-interp-src-pattern_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L35)), `(top level)` in [strings.rs](clojure-interp-src-strings_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L17)), `compiled` in [strings.rs](clojure-interp-src-strings_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L161)), `split_pieces` in [strings.rs](clojure-interp-src-strings_rs) ([L197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L197))  
 **Calls** (1): [`Node`](clojure-interp-src-pattern-parse_rs)  
 
 | Member | Description |
@@ -56,7 +56,7 @@ A compiled build-time pattern.
 
 ### `Match`
 
-**type** · `pub(crate)` · [lines 27–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L27)
+**type** · `pub(crate)` · [lines 27–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L27)
 
 ```rust
 pub(crate) type Match = Captures;
@@ -65,12 +65,12 @@ pub(crate) type Match = Captures;
 One match: the whole span and each group's span, `None` when it did not
 participate.
 
-**Used by** (4): `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L45)), `find_all` in [pattern.rs](clojure-interp-src-pattern_rs) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L63)), `(top level)` in [strings.rs](clojure-interp-src-strings_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L17)), `groups_value` in [strings.rs](clojure-interp-src-strings_rs) ([L249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L249))  
+**Used by** (4): `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L45)), `find_all` in [pattern.rs](clojure-interp-src-pattern_rs) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L63)), `(top level)` in [strings.rs](clojure-interp-src-strings_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L17)), `groups_value` in [strings.rs](clojure-interp-src-strings_rs) ([L265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L265))  
 **Calls** (1): [`Captures`](clojure-interp-src-pattern-matcher_rs)  
 
 ### `Pattern::compile`
 
-**method** · `pub(crate)` · in `impl Pattern` · [lines 35–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L35-L42)
+**method** · `pub(crate)` · in `impl Pattern` · [lines 35–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L35-L42)
 
 ```rust
 pub(crate) fn compile(source: &str) -> Result<Pattern, String>
@@ -86,7 +86,7 @@ Returns a Portuguese message naming an unsupported or malformed construct.
 
 ### `Pattern::find`
 
-**method** · `pub(crate)` · in `impl Pattern` · [lines 45–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L45-L59)
+**method** · `pub(crate)` · in `impl Pattern` · [lines 45–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L45-L59)
 
 ```rust
 pub(crate) fn find(&self, text: &[char], from: usize) -> Option<Match>
@@ -94,12 +94,12 @@ pub(crate) fn find(&self, text: &[char], from: usize) -> Option<Match>
 
 The leftmost match starting at or after `from`, if any.
 
-**Used by** (4): `default_for` in [destructure.rs](clojure-interp-src-destructure_rs) ([L387](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L387)), `find_all` in [pattern.rs](clojure-interp-src-pattern_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L67)), `get` in [primitives.rs](clojure-interp-src-primitives_rs) ([L625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/primitives.rs#L625)), `assoc_into` in [primitives.rs](clojure-interp-src-primitives_rs) ([L686](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/primitives.rs#L686))  
+**Used by** (4): `default_for` in [destructure.rs](clojure-interp-src-destructure_rs) ([L395](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/destructure.rs#L395)), `find_all` in [pattern.rs](clojure-interp-src-pattern_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L67)), `get` in [primitives.rs](clojure-interp-src-primitives_rs) ([L650](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/primitives.rs#L650)), `assoc_into` in [primitives.rs](clojure-interp-src-primitives_rs) ([L712](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/primitives.rs#L712))  
 **Calls** (6): [`Match`](clojure-interp-src-pattern_rs), [`Captures`](clojure-interp-src-pattern-matcher_rs), [`Matcher`](clojure-interp-src-pattern-matcher_rs), [`node`](clojure-interp-src-pattern-matcher_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `Pattern::find_all`
 
-**method** · `pub(crate)` · in `impl Pattern` · [lines 63–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L63-L75)
+**method** · `pub(crate)` · in `impl Pattern` · [lines 63–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L63-L75)
 
 ```rust
 pub(crate) fn find_all(&self, text: &[char]) -> Vec<Match>
@@ -108,5 +108,5 @@ pub(crate) fn find_all(&self, text: &[char]) -> Vec<Match>
 Every successive match, as `re-seq` and `Matcher.find` enumerate them:
 after an empty match the search resumes one code point later.
 
-**Used by** (2): `split_pieces` in [strings.rs](clojure-interp-src-strings_rs) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L187)), `regex_segments` in [strings.rs](clojure-interp-src-strings_rs) ([L237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L237))  
+**Used by** (2): `split_pieces` in [strings.rs](clojure-interp-src-strings_rs) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L201)), `regex_segments` in [strings.rs](clojure-interp-src-strings_rs) ([L252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/strings.rs#L252))  
 **Calls** (3): [`Match`](clojure-interp-src-pattern_rs), [`find`](clojure-interp-src-pattern_rs), [`len`](clojure-span-src-lib_rs)

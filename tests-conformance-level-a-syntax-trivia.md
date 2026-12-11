@@ -1,8 +1,8 @@
 # `tests/conformance/level-a-syntax/trivia/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [tests/conformance/level-a-syntax](tests-conformance-level-a-syntax) · **Source:** [tests/conformance/level-a-syntax/trivia](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/conformance/level-a-syntax/trivia) · **Files:** 18 · **Functions:** 0 (0 documented)
+**Parent:** [tests/conformance/level-a-syntax](tests-conformance-level-a-syntax) · **Source:** [tests/conformance/level-a-syntax/trivia](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/conformance/level-a-syntax/trivia) · **Files:** 18 · **Functions:** 0 (0 documented)
 
 ## Data files
 

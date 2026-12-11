@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/pattern/matcher.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src/pattern](clojure-interp-src-pattern) · **Source:** [matcher.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs) · **Language:** Rust · **Lines:** 174 · **Functions:** 9 (3 documented)
+**Folder:** [src/compiler/clojure-interp/src/pattern](clojure-interp-src-pattern) · **Source:** [matcher.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs) · **Language:** Rust · **Lines:** 181 · **Functions:** 9 (9 documented)
 
 ## Overview
 
@@ -28,26 +28,26 @@ build-time inputs are the short strings of macro helpers.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L15) | type | `Captures` | Capture spans in code-point offsets; index 0 is the whole match. |
-| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L18) | type | `Next` | Continuation called with the position reached and the captures so far. |
-| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L21) | struct | `Matcher` | Matching state over one input text. |
-| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L25) | fn | `is_line_terminator` | *undocumented* |
-| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L31) | method | `Matcher::node` | Tries `node` at `pos`, calling `next` on each way it can match. |
-| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L61) | method | `Matcher::single` | *undocumented* |
-| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L72) | method | `Matcher::at_end` | `$` without MULTILINE: the end, or before one final line terminator. |
-| [82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L82) | method | `Matcher::at_boundary` | *undocumented* |
-| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L92) | method | `Matcher::group` | *undocumented* |
-| [113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L113) | method | `Matcher::sequence` | *undocumented* |
-| [123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L123) | method | `Matcher::repeat` | Matches iteration `count` onward of `rule`; see the module invariant. |
-| [155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L155) | enum | `Step` | The two choices of a repetition, in the order its greediness tries them. |
-| [161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L161) | struct | `Repeat` | One quantified node and its bounds. |
-| [168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L168) | fn | `class_contains` | *undocumented* |
+| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L15) | type | `Captures` | Capture spans in code-point offsets; index 0 is the whole match. |
+| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L18) | type | `Next` | Continuation called with the position reached and the captures so far. |
+| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L21) | struct | `Matcher` | Matching state over one input text. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L26) | fn | `is_line_terminator` | Java's line terminators, which `.` does not match and `$` may precede. |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L32) | method | `Matcher::node` | Tries `node` at `pos`, calling `next` on each way it can match. |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L63) | method | `Matcher::single` | Consumes one character that satisfies `ok`, then continues. |
+| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L74) | method | `Matcher::at_end` | `$` without MULTILINE: the end, or before one final line terminator. |
+| [85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L85) | method | `Matcher::at_boundary` | Whether `pos` separates a word and a non-word character (ASCII word class). |
+| [97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L97) | method | `Matcher::group` | Matches `inner`; a capturing group records its span for the continuation and restores the previous span when the continuation fails. |
+| [119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L119) | method | `Matcher::sequence` | Matches `items` in order through nested continuations. |
+| [129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L129) | method | `Matcher::repeat` | Matches iteration `count` onward of `rule`; see the module invariant. |
+| [161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L161) | enum | `Step` | The two choices of a repetition, in the order its greediness tries them. |
+| [167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L167) | struct | `Repeat` | One quantified node and its bounds. |
+| [175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L175) | fn | `class_contains` | Whether `c` is in any member of a bracketed class. |
 
 ## Items
 
 ### `Captures`
 
-**type** · `pub(in ::pattern)` · [lines 15–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L15)
+**type** · `pub(in ::pattern)` · [lines 15–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L15)
 
 ```rust
 pub(super) type Captures = Vec<Option<(usize, usize)>>;
@@ -55,11 +55,11 @@ pub(super) type Captures = Vec<Option<(usize, usize)>>;
 
 Capture spans in code-point offsets; index 0 is the whole match.
 
-**Used by** (9): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L16)), `Match` in [pattern.rs](clojure-interp-src-pattern_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L27)), `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L48)), `Next` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L18)), `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L31)), `single` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L65)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L97)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L113)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L128))  
+**Used by** (9): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L16)), `Match` in [pattern.rs](clojure-interp-src-pattern_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L27)), `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L48)), `Next` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L18)), `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L32)), `single` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L67)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L102)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L119)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L134))  
 
 ### `Next`
 
-**type** · `pub(in ::pattern::matcher)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L18)
+**type** · `pub(in ::pattern::matcher)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L18)
 
 ```rust
 type Next<'k> = &'k mut dyn FnMut(usize, &mut Captures) -> bool;
@@ -67,12 +67,12 @@ type Next<'k> = &'k mut dyn FnMut(usize, &mut Captures) -> bool;
 
 Continuation called with the position reached and the captures so far.
 
-**Used by** (5): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L31)), `single` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L66)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L98)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L113)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L129))  
+**Used by** (5): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L32)), `single` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L68)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L103)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L119)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L135))  
 **Calls** (1): [`Captures`](clojure-interp-src-pattern-matcher_rs)  
 
 ### `Matcher`
 
-**struct** · `pub(in ::pattern)` · [lines 21–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L21-L23)
+**struct** · `pub(in ::pattern)` · [lines 21–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L21-L23)
 
 ```rust
 pub(super) struct Matcher<'t>
@@ -80,7 +80,7 @@ pub(super) struct Matcher<'t>
 
 Matching state over one input text.
 
-**Used by** (3): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L16)), `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L46)), `(top level)` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L29))  
+**Used by** (3): `(top level)` in [pattern.rs](clojure-interp-src-pattern_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L16)), `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L46)), `(top level)` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L30))  
 
 | Member | Description |
 | --- | --- |
@@ -88,19 +88,19 @@ Matching state over one input text.
 
 ### `is_line_terminator`
 
-**fn** · `pub(in ::pattern::matcher)` · [lines 25–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L25-L27)
+**fn** · `pub(in ::pattern::matcher)` · [lines 26–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L26-L28)
 
 ```rust
 fn is_line_terminator(c: char) -> bool
 ```
 
-*undocumented.*
+Java's line terminators, which `.` does not match and `$` may precede.
 
-**Used by** (2): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L34)), `at_end` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L77))  
+**Used by** (2): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L35)), `at_end` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L79))  
 
 ### `Matcher::node`
 
-**method** · `pub(in ::pattern)` · in `impl Matcher` · [lines 31–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L31-L59)
+**method** · `pub(in ::pattern)` · in `impl Matcher` · [lines 32–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L32-L60)
 
 ```rust
 pub(super) fn node(&self, node: &Node, pos: usize, caps: &mut Captures, next: Next) -> bool
@@ -108,12 +108,12 @@ pub(super) fn node(&self, node: &Node, pos: usize, caps: &mut Captures, next: Ne
 
 Tries `node` at `pos`, calling `next` on each way it can match.
 
-**Used by** (4): `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern.rs#L50)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L101)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L116)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L135))  
+**Used by** (4): `find` in [pattern.rs](clojure-interp-src-pattern_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern.rs#L50)), `group` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L106)), `sequence` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L122)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L141))  
 **Calls** (8): [`Captures`](clojure-interp-src-pattern-matcher_rs), [`Next`](clojure-interp-src-pattern-matcher_rs), [`Repeat`](clojure-interp-src-pattern-matcher_rs), [`at_boundary`](clojure-interp-src-pattern-matcher_rs), [`class_contains`](clojure-interp-src-pattern-matcher_rs), [`is_line_terminator`](clojure-interp-src-pattern-matcher_rs), [`Node`](clojure-interp-src-pattern-parse_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `Matcher::single`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 61–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L61-L69)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 63–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L63-L71)
 
 ```rust
 fn single(
@@ -125,13 +125,13 @@ fn single(
 ) -> bool
 ```
 
-*undocumented.*
+Consumes one character that satisfies `ok`, then continues.
 
 **Calls** (2): [`Captures`](clojure-interp-src-pattern-matcher_rs), [`Next`](clojure-interp-src-pattern-matcher_rs)  
 
 ### `Matcher::at_end`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 72–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L72-L80)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 74–82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L74-L82)
 
 ```rust
 fn at_end(&self, pos: usize) -> bool
@@ -143,19 +143,19 @@ fn at_end(&self, pos: usize) -> bool
 
 ### `Matcher::at_boundary`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 82–90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L82-L90)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 85–93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L85-L93)
 
 ```rust
 fn at_boundary(&self, pos: usize) -> bool
 ```
 
-*undocumented.*
+Whether `pos` separates a word and a non-word character (ASCII word class).
 
-**Used by** (1): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L40))  
+**Used by** (1): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L41))  
 
 ### `Matcher::group`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 92–111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L92-L111)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 97–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L97-L116)
 
 ```rust
 fn group(
@@ -168,25 +168,26 @@ fn group(
 ) -> bool
 ```
 
-*undocumented.*
+Matches `inner`; a capturing group records its span for the continuation and
+restores the previous span when the continuation fails.
 
 **Calls** (4): [`Captures`](clojure-interp-src-pattern-matcher_rs), [`Next`](clojure-interp-src-pattern-matcher_rs), [`node`](clojure-interp-src-pattern-matcher_rs), [`Node`](clojure-interp-src-pattern-parse_rs)  
 
 ### `Matcher::sequence`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 113–120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L113-L120)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 119–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L119-L126)
 
 ```rust
 fn sequence(&self, items: &[Node], pos: usize, caps: &mut Captures, next: Next) -> bool
 ```
 
-*undocumented.*
+Matches `items` in order through nested continuations.
 
 **Calls** (4): [`Captures`](clojure-interp-src-pattern-matcher_rs), [`Next`](clojure-interp-src-pattern-matcher_rs), [`node`](clojure-interp-src-pattern-matcher_rs), [`Node`](clojure-interp-src-pattern-parse_rs)  
 
 ### `Matcher::repeat`
 
-**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 123–150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L123-L150)
+**method** · `pub(in ::pattern::matcher)` · in `impl Matcher` · [lines 129–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L129-L156)
 
 ```rust
 fn repeat(
@@ -205,7 +206,7 @@ Matches iteration `count` onward of `rule`; see the module invariant.
 
 ### `Step`
 
-**enum** · `pub(in ::pattern::matcher)` · [lines 155–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L155-L158)
+**enum** · `pub(in ::pattern::matcher)` · [lines 161–164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L161-L164)
 
 ```rust
 enum Step
@@ -213,7 +214,7 @@ enum Step
 
 The two choices of a repetition, in the order its greediness tries them.
 
-**Used by** (1): `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L142))  
+**Used by** (1): `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L148))  
 
 | Member | Description |
 | --- | --- |
@@ -222,7 +223,7 @@ The two choices of a repetition, in the order its greediness tries them.
 
 ### `Repeat`
 
-**struct** · `pub(in ::pattern::matcher)` · [lines 161–166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L161-L166)
+**struct** · `pub(in ::pattern::matcher)` · [lines 167–172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L167-L172)
 
 ```rust
 struct Repeat<'n>
@@ -230,9 +231,9 @@ struct Repeat<'n>
 
 One quantified node and its bounds.
 
-**Used by** (4): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L44)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L125)), `Node` in [parse.rs](clojure-interp-src-pattern-parse_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/parse.rs#L52)), `finish_repeat` in [parse.rs](clojure-interp-src-pattern-parse_rs) ([L268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/parse.rs#L268))  
+**Used by** (4): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L45)), `repeat` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L131)), `Node` in [parse.rs](clojure-interp-src-pattern-parse_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/parse.rs#L52)), `finish_repeat` in [parse.rs](clojure-interp-src-pattern-parse_rs) ([L288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/parse.rs#L288))  
 **Calls** (1): [`Node`](clojure-interp-src-pattern-parse_rs)  
-**Exercised by tests** (1): `quantifiers_record_bounds_and_laziness` in [mod.rs](clojure-interp-tests-unit-pattern-mod_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/pattern/mod.rs#L23))  
+**Exercised by tests** (1): `quantifiers_record_bounds_and_laziness` in [mod.rs](clojure-interp-tests-unit-pattern-mod_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/pattern/mod.rs#L23))  
 
 | Member | Description |
 | --- | --- |
@@ -243,13 +244,13 @@ One quantified node and its bounds.
 
 ### `class_contains`
 
-**fn** · `pub(in ::pattern::matcher)` · [lines 168–173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L168-L173)
+**fn** · `pub(in ::pattern::matcher)` · [lines 175–180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L175-L180)
 
 ```rust
 fn class_contains(items: &[ClassItem], c: char) -> bool
 ```
 
-*undocumented.*
+Whether `c` is in any member of a bracketed class.
 
-**Used by** (1): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/pattern/matcher.rs#L36))  
+**Used by** (1): `node` in [matcher.rs](clojure-interp-src-pattern-matcher_rs) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/pattern/matcher.rs#L37))  
 **Calls** (3): [`ClassItem`](clojure-interp-src-pattern-parse_rs), [`Perl`](clojure-interp-src-pattern-parse_rs), [`iter`](clojure-value-src-lib_rs)

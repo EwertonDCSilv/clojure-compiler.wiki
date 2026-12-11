@@ -1,8 +1,8 @@
 # `examples/factorial.clj`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [examples](examples) · **Source:** [factorial.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj) · **Language:** Clojure · **Lines:** 20 · **Functions:** 3 (0 documented)
+**Folder:** [examples](examples) · **Source:** [factorial.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj) · **Language:** Clojure · **Lines:** 20 · **Functions:** 3 (0 documented)
 
 ## Overview
 
@@ -17,15 +17,15 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [3](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L3) | defn | `fatorial-acc` | *undocumented* |
-| [8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L8) | defn | `loopar` | *undocumented* |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L15) | defn | `-main` | *undocumented* |
+| [3](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L3) | defn | `fatorial-acc` | *undocumented* |
+| [8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L8) | defn | `loopar` | *undocumented* |
+| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L15) | defn | `-main` | *undocumented* |
 
 ## Items
 
 ### `fatorial-acc`
 
-**defn** · `public` · [lines 3–6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L3-L6)
+**defn** · `public` · [lines 3–6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L3-L6)
 
 ```clojure
 (defn fatorial-acc [n acc])
@@ -35,7 +35,7 @@
 
 ### `loopar`
 
-**defn** · `public` · [lines 8–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L8-L13)
+**defn** · `public` · [lines 8–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L8-L13)
 
 ```clojure
 (defn loopar [n times])
@@ -45,7 +45,7 @@
 
 ### `-main`
 
-**defn** · `public` · [lines 15–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/factorial.clj#L15-L17)
+**defn** · `public` · [lines 15–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/factorial.clj#L15-L17)
 
 ```clojure
 (defn -main [])

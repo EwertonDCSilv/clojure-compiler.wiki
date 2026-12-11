@@ -1,8 +1,8 @@
 # `src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-reader/tests/unit/anon_fn_args](clojure-reader-tests-unit-anon_fn_args) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs) · **Language:** Rust · **Lines:** 112 · **Functions:** 2 (2 documented)
+**Folder:** [src/compiler/clojure-reader/tests/unit/anon_fn_args](clojure-reader-tests-unit-anon_fn_args) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs) · **Language:** Rust · **Lines:** 112 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -17,21 +17,21 @@ Unit tests for anon_fn_args.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L7) | fn | `printed` | Reads one form from `source` and prints it as `clojure-native read` does. |
-| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L12) | fn | `first_error` | Reads `source` and returns the first diagnostic's code and byte range. |
-| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L19) | test | `classifies_placeholder_tokens_like_arg_pat` | *test; its name states the checked behavior* |
-| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L43) | test | `canonical_names_number_bare_percent` | *test; its name states the checked behavior* |
-| [50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L50) | test | `invalid_placeholders_inside_anonymous_functions_are_e0038` | *test; its name states the checked behavior* |
-| [70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L70) | test | `percent_tokens_outside_anonymous_functions_stay_symbols` | *test; its name states the checked behavior* |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L77) | test | `nested_anonymous_functions_are_e0037_at_the_inner_opener` | *test; its name states the checked behavior* |
-| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L90) | test | `quoted_placeholders_count_and_are_replaced` | *test; its name states the checked behavior* |
-| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L98) | test | `syntax_quoted_placeholders_count_and_become_gensyms` | *test; its name states the checked behavior* |
+| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L7) | fn | `printed` | Reads one form from `source` and prints it as `clojure-native read` does. |
+| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L12) | fn | `first_error` | Reads `source` and returns the first diagnostic's code and byte range. |
+| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L19) | test | `classifies_placeholder_tokens_like_arg_pat` | *test; its name states the checked behavior* |
+| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L43) | test | `canonical_names_number_bare_percent` | *test; its name states the checked behavior* |
+| [50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L50) | test | `invalid_placeholders_inside_anonymous_functions_are_e0038` | *test; its name states the checked behavior* |
+| [70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L70) | test | `percent_tokens_outside_anonymous_functions_stay_symbols` | *test; its name states the checked behavior* |
+| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L77) | test | `nested_anonymous_functions_are_e0037_at_the_inner_opener` | *test; its name states the checked behavior* |
+| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L90) | test | `quoted_placeholders_count_and_are_replaced` | *test; its name states the checked behavior* |
+| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L98) | test | `syntax_quoted_placeholders_count_and_become_gensyms` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `printed`
 
-**fn** · `private` · [lines 7–9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L7-L9)
+**fn** · `private` · [lines 7–9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L7-L9)
 
 ```rust
 fn printed(source: &str) -> String
@@ -43,7 +43,7 @@ Reads one form from `source` and prints it as `clojure-native read` does.
 
 ### `first_error`
 
-**fn** · `private` · [lines 12–16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L12-L16)
+**fn** · `private` · [lines 12–16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L12-L16)
 
 ```rust
 fn first_error(source: &str) -> (&'static str, u32, u32)
@@ -55,7 +55,7 @@ Reads `source` and returns the first diagnostic's code and byte range.
 
 ### `classifies_placeholder_tokens_like_arg_pat`
 
-**test** · `private` · [lines 19–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L19-L40)
+**test** · `private` · [lines 19–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L19-L40)
 
 ```rust
 fn classifies_placeholder_tokens_like_arg_pat()
@@ -67,7 +67,7 @@ fn classifies_placeholder_tokens_like_arg_pat()
 
 ### `canonical_names_number_bare_percent`
 
-**test** · `private` · [lines 43–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L43-L47)
+**test** · `private` · [lines 43–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L43-L47)
 
 ```rust
 fn canonical_names_number_bare_percent()
@@ -79,7 +79,7 @@ fn canonical_names_number_bare_percent()
 
 ### `invalid_placeholders_inside_anonymous_functions_are_e0038`
 
-**test** · `private` · [lines 50–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L50-L67)
+**test** · `private` · [lines 50–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L50-L67)
 
 ```rust
 fn invalid_placeholders_inside_anonymous_functions_are_e0038()
@@ -89,7 +89,7 @@ fn invalid_placeholders_inside_anonymous_functions_are_e0038()
 
 ### `percent_tokens_outside_anonymous_functions_stay_symbols`
 
-**test** · `private` · [lines 70–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L70-L74)
+**test** · `private` · [lines 70–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L70-L74)
 
 ```rust
 fn percent_tokens_outside_anonymous_functions_stay_symbols()
@@ -99,7 +99,7 @@ fn percent_tokens_outside_anonymous_functions_stay_symbols()
 
 ### `nested_anonymous_functions_are_e0037_at_the_inner_opener`
 
-**test** · `private` · [lines 77–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L77-L87)
+**test** · `private` · [lines 77–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L77-L87)
 
 ```rust
 fn nested_anonymous_functions_are_e0037_at_the_inner_opener()
@@ -109,7 +109,7 @@ fn nested_anonymous_functions_are_e0037_at_the_inner_opener()
 
 ### `quoted_placeholders_count_and_are_replaced`
 
-**test** · `private` · [lines 90–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L90-L95)
+**test** · `private` · [lines 90–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L90-L95)
 
 ```rust
 fn quoted_placeholders_count_and_are_replaced()
@@ -119,7 +119,7 @@ fn quoted_placeholders_count_and_are_replaced()
 
 ### `syntax_quoted_placeholders_count_and_become_gensyms`
 
-**test** · `private` · [lines 98–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L98-L112)
+**test** · `private` · [lines 98–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/tests/unit/anon_fn_args/mod.rs#L98-L112)
 
 ```rust
 fn syntax_quoted_placeholders_count_and_become_gensyms()

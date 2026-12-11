@@ -1,8 +1,8 @@
 # `tests/scripts/check-agent-story-points.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [tests/scripts](tests-scripts) · **Source:** [check-agent-story-points.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/check-agent-story-points.sh) · **Language:** Shell · **Lines:** 104 · **Functions:** 1 (0 documented)
+**Folder:** [tests/scripts](tests-scripts) · **Source:** [check-agent-story-points.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/check-agent-story-points.sh) · **Language:** Shell · **Lines:** 106 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -16,18 +16,19 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/check-agent-story-points.sh#L9) | shell function | `run_guard` | *undocumented* |
+| [11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/check-agent-story-points.sh#L11) | shell function | `run_guard` | Runs the guard with a fake gh returning Roadmap row $3 and counts a failure unless it exits with status $1 and prints text $2. |
 
 ## Items
 
 ### `run_guard`
 
-**shell function** · [lines 9–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/check-agent-story-points.sh#L9-L38)
+**shell function** · [lines 11–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/check-agent-story-points.sh#L11-L40)
 
 ```bash
 run_guard()
 ```
 
-*undocumented.*
+Runs the guard with a fake gh returning Roadmap row $3 and counts a failure
+unless it exits with status $1 and prints text $2.
 
-**Exercised by tests** (1): `(top level)` in [check-agent-story-points.sh](tests-scripts-check-agent-story-points_sh) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/check-agent-story-points.sh#L40))
+**Exercised by tests** (1): `(top level)` in [check-agent-story-points.sh](tests-scripts-check-agent-story-points_sh) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/check-agent-story-points.sh#L42))

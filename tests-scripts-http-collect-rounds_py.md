@@ -1,8 +1,8 @@
 # `tests/scripts/http-collect-rounds.py`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [tests/scripts](tests-scripts) · **Source:** [http-collect-rounds.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py) · **Language:** Python · **Lines:** 56 · **Functions:** 3 (2 documented)
+**Folder:** [tests/scripts](tests-scripts) · **Source:** [http-collect-rounds.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py) · **Language:** Python · **Lines:** 57 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -22,15 +22,15 @@ sort the rows by mode.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L22) | py function | `write_round` | Copy the fixture as round `round_number`; `mode` None keeps it legacy. |
-| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L33) | py function | `collect` | Run the collector and return its rows. |
-| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L42) | py function | `main` | *undocumented* |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L22) | py function | `write_round` | Copy the fixture as round `round_number`; `mode` None keeps it legacy. |
+| [33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L33) | py function | `collect` | Run the collector and return its rows. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L42) | py function | `main` | Check that collect-rounds orders rounds by connection mode and keeps them valid. |
 
 ## Items
 
 ### `write_round`
 
-**py function** · `public` · [lines 22–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L22-L30)
+**py function** · `public` · [lines 22–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L22-L30)
 
 ```python
 def write_round(results, round_number, mode):
@@ -38,11 +38,11 @@ def write_round(results, round_number, mode):
 
 Copy the fixture as round `round_number`; `mode` None keeps it legacy.
 
-**Exercised by tests** (1): `main` in [http-collect-rounds.py](tests-scripts-http-collect-rounds_py) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L45))  
+**Exercised by tests** (1): `main` in [http-collect-rounds.py](tests-scripts-http-collect-rounds_py) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L46))  
 
 ### `collect`
 
-**py function** · `public` · [lines 33–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L33-L39)
+**py function** · `public` · [lines 33–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L33-L39)
 
 ```python
 def collect(results, output):
@@ -50,16 +50,16 @@ def collect(results, output):
 
 Run the collector and return its rows.
 
-**Exercised by tests** (1): `main` in [http-collect-rounds.py](tests-scripts-http-collect-rounds_py) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L47))  
+**Exercised by tests** (1): `main` in [http-collect-rounds.py](tests-scripts-http-collect-rounds_py) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L48))  
 
 ### `main`
 
-**py function** · `public` · [lines 42–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/http-collect-rounds.py#L42-L51)
+**py function** · `public` · [lines 42–52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/http-collect-rounds.py#L42-L52)
 
 ```python
 def main():
 ```
 
-*undocumented.*
+Check that collect-rounds orders rounds by connection mode and keeps them valid.
 
 **Calls** (2): [`collect`](tests-scripts-http-collect-rounds_py), [`write_round`](tests-scripts-http-collect-rounds_py)

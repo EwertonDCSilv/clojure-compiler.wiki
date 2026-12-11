@@ -1,8 +1,8 @@
 # `benchmarks/cracking/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [benchmarks](benchmarks) · **Source:** [benchmarks/cracking](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking) · **Files:** 72 · **Functions:** 14 (6 documented)
+**Parent:** [benchmarks](benchmarks) · **Source:** [benchmarks/cracking](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking) · **Files:** 72 · **Functions:** 14 (14 documented)
 
 ## Overview
 
@@ -31,8 +31,8 @@
 | File | Lines | Functions | Summary |
 | --- | ---: | ---: | --- |
 | [artifacts.sh](benchmarks-cracking-artifacts_sh) | 98 | 6 (6 doc) | Retention of measured native executables for run.sh (#657). |
-| [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) | 328 | 5 (0 doc) | — |
-| [run.sh](benchmarks-cracking-run_sh) | 317 | 3 (0 doc) | — |
+| [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) | 334 | 5 (5 doc) | — |
+| [run.sh](benchmarks-cracking-run_sh) | 321 | 3 (3 doc) | — |
 
 ## Data files
 

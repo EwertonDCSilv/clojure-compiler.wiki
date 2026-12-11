@@ -1,8 +1,8 @@
 # `src/compiler/clojure-test-support/src/reader_coverage.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-test-support/src](clojure-test-support-src) · **Source:** [reader_coverage.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs) · **Language:** Rust · **Lines:** 407 · **Functions:** 7 (2 documented)
+**Folder:** [src/compiler/clojure-test-support/src](clojure-test-support-src) · **Source:** [reader_coverage.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs) · **Language:** Rust · **Lines:** 428 · **Functions:** 7 (7 documented)
 
 ## Overview
 
@@ -24,61 +24,61 @@ a scenario may be excluded only through an explicit not-applicable decision.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L13) | const | `SCHEMA_VERSION` | *undocumented* |
-| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L14) | const | `GAP_ISSUE_BASE_URL` | *undocumented* |
-| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L18) | struct | `ReaderCatalog` | *undocumented* |
-| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L28) | struct | `Capability` | *undocumented* |
-| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L47) | enum | `ScenarioName` | *undocumented* |
-| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L54) | method | `ScenarioName::label` | *undocumented* |
-| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L65) | struct | `ReaderCoverageReport` | Machine-readable reader coverage result. |
-| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L90) | struct | `CapabilityCoverage` | Completion state for catalog capabilities. |
-| [103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L103) | struct | `ScenarioCoverage` | Counts for the frozen normal/boundary/error scenario denominator. |
-| [130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L130) | fn | `load_reader_coverage` | Loads, validates, and measures a reader coverage catalog. |
-| [143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L143) | fn | `reader_coverage_summary` | Formats the stable human-readable reader coverage summary. |
-| [173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L173) | fn | `measure_reader_coverage` | *undocumented* |
-| [321](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L321) | fn | `validate_catalog_header` | *undocumented* |
-| [342](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L342) | fn | `validate_capability` | *undocumented* |
-| [396](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L396) | fn | `percentage` | *undocumented* |
+| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L14) | const | `SCHEMA_VERSION` | Supported reader catalog schema version. |
+| [16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L16) | const | `GAP_ISSUE_BASE_URL` | Prefix of the issue link reported for a coverage gap. |
+| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L21) | struct | `ReaderCatalog` | The reader capability catalog: its header and every capability. |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L32) | struct | `Capability` | One reader capability with its tracking issue and conformance scenarios. |
+| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L52) | enum | `ScenarioName` | The three scenarios every capability is measured on. |
+| [60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L60) | method | `ScenarioName::label` | Lowercase name used in case identifiers and reports. |
+| [71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L71) | struct | `ReaderCoverageReport` | Machine-readable reader coverage result. |
+| [96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L96) | struct | `CapabilityCoverage` | Completion state for catalog capabilities. |
+| [109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L109) | struct | `ScenarioCoverage` | Counts for the frozen normal/boundary/error scenario denominator. |
+| [136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L136) | fn | `load_reader_coverage` | Loads, validates, and measures a reader coverage catalog. |
+| [149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L149) | fn | `reader_coverage_summary` | Formats the stable human-readable reader coverage summary. |
+| [189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L189) | fn | `measure_reader_coverage` | Measures the catalog against the suite. |
+| [339](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L339) | fn | `validate_catalog_header` | Records errors for an unsupported schema version, a Clojure version other than 1.12.5 or an empty reference. |
+| [362](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L362) | fn | `validate_capability` | Records errors for an invalid or repeated identifier, an empty field, a non-positive issue or dependency, or invalid scenario exclusions. |
+| [417](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L417) | fn | `percentage` | `numerator` as a percentage of `denominator`, 0 when it is 0. |
 
 ## Items
 
 ### `SCHEMA_VERSION`
 
-**const** · `pub(in ::reader_coverage)` · [lines 13–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L13)
+**const** · `pub(in ::reader_coverage)` · [lines 14–14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L14)
 
 ```rust
 const SCHEMA_VERSION: u32
 ```
 
-*undocumented.*
+Supported reader catalog schema version.
 
-**Used by** (1): `validate_catalog_header` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L322))  
+**Used by** (1): `validate_catalog_header` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L340))  
 
 ### `GAP_ISSUE_BASE_URL`
 
-**const** · `pub(in ::reader_coverage)` · [lines 14–14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L14)
+**const** · `pub(in ::reader_coverage)` · [lines 16–16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L16)
 
 ```rust
 const GAP_ISSUE_BASE_URL: &str
 ```
 
-*undocumented.*
+Prefix of the issue link reported for a coverage gap.
 
-**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L315))  
+**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L331](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L331))  
 
 ### `ReaderCatalog`
 
-**struct** · `pub(in ::reader_coverage)` · [lines 18–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L18-L24)
+**struct** · `pub(in ::reader_coverage)` · [lines 21–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L21-L27)
 
 ```rust
 struct ReaderCatalog
 ```
 
-*undocumented.*
+The reader capability catalog: its header and every capability.
 
-**Used by** (3): `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L136)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L174)), `validate_catalog_header` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L321](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L321))  
+**Used by** (3): `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L142)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L190)), `validate_catalog_header` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L339](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L339))  
 **Calls** (1): [`Capability`](clojure-test-support-src-reader_coverage_rs)  
-**Exercised by tests** (4): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L36)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L72)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L101)), `compile_time_schema_contract` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L132))  
+**Exercised by tests** (4): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L37)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L73)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L102)), `compile_time_schema_contract` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L134))  
 
 | Member | Description |
 | --- | --- |
@@ -89,17 +89,17 @@ struct ReaderCatalog
 
 ### `Capability`
 
-**struct** · `pub(in ::reader_coverage)` · [lines 28–43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L28-L43)
+**struct** · `pub(in ::reader_coverage)` · [lines 32–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L32-L47)
 
 ```rust
 struct Capability
 ```
 
-*undocumented.*
+One reader capability with its tracking issue and conformance scenarios.
 
-**Used by** (2): `ReaderCatalog` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L23)), `validate_capability` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L343))  
+**Used by** (2): `ReaderCatalog` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L26)), `validate_capability` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L363](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L363))  
 **Calls** (1): [`ScenarioName`](clojure-test-support-src-reader_coverage_rs)  
-**Exercised by tests** (3): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L40)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L76)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L105))  
+**Exercised by tests** (3): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L41)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L77)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L106))  
 
 | Member | Description |
 | --- | --- |
@@ -118,16 +118,16 @@ struct Capability
 
 ### `ScenarioName`
 
-**enum** · `pub(in ::reader_coverage)` · [lines 47–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L47-L51)
+**enum** · `pub(in ::reader_coverage)` · [lines 52–56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L52-L56)
 
 ```rust
 enum ScenarioName
 ```
 
-*undocumented.*
+The three scenarios every capability is measured on.
 
-**Used by** (3): `Capability` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L42)), `(top level)` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L53)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L196))  
-**Exercised by tests** (1): `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L117))  
+**Used by** (3): `Capability` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L46)), `(top level)` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L58)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L212))  
+**Exercised by tests** (1): `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L118))  
 
 | Member | Description |
 | --- | --- |
@@ -137,17 +137,17 @@ enum ScenarioName
 
 ### `ScenarioName::label`
 
-**method** · `pub(in ::reader_coverage)` · in `impl ScenarioName` · [lines 54–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L54-L60)
+**method** · `pub(in ::reader_coverage)` · in `impl ScenarioName` · [lines 60–66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L60-L66)
 
 ```rust
 fn label(self) -> &'static str
 ```
 
-*undocumented.*
+Lowercase name used in case identifiers and reports.
 
 ### `ReaderCoverageReport`
 
-**struct** · `pub` · [lines 65–86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L65-L86)
+**struct** · `pub` · [lines 71–92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L71-L92)
 
 ```rust
 pub struct ReaderCoverageReport
@@ -155,9 +155,9 @@ pub struct ReaderCoverageReport
 
 Machine-readable reader coverage result.
 
-**Used by** (4): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/lib.rs#L24)), `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L133)), `reader_coverage_summary` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L143)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L176))  
+**Used by** (4): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/lib.rs#L24)), `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L139)), `reader_coverage_summary` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L149)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L192))  
 **Calls** (2): [`CapabilityCoverage`](clojure-test-support-src-reader_coverage_rs), [`ScenarioCoverage`](clojure-test-support-src-reader_coverage_rs)  
-**Exercised by tests** (1): `compile_time_schema_contract` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L132))  
+**Exercised by tests** (1): `compile_time_schema_contract` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L134))  
 
 | Member | Description |
 | --- | --- |
@@ -174,7 +174,7 @@ Machine-readable reader coverage result.
 
 ### `CapabilityCoverage`
 
-**struct** · `pub` · [lines 90–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L90-L99)
+**struct** · `pub` · [lines 96–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L96-L105)
 
 ```rust
 pub struct CapabilityCoverage
@@ -182,7 +182,7 @@ pub struct CapabilityCoverage
 
 Completion state for catalog capabilities.
 
-**Used by** (3): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/lib.rs#L24)), `ReaderCoverageReport` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L73)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L186))  
+**Used by** (3): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/lib.rs#L24)), `ReaderCoverageReport` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L79)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L202](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L202))  
 
 | Member | Description |
 | --- | --- |
@@ -193,7 +193,7 @@ Completion state for catalog capabilities.
 
 ### `ScenarioCoverage`
 
-**struct** · `pub` · [lines 103–122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L103-L122)
+**struct** · `pub` · [lines 109–128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L109-L128)
 
 ```rust
 pub struct ScenarioCoverage
@@ -201,7 +201,7 @@ pub struct ScenarioCoverage
 
 Counts for the frozen normal/boundary/error scenario denominator.
 
-**Used by** (3): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/lib.rs#L25)), `ReaderCoverageReport` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L75)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L190))  
+**Used by** (3): `(top level)` in [lib.rs](clojure-test-support-src-lib_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/lib.rs#L25)), `ReaderCoverageReport` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L81)), `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L206))  
 
 | Member | Description |
 | --- | --- |
@@ -217,7 +217,7 @@ Counts for the frozen normal/boundary/error scenario denominator.
 
 ### `load_reader_coverage`
 
-**fn** · `pub` · [lines 130–140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L130-L140)
+**fn** · `pub` · [lines 136–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L136-L146)
 
 ```rust
 pub fn load_reader_coverage(
@@ -233,12 +233,12 @@ Loads, validates, and measures a reader coverage catalog.
 Returns a stable validation error when the catalog is malformed, references
 an unknown fixture, or omits an existing level-A fixture.
 
-**Used by** (1): `run` in [main.rs](clojure-test-support-src-main_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/main.rs#L113))  
+**Used by** (1): `run` in [main.rs](clojure-test-support-src-main_rs) ([L123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/main.rs#L123))  
 **Calls** (4): [`discover_cases`](clojure-test-support-src-manifest_rs), [`ReaderCatalog`](clojure-test-support-src-reader_coverage_rs), [`ReaderCoverageReport`](clojure-test-support-src-reader_coverage_rs), [`measure_reader_coverage`](clojure-test-support-src-reader_coverage_rs)  
 
 ### `reader_coverage_summary`
 
-**fn** · `pub` · [lines 143–171](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L143-L171)
+**fn** · `pub` · [lines 149–177](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L149-L177)
 
 ```rust
 pub fn reader_coverage_summary(report: &ReaderCoverageReport) -> String
@@ -246,12 +246,12 @@ pub fn reader_coverage_summary(report: &ReaderCoverageReport) -> String
 
 Formats the stable human-readable reader coverage summary.
 
-**Used by** (1): `run` in [main.rs](clojure-test-support-src-main_rs) ([L114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/main.rs#L114))  
+**Used by** (1): `run` in [main.rs](clojure-test-support-src-main_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/main.rs#L124))  
 **Calls** (1): [`ReaderCoverageReport`](clojure-test-support-src-reader_coverage_rs)  
 
 ### `measure_reader_coverage`
 
-**fn** · `pub(in ::reader_coverage)` · [lines 173–319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L173-L319)
+**fn** · `pub(in ::reader_coverage)` · [lines 189–335](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L189-L335)
 
 ```rust
 fn measure_reader_coverage(
@@ -260,28 +260,38 @@ fn measure_reader_coverage(
 ) -> Result<ReaderCoverageReport, String>
 ```
 
-*undocumented.*
+Measures the catalog against the suite.
 
-**Used by** (1): `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L139))  
+Each applicable scenario names level-A cases whose statuses and oracles
+classify it; a scenario without cases counts as missing. Every level-A case
+must be cataloged.
+
+#### Errors
+
+Returns every catalog error, sorted in one message: an unknown, repeated
+or non-level-A fixture, or an uncataloged level-A case.
+
+**Used by** (1): `load_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L145))  
 **Calls** (14): [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Case`](clojure-test-support-src-manifest_rs), [`CaseStatus`](clojure-test-support-src-manifest_rs), [`Oracle`](clojure-test-support-src-manifest_rs), [`CapabilityCoverage`](clojure-test-support-src-reader_coverage_rs), [`GAP_ISSUE_BASE_URL`](clojure-test-support-src-reader_coverage_rs), [`ReaderCatalog`](clojure-test-support-src-reader_coverage_rs), [`ReaderCoverageReport`](clojure-test-support-src-reader_coverage_rs), [`ScenarioCoverage`](clojure-test-support-src-reader_coverage_rs), [`ScenarioName`](clojure-test-support-src-reader_coverage_rs), [`percentage`](clojure-test-support-src-reader_coverage_rs), [`validate_capability`](clojure-test-support-src-reader_coverage_rs), [`validate_catalog_header`](clojure-test-support-src-reader_coverage_rs)  
-**Exercised by tests** (3): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L61)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L93)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L122))  
+**Exercised by tests** (3): `counts_catalog_scenarios_instead_of_fixture_count` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L62)), `rejects_unknown_and_orphan_level_a_fixtures` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L94)), `excluded_scenario_is_not_part_of_the_denominator` in [mod.rs](clojure-test-support-tests-unit-reader_coverage-mod_rs) ([L123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/reader_coverage/mod.rs#L123))  
 
 ### `validate_catalog_header`
 
-**fn** · `pub(in ::reader_coverage)` · [lines 321–340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L321-L340)
+**fn** · `pub(in ::reader_coverage)` · [lines 339–358](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L339-L358)
 
 ```rust
 fn validate_catalog_header(catalog: &ReaderCatalog, errors: &mut Vec<String>)
 ```
 
-*undocumented.*
+Records errors for an unsupported schema version, a Clojure version other
+than 1.12.5 or an empty reference.
 
-**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L178))  
+**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L194))  
 **Calls** (2): [`ReaderCatalog`](clojure-test-support-src-reader_coverage_rs), [`SCHEMA_VERSION`](clojure-test-support-src-reader_coverage_rs)  
 
 ### `validate_capability`
 
-**fn** · `pub(in ::reader_coverage)` · [lines 342–394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L342-L394)
+**fn** · `pub(in ::reader_coverage)` · [lines 362–414](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L362-L414)
 
 ```rust
 fn validate_capability(
@@ -291,19 +301,20 @@ fn validate_capability(
 )
 ```
 
-*undocumented.*
+Records errors for an invalid or repeated identifier, an empty field, a
+non-positive issue or dependency, or invalid scenario exclusions.
 
-**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L193))  
+**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L209](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L209))  
 **Calls** (2): [`len`](clojure-span-src-lib_rs), [`Capability`](clojure-test-support-src-reader_coverage_rs)  
 
 ### `percentage`
 
-**fn** · `pub(in ::reader_coverage)` · [lines 396–402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L396-L402)
+**fn** · `pub(in ::reader_coverage)` · [lines 417–423](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L417-L423)
 
 ```rust
 fn percentage(numerator: usize, denominator: usize) -> f64
 ```
 
-*undocumented.*
+`numerator` as a percentage of `denominator`, 0 when it is 0.
 
-**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/reader_coverage.rs#L311))
+**Used by** (1): `measure_reader_coverage` in [reader_coverage.rs](clojure-test-support-src-reader_coverage_rs) ([L327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/reader_coverage.rs#L327))

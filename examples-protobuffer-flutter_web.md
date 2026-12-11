@@ -1,8 +1,8 @@
 # `examples/protobuffer/flutter_web/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [examples/protobuffer](examples-protobuffer) · **Source:** [examples/protobuffer/flutter_web](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web) · **Files:** 28 · **Functions:** 0 (0 documented)
+**Parent:** [examples/protobuffer](examples-protobuffer) · **Source:** [examples/protobuffer/flutter_web](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web) · **Files:** 28 · **Functions:** 0 (0 documented)
 
 ## Overview
 
@@ -24,9 +24,9 @@ JVM server.
 
 | File | Lines | Functions | Summary |
 | --- | ---: | ---: | --- |
-| [.gitignore](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/.gitignore) | 48 | — | data or configuration |
-| [.metadata](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/.metadata) | 33 | — | data or configuration |
-| [README.md](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/README.md) | 6 | — | flutter_web |
-| [analysis_options.yaml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/analysis_options.yaml) | 34 | — | data or configuration |
-| [pubspec.lock](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/pubspec.lock) | 298 | — | data or configuration |
-| [pubspec.yaml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/flutter_web/pubspec.yaml) | 93 | — | data or configuration |
+| [.gitignore](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/.gitignore) | 48 | — | data or configuration |
+| [.metadata](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/.metadata) | 33 | — | data or configuration |
+| [README.md](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/README.md) | 6 | — | flutter_web |
+| [analysis_options.yaml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/analysis_options.yaml) | 34 | — | data or configuration |
+| [pubspec.lock](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/pubspec.lock) | 298 | — | data or configuration |
+| [pubspec.yaml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/flutter_web/pubspec.yaml) | 93 | — | data or configuration |

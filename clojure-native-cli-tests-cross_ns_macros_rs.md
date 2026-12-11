@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/cross_ns_macros.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [cross_ns_macros.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs) · **Language:** Rust · **Lines:** 98 · **Functions:** 2 (2 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [cross_ns_macros.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs) · **Language:** Rust · **Lines:** 98 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -19,16 +19,16 @@ directory on the classpath.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L15) | fn | `project` | Writes the library tree and `main` into an isolated project directory. |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L26) | fn | `build` | Builds `main.clj` of `dir` into `dir/app`. |
-| [37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L37) | test | `aliased_qualified_and_referred_macros_expand_in_their_own_namespace` | *test; its name states the checked behavior* |
-| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L65) | test | `private_macros_and_calls_before_definition_are_rejected` | *test; its name states the checked behavior* |
+| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L15) | fn | `project` | Writes the library tree and `main` into an isolated project directory. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L26) | fn | `build` | Builds `main.clj` of `dir` into `dir/app`. |
+| [37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L37) | test | `aliased_qualified_and_referred_macros_expand_in_their_own_namespace` | *test; its name states the checked behavior* |
+| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L65) | test | `private_macros_and_calls_before_definition_are_rejected` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `project`
 
-**fn** · `private` · [lines 15–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L15-L23)
+**fn** · `private` · [lines 15–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L15-L23)
 
 ```rust
 fn project(name: &str, main: &str) -> PathBuf
@@ -38,7 +38,7 @@ Writes the library tree and `main` into an isolated project directory.
 
 ### `build`
 
-**fn** · `private` · [lines 26–34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L26-L34)
+**fn** · `private` · [lines 26–34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L26-L34)
 
 ```rust
 fn build(dir: &Path) -> Output
@@ -48,7 +48,7 @@ Builds `main.clj` of `dir` into `dir/app`.
 
 ### `aliased_qualified_and_referred_macros_expand_in_their_own_namespace`
 
-**test** · `private` · [lines 37–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L37-L62)
+**test** · `private` · [lines 37–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L37-L62)
 
 ```rust
 fn aliased_qualified_and_referred_macros_expand_in_their_own_namespace()
@@ -58,7 +58,7 @@ fn aliased_qualified_and_referred_macros_expand_in_their_own_namespace()
 
 ### `private_macros_and_calls_before_definition_are_rejected`
 
-**test** · `private` · [lines 65–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L65-L98)
+**test** · `private` · [lines 65–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/cross_ns_macros.rs#L65-L98)
 
 ```rust
 fn private_macros_and_calls_before_definition_are_rejected()

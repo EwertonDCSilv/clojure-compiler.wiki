@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/resource_roots.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [resource_roots.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs) · **Language:** Rust · **Lines:** 143 · **Functions:** 7 (2 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [resource_roots.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs) · **Language:** Rust · **Lines:** 143 · **Functions:** 7 (2 documented)
 
 ## Overview
 
@@ -23,22 +23,22 @@ native-only build contract.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L18) | fn | `new` | *undocumented* |
-| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L32) | fn | `file` | Writes `bytes` to `relative` below the project, creating directories. |
-| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L39) | fn | `build` | Builds `main.clj` with one `--resource-path` per entry of `roots`. |
-| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L52) | fn | `run` | *undocumented* |
-| [66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L66) | fn | `path` | *undocumented* |
-| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L72) | fn | `drop` | *undocumented* |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L77) | fn | `build_error` | *undocumented* |
-| [84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L84) | test | `declared_roots_are_embedded_and_searched_in_order` | *test; its name states the checked behavior* |
-| [114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L114) | test | `without_roots_every_resource_is_absent` | *test; its name states the checked behavior* |
-| [130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L130) | test | `invalid_roots_and_binary_resources_are_build_errors` | *test; its name states the checked behavior* |
+| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L18) | fn | `new` | *undocumented* |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L32) | fn | `file` | Writes `bytes` to `relative` below the project, creating directories. |
+| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L39) | fn | `build` | Builds `main.clj` with one `--resource-path` per entry of `roots`. |
+| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L52) | fn | `run` | *undocumented* |
+| [66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L66) | fn | `path` | *undocumented* |
+| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L72) | fn | `drop` | *undocumented* |
+| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L77) | fn | `build_error` | *undocumented* |
+| [84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L84) | test | `declared_roots_are_embedded_and_searched_in_order` | *test; its name states the checked behavior* |
+| [114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L114) | test | `without_roots_every_resource_is_absent` | *test; its name states the checked behavior* |
+| [130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L130) | test | `invalid_roots_and_binary_resources_are_build_errors` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `new`
 
-**fn** · `private` · [lines 18–29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L18-L29)
+**fn** · `private` · [lines 18–29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L18-L29)
 
 ```rust
 fn new(source: &str) -> Self
@@ -48,7 +48,7 @@ fn new(source: &str) -> Self
 
 ### `file`
 
-**fn** · `private` · [lines 32–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L32-L36)
+**fn** · `private` · [lines 32–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L32-L36)
 
 ```rust
 fn file(&self, relative: &str, bytes: &[u8])
@@ -58,7 +58,7 @@ Writes `bytes` to `relative` below the project, creating directories.
 
 ### `build`
 
-**fn** · `private` · [lines 39–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L39-L50)
+**fn** · `private` · [lines 39–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L39-L50)
 
 ```rust
 fn build(&self, roots: &[&str]) -> Output
@@ -68,7 +68,7 @@ Builds `main.clj` with one `--resource-path` per entry of `roots`.
 
 ### `run`
 
-**fn** · `private` · [lines 52–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L52-L64)
+**fn** · `private` · [lines 52–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L52-L64)
 
 ```rust
 fn run(&self, stress: &str) -> String
@@ -78,7 +78,7 @@ fn run(&self, stress: &str) -> String
 
 ### `path`
 
-**fn** · `private` · [lines 66–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L66-L68)
+**fn** · `private` · [lines 66–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L66-L68)
 
 ```rust
 fn path(&self) -> &Path
@@ -88,7 +88,7 @@ fn path(&self) -> &Path
 
 ### `drop`
 
-**fn** · `private` · [lines 72–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L72-L74)
+**fn** · `private` · [lines 72–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L72-L74)
 
 ```rust
 fn drop(&mut self)
@@ -98,7 +98,7 @@ fn drop(&mut self)
 
 ### `build_error`
 
-**fn** · `private` · [lines 77–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L77-L81)
+**fn** · `private` · [lines 77–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L77-L81)
 
 ```rust
 fn build_error(project: &Project, roots: &[&str]) -> String
@@ -108,7 +108,7 @@ fn build_error(project: &Project, roots: &[&str]) -> String
 
 ### `declared_roots_are_embedded_and_searched_in_order`
 
-**test** · `private` · [lines 84–111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L84-L111)
+**test** · `private` · [lines 84–111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L84-L111)
 
 ```rust
 fn declared_roots_are_embedded_and_searched_in_order()
@@ -118,7 +118,7 @@ fn declared_roots_are_embedded_and_searched_in_order()
 
 ### `without_roots_every_resource_is_absent`
 
-**test** · `private` · [lines 114–127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L114-L127)
+**test** · `private` · [lines 114–127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L114-L127)
 
 ```rust
 fn without_roots_every_resource_is_absent()
@@ -128,7 +128,7 @@ fn without_roots_every_resource_is_absent()
 
 ### `invalid_roots_and_binary_resources_are_build_errors`
 
-**test** · `private` · [lines 130–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/resource_roots.rs#L130-L143)
+**test** · `private` · [lines 130–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/resource_roots.rs#L130-L143)
 
 ```rust
 fn invalid_roots_and_binary_resources_are_build_errors()

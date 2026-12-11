@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/runtime_calls.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [runtime_calls.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs) · **Language:** Rust · **Lines:** 105 · **Functions:** 2 (2 documented)
+**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [runtime_calls.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs) · **Language:** Rust · **Lines:** 105 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -27,14 +27,14 @@ analyzer. ABI: see the matching fields of `crate::runtime_abi::Runtime`.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L28) | method | `crate::FnGen::gen_runtime_call` | Lowers a primitive that is a single direct runtime call. |
-| [94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L94) | method | `crate::FnGen::gen_builder_call` | Lowers one string-builder operation to its runtime entry (#324). |
+| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L28) | method | `crate::FnGen::gen_runtime_call` | Lowers a primitive that is a single direct runtime call. |
+| [94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L94) | method | `crate::FnGen::gen_builder_call` | Lowers one string-builder operation to its runtime entry (#324). |
 
 ## Items
 
 ### `crate::FnGen::gen_runtime_call`
 
-**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 28–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L28-L87)
+**method** · `pub(crate)` · in `impl crate::FnGen` · [lines 28–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L28-L87)
 
 ```rust
 pub(crate) fn gen_runtime_call(
@@ -51,12 +51,12 @@ Lowers a primitive that is a single direct runtime call.
 Propagates operand lowering failures; a primitive not handled here is an
 internal compiler error (E0120).
 
-**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2964](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2964))  
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L3105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L3105))  
 **Calls** (16): [`Ast`](clojure-analyzer-src-ast_rs), [`HostObjectOp`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`PrintOp`](clojure-analyzer-src-ast_rs), [`QueryOp`](clojure-analyzer-src-ast_rs), [`RefOp`](clojure-analyzer-src-ast_rs), [`RegexOp`](clojure-analyzer-src-ast_rs), [`single_d`](clojure-codegen-src-diagnostics_rs), [`bin`](clojure-codegen-src-lib_rs), [`call0`](clojure-codegen-src-lib_rs), [`tern`](clojure-codegen-src-lib_rs), [`una`](clojure-codegen-src-lib_rs), [`gen_builder_call`](clojure-codegen-src-runtime_calls_rs), [`gen_extremum`](clojure-codegen-src-runtime_calls-extremum_rs), [`gen_type_test`](clojure-codegen-src-runtime_calls-type_tests_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
 
 ### `crate::FnGen::gen_builder_call`
 
-**method** · `pub(in ::runtime_calls)` · in `impl crate::FnGen` · [lines 94–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L94-L103)
+**method** · `pub(in ::runtime_calls)` · in `impl crate::FnGen` · [lines 94–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L94-L103)
 
 ```rust
 fn gen_builder_call(&mut self, op: BuilderOp, args: &[Ast]) -> Result<CValue, Diagnostic>
@@ -68,5 +68,5 @@ Lowers one string-builder operation to its runtime entry (#324).
 
 Propagates operand lowering failures.
 
-**Used by** (1): `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L51))  
+**Used by** (1): `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls.rs#L51))  
 **Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`BuilderOp`](clojure-analyzer-src-ast_rs), [`bin`](clojure-codegen-src-lib_rs), [`una`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)

@@ -1,8 +1,8 @@
 # `examples/loop.clj`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [examples](examples) · **Source:** [loop.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj) · **Language:** Clojure · **Lines:** 31 · **Functions:** 4 (0 documented)
+**Folder:** [examples](examples) · **Source:** [loop.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj) · **Language:** Clojure · **Lines:** 31 · **Functions:** 4 (0 documented)
 
 ## Overview
 
@@ -17,16 +17,16 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L5) | defn | `soma-ate` | *undocumented* |
-| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L12) | defn | `conta` | *undocumented* |
-| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L18) | defn | `faixa` | *undocumented* |
-| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L24) | defn | `-main` | *undocumented* |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L5) | defn | `soma-ate` | *undocumented* |
+| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L12) | defn | `conta` | *undocumented* |
+| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L18) | defn | `faixa` | *undocumented* |
+| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L24) | defn | `-main` | *undocumented* |
 
 ## Items
 
 ### `soma-ate`
 
-**defn** · `public` · [lines 5–9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L5-L9)
+**defn** · `public` · [lines 5–9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L5-L9)
 
 ```clojure
 (defn soma-ate [n])
@@ -34,11 +34,11 @@
 
 *undocumented.*
 
-**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L25))  
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L25))  
 
 ### `conta`
 
-**defn** · `public` · [lines 12–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L12-L15)
+**defn** · `public` · [lines 12–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L12-L15)
 
 ```clojure
 (defn conta [n acc])
@@ -46,11 +46,11 @@
 
 *undocumented.*
 
-**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L26))  
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L26))  
 
 ### `faixa`
 
-**defn** · `public` · [lines 18–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L18-L22)
+**defn** · `public` · [lines 18–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L18-L22)
 
 ```clojure
 (defn faixa [n])
@@ -58,11 +58,11 @@
 
 *undocumented.*
 
-**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L27))  
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L27))  
 
 ### `-main`
 
-**defn** · `public` · [lines 24–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L24-L28)
+**defn** · `public` · [lines 24–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/loop.clj#L24-L28)
 
 ```clojure
 (defn -main [])

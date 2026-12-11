@@ -1,8 +1,8 @@
 # `benchmarks/cracking/run.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/cracking](benchmarks-cracking) · **Source:** [run.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh) · **Language:** Shell · **Lines:** 317 · **Functions:** 3 (0 documented)
+**Folder:** [benchmarks/cracking](benchmarks-cracking) · **Source:** [run.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh) · **Language:** Shell · **Lines:** 321 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -16,38 +16,39 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L23) | shell function | `usage` | *undocumented* |
-| [176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L176) | shell function | `cleanup` | *undocumented* |
-| [212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L212) | shell function | `emit_row` | *undocumented* |
+| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L24) | shell function | `usage` | Prints the Portuguese usage text. |
+| [179](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L179) | shell function | `cleanup` | Removes the temporary build directory on exit when it is under /tmp, or keeps it and prints its path under --keep-binaries. |
+| [216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L216) | shell function | `emit_row` | Prints CSV row $1, and also writes it to descriptor 3 when --csv is set. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 23–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L23-L42)
+**shell function** · [lines 24–43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L24-L43)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.
 
 ### `cleanup`
 
-**shell function** · [lines 176–182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L176-L182)
+**shell function** · [lines 179–185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L179-L185)
 
 ```bash
 cleanup()
 ```
 
-*undocumented.*
+Removes the temporary build directory on exit when it is under /tmp, or
+keeps it and prints its path under --keep-binaries.
 
 ### `emit_row`
 
-**shell function** · [lines 212–217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/run.sh#L212-L217)
+**shell function** · [lines 216–221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/run.sh#L216-L221)
 
 ```bash
 emit_row()
 ```
 
-*undocumented.*
+Prints CSV row $1, and also writes it to descriptor 3 when --csv is set.

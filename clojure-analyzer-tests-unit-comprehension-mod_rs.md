@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/tests/unit/comprehension](clojure-analyzer-tests-unit-comprehension) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs) · **Language:** Rust · **Lines:** 65 · **Functions:** 1 (0 documented)
+**Folder:** [src/compiler/clojure-analyzer/tests/unit/comprehension](clojure-analyzer-tests-unit-comprehension) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs) · **Language:** Rust · **Lines:** 65 · **Functions:** 1 (0 documented)
 
 ## Overview
 
@@ -17,17 +17,17 @@ Unit tests for comprehension.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L5) | fn | `expanded` | *undocumented* |
-| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L24) | test | `for_folds_each_level_and_reverses_the_list` | *test; its name states the checked behavior* |
-| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L36) | test | `modifiers_apply_in_order_to_their_level` | *test; its name states the checked behavior* |
-| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L44) | test | `doseq_runs_the_body_for_effect_and_returns_nil` | *test; its name states the checked behavior* |
-| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L52) | test | `malformed_comprehensions_stay_unexpanded` | *test; its name states the checked behavior* |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L5) | fn | `expanded` | *undocumented* |
+| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L24) | test | `for_folds_each_level_and_reverses_the_list` | *test; its name states the checked behavior* |
+| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L36) | test | `modifiers_apply_in_order_to_their_level` | *test; its name states the checked behavior* |
+| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L44) | test | `doseq_runs_the_body_for_effect_and_returns_nil` | *test; its name states the checked behavior* |
+| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L52) | test | `malformed_comprehensions_stay_unexpanded` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `expanded`
 
-**fn** · `private` · [lines 5–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L5-L21)
+**fn** · `private` · [lines 5–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L5-L21)
 
 ```rust
 fn expanded(source: &str) -> Option<String>
@@ -39,7 +39,7 @@ fn expanded(source: &str) -> Option<String>
 
 ### `for_folds_each_level_and_reverses_the_list`
 
-**test** · `private` · [lines 24–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L24-L33)
+**test** · `private` · [lines 24–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L24-L33)
 
 ```rust
 fn for_folds_each_level_and_reverses_the_list()
@@ -49,7 +49,7 @@ fn for_folds_each_level_and_reverses_the_list()
 
 ### `modifiers_apply_in_order_to_their_level`
 
-**test** · `private` · [lines 36–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L36-L41)
+**test** · `private` · [lines 36–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L36-L41)
 
 ```rust
 fn modifiers_apply_in_order_to_their_level()
@@ -59,7 +59,7 @@ fn modifiers_apply_in_order_to_their_level()
 
 ### `doseq_runs_the_body_for_effect_and_returns_nil`
 
-**test** · `private` · [lines 44–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L44-L49)
+**test** · `private` · [lines 44–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L44-L49)
 
 ```rust
 fn doseq_runs_the_body_for_effect_and_returns_nil()
@@ -69,7 +69,7 @@ fn doseq_runs_the_body_for_effect_and_returns_nil()
 
 ### `malformed_comprehensions_stay_unexpanded`
 
-**test** · `private` · [lines 52–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L52-L65)
+**test** · `private` · [lines 52–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/comprehension/mod.rs#L52-L65)
 
 ```rust
 fn malformed_comprehensions_stay_unexpanded()

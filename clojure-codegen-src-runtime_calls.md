@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/runtime_calls/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [src/compiler/clojure-codegen/src/runtime_calls](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls) · **Files:** 3 · **Functions:** 8 (8 documented)
+**Parent:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [src/compiler/clojure-codegen/src/runtime_calls](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/runtime_calls) · **Files:** 3 · **Functions:** 8 (8 documented)
 
 ## Files
 

@@ -1,8 +1,8 @@
 # `src/compiler/clojure-syntax/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [src/compiler](Folder-src-compiler) · **Source:** [src/compiler/clojure-syntax](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax) · **Files:** 5 · **Functions:** 18 (15 documented)
+**Parent:** [src/compiler](Folder-src-compiler) · **Source:** [src/compiler/clojure-syntax](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-syntax) · **Files:** 5 · **Functions:** 18 (17 documented)
 
 ## Overview
 
@@ -12,11 +12,11 @@ Source-level Clojure forms produced by the reader.
 
 | Folder | Files | Functions | Documented |
 | --- | ---: | ---: | ---: |
-| [src/](clojure-syntax-src) | 2 | 17 | 15 |
+| [src/](clojure-syntax-src) | 2 | 17 | 17 |
 | [tests/](clojure-syntax-tests) | 2 | 1 | 0 |
 
 ## Files
 
 | File | Lines | Functions | Summary |
 | --- | ---: | ---: | --- |
-| [Cargo.toml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/Cargo.toml) | 11 | — | data or configuration |
+| [Cargo.toml](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-syntax/Cargo.toml) | 11 | — | data or configuration |

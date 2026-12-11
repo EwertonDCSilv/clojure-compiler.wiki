@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/host.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [host.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs) · **Language:** Rust · **Lines:** 107 · **Functions:** 4 (2 documented)
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [host.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs) · **Language:** Rust · **Lines:** 109 · **Functions:** 4 (4 documented)
 
 ## Overview
 
@@ -31,16 +31,16 @@ The module also provides `boolean?`, `qualified-symbol?` and the `when-let` macr
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L21) | fn | `install` | *undocumented* |
-| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L29) | fn | `one` | *undocumented* |
-| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L40) | fn | `install_natives` | Installs the build-time host natives into `it`. |
-| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L77) | fn | `expand_macro` | Expands the build-time macros this module owns, or returns `None`. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L22) | fn | `install` | Defines the native `name` in `it`. |
+| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L31) | fn | `one` | The single argument of `name`, or an arity error. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L42) | fn | `install_natives` | Installs the build-time host natives into `it`. |
+| [79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L79) | fn | `expand_macro` | Expands the build-time macros this module owns, or returns `None`. |
 
 ## Items
 
 ### `install`
 
-**fn** · `pub(in ::host)` · [lines 21–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L21-L27)
+**fn** · `pub(in ::host)` · [lines 22–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L22-L28)
 
 ```rust
 fn install(
@@ -50,25 +50,25 @@ fn install(
 )
 ```
 
-*undocumented.*
+Defines the native `name` in `it`.
 
 **Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`Native`](clojure-interp-src-strings_rs), [`NativeFn`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `one`
 
-**fn** · `pub(in ::host)` · [lines 29–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L29-L37)
+**fn** · `pub(in ::host)` · [lines 31–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L31-L39)
 
 ```rust
 fn one<'a>(name: &str, args: &'a [Value]) -> Result<&'a Value, String>
 ```
 
-*undocumented.*
+The single argument of `name`, or an arity error.
 
 **Calls** (2): [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `install_natives`
 
-**fn** · `pub(crate)` · [lines 40–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L40-L72)
+**fn** · `pub(crate)` · [lines 42–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L42-L74)
 
 ```rust
 pub(crate) fn install_natives(it: &mut Interp)
@@ -76,12 +76,12 @@ pub(crate) fn install_natives(it: &mut Interp)
 
 Installs the build-time host natives into `it`.
 
-**Used by** (1): `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L121))  
+**Used by** (1): `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L124))  
 **Calls** (5): [`Interp`](clojure-interp-src-lib_rs), [`as_ref`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
 
 ### `expand_macro`
 
-**fn** · `pub(crate)` · [lines 77–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L77-L106)
+**fn** · `pub(crate)` · [lines 79–108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/host.rs#L79-L108)
 
 ```rust
 pub(crate) fn expand_macro(name: &str, args: &[SForm], span: Span, temp: String) -> Option<SForm>

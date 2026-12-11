@@ -1,8 +1,8 @@
 # `benchmarks/http/protobuf-ui/round.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/http/protobuf-ui](benchmarks-http-protobuf-ui) · **Source:** [round.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh) · **Language:** Shell · **Lines:** 146 · **Functions:** 3 (1 documented)
+**Folder:** [benchmarks/http/protobuf-ui](benchmarks-http-protobuf-ui) · **Source:** [round.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh) · **Language:** Shell · **Lines:** 148 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -34,27 +34,27 @@ Exit status: 0 after a measured round (validity is decided by the collector),
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L64) | shell function | `stop_server` | *undocumented* |
-| [97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L97) | shell function | `snapshot` | Memory and process snapshot `$1` of the scope. |
-| [134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L134) | shell function | `sha_ok` | *undocumented* |
+| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L65) | shell function | `stop_server` | Stops the server's systemd scope and waits for its launcher. |
+| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L98) | shell function | `snapshot` | Memory and process snapshot `$1` of the scope. |
+| [136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L136) | shell function | `sha_ok` | Prints true when file $1 has the reference screen's SHA-256, else false. |
 
 ## Items
 
 ### `stop_server`
 
-**shell function** · [lines 64–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L64-L67)
+**shell function** · [lines 65–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L65-L68)
 
 ```bash
 stop_server()
 ```
 
-*undocumented.*
+Stops the server's systemd scope and waits for its launcher.
 
-**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L68))  
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L69))  
 
 ### `snapshot`
 
-**shell function** · [lines 97–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L97-L107)
+**shell function** · [lines 98–108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L98-L108)
 
 ```bash
 snapshot()
@@ -62,16 +62,16 @@ snapshot()
 
 Memory and process snapshot `$1` of the scope.
 
-**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L109))  
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L110))  
 
 ### `sha_ok`
 
-**shell function** · [lines 134–134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L134)
+**shell function** · [lines 136–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L136)
 
 ```bash
 sha_ok() { [[ "$(sha256sum <"$1" | cut -d' ' -f1)" == "${reference_sha}" ]] && echo true || echo false; }
 ```
 
-*undocumented.*
+Prints true when file $1 has the reference screen's SHA-256, else false.
 
-**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L143))
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/protobuf-ui/round.sh#L145))

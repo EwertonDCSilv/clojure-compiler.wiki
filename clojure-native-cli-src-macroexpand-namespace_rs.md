@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/src/macroexpand/namespace.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/src/macroexpand](clojure-native-cli-src-macroexpand) · **Source:** [namespace.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs) · **Language:** Rust · **Lines:** 117 · **Functions:** 8 (8 documented)
+**Folder:** [src/compiler/clojure-native-cli/src/macroexpand](clojure-native-cli-src-macroexpand) · **Source:** [namespace.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs) · **Language:** Rust · **Lines:** 117 · **Functions:** 8 (8 documented)
 
 ## Overview
 
@@ -22,21 +22,21 @@ seeing the namespace's own helpers when another namespace calls them.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L13) | struct | `NamespaceMacros` | The interpreter state and macro table of one namespace. |
-| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L29) | method | `NamespaceMacros::new` | Creates the interpreter with its bootstrap core, drawing generated names from the build's shared `gensym` counter. |
-| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L43) | method | `NamespaceMacros::install` | Evaluates a macro's `fn` form and registers it under `name`. |
-| [58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L58) | method | `NamespaceMacros::has` | Whether `name` is a macro of this namespace. |
-| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L63) | method | `NamespaceMacros::is_private` | Whether the macro `name` is private to this namespace. |
-| [73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L73) | method | `NamespaceMacros::invoke` | Calls the macro `name` with `&form`, `&env` and argument values while `*ns*` names `caller`, the namespace being compiled, as on the JVM. |
-| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L92) | method | `NamespaceMacros::enter_namespace` | Evaluates the group's `ns` form, so build-time definitions resolve its `:require … :as` aliases (`str/replace`, #429). |
-| [101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L101) | method | `NamespaceMacros::remember` | Evaluates a top-level definition so later macro bodies can call it. |
-| [108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L108) | method | `NamespaceMacros::skipped_note` | Names of definitions that could not be evaluated, if any. |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L13) | struct | `NamespaceMacros` | The interpreter state and macro table of one namespace. |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L29) | method | `NamespaceMacros::new` | Creates the interpreter with its bootstrap core, drawing generated names from the build's shared `gensym` counter. |
+| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L43) | method | `NamespaceMacros::install` | Evaluates a macro's `fn` form and registers it under `name`. |
+| [58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L58) | method | `NamespaceMacros::has` | Whether `name` is a macro of this namespace. |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L63) | method | `NamespaceMacros::is_private` | Whether the macro `name` is private to this namespace. |
+| [73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L73) | method | `NamespaceMacros::invoke` | Calls the macro `name` with `&form`, `&env` and argument values while `*ns*` names `caller`, the namespace being compiled, as on the JVM. |
+| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L92) | method | `NamespaceMacros::enter_namespace` | Evaluates the group's `ns` form, so build-time definitions resolve its `:require … :as` aliases (`str/replace`, #429). |
+| [101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L101) | method | `NamespaceMacros::remember` | Evaluates a top-level definition so later macro bodies can call it. |
+| [108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L108) | method | `NamespaceMacros::skipped_note` | Names of definitions that could not be evaluated, if any. |
 
 ## Items
 
 ### `NamespaceMacros`
 
-**struct** · `pub(in ::macroexpand)` · [lines 13–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L13-L20)
+**struct** · `pub(in ::macroexpand)` · [lines 13–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L13-L20)
 
 ```rust
 pub(super) struct NamespaceMacros
@@ -44,7 +44,7 @@ pub(super) struct NamespaceMacros
 
 The interpreter state and macro table of one namespace.
 
-**Used by** (6): `(top level)` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L47)), `Registry` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L55)), `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L113)), `GroupExpander` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L145)), `expansion_failure` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L378](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L378)), `(top level)` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L22))  
+**Used by** (6): `(top level)` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L47)), `Registry` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L55)), `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L113)), `GroupExpander` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L145)), `expansion_failure` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L380)), `(top level)` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L22))  
 **Calls** (2): [`Interp`](clojure-interp-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
 
 | Member | Description |
@@ -56,7 +56,7 @@ The interpreter state and macro table of one namespace.
 
 ### `NamespaceMacros::new`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 29–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L29-L36)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 29–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L29-L36)
 
 ```rust
 pub(super) fn new(gensym: &GensymCounter) -> Result<Self, String>
@@ -73,7 +73,7 @@ Returns the core's evaluation failure message.
 
 ### `NamespaceMacros::install`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 43–55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L43-L55)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 43–55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L43-L55)
 
 ```rust
 pub(super) fn install(
@@ -94,7 +94,7 @@ Returns the interpreter's message when the function cannot be built.
 
 ### `NamespaceMacros::has`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 58–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L58-L60)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 58–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L58-L60)
 
 ```rust
 pub(super) fn has(&self, name: &str) -> bool
@@ -102,11 +102,11 @@ pub(super) fn has(&self, name: &str) -> bool
 
 Whether `name` is a macro of this namespace.
 
-**Used by** (2): `resolve_own` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L300)), `resolve_foreign` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L320))  
+**Used by** (2): `resolve_own` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L302](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L302)), `resolve_foreign` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L322))  
 
 ### `NamespaceMacros::is_private`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 63–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L63-L65)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 63–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L63-L65)
 
 ```rust
 pub(super) fn is_private(&self, name: &str) -> bool
@@ -114,11 +114,11 @@ pub(super) fn is_private(&self, name: &str) -> bool
 
 Whether the macro `name` is private to this namespace.
 
-**Used by** (1): `resolve_foreign` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L323](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L323))  
+**Used by** (1): `resolve_foreign` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L325))  
 
 ### `NamespaceMacros::invoke`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 73–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L73-L88)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 73–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L73-L88)
 
 ```rust
 pub(super) fn invoke(
@@ -140,7 +140,7 @@ Returns the interpreter's message for a missing macro or a failing call.
 
 ### `NamespaceMacros::enter_namespace`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 92–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L92-L95)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 92–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L92-L95)
 
 ```rust
 pub(super) fn enter_namespace(&mut self, form: &SForm)
@@ -153,7 +153,7 @@ Evaluates the group's `ns` form, so build-time definitions resolve its
 
 ### `NamespaceMacros::remember`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 101–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L101-L105)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 101–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L101-L105)
 
 ```rust
 pub(super) fn remember(&mut self, form: &SForm, name: String)
@@ -164,12 +164,12 @@ Evaluates a top-level definition so later macro bodies can call it.
 A definition the interpreter rejects is recorded with the reason
 instead of failing the build; the compiled program still receives it.
 
-**Used by** (1): `run` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L170))  
+**Used by** (1): `run` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L170))  
 **Calls** (2): [`eval_top`](clojure-interp-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `NamespaceMacros::skipped_note`
 
-**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 108–115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L108-L115)
+**method** · `pub(in ::macroexpand)` · in `impl NamespaceMacros` · [lines 108–115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L108-L115)
 
 ```rust
 pub(super) fn skipped_note(&self) -> Option<String>
@@ -177,4 +177,4 @@ pub(super) fn skipped_note(&self) -> Option<String>
 
 Names of definitions that could not be evaluated, if any.
 
-**Used by** (1): `expansion_failure` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L383))
+**Used by** (1): `expansion_failure` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L385))

@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/namespace.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [namespace.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs) · **Language:** Rust · **Lines:** 79 · **Functions:** 5 (5 documented)
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [namespace.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs) · **Language:** Rust · **Lines:** 79 · **Functions:** 5 (5 documented)
 
 ## Overview
 
@@ -32,17 +32,17 @@ namespace before falling back to its simple name.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L23) | method | `crate::Interp::set_namespace` | Makes `ns` the current namespace: `*ns*` evaluates to its symbol. |
-| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L29) | method | `crate::Interp::enter_namespace` | Evaluates an `ns` form's arguments: the name and its require aliases. |
-| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L39) | method | `crate::Interp::qualified_global` | The global stored under `n`'s qualified name, its qualifier resolved through the current aliases; `None` for an unqualified symbol. |
-| [50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L50) | fn | `require_aliases` | The `(alias, namespace)` pairs of one `ns` clause, when it is `:require`. |
-| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L63) | fn | `spec_alias` | The alias of a `[lib :as alias]` (or `:as-alias`) spec. |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L23) | method | `crate::Interp::set_namespace` | Makes `ns` the current namespace: `*ns*` evaluates to its symbol. |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L29) | method | `crate::Interp::enter_namespace` | Evaluates an `ns` form's arguments: the name and its require aliases. |
+| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L39) | method | `crate::Interp::qualified_global` | The global stored under `n`'s qualified name, its qualifier resolved through the current aliases; `None` for an unqualified symbol. |
+| [50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L50) | fn | `require_aliases` | The `(alias, namespace)` pairs of one `ns` clause, when it is `:require`. |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L63) | fn | `spec_alias` | The alias of a `[lib :as alias]` (or `:as-alias`) spec. |
 
 ## Items
 
 ### `crate::Interp::set_namespace`
 
-**method** · `pub` · in `impl crate::Interp` · [lines 23–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L23-L26)
+**method** · `pub` · in `impl crate::Interp` · [lines 23–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L23-L26)
 
 ```rust
 pub fn set_namespace(&mut self, ns: &str)
@@ -52,13 +52,13 @@ Makes `ns` the current namespace: `*ns*` evaluates to its symbol.
 
 `str`, `name` of `ns-name` and printing give the name as on the JVM.
 
-**Used by** (4): `with_core_and_gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L48)), `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L123)), `enter_namespace` in [namespace.rs](clojure-interp-src-namespace_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L32)), `invoke` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L84))  
+**Used by** (4): `with_core_and_gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/gensym.rs#L48)), `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L126)), `enter_namespace` in [namespace.rs](clojure-interp-src-namespace_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L32)), `invoke` in [namespace.rs](clojure-native-cli-src-macroexpand-namespace_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand/namespace.rs#L84))  
 **Calls** (3): [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
-**Exercised by tests** (1): `star_ns_names_the_current_or_assigned_namespace` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L138))  
+**Exercised by tests** (1): `star_ns_names_the_current_or_assigned_namespace` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L138))  
 
 ### `crate::Interp::enter_namespace`
 
-**method** · `pub(crate)` · in `impl crate::Interp` · [lines 29–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L29-L35)
+**method** · `pub(crate)` · in `impl crate::Interp` · [lines 29–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L29-L35)
 
 ```rust
 pub(crate) fn enter_namespace(&mut self, args: &[SForm])
@@ -70,7 +70,7 @@ Evaluates an `ns` form's arguments: the name and its require aliases.
 
 ### `crate::Interp::qualified_global`
 
-**method** · `pub(crate)` · in `impl crate::Interp` · [lines 39–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L39-L46)
+**method** · `pub(crate)` · in `impl crate::Interp` · [lines 39–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L39-L46)
 
 ```rust
 pub(crate) fn qualified_global(&self, n: &Name) -> Option<&Value>
@@ -79,12 +79,12 @@ pub(crate) fn qualified_global(&self, n: &Name) -> Option<&Value>
 The global stored under `n`'s qualified name, its qualifier resolved
 through the current aliases; `None` for an unqualified symbol.
 
-**Used by** (1): `resolve` in [lib.rs](clojure-interp-src-lib_rs) ([L275](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L275))  
+**Used by** (1): `resolve` in [lib.rs](clojure-interp-src-lib_rs) ([L284](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/lib.rs#L284))  
 **Calls** (2): [`Name`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `require_aliases`
 
-**fn** · `pub(in ::namespace)` · [lines 50–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L50-L60)
+**fn** · `pub(in ::namespace)` · [lines 50–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L50-L60)
 
 ```rust
 fn require_aliases(clause: &SForm) -> Vec<(String, String)>
@@ -96,7 +96,7 @@ The `(alias, namespace)` pairs of one `ns` clause, when it is `:require`.
 
 ### `spec_alias`
 
-**fn** · `pub(in ::namespace)` · [lines 63–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/namespace.rs#L63-L78)
+**fn** · `pub(in ::namespace)` · [lines 63–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/namespace.rs#L63-L78)
 
 ```rust
 fn spec_alias(spec: &SForm) -> Option<(String, String)>

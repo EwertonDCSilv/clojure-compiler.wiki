@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/comprehension.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [comprehension.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs) · **Language:** Rust · **Lines:** 203 · **Functions:** 9 (7 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [comprehension.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs) · **Language:** Rust · **Lines:** 205 · **Functions:** 9 (9 documented)
 
 ## Overview
 
@@ -31,25 +31,25 @@ A malformed binding vector returns `None` and stays unexpanded.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L22) | enum | `Kind` | Which comprehension is being expanded. |
-| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L28) | enum | `Modifier` | A modifier following a binding, in source order. |
-| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L35) | struct | `Level` | One binding level: its pattern, its collection and its modifiers. |
-| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L42) | fn | `expand` | Expands `(for `bindings` body)` or `(doseq `bindings` body...)`, or returns `None`. |
-| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L74) | fn | `parse_levels` | Splits a binding vector into levels with their modifiers. |
-| [102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L102) | struct | `Builder` | Builds spanned forms and fresh accumulator locals for one comprehension. |
-| [110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L110) | method | `Builder::sym` | *undocumented* |
-| [115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L115) | method | `Builder::core` | A `clojure.core`-qualified symbol, which user locals cannot shadow. |
-| [122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L122) | method | `Builder::list` | *undocumented* |
-| [127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L127) | method | `Builder::comprehension` | The whole comprehension: the folded levels, reversed (`for`) or nil (`doseq`). |
-| [144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L144) | method | `Builder::level` | `(clojure.core/reduce (fn [acc pattern] step) init coll)` for the first level. |
-| [161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L161) | method | `Builder::modifiers` | Applies `modifiers` in order, then the inner levels or the final step. |
-| [184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L184) | method | `Builder::continuation` | The next level folded into `acc`, or the body's contribution at the innermost level. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L22) | enum | `Kind` | Which comprehension is being expanded. |
+| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L28) | enum | `Modifier` | A modifier following a binding, in source order. |
+| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L35) | struct | `Level` | One binding level: its pattern, its collection and its modifiers. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L42) | fn | `expand` | Expands `(for `bindings` body)` or `(doseq `bindings` body...)`, or returns `None`. |
+| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L74) | fn | `parse_levels` | Splits a binding vector into levels with their modifiers. |
+| [102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L102) | struct | `Builder` | Builds spanned forms and fresh accumulator locals for one comprehension. |
+| [111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L111) | method | `Builder::sym` | Unqualified symbol at the comprehension's span. |
+| [116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L116) | method | `Builder::core` | A `clojure.core`-qualified symbol, which user locals cannot shadow. |
+| [124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L124) | method | `Builder::list` | List form at the comprehension's span. |
+| [129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L129) | method | `Builder::comprehension` | The whole comprehension: the folded levels, reversed (`for`) or nil (`doseq`). |
+| [146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L146) | method | `Builder::level` | `(clojure.core/reduce (fn [acc pattern] step) init coll)` for the first level. |
+| [163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L163) | method | `Builder::modifiers` | Applies `modifiers` in order, then the inner levels or the final step. |
+| [186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L186) | method | `Builder::continuation` | The next level folded into `acc`, or the body's contribution at the innermost level. |
 
 ## Items
 
 ### `Kind`
 
-**enum** · `pub(in ::comprehension)` · [lines 22–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L22-L25)
+**enum** · `pub(in ::comprehension)` · [lines 22–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L22-L25)
 
 ```rust
 enum Kind
@@ -57,7 +57,7 @@ enum Kind
 
 Which comprehension is being expanded.
 
-**Used by** (7): `RefOp` in [ast.rs](clojure-analyzer-src-ast_rs) ([L619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/ast.rs#L619)), `arity` in [ast.rs](clojure-analyzer-src-ast_rs) ([L748](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/ast.rs#L748)), `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L49)), `Builder` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L105)), `comprehension` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L129)), `continuation` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L189)), `prim_of` in [primitives.rs](clojure-analyzer-src-primitives_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/primitives.rs#L164))  
+**Used by** (7): `RefOp` in [ast.rs](clojure-analyzer-src-ast_rs) ([L619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/ast.rs#L619)), `arity` in [ast.rs](clojure-analyzer-src-ast_rs) ([L748](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/ast.rs#L748)), `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L49)), `Builder` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L105)), `comprehension` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L131)), `continuation` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L191](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L191)), `prim_of` in [primitives.rs](clojure-analyzer-src-primitives_rs) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/primitives.rs#L165))  
 
 | Member | Description |
 | --- | --- |
@@ -66,7 +66,7 @@ Which comprehension is being expanded.
 
 ### `Modifier`
 
-**enum** · `pub(in ::comprehension)` · [lines 28–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L28-L32)
+**enum** · `pub(in ::comprehension)` · [lines 28–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L28-L32)
 
 ```rust
 enum Modifier<'f>
@@ -74,7 +74,7 @@ enum Modifier<'f>
 
 A modifier following a binding, in source order.
 
-**Used by** (3): `Level` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L38)), `parse_levels` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L82)), `modifiers` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L161))  
+**Used by** (3): `Level` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L38)), `parse_levels` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L82)), `modifiers` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L163))  
 **Calls** (1): [`SForm`](clojure-syntax-src-lib_rs)  
 
 | Member | Description |
@@ -85,7 +85,7 @@ A modifier following a binding, in source order.
 
 ### `Level`
 
-**struct** · `pub(in ::comprehension)` · [lines 35–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L35-L39)
+**struct** · `pub(in ::comprehension)` · [lines 35–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L35-L39)
 
 ```rust
 struct Level<'f>
@@ -103,7 +103,7 @@ One binding level: its pattern, its collection and its modifiers.
 
 ### `expand`
 
-**fn** · `pub(crate)` · [lines 42–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L42-L68)
+**fn** · `pub(crate)` · [lines 42–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L42-L68)
 
 ```rust
 pub(crate) fn expand(
@@ -120,7 +120,7 @@ Expands `(for `bindings` body)` or `(doseq `bindings` body...)`, or returns `Non
 
 ### `parse_levels`
 
-**fn** · `pub(in ::comprehension)` · [lines 74–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L74-L99)
+**fn** · `pub(in ::comprehension)` · [lines 74–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L74-L99)
 
 ```rust
 fn parse_levels(items: &[SForm]) -> Option<Vec<Level<'_>>>
@@ -131,12 +131,12 @@ Splits a binding vector into levels with their modifiers.
 Returns `None` for an odd vector, a modifier before any binding, an unknown
 keyword or an empty vector.
 
-**Used by** (1): `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L60))  
+**Used by** (1): `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L60))  
 **Calls** (5): [`Modifier`](clojure-analyzer-src-comprehension_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `Builder`
 
-**struct** · `pub(in ::comprehension)` · [lines 102–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L102-L107)
+**struct** · `pub(in ::comprehension)` · [lines 102–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L102-L107)
 
 ```rust
 struct Builder<'g, 'a, 'b>
@@ -155,19 +155,19 @@ Builds spanned forms and fresh accumulator locals for one comprehension.
 
 ### `Builder::sym`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 110–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L110-L112)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 111–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L111-L113)
 
 ```rust
 fn sym(&self, name: &str) -> SForm
 ```
 
-*undocumented.*
+Unqualified symbol at the comprehension's span.
 
 **Calls** (3): [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Builder::core`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 115–120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L115-L120)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 116–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L116-L121)
 
 ```rust
 fn core(&self, name: &str) -> SForm
@@ -179,19 +179,19 @@ A `clojure.core`-qualified symbol, which user locals cannot shadow.
 
 ### `Builder::list`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 122–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L122-L124)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 124–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L124-L126)
 
 ```rust
 fn list(&self, items: Vec<SForm>) -> SForm
 ```
 
-*undocumented.*
+List form at the comprehension's span.
 
 **Calls** (3): [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Builder::comprehension`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 127–141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L127-L141)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 129–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L129-L143)
 
 ```rust
 fn comprehension(&mut self, levels: &[Level<'_>]) -> SForm
@@ -199,12 +199,12 @@ fn comprehension(&mut self, levels: &[Level<'_>]) -> SForm
 
 The whole comprehension: the folded levels, reversed (`for`) or nil (`doseq`).
 
-**Used by** (1): `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L67))  
+**Used by** (1): `expand` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L67))  
 **Calls** (5): [`Kind`](clojure-analyzer-src-comprehension_rs), [`level`](clojure-analyzer-src-comprehension_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Builder::level`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 144–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L144-L158)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 146–160](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L146-L160)
 
 ```rust
 fn level(&mut self, levels: &[Level<'_>], init: SForm) -> SForm
@@ -212,12 +212,12 @@ fn level(&mut self, levels: &[Level<'_>], init: SForm) -> SForm
 
 `(clojure.core/reduce (fn [acc pattern] step) init coll)` for the first level.
 
-**Used by** (2): `comprehension` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L132)), `continuation` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L186))  
+**Used by** (2): `comprehension` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L134)), `continuation` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L188](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L188))  
 **Calls** (4): [`modifiers`](clojure-analyzer-src-comprehension_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Builder::modifiers`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 161–181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L161-L181)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 163–183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L163-L183)
 
 ```rust
 fn modifiers(&mut self, modifiers: &[Modifier<'_>], inner: &[Level<'_>], acc: &SForm) -> SForm
@@ -225,12 +225,12 @@ fn modifiers(&mut self, modifiers: &[Modifier<'_>], inner: &[Level<'_>], acc: &S
 
 Applies `modifiers` in order, then the inner levels or the final step.
 
-**Used by** (1): `level` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L149))  
+**Used by** (1): `level` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L151))  
 **Calls** (3): [`Modifier`](clojure-analyzer-src-comprehension_rs), [`continuation`](clojure-analyzer-src-comprehension_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Builder::continuation`
 
-**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 184–197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L184-L197)
+**method** · `pub(in ::comprehension)` · in `impl Builder` · [lines 186–199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L186-L199)
 
 ```rust
 fn continuation(&mut self, inner: &[Level<'_>], acc: &SForm) -> SForm
@@ -238,5 +238,5 @@ fn continuation(&mut self, inner: &[Level<'_>], acc: &SForm) -> SForm
 
 The next level folded into `acc`, or the body's contribution at the innermost level.
 
-**Used by** (1): `modifiers` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/comprehension.rs#L163))  
+**Used by** (1): `modifiers` in [comprehension.rs](clojure-analyzer-src-comprehension_rs) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/comprehension.rs#L165))  
 **Calls** (3): [`Kind`](clojure-analyzer-src-comprehension_rs), [`level`](clojure-analyzer-src-comprehension_rs), [`SForm`](clojure-syntax-src-lib_rs)

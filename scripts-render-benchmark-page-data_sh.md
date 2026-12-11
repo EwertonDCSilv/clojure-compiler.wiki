@@ -1,8 +1,8 @@
 # `scripts/render-benchmark-page-data.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [scripts](scripts) · **Source:** [render-benchmark-page-data.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/render-benchmark-page-data.sh) · **Language:** Shell · **Lines:** 99 · **Functions:** 1 (0 documented)
+**Folder:** [scripts](scripts) · **Source:** [render-benchmark-page-data.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/render-benchmark-page-data.sh) · **Language:** Shell · **Lines:** 101 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -18,19 +18,20 @@ Render the benchmark values consumed by docs/index.html from comparison CSVs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/render-benchmark-page-data.sh#L17) | shell function | `aggregate` | *undocumented* |
+| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/render-benchmark-page-data.sh#L19) | shell function | `aggregate` | Prints the Native and JVM wall and CPU totals and memory medians of comparison CSV $1; fails on an unexpected header or a case that is not OK. |
 
 ## Items
 
 ### `aggregate`
 
-**shell function** · [lines 17–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/render-benchmark-page-data.sh#L17-L67)
+**shell function** · [lines 19–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/render-benchmark-page-data.sh#L19-L69)
 
 ```bash
 aggregate()
 ```
 
-*undocumented.*
+Prints the Native and JVM wall and CPU totals and memory medians of
+comparison CSV $1; fails on an unexpected header or a case that is not OK.
 
-**Used by** (3): `(top level)` in [aggregate-benchmark-runs.sh](scripts-aggregate-benchmark-runs_sh) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/aggregate-benchmark-runs.sh#L7)), `(top level)` in [refresh-benchmark-page.sh](scripts-refresh-benchmark-page_sh) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/refresh-benchmark-page.sh#L8)), `(top level)` in [render-benchmark-page-data.sh](scripts-render-benchmark-page-data_sh) ([L71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/render-benchmark-page-data.sh#L71))  
-**Exercised by tests** (2): `(top level)` in [aggregate-benchmark-runs.sh](tests-scripts-aggregate-benchmark-runs_sh) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/aggregate-benchmark-runs.sh#L28)), `(top level)` in [refresh-benchmark-page.sh](tests-scripts-refresh-benchmark-page_sh) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/refresh-benchmark-page.sh#L28))
+**Used by** (3): `(top level)` in [aggregate-benchmark-runs.sh](scripts-aggregate-benchmark-runs_sh) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/aggregate-benchmark-runs.sh#L7)), `(top level)` in [refresh-benchmark-page.sh](scripts-refresh-benchmark-page_sh) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/refresh-benchmark-page.sh#L8)), `(top level)` in [render-benchmark-page-data.sh](scripts-render-benchmark-page-data_sh) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/render-benchmark-page-data.sh#L73))  
+**Exercised by tests** (2): `(top level)` in [aggregate-benchmark-runs.sh](tests-scripts-aggregate-benchmark-runs_sh) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/aggregate-benchmark-runs.sh#L28)), `(top level)` in [refresh-benchmark-page.sh](tests-scripts-refresh-benchmark-page_sh) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/refresh-benchmark-page.sh#L28))

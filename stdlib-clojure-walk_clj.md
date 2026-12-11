@@ -1,8 +1,8 @@
 # `src/stdlib/clojure/walk.clj`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/stdlib/clojure](stdlib-clojure) · **Source:** [walk.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj) · **Language:** Clojure · **Lines:** 81 · **Functions:** 9 (9 documented)
+**Folder:** [src/stdlib/clojure](stdlib-clojure) · **Source:** [walk.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj) · **Language:** Clojure · **Lines:** 81 · **Functions:** 9 (9 documented)
 
 ## Overview
 
@@ -31,21 +31,21 @@ Errors raised by `inner`/`outer` propagate unchanged.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L17) | defn- | `walk-entries` | Returns `init` with the `[k v]` entries of `form`, transformed by `inner`, associated in turn. |
-| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L27) | defn | `walk` | Applies `inner` to each element of `form`, rebuilds a form of the same kind and returns `(outer rebuilt)`; any other value is returned as `(outer form)`. |
-| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L42) | defn | `postwalk` | Walks `form` depth-first and returns the result of calling `f` on each sub-form after its children, bottom-up. |
-| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L48) | defn | `prewalk` | Walks `form` and returns the result of calling `f` on each sub-form before its children, top-down. |
-| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L54) | defn- | `replacer` | Returns a function mapping a value to its replacement in `smap`, or itself. |
-| [59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L59) | defn | `postwalk-replace` | Returns `form` with every sub-form that is a key of `smap` replaced by its value, bottom-up. |
-| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L65) | defn | `prewalk-replace` | Returns `form` with every sub-form that is a key of `smap` replaced by its value, top-down. |
-| [71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L71) | defn- | `stringify-map` | Returns map `m` with keyword keys replaced by their names. |
-| [76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L76) | defn | `stringify-keys` | Returns `m` with every keyword key, at any depth of nested maps, replaced by its name; other keys are unchanged. |
+| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L17) | defn- | `walk-entries` | Returns `init` with the `[k v]` entries of `form`, transformed by `inner`, associated in turn. |
+| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L27) | defn | `walk` | Applies `inner` to each element of `form`, rebuilds a form of the same kind and returns `(outer rebuilt)`; any other value is returned as `(outer form)`. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L42) | defn | `postwalk` | Walks `form` depth-first and returns the result of calling `f` on each sub-form after its children, bottom-up. |
+| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L48) | defn | `prewalk` | Walks `form` and returns the result of calling `f` on each sub-form before its children, top-down. |
+| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L54) | defn- | `replacer` | Returns a function mapping a value to its replacement in `smap`, or itself. |
+| [59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L59) | defn | `postwalk-replace` | Returns `form` with every sub-form that is a key of `smap` replaced by its value, bottom-up. |
+| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L65) | defn | `prewalk-replace` | Returns `form` with every sub-form that is a key of `smap` replaced by its value, top-down. |
+| [71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L71) | defn- | `stringify-map` | Returns map `m` with keyword keys replaced by their names. |
+| [76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L76) | defn | `stringify-keys` | Returns `m` with every keyword key, at any depth of nested maps, replaced by its name; other keys are unchanged. |
 
 ## Items
 
 ### `walk-entries`
 
-**defn-** · `private` · [lines 17–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L17-L25)
+**defn-** · `private` · [lines 17–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L17-L25)
 
 ```clojure
 (defn- walk-entries [inner init form])
@@ -54,12 +54,12 @@ Errors raised by `inner`/`outer` propagate unchanged.
 Returns `init` with the `[k v]` entries of `form`, transformed by `inner`,
 associated in turn.
 
-**Used by** (1): `walk` in [walk.clj](stdlib-clojure-walk_clj) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L36))  
+**Used by** (1): `walk` in [walk.clj](stdlib-clojure-walk_clj) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L36))  
 **Calls** (1): [`reduce-kv`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `walk`
 
-**defn** · `public` · [lines 27–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L27-L40)
+**defn** · `public` · [lines 27–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L27-L40)
 
 ```clojure
 (defn walk [inner outer form])
@@ -72,12 +72,12 @@ Eager. Records (associating the transformed entries onto the record, as on the
 JVM), maps (entries as `[k v]` vectors), vectors, lists and seqs are walked; sets
 are treated as leaves natively.
 
-**Used by** (2): `postwalk` in [walk.clj](stdlib-clojure-walk_clj) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L46)), `prewalk` in [walk.clj](stdlib-clojure-walk_clj) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L52))  
+**Used by** (2): `postwalk` in [walk.clj](stdlib-clojure-walk_clj) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L46)), `prewalk` in [walk.clj](stdlib-clojure-walk_clj) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L52))  
 **Calls** (2): [`record?`](clojure-native-cli-src-core_compiled_clj), [`walk-entries`](stdlib-clojure-walk_clj)  
 
 ### `postwalk`
 
-**defn** · `public` · [lines 42–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L42-L46)
+**defn** · `public` · [lines 42–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L42-L46)
 
 ```clojure
 (defn postwalk [f form])
@@ -86,12 +86,12 @@ are treated as leaves natively.
 Walks `form` depth-first and returns the result of calling `f` on each
 sub-form after its children, bottom-up. Eager; see `walk` for the kinds walked.
 
-**Used by** (2): `postwalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L63)), `stringify-keys` in [walk.clj](stdlib-clojure-walk_clj) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L80))  
+**Used by** (2): `postwalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L63)), `stringify-keys` in [walk.clj](stdlib-clojure-walk_clj) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L80))  
 **Calls** (1): [`walk`](stdlib-clojure-walk_clj)  
 
 ### `prewalk`
 
-**defn** · `public` · [lines 48–52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L48-L52)
+**defn** · `public` · [lines 48–52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L48-L52)
 
 ```clojure
 (defn prewalk [f form])
@@ -100,12 +100,12 @@ sub-form after its children, bottom-up. Eager; see `walk` for the kinds walked.
 Walks `form` and returns the result of calling `f` on each sub-form before its
 children, top-down. Eager; see `walk` for the kinds walked.
 
-**Used by** (1): `prewalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L69))  
+**Used by** (1): `prewalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L69))  
 **Calls** (1): [`walk`](stdlib-clojure-walk_clj)  
 
 ### `replacer`
 
-**defn-** · `private` · [lines 54–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L54-L57)
+**defn-** · `private` · [lines 54–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L54-L57)
 
 ```clojure
 (defn- replacer [smap])
@@ -113,11 +113,11 @@ children, top-down. Eager; see `walk` for the kinds walked.
 
 Returns a function mapping a value to its replacement in `smap`, or itself.
 
-**Used by** (2): `postwalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L63)), `prewalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L69))  
+**Used by** (2): `postwalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L63)), `prewalk-replace` in [walk.clj](stdlib-clojure-walk_clj) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L69))  
 
 ### `postwalk-replace`
 
-**defn** · `public` · [lines 59–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L59-L63)
+**defn** · `public` · [lines 59–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L59-L63)
 
 ```clojure
 (defn postwalk-replace [smap form])
@@ -130,7 +130,7 @@ bottom-up.
 
 ### `prewalk-replace`
 
-**defn** · `public` · [lines 65–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L65-L69)
+**defn** · `public` · [lines 65–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L65-L69)
 
 ```clojure
 (defn prewalk-replace [smap form])
@@ -143,7 +143,7 @@ top-down.
 
 ### `stringify-map`
 
-**defn-** · `private` · [lines 71–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L71-L74)
+**defn-** · `private` · [lines 71–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L71-L74)
 
 ```clojure
 (defn- stringify-map [m])
@@ -151,12 +151,12 @@ top-down.
 
 Returns map `m` with keyword keys replaced by their names.
 
-**Used by** (1): `stringify-keys` in [walk.clj](stdlib-clojure-walk_clj) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L80))  
+**Used by** (1): `stringify-keys` in [walk.clj](stdlib-clojure-walk_clj) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L80))  
 **Calls** (1): [`reduce-kv`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `stringify-keys`
 
-**defn** · `public` · [lines 76–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L76-L80)
+**defn** · `public` · [lines 76–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/walk.clj#L76-L80)
 
 ```clojure
 (defn stringify-keys [m])

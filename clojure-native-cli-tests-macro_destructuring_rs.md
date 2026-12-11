@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/macro_destructuring.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [macro_destructuring.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/macro_destructuring.rs) · **Language:** Rust · **Lines:** 45 · **Functions:** 0 (0 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [macro_destructuring.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/macro_destructuring.rs) · **Language:** Rust · **Lines:** 45 · **Functions:** 0 (0 documented)
 
 ## Overview
 
@@ -18,13 +18,13 @@ The expected output was produced by Clojure/JVM 1.12.5 from the same fixture.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/macro_destructuring.rs#L11) | test | `destructured_macro_parameters_match_jvm_output_with_and_without_gc_stress` | *test; its name states the checked behavior* |
+| [11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/macro_destructuring.rs#L11) | test | `destructured_macro_parameters_match_jvm_output_with_and_without_gc_stress` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `destructured_macro_parameters_match_jvm_output_with_and_without_gc_stress`
 
-**test** · `private` · [lines 11–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/macro_destructuring.rs#L11-L45)
+**test** · `private` · [lines 11–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/macro_destructuring.rs#L11-L45)
 
 ```rust
 fn destructured_macro_parameters_match_jvm_output_with_and_without_gc_stress()

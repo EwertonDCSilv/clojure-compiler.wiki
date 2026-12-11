@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests/unit/macroexpand](clojure-native-cli-tests-unit-macroexpand) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs) · **Language:** Rust · **Lines:** 136 · **Functions:** 2 (0 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests/unit/macroexpand](clojure-native-cli-tests-unit-macroexpand) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs) · **Language:** Rust · **Lines:** 136 · **Functions:** 2 (0 documented)
 
 ## Overview
 
@@ -17,23 +17,23 @@ Unit tests for macroexpand.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L5) | fn | `read` | *undocumented* |
-| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L10) | fn | `expanded` | *undocumented* |
-| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L20) | test | `namespaces_without_macros_pass_through_unchanged` | *test; its name states the checked behavior* |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L26) | test | `defmacro_is_removed_and_calls_expand_with_the_call_span` | *test; its name states the checked behavior* |
-| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L40) | test | `quoted_forms_and_other_namespaces_are_not_expanded` | *test; its name states the checked behavior* |
-| [46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L46) | test | `macros_are_local_to_the_namespace_that_defines_them` | *test; its name states the checked behavior* |
-| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L52) | test | `form_env_helpers_and_nested_expansion_are_available` | *test; its name states the checked behavior* |
-| [60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L60) | test | `failures_name_skipped_helpers` | *test; its name states the checked behavior* |
-| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L72) | test | `defmacro_parsing_accepts_docstrings_attribute_maps_and_arities` | *test; its name states the checked behavior* |
-| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L98) | test | `each_source_file_starts_in_user_even_after_another_namespace` | *test; its name states the checked behavior* |
-| [122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L122) | test | `threading_forms_thread_before_their_user_macro_steps_expand` | *test; its name states the checked behavior* |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L5) | fn | `read` | *undocumented* |
+| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L10) | fn | `expanded` | *undocumented* |
+| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L20) | test | `namespaces_without_macros_pass_through_unchanged` | *test; its name states the checked behavior* |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L26) | test | `defmacro_is_removed_and_calls_expand_with_the_call_span` | *test; its name states the checked behavior* |
+| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L40) | test | `quoted_forms_and_other_namespaces_are_not_expanded` | *test; its name states the checked behavior* |
+| [46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L46) | test | `macros_are_local_to_the_namespace_that_defines_them` | *test; its name states the checked behavior* |
+| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L52) | test | `form_env_helpers_and_nested_expansion_are_available` | *test; its name states the checked behavior* |
+| [60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L60) | test | `failures_name_skipped_helpers` | *test; its name states the checked behavior* |
+| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L72) | test | `defmacro_parsing_accepts_docstrings_attribute_maps_and_arities` | *test; its name states the checked behavior* |
+| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L98) | test | `each_source_file_starts_in_user_even_after_another_namespace` | *test; its name states the checked behavior* |
+| [122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L122) | test | `threading_forms_thread_before_their_user_macro_steps_expand` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `read`
 
-**fn** · `private` · [lines 5–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L5-L8)
+**fn** · `private` · [lines 5–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L5-L8)
 
 ```rust
 fn read(source: &str) -> Vec<SForm>
@@ -45,7 +45,7 @@ fn read(source: &str) -> Vec<SForm>
 
 ### `expanded`
 
-**fn** · `private` · [lines 10–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L10-L17)
+**fn** · `private` · [lines 10–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L10-L17)
 
 ```rust
 fn expanded(source: &str) -> String
@@ -57,7 +57,7 @@ fn expanded(source: &str) -> String
 
 ### `namespaces_without_macros_pass_through_unchanged`
 
-**test** · `private` · [lines 20–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L20-L23)
+**test** · `private` · [lines 20–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L20-L23)
 
 ```rust
 fn namespaces_without_macros_pass_through_unchanged()
@@ -67,7 +67,7 @@ fn namespaces_without_macros_pass_through_unchanged()
 
 ### `defmacro_is_removed_and_calls_expand_with_the_call_span`
 
-**test** · `private` · [lines 26–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L26-L37)
+**test** · `private` · [lines 26–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L26-L37)
 
 ```rust
 fn defmacro_is_removed_and_calls_expand_with_the_call_span()
@@ -79,7 +79,7 @@ fn defmacro_is_removed_and_calls_expand_with_the_call_span()
 
 ### `quoted_forms_and_other_namespaces_are_not_expanded`
 
-**test** · `private` · [lines 40–43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L40-L43)
+**test** · `private` · [lines 40–43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L40-L43)
 
 ```rust
 fn quoted_forms_and_other_namespaces_are_not_expanded()
@@ -89,7 +89,7 @@ fn quoted_forms_and_other_namespaces_are_not_expanded()
 
 ### `macros_are_local_to_the_namespace_that_defines_them`
 
-**test** · `private` · [lines 46–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L46-L49)
+**test** · `private` · [lines 46–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L46-L49)
 
 ```rust
 fn macros_are_local_to_the_namespace_that_defines_them()
@@ -99,7 +99,7 @@ fn macros_are_local_to_the_namespace_that_defines_them()
 
 ### `form_env_helpers_and_nested_expansion_are_available`
 
-**test** · `private` · [lines 52–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L52-L57)
+**test** · `private` · [lines 52–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L52-L57)
 
 ```rust
 fn form_env_helpers_and_nested_expansion_are_available()
@@ -109,7 +109,7 @@ fn form_env_helpers_and_nested_expansion_are_available()
 
 ### `failures_name_skipped_helpers`
 
-**test** · `private` · [lines 60–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L60-L69)
+**test** · `private` · [lines 60–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L60-L69)
 
 ```rust
 fn failures_name_skipped_helpers()
@@ -121,7 +121,7 @@ fn failures_name_skipped_helpers()
 
 ### `defmacro_parsing_accepts_docstrings_attribute_maps_and_arities`
 
-**test** · `private` · [lines 72–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L72-L95)
+**test** · `private` · [lines 72–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L72-L95)
 
 ```rust
 fn defmacro_parsing_accepts_docstrings_attribute_maps_and_arities()
@@ -133,7 +133,7 @@ fn defmacro_parsing_accepts_docstrings_attribute_maps_and_arities()
 
 ### `each_source_file_starts_in_user_even_after_another_namespace`
 
-**test** · `private` · [lines 98–119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L98-L119)
+**test** · `private` · [lines 98–119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L98-L119)
 
 ```rust
 fn each_source_file_starts_in_user_even_after_another_namespace()
@@ -145,7 +145,7 @@ fn each_source_file_starts_in_user_even_after_another_namespace()
 
 ### `threading_forms_thread_before_their_user_macro_steps_expand`
 
-**test** · `private` · [lines 122–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L122-L136)
+**test** · `private` · [lines 122–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L122-L136)
 
 ```rust
 fn threading_forms_thread_before_their_user_macro_steps_expand()

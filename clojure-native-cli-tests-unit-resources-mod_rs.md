@@ -1,8 +1,8 @@
 # `src/compiler/clojure-native-cli/tests/unit/resources/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-native-cli/tests/unit/resources](clojure-native-cli-tests-unit-resources) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs) · **Language:** Rust · **Lines:** 116 · **Functions:** 3 (0 documented)
+**Folder:** [src/compiler/clojure-native-cli/tests/unit/resources](clojure-native-cli-tests-unit-resources) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs) · **Language:** Rust · **Lines:** 116 · **Functions:** 3 (0 documented)
 
 ## Overview
 
@@ -17,21 +17,21 @@ Unit tests for resources.rs.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L10) | fn | `new` | *undocumented* |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L22) | fn | `file` | *undocumented* |
-| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L31) | fn | `drop` | *undocumented* |
-| [37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L37) | test | `string_literals_escape_only_backslash_and_quote` | *test; its name states the checked behavior* |
-| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L44) | test | `generated_form_reads_back_as_the_resource_map` | *test; its name states the checked behavior* |
-| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L63) | test | `names_are_relative_slash_separated_paths` | *test; its name states the checked behavior* |
-| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L72) | test | `the_first_root_wins_and_empty_roots_generate_no_form` | *test; its name states the checked behavior* |
-| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L90) | test | `missing_roots_and_binary_files_are_rejected` | *test; its name states the checked behavior* |
-| [103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L103) | test | `symlinks_to_files_are_followed_and_to_directories_skipped` | *test; its name states the checked behavior* |
+| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L10) | fn | `new` | *undocumented* |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L22) | fn | `file` | *undocumented* |
+| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L31) | fn | `drop` | *undocumented* |
+| [37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L37) | test | `string_literals_escape_only_backslash_and_quote` | *test; its name states the checked behavior* |
+| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L44) | test | `generated_form_reads_back_as_the_resource_map` | *test; its name states the checked behavior* |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L63) | test | `names_are_relative_slash_separated_paths` | *test; its name states the checked behavior* |
+| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L72) | test | `the_first_root_wins_and_empty_roots_generate_no_form` | *test; its name states the checked behavior* |
+| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L90) | test | `missing_roots_and_binary_files_are_rejected` | *test; its name states the checked behavior* |
+| [103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L103) | test | `symlinks_to_files_are_followed_and_to_directories_skipped` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `new`
 
-**fn** · `private` · [lines 10–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L10-L20)
+**fn** · `private` · [lines 10–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L10-L20)
 
 ```rust
 fn new() -> Self
@@ -41,7 +41,7 @@ fn new() -> Self
 
 ### `file`
 
-**fn** · `private` · [lines 22–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L22-L27)
+**fn** · `private` · [lines 22–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L22-L27)
 
 ```rust
 fn file(&self, relative: &str, bytes: &[u8]) -> PathBuf
@@ -51,7 +51,7 @@ fn file(&self, relative: &str, bytes: &[u8]) -> PathBuf
 
 ### `drop`
 
-**fn** · `private` · [lines 31–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L31-L33)
+**fn** · `private` · [lines 31–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L31-L33)
 
 ```rust
 fn drop(&mut self)
@@ -61,7 +61,7 @@ fn drop(&mut self)
 
 ### `string_literals_escape_only_backslash_and_quote`
 
-**test** · `private` · [lines 37–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L37-L41)
+**test** · `private` · [lines 37–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L37-L41)
 
 ```rust
 fn string_literals_escape_only_backslash_and_quote()
@@ -73,7 +73,7 @@ fn string_literals_escape_only_backslash_and_quote()
 
 ### `generated_form_reads_back_as_the_resource_map`
 
-**test** · `private` · [lines 44–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L44-L60)
+**test** · `private` · [lines 44–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L44-L60)
 
 ```rust
 fn generated_form_reads_back_as_the_resource_map()
@@ -85,7 +85,7 @@ fn generated_form_reads_back_as_the_resource_map()
 
 ### `names_are_relative_slash_separated_paths`
 
-**test** · `private` · [lines 63–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L63-L69)
+**test** · `private` · [lines 63–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L63-L69)
 
 ```rust
 fn names_are_relative_slash_separated_paths()
@@ -97,7 +97,7 @@ fn names_are_relative_slash_separated_paths()
 
 ### `the_first_root_wins_and_empty_roots_generate_no_form`
 
-**test** · `private` · [lines 72–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L72-L87)
+**test** · `private` · [lines 72–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L72-L87)
 
 ```rust
 fn the_first_root_wins_and_empty_roots_generate_no_form()
@@ -109,7 +109,7 @@ fn the_first_root_wins_and_empty_roots_generate_no_form()
 
 ### `missing_roots_and_binary_files_are_rejected`
 
-**test** · `private` · [lines 90–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L90-L99)
+**test** · `private` · [lines 90–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L90-L99)
 
 ```rust
 fn missing_roots_and_binary_files_are_rejected()
@@ -121,7 +121,7 @@ fn missing_roots_and_binary_files_are_rejected()
 
 ### `symlinks_to_files_are_followed_and_to_directories_skipped`
 
-**test** · `private` · [lines 103–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L103-L116)
+**test** · `private` · [lines 103–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L103-L116)
 
 ```rust
 fn symlinks_to_files_are_followed_and_to_directories_skipped()

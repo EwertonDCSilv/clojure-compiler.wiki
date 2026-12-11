@@ -1,12 +1,16 @@
 # `benchmarks/render-benchmark-charts.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks](benchmarks) · **Source:** [render-benchmark-charts.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs) · **Language:** Rust · **Lines:** 761 · **Functions:** 27 (0 documented)
+**Folder:** [benchmarks](benchmarks) · **Source:** [render-benchmark-charts.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs) · **Language:** Rust · **Lines:** 836 · **Functions:** 27 (27 documented)
 
 ## Overview
 
-*This file has no file-level documentation comment.*
+Render the SVG charts of a Native versus Clojure/JVM comparison CSV.
+
+Writes `wall-time.svg`, `cpu-time.svg` and `memory-rss.svg`: one row per
+benchmark on a log2 axis, grouped by chapter, with totals and win counts.
+Every SVG is written through a temporary file and renamed into place.
 
 ## At a glance
 
@@ -17,110 +21,120 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L32) | fn | `code` | *undocumented* |
-| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L39) | fn | `file_name` | *undocumented* |
-| [46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L46) | fn | `values` | *undocumented* |
-| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L54) | fn | `main` | *undocumented* |
-| [61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L61) | fn | `run` | *undocumented* |
-| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L90) | fn | `load_benchmarks` | *undocumented* |
-| [136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L136) | fn | `parse_benchmark` | *undocumented* |
-| [184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L184) | fn | `parse_metric` | *undocumented* |
-| [208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L208) | fn | `parse_csv_line` | *undocumented* |
-| [234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L234) | fn | `write_svg` | *undocumented* |
-| [248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L248) | fn | `temporary_svg_path` | *undocumented* |
-| [256](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L256) | fn | `render_ratio_chart` | *undocumented* |
-| [396](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L396) | fn | `render_memory_chart` | *undocumented* |
-| [519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L519) | fn | `push_styles` | *undocumented* |
-| [533](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L533) | fn | `push_ratio_axis` | *undocumented* |
-| [570](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L570) | fn | `push_memory_axis` | *undocumented* |
-| [591](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L591) | fn | `push_row_background` | *undocumented* |
-| [604](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L604) | fn | `chart_height` | *undocumented* |
-| [608](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L608) | fn | `chapter_groups` | *undocumented* |
-| [623](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L623) | fn | `winner_counts` | *undocumented* |
-| [638](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L638) | fn | `median` | *undocumented* |
-| [648](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L648) | fn | `ratio_x` | *undocumented* |
-| [653](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L653) | fn | `memory_x` | *undocumented* |
-| [658](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L658) | fn | `advantage_label` | *undocumented* |
-| [670](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L670) | fn | `memory_advantage_label` | *undocumented* |
-| [680](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L680) | fn | `xml_escape` | *undocumented* |
-| [699](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L699) | fn | `benchmark` | *undocumented* |
-| [712](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L712) | test | `parses_quoted_csv_fields` | *test; its name states the checked behavior* |
-| [718](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L718) | test | `rejects_unterminated_csv_quotes` | *test; its name states the checked behavior* |
-| [723](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L723) | test | `escapes_xml_text` | *test; its name states the checked behavior* |
-| [731](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L731) | test | `labels_both_sides_of_parity` | *test; its name states the checked behavior* |
-| [738](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L738) | test | `renders_accessible_ratio_chart_with_case_data` | *test; its name states the checked behavior* |
-| [753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L753) | test | `renders_absolute_memory_values` | *test; its name states the checked behavior* |
+| [51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L51) | fn | `code` | Upper-case name shown in the chart title. |
+| [59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L59) | fn | `file_name` | Output SVG file name. |
+| [67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L67) | fn | `values` | The (Native, Clojure/JVM) values of this metric. |
+| [76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L76) | fn | `main` | Entry point: prints the error and exits with status 1 on failure. |
+| [89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L89) | fn | `run` | Renders the three charts from `CSV` into `DIRECTORY`, with an optional suite title. |
+| [124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L124) | fn | `load_benchmarks` | Reads the comparison CSV after checking the columns the charts use. |
+| [176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L176) | fn | `parse_benchmark` | Parses one 23-column row, converting RSS from KiB to MiB. |
+| [229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L229) | fn | `parse_metric` | Column `index` as a finite, non-negative number. |
+| [258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L258) | fn | `parse_csv_line` | Splits a CSV line, honoring quoted fields and doubled quotes. |
+| [289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L289) | fn | `write_svg` | Writes `contents` to a temporary file next to `path`, then renames it. |
+| [304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L304) | fn | `temporary_svg_path` | Hidden temporary path `.<name>.tmp` next to `path`. |
+| [314](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L314) | fn | `render_ratio_chart` | SVG of the JVM/Native ratio of `metric` per benchmark, with totals, median and win counts. |
+| [456](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L456) | fn | `render_memory_chart` | SVG of the Native and JVM peak RSS per benchmark, with medians and win counts. |
+| [580](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L580) | fn | `push_styles` | Appends the shared CSS of the charts. |
+| [595](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L595) | fn | `push_ratio_axis` | Appends the ratio grid from 1/64× to 64×, labeled on even powers of two. |
+| [633](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L633) | fn | `push_memory_axis` | Appends the memory grid from 0.5 MiB to 2 GiB. |
+| [655](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L655) | fn | `push_row_background` | Appends the background and top border of one row. |
+| [669](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L669) | fn | `chart_height` | Chart height for `case_count` rows. |
+| [675](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L675) | fn | `chapter_groups` | Group number of each benchmark, increasing when the chapter (the name before `/`) changes. |
+| [691](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L691) | fn | `winner_counts` | Counts of (Native wins, JVM wins, ties); the lower value wins. |
+| [707](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L707) | fn | `median` | Median of `values`; panics when empty. |
+| [718](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L718) | fn | `ratio_x` | X coordinate of `ratio` on the log2 axis, clamped to 1/64× to 64×. |
+| [724](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L724) | fn | `memory_x` | X coordinate of `memory_mib` on the log2 axis, clamped to 0.5 MiB to 2 GiB. |
+| [730](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L730) | fn | `advantage_label` | Label naming the faster side and its factor; `limited` marks a lower bound. |
+| [743](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L743) | fn | `memory_advantage_label` | Label naming the side with less memory and its factor. |
+| [754](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L754) | fn | `xml_escape` | `value` with the five XML special characters escaped. |
+| [774](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L774) | fn | `benchmark` | A test row named `name` with fixed measurements. |
+| [787](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L787) | test | `parses_quoted_csv_fields` | *test; its name states the checked behavior* |
+| [793](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L793) | test | `rejects_unterminated_csv_quotes` | *test; its name states the checked behavior* |
+| [798](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L798) | test | `escapes_xml_text` | *test; its name states the checked behavior* |
+| [806](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L806) | test | `labels_both_sides_of_parity` | *test; its name states the checked behavior* |
+| [813](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L813) | test | `renders_accessible_ratio_chart_with_case_data` | *test; its name states the checked behavior* |
+| [828](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L828) | test | `renders_absolute_memory_values` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `code`
 
-**fn** · `private` · [lines 32–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L32-L37)
+**fn** · `private` · [lines 51–56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L51-L56)
 
 ```rust
 fn code(self) -> &'static str
 ```
 
-*undocumented.*
+Upper-case name shown in the chart title.
 
 ### `file_name`
 
-**fn** · `private` · [lines 39–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L39-L44)
+**fn** · `private` · [lines 59–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L59-L64)
 
 ```rust
 fn file_name(self) -> &'static str
 ```
 
-*undocumented.*
+Output SVG file name.
 
 ### `values`
 
-**fn** · `private` · [lines 46–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L46-L51)
+**fn** · `private` · [lines 67–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L67-L72)
 
 ```rust
 fn values(self, benchmark: &Benchmark) -> (f64, f64)
 ```
 
-*undocumented.*
+The (Native, Clojure/JVM) values of this metric.
 
 ### `main`
 
-**fn** · `private` · [lines 54–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L54-L59)
+**fn** · `private` · [lines 76–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L76-L81)
 
 ```rust
 fn main()
 ```
 
-*undocumented.*
+Entry point: prints the error and exits with status 1 on failure.
 
 ### `run`
 
-**fn** · `private` · [lines 61–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L61-L88)
+**fn** · `private` · [lines 89–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L89-L116)
 
 ```rust
 fn run() -> Result<(), String>
 ```
 
-*undocumented.*
+Renders the three charts from `CSV` into `DIRECTORY`, with an optional
+suite title.
+
+#### Errors
+
+Returns a Portuguese message for invalid arguments, input or output.
 
 **Calls** (5): [`load_benchmarks`](benchmarks-render-benchmark-charts_rs), [`render_memory_chart`](benchmarks-render-benchmark-charts_rs), [`render_ratio_chart`](benchmarks-render-benchmark-charts_rs), [`write_svg`](benchmarks-render-benchmark-charts_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `load_benchmarks`
 
-**fn** · `private` · [lines 90–134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L90-L134)
+**fn** · `private` · [lines 124–168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L124-L168)
 
 ```rust
 fn load_benchmarks(path: &Path) -> Result<Vec<Benchmark>, String>
 ```
 
-*undocumented.*
+Reads the comparison CSV after checking the columns the charts use.
 
-**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L70))  
+#### Errors
+
+Returns a message for an unreadable or empty file, an incompatible header
+or an invalid row.
+
+**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L98))  
 **Calls** (4): [`benchmark`](benchmarks-render-benchmark-charts_rs), [`parse_benchmark`](benchmarks-render-benchmark-charts_rs), [`parse_csv_line`](benchmarks-render-benchmark-charts_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `parse_benchmark`
 
-**fn** · `private` · [lines 136–182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L136-L182)
+**fn** · `private` · [lines 176–222](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L176-L222)
 
 ```rust
 fn parse_benchmark(
@@ -130,14 +144,19 @@ fn parse_benchmark(
 ) -> Result<Benchmark, String>
 ```
 
-*undocumented.*
+Parses one 23-column row, converting RSS from KiB to MiB.
 
-**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L127))  
+#### Errors
+
+Returns a message for a status other than OK, diverging checksums, an
+invalid metric or a non-positive RSS.
+
+**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L161))  
 **Calls** (2): [`parse_metric`](benchmarks-render-benchmark-charts_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `parse_metric`
 
-**fn** · `private` · [lines 184–206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L184-L206)
+**fn** · `private` · [lines 229–251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L229-L251)
 
 ```rust
 fn parse_metric(
@@ -149,253 +168,268 @@ fn parse_metric(
 ) -> Result<f64, String>
 ```
 
-*undocumented.*
+Column `index` as a finite, non-negative number.
 
-**Used by** (1): `parse_benchmark` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L164))  
+#### Errors
+
+Returns a message naming the column and line.
+
+**Used by** (1): `parse_benchmark` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L204))  
 
 ### `parse_csv_line`
 
-**fn** · `private` · [lines 208–232](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L208-L232)
+**fn** · `private` · [lines 258–282](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L258-L282)
 
 ```rust
 fn parse_csv_line(line: &str) -> Result<Vec<String>, String>
 ```
 
-*undocumented.*
+Splits a CSV line, honoring quoted fields and doubled quotes.
 
-**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L97))  
-**Exercised by tests** (2): `parses_quoted_csv_fields` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L713](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L713)), `rejects_unterminated_csv_quotes` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L719](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L719))  
+#### Errors
+
+Returns a message for an unterminated quoted field.
+
+**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L131))  
+**Exercised by tests** (2): `parses_quoted_csv_fields` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L788](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L788)), `rejects_unterminated_csv_quotes` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L794](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L794))  
 
 ### `write_svg`
 
-**fn** · `private` · [lines 234–246](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L234-L246)
+**fn** · `private` · [lines 289–301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L289-L301)
 
 ```rust
 fn write_svg(path: &Path, contents: &str) -> Result<(), String>
 ```
 
-*undocumented.*
+Writes `contents` to a temporary file next to `path`, then renames it.
 
-**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L76))  
+#### Errors
+
+Returns a message when either step fails.
+
+**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L104))  
 **Calls** (1): [`temporary_svg_path`](benchmarks-render-benchmark-charts_rs)  
 
 ### `temporary_svg_path`
 
-**fn** · `private` · [lines 248–254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L248-L254)
+**fn** · `private` · [lines 304–310](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L304-L310)
 
 ```rust
 fn temporary_svg_path(path: &Path) -> PathBuf
 ```
 
-*undocumented.*
+Hidden temporary path `.<name>.tmp` next to `path`.
 
-**Used by** (1): `write_svg` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L235](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L235))  
+**Used by** (1): `write_svg` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L290))  
 
 ### `render_ratio_chart`
 
-**fn** · `private` · [lines 256–394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L256-L394)
+**fn** · `private` · [lines 314–452](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L314-L452)
 
 ```rust
 fn render_ratio_chart(benchmarks: &[Benchmark], suite_title: &str, metric: TimeMetric) -> String
 ```
 
-*undocumented.*
+SVG of the JVM/Native ratio of `metric` per benchmark, with totals, median
+and win counts. A native time below 0.01 s is marked as a lower bound.
 
-**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L78))  
+**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L106))  
 **Calls** (11): [`advantage_label`](benchmarks-render-benchmark-charts_rs), [`chapter_groups`](benchmarks-render-benchmark-charts_rs), [`chart_height`](benchmarks-render-benchmark-charts_rs), [`push_ratio_axis`](benchmarks-render-benchmark-charts_rs), [`push_row_background`](benchmarks-render-benchmark-charts_rs), [`push_styles`](benchmarks-render-benchmark-charts_rs), [`ratio_x`](benchmarks-render-benchmark-charts_rs), [`winner_counts`](benchmarks-render-benchmark-charts_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
-**Exercised by tests** (1): `renders_accessible_ratio_chart_with_case_data` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L739](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L739))  
+**Exercised by tests** (1): `renders_accessible_ratio_chart_with_case_data` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L814](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L814))  
 
 ### `render_memory_chart`
 
-**fn** · `private` · [lines 396–517](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L396-L517)
+**fn** · `private` · [lines 456–577](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L456-L577)
 
 ```rust
 fn render_memory_chart(benchmarks: &[Benchmark], suite_title: &str) -> String
 ```
 
-*undocumented.*
+SVG of the Native and JVM peak RSS per benchmark, with medians and win
+counts.
 
-**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L83))  
+**Used by** (1): `run` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L111))  
 **Calls** (11): [`chapter_groups`](benchmarks-render-benchmark-charts_rs), [`chart_height`](benchmarks-render-benchmark-charts_rs), [`memory_advantage_label`](benchmarks-render-benchmark-charts_rs), [`memory_x`](benchmarks-render-benchmark-charts_rs), [`push_memory_axis`](benchmarks-render-benchmark-charts_rs), [`push_row_background`](benchmarks-render-benchmark-charts_rs), [`push_styles`](benchmarks-render-benchmark-charts_rs), [`winner_counts`](benchmarks-render-benchmark-charts_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
-**Exercised by tests** (1): `renders_absolute_memory_values` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L754](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L754))  
+**Exercised by tests** (1): `renders_absolute_memory_values` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L829](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L829))  
 
 ### `push_styles`
 
-**fn** · `private` · [lines 519–531](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L519-L531)
+**fn** · `private` · [lines 580–592](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L580-L592)
 
 ```rust
 fn push_styles(svg: &mut String)
 ```
 
-*undocumented.*
+Appends the shared CSS of the charts.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L287](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L287)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L429](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L429))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L345](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L345)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L489](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L489))  
 
 ### `push_ratio_axis`
 
-**fn** · `private` · [lines 533–568](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L533-L568)
+**fn** · `private` · [lines 595–630](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L595-L630)
 
 ```rust
 fn push_ratio_axis(svg: &mut String, height: i32)
 ```
 
-*undocumented.*
+Appends the ratio grid from 1/64× to 64×, labeled on even powers of two.
 
-**Used by** (1): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L322))  
+**Used by** (1): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L380))  
 **Calls** (1): [`ratio_x`](benchmarks-render-benchmark-charts_rs)  
 
 ### `push_memory_axis`
 
-**fn** · `private` · [lines 570–589](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L570-L589)
+**fn** · `private` · [lines 633–652](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L633-L652)
 
 ```rust
 fn push_memory_axis(svg: &mut String, height: i32)
 ```
 
-*undocumented.*
+Appends the memory grid from 0.5 MiB to 2 GiB.
 
-**Used by** (1): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L459](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L459))  
+**Used by** (1): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L519))  
 **Calls** (1): [`memory_x`](benchmarks-render-benchmark-charts_rs)  
 
 ### `push_row_background`
 
-**fn** · `private` · [lines 591–602](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L591-L602)
+**fn** · `private` · [lines 655–666](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L655-L666)
 
 ```rust
 fn push_row_background(svg: &mut String, row_top: i32, fill: &str)
 ```
 
-*undocumented.*
+Appends the background and top border of one row.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L349](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L349)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L476](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L476))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L407](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L407)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L536](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L536))  
 
 ### `chart_height`
 
-**fn** · `private` · [lines 604–606](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L604-L606)
+**fn** · `private` · [lines 669–671](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L669-L671)
 
 ```rust
 fn chart_height(case_count: usize) -> i32
 ```
 
-*undocumented.*
+Chart height for `case_count` rows.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L257](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L257)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L397](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L397))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L315)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L457](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L457))  
 
 ### `chapter_groups`
 
-**fn** · `private` · [lines 608–621](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L608-L621)
+**fn** · `private` · [lines 675–688](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L675-L688)
 
 ```rust
 fn chapter_groups(benchmarks: &[Benchmark]) -> Vec<usize>
 ```
 
-*undocumented.*
+Group number of each benchmark, increasing when the chapter (the name before
+`/`) changes.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L258)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L398))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L316](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L316)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L458](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L458))  
 **Calls** (1): [`len`](clojure-span-src-lib_rs)  
 
 ### `winner_counts`
 
-**fn** · `private` · [lines 623–636](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L623-L636)
+**fn** · `private` · [lines 691–704](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L691-L704)
 
 ```rust
 fn winner_counts(values: &[(f64, f64)]) -> (usize, usize, usize)
 ```
 
-*undocumented.*
+Counts of (Native wins, JVM wins, ties); the lower value wins.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L265)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L406](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L406))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L323](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L323)), `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L466](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L466))  
 **Calls** (1): [`iter`](clojure-value-src-lib_rs)  
 
 ### `median`
 
-**fn** · `private` · [lines 638–646](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L638-L646)
+**fn** · `private` · [lines 707–715](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L707-L715)
 
 ```rust
 fn median(values: &[f64]) -> f64
 ```
 
-*undocumented.*
+Median of `values`; panics when empty.
 
 **Calls** (1): [`len`](clojure-span-src-lib_rs)  
 
 ### `ratio_x`
 
-**fn** · `private` · [lines 648–651](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L648-L651)
+**fn** · `private` · [lines 718–721](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L718-L721)
 
 ```rust
 fn ratio_x(ratio: f64) -> f64
 ```
 
-*undocumented.*
+X coordinate of `ratio` on the log2 axis, clamped to 1/64× to 64×.
 
-**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L314](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L314)), `push_ratio_axis` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L535](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L535))  
+**Used by** (2): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L372](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L372)), `push_ratio_axis` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L597](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L597))  
 
 ### `memory_x`
 
-**fn** · `private` · [lines 653–656](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L653-L656)
+**fn** · `private` · [lines 724–727](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L724-L727)
 
 ```rust
 fn memory_x(memory_mib: f64) -> f64
 ```
 
-*undocumented.*
+X coordinate of `memory_mib` on the log2 axis, clamped to 0.5 MiB to 2 GiB.
 
-**Used by** (2): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L465](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L465)), `push_memory_axis` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L573](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L573))  
+**Used by** (2): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L525](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L525)), `push_memory_axis` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L636](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L636))  
 
 ### `advantage_label`
 
-**fn** · `private` · [lines 658–668](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L658-L668)
+**fn** · `private` · [lines 730–740](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L730-L740)
 
 ```rust
 fn advantage_label(ratio: f64, limited: bool) -> String
 ```
 
-*undocumented.*
+Label naming the faster side and its factor; `limited` marks a lower bound.
 
-**Used by** (1): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L347](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L347))  
-**Exercised by tests** (1): `labels_both_sides_of_parity` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L732](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L732))  
+**Used by** (1): `render_ratio_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L405](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L405))  
+**Exercised by tests** (1): `labels_both_sides_of_parity` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L807](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L807))  
 
 ### `memory_advantage_label`
 
-**fn** · `private` · [lines 670–678](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L670-L678)
+**fn** · `private` · [lines 743–751](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L743-L751)
 
 ```rust
 fn memory_advantage_label(ratio: f64) -> String
 ```
 
-*undocumented.*
+Label naming the side with less memory and its factor.
 
-**Used by** (1): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L504](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L504))  
+**Used by** (1): `render_memory_chart` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L564](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L564))  
 
 ### `xml_escape`
 
-**fn** · `private` · [lines 680–693](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L680-L693)
+**fn** · `private` · [lines 754–767](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L754-L767)
 
 ```rust
 fn xml_escape(value: &str) -> String
 ```
 
-*undocumented.*
+`value` with the five XML special characters escaped.
 
 **Calls** (1): [`len`](clojure-span-src-lib_rs)  
 
 ### `benchmark`
 
-**fn** · `private` · [lines 699–709](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L699-L709)
+**fn** · `private` · [lines 774–784](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L774-L784)
 
 ```rust
 fn benchmark(name: &str) -> Benchmark
 ```
 
-*undocumented.*
+A test row named `name` with fixed measurements.
 
-**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L100))  
-**Exercised by tests** (2): `renders_accessible_ratio_chart_with_case_data` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L740](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L740)), `renders_absolute_memory_values` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L754](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L754))  
+**Used by** (1): `load_benchmarks` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L134))  
+**Exercised by tests** (2): `renders_accessible_ratio_chart_with_case_data` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L815](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L815)), `renders_absolute_memory_values` in [render-benchmark-charts.rs](benchmarks-render-benchmark-charts_rs) ([L829](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L829))  
 
 ### `parses_quoted_csv_fields`
 
-**test** · `private` · [lines 712–715](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L712-L715)
+**test** · `private` · [lines 787–790](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L787-L790)
 
 ```rust
 fn parses_quoted_csv_fields()
@@ -407,7 +441,7 @@ fn parses_quoted_csv_fields()
 
 ### `rejects_unterminated_csv_quotes`
 
-**test** · `private` · [lines 718–720](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L718-L720)
+**test** · `private` · [lines 793–795](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L793-L795)
 
 ```rust
 fn rejects_unterminated_csv_quotes()
@@ -419,7 +453,7 @@ fn rejects_unterminated_csv_quotes()
 
 ### `escapes_xml_text`
 
-**test** · `private` · [lines 723–728](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L723-L728)
+**test** · `private` · [lines 798–803](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L798-L803)
 
 ```rust
 fn escapes_xml_text()
@@ -429,7 +463,7 @@ fn escapes_xml_text()
 
 ### `labels_both_sides_of_parity`
 
-**test** · `private` · [lines 731–735](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L731-L735)
+**test** · `private` · [lines 806–810](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L806-L810)
 
 ```rust
 fn labels_both_sides_of_parity()
@@ -441,7 +475,7 @@ fn labels_both_sides_of_parity()
 
 ### `renders_accessible_ratio_chart_with_case_data`
 
-**test** · `private` · [lines 738–750](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L738-L750)
+**test** · `private` · [lines 813–825](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L813-L825)
 
 ```rust
 fn renders_accessible_ratio_chart_with_case_data()
@@ -453,7 +487,7 @@ fn renders_accessible_ratio_chart_with_case_data()
 
 ### `renders_absolute_memory_values`
 
-**test** · `private` · [lines 753–760](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/render-benchmark-charts.rs#L753-L760)
+**test** · `private` · [lines 828–835](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/render-benchmark-charts.rs#L828-L835)
 
 ```rust
 fn renders_absolute_memory_values()

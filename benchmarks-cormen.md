@@ -1,8 +1,8 @@
 # `benchmarks/cormen/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [benchmarks](benchmarks) · **Source:** [benchmarks/cormen](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen) · **Files:** 53 · **Functions:** 4 (0 documented)
+**Parent:** [benchmarks](benchmarks) · **Source:** [benchmarks/cormen](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen) · **Files:** 53 · **Functions:** 4 (4 documented)
 
 ## Overview
 
@@ -27,7 +27,7 @@
 | File | Lines | Functions | Summary |
 | --- | ---: | ---: | --- |
 | [compare-clojure.sh](benchmarks-cormen-compare-clojure_sh) | 6 | 0 (0 doc) | — |
-| [compare-ir.sh](benchmarks-cormen-compare-ir_sh) | 250 | 4 (0 doc) | — |
+| [compare-ir.sh](benchmarks-cormen-compare-ir_sh) | 256 | 4 (4 doc) | — |
 | [run.sh](benchmarks-cormen-run_sh) | 6 | 0 (0 doc) | — |
 
 ## Data files

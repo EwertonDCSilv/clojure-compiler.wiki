@@ -1,8 +1,8 @@
 # `benchmarks/exercism/compile-all.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/exercism](benchmarks-exercism) · **Source:** [compile-all.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh) · **Language:** Shell · **Lines:** 300 · **Functions:** 5 (0 documented)
+**Folder:** [benchmarks/exercism](benchmarks-exercism) · **Source:** [compile-all.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh) · **Language:** Shell · **Lines:** 307 · **Functions:** 5 (5 documented)
 
 ## Overview
 
@@ -16,66 +16,68 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L12) | shell function | `usage` | *undocumented* |
-| [95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L95) | shell function | `cleanup` | *undocumented* |
-| [107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L107) | shell function | `categorize` | *undocumented* |
-| [154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L154) | shell function | `sanitize_field` | *undocumented* |
-| [158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L158) | shell function | `source_role` | *undocumented* |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L13) | shell function | `usage` | Prints the Portuguese usage text. |
+| [97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L97) | shell function | `cleanup` | Removes the temporary output directory on exit. |
+| [111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L111) | shell function | `categorize` | Prints the failure category of compiler message $1; source line $2 marks a misplaced defn as a destructuring failure. |
+| [159](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L159) | shell function | `sanitize_field` | Prints $1 with tabs and line breaks replaced by spaces, as one TSV field. |
+| [165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L165) | shell function | `source_role` | Prints the role of exercism file $1 from its path: reference, concept, generator, test, source, project or other. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 12–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L12-L26)
+**shell function** · [lines 13–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L13-L27)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.
 
 ### `cleanup`
 
-**shell function** · [lines 95–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L95-L99)
+**shell function** · [lines 97–101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L97-L101)
 
 ```bash
 cleanup()
 ```
 
-*undocumented.*
+Removes the temporary output directory on exit.
 
 ### `categorize`
 
-**shell function** · [lines 107–152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L107-L152)
+**shell function** · [lines 111–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L111-L156)
 
 ```bash
 categorize()
 ```
 
-*undocumented.*
+Prints the failure category of compiler message $1; source line $2 marks a
+misplaced defn as a destructuring failure.
 
-**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L278](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L278))  
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L285](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L285))  
 
 ### `sanitize_field`
 
-**shell function** · [lines 154–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L154-L156)
+**shell function** · [lines 159–161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L159-L161)
 
 ```bash
 sanitize_field()
 ```
 
-*undocumented.*
+Prints $1 with tabs and line breaks replaced by spaces, as one TSV field.
 
-**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L279))  
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L286))  
 
 ### `source_role`
 
-**shell function** · [lines 158–169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L158-L169)
+**shell function** · [lines 165–176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L165-L176)
 
 ```bash
 source_role()
 ```
 
-*undocumented.*
+Prints the role of exercism file $1 from its path: reference, concept,
+generator, test, source, project or other.
 
-**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L211))
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/exercism/compile-all.sh#L218))

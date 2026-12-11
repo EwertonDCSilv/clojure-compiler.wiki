@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/record_fields.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [record_fields.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs) · **Language:** Rust · **Lines:** 69 · **Functions:** 3 (3 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [record_fields.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs) · **Language:** Rust · **Lines:** 69 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -29,15 +29,15 @@ name keeps the registry lowering.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L22) | fn | `reads_record_field` | Whether `(.member target)` with `arity` arguments reads a record field: no host instance method claims it and `fields` (all record fields) contains it. |
-| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L31) | fn | `field_read` | `(clojure.core/__cljn-record-field target :field)` at `span`. |
-| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L52) | method | `crate::analysis::Analyzer::analyze_record_field_read` | Analyzes `(.member target)` as a read of record field `member`, or returns `None` to leave the form to the host-class registry. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L22) | fn | `reads_record_field` | Whether `(.member target)` with `arity` arguments reads a record field: no host instance method claims it and `fields` (all record fields) contains it. |
+| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L31) | fn | `field_read` | `(clojure.core/__cljn-record-field target :field)` at `span`. |
+| [52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L52) | method | `crate::analysis::Analyzer::analyze_record_field_read` | Analyzes `(.member target)` as a read of record field `member`, or returns `None` to leave the form to the host-class registry. |
 
 ## Items
 
 ### `reads_record_field`
 
-**fn** · `pub(in ::record_fields)` · [lines 22–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L22-L28)
+**fn** · `pub(in ::record_fields)` · [lines 22–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L22-L28)
 
 ```rust
 fn reads_record_field(
@@ -50,13 +50,13 @@ fn reads_record_field(
 Whether `(.member target)` with `arity` arguments reads a record field: no
 host instance method claims it and `fields` (all record fields) contains it.
 
-**Used by** (1): `analyze_record_field_read` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L59))  
+**Used by** (1): `analyze_record_field_read` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L59))  
 **Calls** (1): [`has_instance_method`](clojure-analyzer-src-host_classes_rs)  
-**Exercised by tests** (2): `a_zero_argument_member_named_like_a_record_field_reads_it` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L15)), `other_members_arities_and_host_methods_are_not_field_reads` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L21))  
+**Exercised by tests** (2): `a_zero_argument_member_named_like_a_record_field_reads_it` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L15)), `other_members_arities_and_host_methods_are_not_field_reads` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L21))  
 
 ### `field_read`
 
-**fn** · `pub(in ::record_fields)` · [lines 31–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L31-L42)
+**fn** · `pub(in ::record_fields)` · [lines 31–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L31-L42)
 
 ```rust
 fn field_read(target: &SForm, field: &str, span: Span) -> SForm
@@ -64,13 +64,13 @@ fn field_read(target: &SForm, field: &str, span: Span) -> SForm
 
 `(clojure.core/__cljn-record-field target :field)` at `span`.
 
-**Used by** (1): `analyze_record_field_read` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L62))  
+**Used by** (1): `analyze_record_field_read` in [record_fields.rs](clojure-analyzer-src-record_fields_rs) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L62))  
 **Calls** (6): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (1): `the_read_passes_the_target_and_the_field_keyword` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L34))  
+**Exercised by tests** (1): `the_read_passes_the_target_and_the_field_keyword` in [mod.rs](clojure-analyzer-tests-unit-record_fields-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/tests/unit/record_fields/mod.rs#L34))  
 
 ### `crate::analysis::Analyzer::analyze_record_field_read`
 
-**method** · `pub(crate)` · in `impl crate::analysis::Analyzer` · [lines 52–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/record_fields.rs#L52-L63)
+**method** · `pub(crate)` · in `impl crate::analysis::Analyzer` · [lines 52–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/record_fields.rs#L52-L63)
 
 ```rust
 pub(crate) fn analyze_record_field_read(
@@ -89,5 +89,5 @@ target.
 
 Analysis errors of the target.
 
-**Used by** (1): `analyze_interop` in [interop.rs](clojure-analyzer-src-interop_rs) ([L370](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/interop.rs#L370))  
+**Used by** (1): `analyze_interop` in [interop.rs](clojure-analyzer-src-interop_rs) ([L370](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/interop.rs#L370))  
 **Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`field_read`](clojure-analyzer-src-record_fields_rs), [`reads_record_field`](clojure-analyzer-src-record_fields_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

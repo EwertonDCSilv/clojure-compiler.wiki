@@ -1,8 +1,8 @@
 # `benchmarks/cracking/compare-clojure.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/cracking](benchmarks-cracking) · **Source:** [compare-clojure.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh) · **Language:** Shell · **Lines:** 328 · **Functions:** 5 (0 documented)
+**Folder:** [benchmarks/cracking](benchmarks-cracking) · **Source:** [compare-clojure.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh) · **Language:** Shell · **Lines:** 334 · **Functions:** 5 (5 documented)
 
 ## Overview
 
@@ -16,64 +16,65 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L22) | shell function | `usage` | *undocumented* |
-| [111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L111) | shell function | `download_jar` | *undocumented* |
-| [164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L164) | shell function | `cleanup` | *undocumented* |
-| [194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L194) | shell function | `emit_row` | *undocumented* |
-| [199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L199) | shell function | `ratio` | *undocumented* |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L23) | shell function | `usage` | Prints the Portuguese usage text. |
+| [114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L114) | shell function | `download_jar` | Downloads URL $1 to $2 unless it exists, through a partial file renamed on success; exits when curl is missing or the download fails. |
+| [168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L168) | shell function | `cleanup` | Removes the temporary output directory on exit, only under /tmp. |
+| [199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L199) | shell function | `emit_row` | Prints CSV row $1 to stdout and to the CSV file on descriptor 3. |
+| [205](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L205) | shell function | `ratio` | Prints $1 / $2 with three decimals, or nothing when $2 is not positive. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 22–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L22-L36)
+**shell function** · [lines 23–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L23-L37)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.
 
 ### `download_jar`
 
-**shell function** · [lines 111–130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L111-L130)
+**shell function** · [lines 114–133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L114-L133)
 
 ```bash
 download_jar()
 ```
 
-*undocumented.*
+Downloads URL $1 to $2 unless it exists, through a partial file renamed on
+success; exits when curl is missing or the download fails.
 
-**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L140))  
+**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L143))  
 
 ### `cleanup`
 
-**shell function** · [lines 164–168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L164-L168)
+**shell function** · [lines 168–172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L168-L172)
 
 ```bash
 cleanup()
 ```
 
-*undocumented.*
+Removes the temporary output directory on exit, only under /tmp.
 
 ### `emit_row`
 
-**shell function** · [lines 194–197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L194-L197)
+**shell function** · [lines 199–202](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L199-L202)
 
 ```bash
 emit_row()
 ```
 
-*undocumented.*
+Prints CSV row $1 to stdout and to the CSV file on descriptor 3.
 
 ### `ratio`
 
-**shell function** · [lines 199–206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L199-L206)
+**shell function** · [lines 205–212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L205-L212)
 
 ```bash
 ratio()
 ```
 
-*undocumented.*
+Prints $1 / $2 with three decimals, or nothing when $2 is not positive.
 
-**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L301))
+**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L307](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cracking/compare-clojure.sh#L307))

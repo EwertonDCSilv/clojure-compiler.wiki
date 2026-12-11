@@ -1,8 +1,8 @@
 # `scripts/check-agent-story-points.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [scripts](scripts) · **Source:** [check-agent-story-points.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-agent-story-points.sh) · **Language:** Shell · **Lines:** 190 · **Functions:** 1 (0 documented)
+**Folder:** [scripts](scripts) · **Source:** [check-agent-story-points.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/check-agent-story-points.sh) · **Language:** Shell · **Lines:** 191 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -16,16 +16,16 @@ Block feature implementation when its Roadmap issue is too large or unestimated.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-agent-story-points.sh#L15) | shell function | `usage` | *undocumented* |
+| [16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/check-agent-story-points.sh#L16) | shell function | `usage` | Prints the Portuguese usage text. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 15–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-agent-story-points.sh#L15-L21)
+**shell function** · [lines 16–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/check-agent-story-points.sh#L16-L22)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.

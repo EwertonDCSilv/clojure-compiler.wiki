@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/tests/regex.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/tests](clojure-interp-tests) · **Source:** [regex.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/regex.rs) · **Language:** Rust · **Lines:** 46 · **Functions:** 0 (0 documented)
+**Folder:** [src/compiler/clojure-interp/tests](clojure-interp-tests) · **Source:** [regex.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/regex.rs) · **Language:** Rust · **Lines:** 46 · **Functions:** 0 (0 documented)
 
 ## Overview
 
@@ -17,14 +17,14 @@ Opaque bootstrap regex values preserve type, literal identity and printing.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/regex.rs#L7) | test | `regex_values_are_self_evaluating_and_quote_preserves_their_type` | *test; its name states the checked behavior* |
-| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/regex.rs#L25) | test | `regex_identity_and_explicit_string_conversion_match_bootstrap_contract` | *test; its name states the checked behavior* |
+| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/regex.rs#L7) | test | `regex_values_are_self_evaluating_and_quote_preserves_their_type` | *test; its name states the checked behavior* |
+| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/regex.rs#L25) | test | `regex_identity_and_explicit_string_conversion_match_bootstrap_contract` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `regex_values_are_self_evaluating_and_quote_preserves_their_type`
 
-**test** · `private` · [lines 7–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/regex.rs#L7-L22)
+**test** · `private` · [lines 7–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/regex.rs#L7-L22)
 
 ```rust
 fn regex_values_are_self_evaluating_and_quote_preserves_their_type()
@@ -36,7 +36,7 @@ fn regex_values_are_self_evaluating_and_quote_preserves_their_type()
 
 ### `regex_identity_and_explicit_string_conversion_match_bootstrap_contract`
 
-**test** · `private` · [lines 25–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/regex.rs#L25-L46)
+**test** · `private` · [lines 25–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/regex.rs#L25-L46)
 
 ```rust
 fn regex_identity_and_explicit_string_conversion_match_bootstrap_contract()

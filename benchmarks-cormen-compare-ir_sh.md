@@ -1,8 +1,8 @@
 # `benchmarks/cormen/compare-ir.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/cormen](benchmarks-cormen) · **Source:** [compare-ir.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh) · **Language:** Shell · **Lines:** 250 · **Functions:** 4 (0 documented)
+**Folder:** [benchmarks/cormen](benchmarks-cormen) · **Source:** [compare-ir.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh) · **Language:** Shell · **Lines:** 256 · **Functions:** 4 (4 documented)
 
 ## Overview
 
@@ -16,54 +16,56 @@
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L21) | shell function | `usage` | *undocumented* |
-| [171](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L171) | shell function | `cleanup` | *undocumented* |
-| [182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L182) | shell function | `append_samples` | *undocumented* |
-| [198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L198) | shell function | `run_profile` | *undocumented* |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L22) | shell function | `usage` | Prints the Portuguese usage text. |
+| [173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L173) | shell function | `cleanup` | Removes the temporary directory on exit, only when it is under /tmp. |
+| [186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L186) | shell function | `append_samples` | Appends the rows of one run's CSV ($1) to the raw sample file, tagged with repetition ($2), order ($3) and profile ($4). |
+| [204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L204) | shell function | `run_profile` | Runs the suite once for a profile with its IR mode, experiment and compiler, then appends its samples; fails when the runner fails. |
 
 ## Items
 
 ### `usage`
 
-**shell function** · [lines 21–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L21-L40)
+**shell function** · [lines 22–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L22-L41)
 
 ```bash
 usage()
 ```
 
-*undocumented.*
+Prints the Portuguese usage text.
 
 ### `cleanup`
 
-**shell function** · [lines 171–175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L171-L175)
+**shell function** · [lines 173–177](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L173-L177)
 
 ```bash
 cleanup()
 ```
 
-*undocumented.*
+Removes the temporary directory on exit, only when it is under /tmp.
 
 ### `append_samples`
 
-**shell function** · [lines 182–196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L182-L196)
+**shell function** · [lines 186–200](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L186-L200)
 
 ```bash
 append_samples()
 ```
 
-*undocumented.*
+Appends the rows of one run's CSV ($1) to the raw sample file, tagged with
+repetition ($2), order ($3) and profile ($4).
 
-**Used by** (1): `run_profile` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L216))  
+**Used by** (1): `run_profile` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L222](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L222))  
 
 ### `run_profile`
 
-**shell function** · [lines 198–217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L198-L217)
+**shell function** · [lines 204–223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L204-L223)
 
 ```bash
 run_profile()
 ```
 
-*undocumented.*
+Runs the suite once for a profile with its IR mode, experiment and compiler,
+then appends its samples; fails when the runner fails.
 
-**Used by** (1): `(top level)` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L221))  
+**Used by** (1): `(top level)` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/cormen/compare-ir.sh#L227))  
 **Calls** (1): [`append_samples`](benchmarks-cormen-compare-ir_sh)

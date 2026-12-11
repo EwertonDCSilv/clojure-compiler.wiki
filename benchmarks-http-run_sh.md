@@ -1,8 +1,8 @@
 # `benchmarks/http/run.sh`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [benchmarks/http](benchmarks-http) · **Source:** [run.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh) · **Language:** Shell · **Lines:** 245 · **Functions:** 3 (0 documented)
+**Folder:** [benchmarks/http](benchmarks-http) · **Source:** [run.sh](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh) · **Language:** Shell · **Lines:** 248 · **Functions:** 3 (3 documented)
 
 ## Overview
 
@@ -29,42 +29,42 @@ Usage: benchmarks/http/run.sh [--reps N] [--requests N] [--warmup N] [--out DIR]
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L58) | shell function | `free_port` | *undocumented* |
-| [62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L62) | shell function | `wait_ready` | *undocumented* |
-| [85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L85) | shell function | `run_client` | *undocumented* |
+| [59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L59) | shell function | `free_port` | Prints a free loopback TCP port. |
+| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L64) | shell function | `wait_ready` | Polls /greet on port $1 for up to ten seconds; fails if it never answers. |
+| [88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L88) | shell function | `run_client` | Runs the JVM load client against port $1. |
 
 ## Items
 
 ### `free_port`
 
-**shell function** · [lines 58–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L58-L60)
+**shell function** · [lines 59–61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L59-L61)
 
 ```bash
 free_port()
 ```
 
-*undocumented.*
+Prints a free loopback TCP port.
 
-**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L109))  
+**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L112))  
 
 ### `wait_ready`
 
-**shell function** · [lines 62–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L62-L69)
+**shell function** · [lines 64–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L64-L71)
 
 ```bash
 wait_ready()
 ```
 
-*undocumented.*
+Polls /greet on port $1 for up to ten seconds; fails if it never answers.
 
 ### `run_client`
 
-**shell function** · [lines 85–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L85-L88)
+**shell function** · [lines 88–91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L88-L91)
 
 ```bash
 run_client()
 ```
 
-*undocumented.*
+Runs the JVM load client against port $1.
 
-**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L100))
+**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/benchmarks/http/run.sh#L103))

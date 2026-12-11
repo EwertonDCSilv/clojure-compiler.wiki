@@ -1,8 +1,8 @@
 # `src/compiler/clojure-reader/src/regex.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-reader/src](clojure-reader-src) · **Source:** [regex.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs) · **Language:** Rust · **Lines:** 48 · **Functions:** 2 (1 documented)
+**Folder:** [src/compiler/clojure-reader/src](clojure-reader-src) · **Source:** [regex.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs) · **Language:** Rust · **Lines:** 49 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -22,14 +22,14 @@ native regex engine. Every consumed offset remains a UTF-8 source-byte range.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs#L15) | method | `crate::Reader::read_regex` | Reads the opening quote after `#` through its matching unescaped quote. |
-| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs#L40) | method | `crate::Reader::regex_eof` | *undocumented* |
+| [15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs#L15) | method | `crate::Reader::read_regex` | Reads the opening quote after `#` through its matching unescaped quote. |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs#L41) | method | `crate::Reader::regex_eof` | E0028 for a regex literal without its closing quote. |
 
 ## Items
 
 ### `crate::Reader::read_regex`
 
-**method** · `pub(crate)` · in `impl crate::Reader` · [lines 15–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs#L15-L38)
+**method** · `pub(crate)` · in `impl crate::Reader` · [lines 15–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs#L15-L38)
 
 ```rust
 pub(super) fn read_regex(&mut self, start: u32) -> Result<SForm, Diagnostic>
@@ -37,18 +37,18 @@ pub(super) fn read_regex(&mut self, start: u32) -> Result<SForm, Diagnostic>
 
 Reads the opening quote after `#` through its matching unescaped quote.
 
-**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L285](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L285))  
+**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/lib.rs#L300))  
 **Calls** (7): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs), [`regex_eof`](clojure-reader-src-regex_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `crate::Reader::regex_eof`
 
-**method** · `pub(in ::regex)` · in `impl crate::Reader` · [lines 40–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs#L40-L46)
+**method** · `pub(in ::regex)` · in `impl crate::Reader` · [lines 41–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs#L41-L47)
 
 ```rust
 fn regex_eof(&self, start: u32) -> Diagnostic
 ```
 
-*undocumented.*
+E0028 for a regex literal without its closing quote.
 
-**Used by** (1): `read_regex` in [regex.rs](clojure-reader-src-regex_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/regex.rs#L31))  
+**Used by** (1): `read_regex` in [regex.rs](clojure-reader-src-regex_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-reader/src/regex.rs#L31))  
 **Calls** (2): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs)

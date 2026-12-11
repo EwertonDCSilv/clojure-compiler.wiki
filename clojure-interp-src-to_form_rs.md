@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/src/to_form.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [to_form.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs) · **Language:** Rust · **Lines:** 59 · **Functions:** 2 (2 documented)
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [to_form.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs) · **Language:** Rust · **Lines:** 59 · **Functions:** 2 (2 documented)
 
 ## Overview
 
@@ -26,14 +26,14 @@ positions. Functions have no source representation and are rejected.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L22) | fn | `value_to_form` | Converts `value` and every nested element into a form spanning `span`. |
-| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L53) | fn | `all_to_forms` | Converts each value of a sequence, stopping at the first error. |
+| [22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L22) | fn | `value_to_form` | Converts `value` and every nested element into a form spanning `span`. |
+| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L53) | fn | `all_to_forms` | Converts each value of a sequence, stopping at the first error. |
 
 ## Items
 
 ### `value_to_form`
 
-**fn** · `pub` · [lines 22–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L22-L50)
+**fn** · `pub` · [lines 22–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L22-L50)
 
 ```rust
 pub fn value_to_form(value: &Value, span: Span) -> Result<SForm, String>
@@ -49,13 +49,13 @@ namespace; regex values keep their opaque pattern.
 Returns a user-facing message naming the value type when `value` contains an
 interpreted or native function.
 
-**Used by** (2): `all_to_forms` in [to_form.rs](clojure-interp-src-to_form_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L57)), `call` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L363](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L363))  
+**Used by** (2): `all_to_forms` in [to_form.rs](clojure-interp-src-to_form_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L57)), `call` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L365](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/macroexpand.rs#L365))  
 **Calls** (12): [`Native`](clojure-interp-src-strings_rs), [`all_to_forms`](clojure-interp-src-to_form_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`as_ref`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
-**Exercised by tests** (2): `value_to_form_reifies_data_with_the_given_span` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L48)), `value_to_form_rejects_functions` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L64))  
+**Exercised by tests** (2): `value_to_form_reifies_data_with_the_given_span` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L48)), `value_to_form_rejects_functions` in [macro_support.rs](clojure-interp-tests-macro_support_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/macro_support.rs#L64))  
 
 ### `all_to_forms`
 
-**fn** · `pub(in ::to_form)` · [lines 53–58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L53-L58)
+**fn** · `pub(in ::to_form)` · [lines 53–58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L53-L58)
 
 ```rust
 fn all_to_forms<'v>(
@@ -66,5 +66,5 @@ fn all_to_forms<'v>(
 
 Converts each value of a sequence, stopping at the first error.
 
-**Used by** (1): `value_to_form` in [to_form.rs](clojure-interp-src-to_form_rs) ([L33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L33))  
+**Used by** (1): `value_to_form` in [to_form.rs](clojure-interp-src-to_form_rs) ([L33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/src/to_form.rs#L33))  
 **Calls** (5): [`value_to_form`](clojure-interp-src-to_form_rs), [`Span`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs)

@@ -1,8 +1,8 @@
 # `tests/scripts/unit_test_layout.py`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [tests/scripts](tests-scripts) · **Source:** [unit_test_layout.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py) · **Language:** Python · **Lines:** 46 · **Functions:** 5 (0 documented)
+**Folder:** [tests/scripts](tests-scripts) · **Source:** [unit_test_layout.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py) · **Language:** Python · **Lines:** 47 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -10,78 +10,78 @@ The unit-test layout guard accepts nested mirrors and still rejects broken ones.
 
 ## At a glance
 
-- **Defines:** 1 class, 5 py function
-- **Entry points** (public or exported): `setUp`, `check`, `test_nested_mirror_is_accepted`, `test_missing_nested_mirror_is_rejected`, `test_inline_module_remains_rejected`
+- **Defines:** 1 py function, 5 test
+- **Entry points** (public or exported): `check`
 
 ## Contents
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L13) | class | `UnitTestLayout` | *undocumented* |
-| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L14) | py function | `setUp` | *undocumented* |
-| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L28) | py function | `check` | *undocumented* |
-| [31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L31) | py function | `test_nested_mirror_is_accepted` | *undocumented* |
-| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L35) | py function | `test_missing_nested_mirror_is_rejected` | *undocumented* |
-| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L41) | py function | `test_inline_module_remains_rejected` | *undocumented* |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L13) | test | `UnitTestLayout` | *test; its name states the checked behavior* |
+| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L14) | test | `setUp` | *test; its name states the checked behavior* |
+| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L28) | py function | `check` | Run the layout guard and return its result. |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L32) | test | `test_nested_mirror_is_accepted` | *test; its name states the checked behavior* |
+| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L36) | test | `test_missing_nested_mirror_is_rejected` | *test; its name states the checked behavior* |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L42) | test | `test_inline_module_remains_rejected` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `UnitTestLayout`
 
-**class** · `public` · [lines 13–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L13-L45)
+**test** · `public` · [lines 13–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L13-L46)
 
 ```python
 class UnitTestLayout(unittest.TestCase):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `setUp`
 
-**py function** · `public` · [lines 14–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L14-L26)
+**test** · `public` · [lines 14–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L14-L26)
 
 ```python
 def setUp(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `check`
 
-**py function** · `public` · [lines 28–29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L28-L29)
+**py function** · `public` · [lines 28–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L28-L30)
 
 ```python
 def check(self):
 ```
 
-*undocumented.*
+Run the layout guard and return its result.
 
 ### `test_nested_mirror_is_accepted`
 
-**py function** · `public` · [lines 31–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L31-L33)
+**test** · `public` · [lines 32–34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L32-L34)
 
 ```python
 def test_nested_mirror_is_accepted(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_missing_nested_mirror_is_rejected`
 
-**py function** · `public` · [lines 35–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L35-L39)
+**test** · `public` · [lines 36–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L36-L40)
 
 ```python
 def test_missing_nested_mirror_is_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*
 
 ### `test_inline_module_remains_rejected`
 
-**py function** · `public` · [lines 41–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/unit_test_layout.py#L41-L45)
+**test** · `public` · [lines 42–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/tests/scripts/unit_test_layout.py#L42-L46)
 
 ```python
 def test_inline_module_remains_rejected(self):
 ```
 
-*undocumented.*
+*test; its name states the checked behavior.*

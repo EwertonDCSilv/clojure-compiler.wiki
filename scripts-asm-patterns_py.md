@@ -1,8 +1,8 @@
 # `scripts/asm-patterns.py`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [scripts](scripts) · **Source:** [asm-patterns.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py) · **Language:** Python · **Lines:** 161 · **Functions:** 9 (9 documented)
+**Folder:** [scripts](scripts) · **Source:** [asm-patterns.py](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py) · **Language:** Python · **Lines:** 161 · **Functions:** 9 (9 documented)
 
 ## Overview
 
@@ -41,21 +41,21 @@ measure execution time (see `.claude/rules/performance.md`).
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L44) | py function | `is_compiled` | Return whether a symbol name belongs to compiled Clojure code. |
-| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L53) | py function | `count_instruction` | Add one disassembled instruction line to `counts`; return whether it was a `lea_gc`. |
-| [76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L76) | py function | `scan_functions` | Map each compiled function in an objdump listing to its pattern counters. |
-| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L92) | py function | `disassemble` | Return the `objdump -d` listing of a binary. |
-| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L98) | py function | `function_listing` | Return the disassembly lines of one symbol, or an empty list. |
-| [109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L109) | py function | `total` | Sum the counters of all functions, adding the function count. |
-| [119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L119) | py function | `print_rows` | Print TSV rows with a header. |
-| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L126) | py function | `parse_args` | Parse the command line. |
-| [140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L140) | py function | `main` | Run the selected report over every binary. |
+| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L44) | py function | `is_compiled` | Return whether a symbol name belongs to compiled Clojure code. |
+| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L53) | py function | `count_instruction` | Add one disassembled instruction line to `counts`; return whether it was a `lea_gc`. |
+| [76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L76) | py function | `scan_functions` | Map each compiled function in an objdump listing to its pattern counters. |
+| [92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L92) | py function | `disassemble` | Return the `objdump -d` listing of a binary. |
+| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L98) | py function | `function_listing` | Return the disassembly lines of one symbol, or an empty list. |
+| [109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L109) | py function | `total` | Sum the counters of all functions, adding the function count. |
+| [119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L119) | py function | `print_rows` | Print TSV rows with a header. |
+| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L126) | py function | `parse_args` | Parse the command line. |
+| [140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L140) | py function | `main` | Run the selected report over every binary. |
 
 ## Items
 
 ### `is_compiled`
 
-**py function** · `public` · [lines 44–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L44-L50)
+**py function** · `public` · [lines 44–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L44-L50)
 
 ```python
 def is_compiled(name):
@@ -63,11 +63,11 @@ def is_compiled(name):
 
 Return whether a symbol name belongs to compiled Clojure code.
 
-**Used by** (1): `scan_functions` in [asm-patterns.py](scripts-asm-patterns_py) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L84))  
+**Used by** (1): `scan_functions` in [asm-patterns.py](scripts-asm-patterns_py) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L84))  
 
 ### `count_instruction`
 
-**py function** · `public` · [lines 53–73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L53-L73)
+**py function** · `public` · [lines 53–73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L53-L73)
 
 ```python
 def count_instruction(counts, line, after_lea):
@@ -75,11 +75,11 @@ def count_instruction(counts, line, after_lea):
 
 Add one disassembled instruction line to `counts`; return whether it was a `lea_gc`.
 
-**Used by** (1): `scan_functions` in [asm-patterns.py](scripts-asm-patterns_py) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L88))  
+**Used by** (1): `scan_functions` in [asm-patterns.py](scripts-asm-patterns_py) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L88))  
 
 ### `scan_functions`
 
-**py function** · `public` · [lines 76–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L76-L89)
+**py function** · `public` · [lines 76–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L76-L89)
 
 ```python
 def scan_functions(disassembly, exclude_prefixes=()):
@@ -87,12 +87,12 @@ def scan_functions(disassembly, exclude_prefixes=()):
 
 Map each compiled function in an objdump listing to its pattern counters.
 
-**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L145))  
+**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L145))  
 **Calls** (2): [`count_instruction`](scripts-asm-patterns_py), [`is_compiled`](scripts-asm-patterns_py)  
 
 ### `disassemble`
 
-**py function** · `public` · [lines 92–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L92-L95)
+**py function** · `public` · [lines 92–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L92-L95)
 
 ```python
 def disassemble(binary):
@@ -100,11 +100,11 @@ def disassemble(binary):
 
 Return the `objdump -d` listing of a binary.
 
-**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L144))  
+**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L144))  
 
 ### `function_listing`
 
-**py function** · `public` · [lines 98–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L98-L106)
+**py function** · `public` · [lines 98–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L98-L106)
 
 ```python
 def function_listing(disassembly, name):
@@ -112,11 +112,11 @@ def function_listing(disassembly, name):
 
 Return the disassembly lines of one symbol, or an empty list.
 
-**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L147))  
+**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L147))  
 
 ### `total`
 
-**py function** · `public` · [lines 109–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L109-L116)
+**py function** · `public` · [lines 109–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L109-L116)
 
 ```python
 def total(functions):
@@ -124,11 +124,11 @@ def total(functions):
 
 Sum the counters of all functions, adding the function count.
 
-**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L154))  
+**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L154))  
 
 ### `print_rows`
 
-**py function** · `public` · [lines 119–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L119-L123)
+**py function** · `public` · [lines 119–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L119-L123)
 
 ```python
 def print_rows(rows, keys):
@@ -136,11 +136,11 @@ def print_rows(rows, keys):
 
 Print TSV rows with a header.
 
-**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L149))  
+**Used by** (1): `main` in [asm-patterns.py](scripts-asm-patterns_py) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L149))  
 
 ### `parse_args`
 
-**py function** · `public` · [lines 126–137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L126-L137)
+**py function** · `public` · [lines 126–137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L126-L137)
 
 ```python
 def parse_args(argv):
@@ -150,7 +150,7 @@ Parse the command line.
 
 ### `main`
 
-**py function** · `public` · [lines 140–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/asm-patterns.py#L140-L156)
+**py function** · `public` · [lines 140–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/scripts/asm-patterns.py#L140-L156)
 
 ```python
 def main(argv=None):

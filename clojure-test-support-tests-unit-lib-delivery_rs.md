@@ -1,8 +1,8 @@
 # `src/compiler/clojure-test-support/tests/unit/lib/delivery.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-test-support/tests/unit/lib](clojure-test-support-tests-unit-lib) · **Source:** [delivery.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs) · **Language:** Rust · **Lines:** 309 · **Functions:** 1 (1 documented)
+**Folder:** [src/compiler/clojure-test-support/tests/unit/lib](clojure-test-support-tests-unit-lib) · **Source:** [delivery.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs) · **Language:** Rust · **Lines:** 309 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -17,26 +17,26 @@ Oracle transport and filesystem failures are checked without a real JVM.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L6) | fn | `fixture` | Build a disposable build/run oracle fixture with a deterministic launcher. |
-| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L41) | test | `oracle_preserves_binary_streams_nested_files_and_symlinks` | Binary stdin/output and nested filesystem snapshots survive oracle isolation. |
-| [67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L67) | test | `oracle_reports_transport_and_snapshot_failures` | Process, stderr and filesystem failures produce distinct case diagnostics. |
-| [86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L86) | test | `oracle_expected_differences_are_never_blessed` | Expected JVM differences remain tracked and cannot rewrite native expectations. |
-| [107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L107) | test | `oracle_rejects_missing_configuration_and_unusable_report_paths` | Missing setup and unusable report destinations fail before replacing data. |
-| [128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L128) | test | `workspace_rejects_file_destinations_and_missing_snapshot_roots` | Malformed fixture directories must fail instead of silently skipping snapshots. |
-| [152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L152) | test | `workspace_reports_nested_copy_failures_and_escaped_snapshots` | Snapshot mismatch diagnostics name expected paths; failed copies stay errors. |
-| [182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L182) | test | `report_io_errors_distinguish_json_and_summary_destinations` | Report write failures identify the failed format and preserve occupied paths. |
-| [210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L210) | test | `oracle_distinguishes_mismatches_from_unexpected_passes` | A vanished JVM difference is blocking, while a genuine mismatch stays a fail. |
-| [228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L228) | test | `oracle_reports_launcher_failures_before_running_cases` | *test; its name states the checked behavior* |
-| [241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L241) | test | `workspace_preserves_files_when_directory_or_symlink_creation_fails` | Conflicting fixture destinations must not replace existing files or links. |
-| [264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L264) | test | `verification_rejects_invalid_worker_counts_and_missing_compilers` | Worker bounds and missing executables fail before any fixture process starts. |
-| [289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L289) | test | `oracle_timeout_is_a_blocking_case_failure` | *test; its name states the checked behavior* |
-| [300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L300) | test | `text_oracle_streams_reject_invalid_utf8_in_either_direction` | *test; its name states the checked behavior* |
+| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L6) | fn | `fixture` | Build a disposable build/run oracle fixture with a deterministic launcher. |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L41) | test | `oracle_preserves_binary_streams_nested_files_and_symlinks` | Binary stdin/output and nested filesystem snapshots survive oracle isolation. |
+| [67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L67) | test | `oracle_reports_transport_and_snapshot_failures` | Process, stderr and filesystem failures produce distinct case diagnostics. |
+| [86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L86) | test | `oracle_expected_differences_are_never_blessed` | Expected JVM differences remain tracked and cannot rewrite native expectations. |
+| [107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L107) | test | `oracle_rejects_missing_configuration_and_unusable_report_paths` | Missing setup and unusable report destinations fail before replacing data. |
+| [128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L128) | test | `workspace_rejects_file_destinations_and_missing_snapshot_roots` | Malformed fixture directories must fail instead of silently skipping snapshots. |
+| [152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L152) | test | `workspace_reports_nested_copy_failures_and_escaped_snapshots` | Snapshot mismatch diagnostics name expected paths; failed copies stay errors. |
+| [182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L182) | test | `report_io_errors_distinguish_json_and_summary_destinations` | Report write failures identify the failed format and preserve occupied paths. |
+| [210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L210) | test | `oracle_distinguishes_mismatches_from_unexpected_passes` | A vanished JVM difference is blocking, while a genuine mismatch stays a fail. |
+| [228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L228) | test | `oracle_reports_launcher_failures_before_running_cases` | *test; its name states the checked behavior* |
+| [241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L241) | test | `workspace_preserves_files_when_directory_or_symlink_creation_fails` | Conflicting fixture destinations must not replace existing files or links. |
+| [264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L264) | test | `verification_rejects_invalid_worker_counts_and_missing_compilers` | Worker bounds and missing executables fail before any fixture process starts. |
+| [289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L289) | test | `oracle_timeout_is_a_blocking_case_failure` | *test; its name states the checked behavior* |
+| [300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L300) | test | `text_oracle_streams_reject_invalid_utf8_in_either_direction` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `fixture`
 
-**fn** · `private` · [lines 6–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L6-L37)
+**fn** · `private` · [lines 6–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L6-L37)
 
 ```rust
 fn fixture(body: &str) -> (TempDir, OracleOptions)
@@ -48,7 +48,7 @@ Build a disposable build/run oracle fixture with a deterministic launcher.
 
 ### `oracle_preserves_binary_streams_nested_files_and_symlinks`
 
-**test** · `private` · [lines 41–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L41-L63)
+**test** · `private` · [lines 41–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L41-L63)
 
 ```rust
 fn oracle_preserves_binary_streams_nested_files_and_symlinks()
@@ -60,7 +60,7 @@ Binary stdin/output and nested filesystem snapshots survive oracle isolation.
 
 ### `oracle_reports_transport_and_snapshot_failures`
 
-**test** · `private` · [lines 67–82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L67-L82)
+**test** · `private` · [lines 67–82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L67-L82)
 
 ```rust
 fn oracle_reports_transport_and_snapshot_failures()
@@ -72,7 +72,7 @@ Process, stderr and filesystem failures produce distinct case diagnostics.
 
 ### `oracle_expected_differences_are_never_blessed`
 
-**test** · `private` · [lines 86–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L86-L103)
+**test** · `private` · [lines 86–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L86-L103)
 
 ```rust
 fn oracle_expected_differences_are_never_blessed()
@@ -84,7 +84,7 @@ Expected JVM differences remain tracked and cannot rewrite native expectations.
 
 ### `oracle_rejects_missing_configuration_and_unusable_report_paths`
 
-**test** · `private` · [lines 107–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L107-L124)
+**test** · `private` · [lines 107–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L107-L124)
 
 ```rust
 fn oracle_rejects_missing_configuration_and_unusable_report_paths()
@@ -96,7 +96,7 @@ Missing setup and unusable report destinations fail before replacing data.
 
 ### `workspace_rejects_file_destinations_and_missing_snapshot_roots`
 
-**test** · `private` · [lines 128–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L128-L148)
+**test** · `private` · [lines 128–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L128-L148)
 
 ```rust
 fn workspace_rejects_file_destinations_and_missing_snapshot_roots()
@@ -108,7 +108,7 @@ Malformed fixture directories must fail instead of silently skipping snapshots.
 
 ### `workspace_reports_nested_copy_failures_and_escaped_snapshots`
 
-**test** · `private` · [lines 152–178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L152-L178)
+**test** · `private` · [lines 152–178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L152-L178)
 
 ```rust
 fn workspace_reports_nested_copy_failures_and_escaped_snapshots()
@@ -120,7 +120,7 @@ Snapshot mismatch diagnostics name expected paths; failed copies stay errors.
 
 ### `report_io_errors_distinguish_json_and_summary_destinations`
 
-**test** · `private` · [lines 182–206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L182-L206)
+**test** · `private` · [lines 182–206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L182-L206)
 
 ```rust
 fn report_io_errors_distinguish_json_and_summary_destinations()
@@ -132,7 +132,7 @@ Report write failures identify the failed format and preserve occupied paths.
 
 ### `oracle_distinguishes_mismatches_from_unexpected_passes`
 
-**test** · `private` · [lines 210–225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L210-L225)
+**test** · `private` · [lines 210–225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L210-L225)
 
 ```rust
 fn oracle_distinguishes_mismatches_from_unexpected_passes()
@@ -144,7 +144,7 @@ A vanished JVM difference is blocking, while a genuine mismatch stays a fail.
 
 ### `oracle_reports_launcher_failures_before_running_cases`
 
-**test** · `private` · [lines 228–237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L228-L237)
+**test** · `private` · [lines 228–237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L228-L237)
 
 ```rust
 fn oracle_reports_launcher_failures_before_running_cases()
@@ -156,7 +156,7 @@ fn oracle_reports_launcher_failures_before_running_cases()
 
 ### `workspace_preserves_files_when_directory_or_symlink_creation_fails`
 
-**test** · `private` · [lines 241–260](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L241-L260)
+**test** · `private` · [lines 241–260](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L241-L260)
 
 ```rust
 fn workspace_preserves_files_when_directory_or_symlink_creation_fails()
@@ -168,7 +168,7 @@ Conflicting fixture destinations must not replace existing files or links.
 
 ### `verification_rejects_invalid_worker_counts_and_missing_compilers`
 
-**test** · `private` · [lines 264–286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L264-L286)
+**test** · `private` · [lines 264–286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L264-L286)
 
 ```rust
 fn verification_rejects_invalid_worker_counts_and_missing_compilers()
@@ -180,7 +180,7 @@ Worker bounds and missing executables fail before any fixture process starts.
 
 ### `oracle_timeout_is_a_blocking_case_failure`
 
-**test** · `private` · [lines 289–297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L289-L297)
+**test** · `private` · [lines 289–297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L289-L297)
 
 ```rust
 fn oracle_timeout_is_a_blocking_case_failure()
@@ -192,7 +192,7 @@ fn oracle_timeout_is_a_blocking_case_failure()
 
 ### `text_oracle_streams_reject_invalid_utf8_in_either_direction`
 
-**test** · `private` · [lines 300–309](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L300-L309)
+**test** · `private` · [lines 300–309](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/delivery.rs#L300-L309)
 
 ```rust
 fn text_oracle_streams_reject_invalid_utf8_in_either_direction()

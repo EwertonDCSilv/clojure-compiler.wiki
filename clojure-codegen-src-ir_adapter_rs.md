@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/ir_adapter.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [ir_adapter.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter.rs) · **Language:** Rust · **Lines:** 94 · **Functions:** 1 (1 documented)
+**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [ir_adapter.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/ir_adapter.rs) · **Language:** Rust · **Lines:** 94 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -37,13 +37,13 @@ parameter environment, and once more over `main_body` with an empty one).
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter.rs#L39) | fn | `optimize_program` | Clones and conservatively optimizes every expression in a program. |
+| [39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/ir_adapter.rs#L39) | fn | `optimize_program` | Clones and conservatively optimizes every expression in a program. |
 
 ## Items
 
 ### `optimize_program`
 
-**fn** · `pub(crate)` · [lines 39–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter.rs#L39-L89)
+**fn** · `pub(crate)` · [lines 39–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/ir_adapter.rs#L39-L89)
 
 ```rust
 pub(super) fn optimize_program(program: &Program) -> Result<Program, Diagnostic>
@@ -51,6 +51,6 @@ pub(super) fn optimize_program(program: &Program) -> Result<Program, Diagnostic>
 
 Clones and conservatively optimizes every expression in a program.
 
-**Used by** (1): `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L158))  
+**Used by** (1): `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L186))  
 **Calls** (8): [`Program`](clojure-analyzer-src-ast_rs), [`infer_parameter_facts`](clojure-codegen-src-ir_adapter-facts_rs), [`method_environment`](clojure-codegen-src-ir_adapter-facts_rs), [`optimize_ast`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`infer_representation`](clojure-codegen-src-ir_adapter-specialization_rs), [`specialize_fixnums`](clojure-codegen-src-ir_adapter-specialization_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Representation`](clojure-ir-src-model_rs)  
-**Exercised by tests** (5): `marks_fixnum_operations_closed_over_a_loop_fixed_point` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L67)), `leaves_unknown_function_parameters_on_the_guarded_path` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L101)), `propagates_fixnum_facts_through_a_direct_function_call` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L133)), `does_not_specialize_parameters_of_an_escaped_function` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L184)), `joins_every_direct_call_before_specializing_a_parameter` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L227))
+**Exercised by tests** (5): `marks_fixnum_operations_closed_over_a_loop_fixed_point` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L67)), `leaves_unknown_function_parameters_on_the_guarded_path` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L101)), `propagates_fixnum_facts_through_a_direct_function_call` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L133)), `does_not_specialize_parameters_of_an_escaped_function` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L184)), `joins_every_direct_call_before_specializing_a_parameter` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L227))

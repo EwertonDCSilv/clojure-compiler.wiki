@@ -1,8 +1,8 @@
 # `src/compiler/clojure-interp/tests/unit/destructure/mod.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-interp/tests/unit/destructure](clojure-interp-tests-unit-destructure) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs) · **Language:** Rust · **Lines:** 125 · **Functions:** 3 (0 documented)
+**Folder:** [src/compiler/clojure-interp/tests/unit/destructure](clojure-interp-tests-unit-destructure) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs) · **Language:** Rust · **Lines:** 125 · **Functions:** 3 (0 documented)
 
 ## Overview
 
@@ -17,21 +17,21 @@ Unit tests for the pure pattern parsers of `destructure`.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L6) | fn | `form` | *undocumented* |
-| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L10) | fn | `vector_items` | *undocumented* |
-| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L17) | fn | `map_entries` | *undocumented* |
-| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L25) | test | `vector_elements_classify_positions_rest_and_as` | *test; its name states the checked behavior* |
-| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L36) | test | `vector_elements_reject_missing_operands_and_bindings_after_rest` | *test; its name states the checked behavior* |
-| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L48) | test | `map_pattern_collects_named_reads_defaults_and_whole_name` | *test; its name states the checked behavior* |
-| [70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L70) | test | `map_pattern_rejects_malformed_options_and_targets` | *test; its name states the checked behavior* |
-| [89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L89) | test | `keyword_arguments_coerce_lists_and_keep_other_values` | *test; its name states the checked behavior* |
-| [110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L110) | test | `parameter_patterns_wrap_only_when_a_pattern_was_seen` | *test; its name states the checked behavior* |
+| [6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L6) | fn | `form` | *undocumented* |
+| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L10) | fn | `vector_items` | *undocumented* |
+| [17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L17) | fn | `map_entries` | *undocumented* |
+| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L25) | test | `vector_elements_classify_positions_rest_and_as` | *test; its name states the checked behavior* |
+| [36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L36) | test | `vector_elements_reject_missing_operands_and_bindings_after_rest` | *test; its name states the checked behavior* |
+| [48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L48) | test | `map_pattern_collects_named_reads_defaults_and_whole_name` | *test; its name states the checked behavior* |
+| [70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L70) | test | `map_pattern_rejects_malformed_options_and_targets` | *test; its name states the checked behavior* |
+| [89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L89) | test | `keyword_arguments_coerce_lists_and_keep_other_values` | *test; its name states the checked behavior* |
+| [110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L110) | test | `parameter_patterns_wrap_only_when_a_pattern_was_seen` | *test; its name states the checked behavior* |
 
 ## Items
 
 ### `form`
 
-**fn** · `private` · [lines 6–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L6-L8)
+**fn** · `private` · [lines 6–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L6-L8)
 
 ```rust
 fn form(source: &str) -> SForm
@@ -43,7 +43,7 @@ fn form(source: &str) -> SForm
 
 ### `vector_items`
 
-**fn** · `private` · [lines 10–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L10-L15)
+**fn** · `private` · [lines 10–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L10-L15)
 
 ```rust
 fn vector_items(source: &str) -> Vec<SForm>
@@ -52,11 +52,11 @@ fn vector_items(source: &str) -> Vec<SForm>
 *undocumented.*
 
 **Calls** (2): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (2): `vector_elements_classify_positions_rest_and_as` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L26)), `vector_elements_reject_missing_operands_and_bindings_after_rest` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L38))  
+**Exercised by tests** (2): `vector_elements_classify_positions_rest_and_as` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L26)), `vector_elements_reject_missing_operands_and_bindings_after_rest` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L38))  
 
 ### `map_entries`
 
-**fn** · `private` · [lines 17–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L17-L22)
+**fn** · `private` · [lines 17–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L17-L22)
 
 ```rust
 fn map_entries(source: &str) -> Vec<(SForm, SForm)>
@@ -65,11 +65,11 @@ fn map_entries(source: &str) -> Vec<(SForm, SForm)>
 *undocumented.*
 
 **Calls** (2): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
-**Exercised by tests** (2): `map_pattern_collects_named_reads_defaults_and_whole_name` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L49)), `map_pattern_rejects_malformed_options_and_targets` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L79))  
+**Exercised by tests** (2): `map_pattern_collects_named_reads_defaults_and_whole_name` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L49)), `map_pattern_rejects_malformed_options_and_targets` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L79))  
 
 ### `vector_elements_classify_positions_rest_and_as`
 
-**test** · `private` · [lines 25–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L25-L33)
+**test** · `private` · [lines 25–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L25-L33)
 
 ```rust
 fn vector_elements_classify_positions_rest_and_as()
@@ -81,7 +81,7 @@ fn vector_elements_classify_positions_rest_and_as()
 
 ### `vector_elements_reject_missing_operands_and_bindings_after_rest`
 
-**test** · `private` · [lines 36–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L36-L45)
+**test** · `private` · [lines 36–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L36-L45)
 
 ```rust
 fn vector_elements_reject_missing_operands_and_bindings_after_rest()
@@ -93,7 +93,7 @@ fn vector_elements_reject_missing_operands_and_bindings_after_rest()
 
 ### `map_pattern_collects_named_reads_defaults_and_whole_name`
 
-**test** · `private` · [lines 48–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L48-L67)
+**test** · `private` · [lines 48–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L48-L67)
 
 ```rust
 fn map_pattern_collects_named_reads_defaults_and_whole_name()
@@ -105,7 +105,7 @@ fn map_pattern_collects_named_reads_defaults_and_whole_name()
 
 ### `map_pattern_rejects_malformed_options_and_targets`
 
-**test** · `private` · [lines 70–86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L70-L86)
+**test** · `private` · [lines 70–86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L70-L86)
 
 ```rust
 fn map_pattern_rejects_malformed_options_and_targets()
@@ -117,7 +117,7 @@ fn map_pattern_rejects_malformed_options_and_targets()
 
 ### `keyword_arguments_coerce_lists_and_keep_other_values`
 
-**test** · `private` · [lines 89–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L89-L107)
+**test** · `private` · [lines 89–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L89-L107)
 
 ```rust
 fn keyword_arguments_coerce_lists_and_keep_other_values()
@@ -129,7 +129,7 @@ fn keyword_arguments_coerce_lists_and_keep_other_values()
 
 ### `parameter_patterns_wrap_only_when_a_pattern_was_seen`
 
-**test** · `private` · [lines 110–125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L110-L125)
+**test** · `private` · [lines 110–125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L110-L125)
 
 ```rust
 fn parameter_patterns_wrap_only_when_a_pattern_was_seen()

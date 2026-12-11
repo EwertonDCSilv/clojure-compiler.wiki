@@ -1,8 +1,8 @@
 # `src/stdlib/clojure/java/io.clj`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/stdlib/clojure/java](stdlib-clojure-java) · **Source:** [io.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj) · **Language:** Clojure · **Lines:** 78 · **Functions:** 6 (6 documented)
+**Folder:** [src/stdlib/clojure/java](stdlib-clojure-java) · **Source:** [io.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj) · **Language:** Clojure · **Lines:** 78 · **Functions:** 6 (6 documented)
 
 ## Overview
 
@@ -26,18 +26,18 @@ option is ignored. `resource` searches only the build's embedded resource roots
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L14) | defn- | `invalid-input` | Throws a catchable invalid-input error for `operation`. |
-| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L20) | defn- | `unsupported` | Throws an explicit unsupported-operation error for `operation`. |
-| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L26) | defn- | `native-path?` | Returns true for the string-bearing path shape produced by cljn.io/path. |
-| [34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L34) | defn | `as-file` | Returns a path string for `value`, or nil for nil, without filesystem I/O. |
-| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L47) | defn | `writer` | Returns an existing writer `value` unchanged or eagerly opens its file path. |
-| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L64) | defn | `resource` | Returns the embedded resource named `name`, or nil when it is absent. |
+| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L14) | defn- | `invalid-input` | Throws a catchable invalid-input error for `operation`. |
+| [20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L20) | defn- | `unsupported` | Throws an explicit unsupported-operation error for `operation`. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L26) | defn- | `native-path?` | Returns true for the string-bearing path shape produced by cljn.io/path. |
+| [34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L34) | defn | `as-file` | Returns a path string for `value`, or nil for nil, without filesystem I/O. |
+| [47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L47) | defn | `writer` | Returns an existing writer `value` unchanged or eagerly opens its file path. |
+| [64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L64) | defn | `resource` | Returns the embedded resource named `name`, or nil when it is absent. |
 
 ## Items
 
 ### `invalid-input`
 
-**defn-** · `private` · [lines 14–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L14-L18)
+**defn-** · `private` · [lines 14–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L14-L18)
 
 ```clojure
 (defn- invalid-input [operation])
@@ -45,12 +45,12 @@ option is ignored. `resource` searches only the build's embedded resource roots
 
 Throws a catchable invalid-input error for `operation`.
 
-**Used by** (3): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L45)), `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L62)), `resource` in [io.clj](stdlib-clojure-java-io_clj) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L77))  
+**Used by** (3): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L45)), `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L62)), `resource` in [io.clj](stdlib-clojure-java-io_clj) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L77))  
 **Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `unsupported`
 
-**defn-** · `private` · [lines 20–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L20-L24)
+**defn-** · `private` · [lines 20–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L20-L24)
 
 ```clojure
 (defn- unsupported [operation])
@@ -58,12 +58,12 @@ Throws a catchable invalid-input error for `operation`.
 
 Throws an explicit unsupported-operation error for `operation`.
 
-**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L53))  
+**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L53))  
 **Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `native-path?`
 
-**defn-** · `private` · [lines 26–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L26-L32)
+**defn-** · `private` · [lines 26–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L26-L32)
 
 ```clojure
 (defn- native-path? [value])
@@ -71,11 +71,11 @@ Throws an explicit unsupported-operation error for `operation`.
 
 Returns true for the string-bearing path shape produced by cljn.io/path.
 
-**Used by** (1): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L44))  
+**Used by** (1): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L44))  
 
 ### `as-file`
 
-**defn** · `public` · [lines 34–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L34-L45)
+**defn** · `public` · [lines 34–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L34-L45)
 
 ```clojure
 (defn as-file [value])
@@ -87,12 +87,12 @@ Accepts one string or native cljn.io/path value; other types throw :invalid-inpu
 Unlike JVM java.io.File coercion, the result is a string and keeps spelling
 verbatim: no normalization, URL decoding or Java object support is provided.
 
-**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L59))  
+**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L59))  
 **Calls** (2): [`invalid-input`](stdlib-clojure-java-io_clj), [`native-path?`](stdlib-clojure-java-io_clj)  
 
 ### `writer`
 
-**defn** · `public` · [lines 47–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L47-L62)
+**defn** · `public` · [lines 47–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L47-L62)
 
 ```clojure
 (defn writer [value & options])
@@ -110,7 +110,7 @@ Resource, URL, URI, socket and classloader coercions are not implemented.
 
 ### `resource`
 
-**defn** · `public` · [lines 64–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L64-L77)
+**defn** · `public` · [lines 64–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/stdlib/clojure/java/io.clj#L64-L77)
 
 ```clojure
 (defn resource [name])

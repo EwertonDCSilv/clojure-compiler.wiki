@@ -1,8 +1,8 @@
 # `src/compiler/clojure-analyzer/src/queries.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [queries.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/queries.rs) · **Language:** Rust · **Lines:** 51 · **Functions:** 1 (1 documented)
+**Folder:** [src/compiler/clojure-analyzer/src](clojure-analyzer-src) · **Source:** [queries.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/queries.rs) · **Language:** Rust · **Lines:** 51 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -25,13 +25,13 @@ satisfied as a whole: implementing its first method is taken as implementing it.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/queries.rs#L24) | method | `crate::analysis::Analyzer::analyze_satisfies` | Lowers `(satisfies? |
+| [24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/queries.rs#L24) | method | `crate::analysis::Analyzer::analyze_satisfies` | Lowers `(satisfies? |
 
 ## Items
 
 ### `crate::analysis::Analyzer::analyze_satisfies`
 
-**method** · `pub(crate)` · in `impl crate::analysis::Analyzer` · [lines 24–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/queries.rs#L24-L49)
+**method** · `pub(crate)` · in `impl crate::analysis::Analyzer` · [lines 24–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/queries.rs#L24-L49)
 
 ```rust
 pub(crate) fn analyze_satisfies(
@@ -48,5 +48,5 @@ Lowers `(satisfies? Protocol x)`.
 Returns E0100 for a wrong argument count or a first argument that does not
 name a protocol with methods; analysis errors of `x` propagate.
 
-**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L362](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L362))  
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L382](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-analyzer/src/analysis.rs#L382))  
 **Calls** (9): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`QueryOp`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

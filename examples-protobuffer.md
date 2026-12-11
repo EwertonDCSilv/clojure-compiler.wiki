@@ -1,8 +1,8 @@
 # `examples/protobuffer/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [examples](examples) · **Source:** [examples/protobuffer](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer) · **Files:** 43 · **Functions:** 35 (7 documented)
+**Parent:** [examples](examples) · **Source:** [examples/protobuffer](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer) · **Files:** 43 · **Functions:** 35 (7 documented)
 
 ## Overview
 
@@ -22,8 +22,8 @@ and serves them over HTTP. A Flutter client renders whatever the server sends.
 
 | File | Lines | Functions | Summary |
 | --- | ---: | ---: | --- |
-| [.gitignore](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/.gitignore) | 6 | — | data or configuration |
-| [README.md](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/README.md) | 141 | — | Protobuf server-driven UI — one source, two runtimes |
+| [.gitignore](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/.gitignore) | 6 | — | data or configuration |
+| [README.md](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/README.md) | 141 | — | Protobuf server-driven UI — one source, two runtimes |
 | [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) | 156 | 9 (6 doc) | Equivalence gate for the Protobuf server-driven UI example (#334). |
 | [server.clj](examples-protobuffer-server_clj) | 362 | 12 (1 doc) | Protobuf UI example, loaded as a script on native or JVM with cljn.* providers. |
-| [widgets.proto](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/widgets.proto) | 44 | — | data or configuration |
+| [widgets.proto](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/widgets.proto) | 44 | — | data or configuration |

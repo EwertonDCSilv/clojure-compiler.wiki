@@ -1,8 +1,8 @@
 # `src/compiler/clojure-test-support/examples/generate_suite.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-test-support/examples](clojure-test-support-examples) · **Source:** [generate_suite.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs) · **Language:** Rust · **Lines:** 2628 · **Functions:** 38 (0 documented)
+**Folder:** [src/compiler/clojure-test-support/examples](clojure-test-support-examples) · **Source:** [generate_suite.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs) · **Language:** Rust · **Lines:** 2702 · **Functions:** 38 (38 documented)
 
 ## Overview
 
@@ -26,85 +26,86 @@ fixtures or consults the network.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L27) | enum | `Expected` | *undocumented* |
-| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L35) | struct | `Fixture` | *undocumented* |
-| [57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L57) | const | `PEDESTAL_HELLO_SOURCE` | *undocumented* |
-| [81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L81) | const | `PEDESTAL_PROJECT_FILES` | *undocumented* |
-| [101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L101) | fn | `main` | *undocumented* |
-| [112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L112) | fn | `write_fixture` | *undocumented* |
-| [213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L213) | fn | `fixture` | *undocumented* |
-| [253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L253) | fn | `with_extra_files` | *undocumented* |
-| [261](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L261) | fn | `with_binary_files` | *undocumented* |
-| [269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L269) | fn | `with_run` | *undocumented* |
-| [274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L274) | fn | `with_expected_stderr` | *undocumented* |
-| [279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L279) | fn | `reader` | *undocumented* |
-| [308](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L308) | fn | `reader_xfail` | *undocumented* |
-| [338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L338) | fn | `reader_expected_diff` | *undocumented* |
-| [351](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L351) | fn | `reader_without_oracle` | *undocumented* |
-| [364](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L364) | fn | `diagnostic` | *undocumented* |
-| [384](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L384) | fn | `build` | *undocumented* |
-| [409](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L409) | fn | `build_gc` | *undocumented* |
-| [420](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L420) | fn | `build_expected_diff` | *undocumented* |
-| [434](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L434) | fn | `build_xfail` | *undocumented* |
-| [461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L461) | fn | `build_xfail_reason` | *undocumented* |
-| [475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L475) | fn | `build_active` | *undocumented* |
-| [490](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L490) | fn | `native_build_xfail` | *undocumented* |
-| [501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L501) | fn | `build_error` | *undocumented* |
-| [521](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L521) | fn | `core` | *undocumented* |
-| [541](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L541) | fn | `core_invalid_arity` | *undocumented* |
-| [566](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L566) | fn | `pending_stdlib` | *undocumented* |
-| [595](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L595) | fn | `pending_project` | *undocumented* |
-| [625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L625) | fn | `pedestal_hello_world_project` | *undocumented* |
-| [649](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L649) | fn | `higher_level_build` | *undocumented* |
-| [688](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L688) | fn | `higher_level_xfail` | *undocumented* |
-| [723](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L723) | struct | `IoApi` | *undocumented* |
-| [732](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L732) | const | `IO_CASE_FILES` | *undocumented* |
-| [739](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L739) | const | `SPIT_NORMAL_FILES` | *undocumented* |
-| [741](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L741) | const | `INVALID_UTF8_FILE` | *undocumented* |
-| [743](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L743) | fn | `io_api_case` | *undocumented* |
-| [882](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L882) | fn | `io_api_cases` | *undocumented* |
-| [1446](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1446) | fn | `sanitize` | *undocumented* |
-| [1461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1461) | fn | `leak` | *undocumented* |
-| [1465](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1465) | fn | `level_a_b_c_core_cases` | *undocumented* |
-| [1848](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1848) | fn | `level_b_stdout_baseline_cases` | *undocumented* |
-| [1891](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1891) | fn | `level_b_io_prerequisites_cases` | *undocumented* |
-| [1987](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1987) | fn | `level_b_io_followups_cases` | *undocumented* |
-| [2158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2158) | fn | `level_d_cases` | *undocumented* |
-| [2424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2424) | fn | `level_e_cases` | *undocumented* |
-| [2609](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2609) | fn | `fixtures` | *undocumented* |
+| [28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L28) | enum | `Expected` | The expected-result file a fixture writes. |
+| [42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L42) | struct | `Fixture` | One generated conformance case: its `case.toml` fields, `input.clj`, expected file and extra fixture files. |
+| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L65) | const | `PEDESTAL_HELLO_SOURCE` | Source of the pending Pedestal hello-world project case. |
+| [90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L90) | const | `PEDESTAL_PROJECT_FILES` | Project files (deps.edn and resources) of the Pedestal hello-world case. |
+| [112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L112) | fn | `main` | Regenerates every fixture under tests/conformance, then rewrites the suite checksum file and prints its digest. |
+| [127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L127) | fn | `write_fixture` | Writes one fixture below its level directory. |
+| [229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L229) | fn | `fixture` | A fixture with every manifest field given and no extra files. |
+| [270](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L270) | fn | `with_extra_files` | `fixture` with extra text files, by path relative to the case. |
+| [279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L279) | fn | `with_binary_files` | `fixture` with extra binary files, by path relative to the case. |
+| [288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L288) | fn | `with_run` | `fixture` with TOML appended to its manifest, such as a ``run`` table. |
+| [294](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L294) | fn | `with_expected_stderr` | `fixture` that also expects `expected_stderr` from the program. |
+| [301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L301) | fn | `reader` | An active level-A reader case whose output must equal `expected` and the JVM oracle. |
+| [332](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L332) | fn | `reader_xfail` | A level-A reader case the native reader still rejects; `desired` is the JVM result and `tracking` the issue or spec. |
+| [364](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L364) | fn | `reader_expected_diff` | A reader case whose native output intentionally differs from the JVM in how metadata is shown. |
+| [378](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L378) | fn | `reader_without_oracle` | A reader case that the JVM oracle cannot check, for the given `reason`. |
+| [392](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L392) | fn | `diagnostic` | A level-A case the reader must reject with diagnostic `code`. |
+| [414](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L414) | fn | `build` | An active level-B build-run case whose stdout must equal `expected` and the JVM oracle. |
+| [440](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L440) | fn | `build_gc` | A `build` case that also runs under GC stress. |
+| [452](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L452) | fn | `build_expected_diff` | A `build` case whose output intentionally differs from the JVM, for `reason`. |
+| [468](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L468) | fn | `build_xfail` | A level-B build-run case without a native execution path yet; `desired` is the JVM output and `tracking` the issue or spec. |
+| [496](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L496) | fn | `build_xfail_reason` | A `build_xfail` case with its own `reason`. |
+| [511](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L511) | fn | `build_active` | A former `build_xfail` case promoted to active, keeping its tracking link. |
+| [527](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L527) | fn | `native_build_xfail` | A `build_xfail` case for native I/O behavior the JVM oracle cannot check. |
+| [539](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L539) | fn | `build_error` | A level-B case the analyzer must reject with diagnostic `code`. |
+| [561](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L561) | fn | `core` | An active level-C `clojure.core` case whose stdout must equal `expected` and the JVM oracle. |
+| [583](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L583) | fn | `core_invalid_arity` | A level-C case calling `function` with no arguments, which must fail with the invalid-arity diagnostic E0103. |
+| [610](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L610) | fn | `pending_stdlib` | A pending level-C case for a documented namespace that the compiled path cannot load yet. |
+| [640](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L640) | fn | `pending_project` | A pending project case at `level`, waiting for a project execution path. |
+| [671](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L671) | fn | `pedestal_hello_world_project` | The pending Pedestal hello-world API project case at level E. |
+| [698](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L698) | fn | `higher_level_build` | An active level-D or level-E build-run case, optionally under GC stress. |
+| [739](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L739) | fn | `higher_level_xfail` | A level-D or level-E build-run case that still fails, with its oracle mode and reason. |
+| [776](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L776) | struct | `IoApi` | One I/O function and the expressions of its normal, boundary and invalid scenarios. |
+| [786](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L786) | const | `IO_CASE_FILES` | Work directory files shared by the I/O cases. |
+| [794](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L794) | const | `SPIT_NORMAL_FILES` | The file `spit` must create in its normal scenario. |
+| [797](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L797) | const | `INVALID_UTF8_FILE` | A stdin file that is not valid UTF-8. |
+| [804](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L804) | fn | `io_api_case` | The case of one I/O function scenario. |
+| [944](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L944) | fn | `io_api_cases` | The normal, boundary and invalid cases of every planned I/O function. |
+| [1509](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1509) | fn | `sanitize` | `value` with every non-alphanumeric ASCII character replaced by `_`. |
+| [1525](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1525) | fn | `leak` | Leaks `value` to get a static string; the generator is a short-lived process. |
+| [1531](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1531) | fn | `level_a_b_c_core_cases` | Reader, diagnostic, language-semantics and `clojure.core` cases of levels A to C. |
+| [1915](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1915) | fn | `level_b_stdout_baseline_cases` | Level-B cases of the executable `print`/`println` baseline. |
+| [1960](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1960) | fn | `level_b_io_prerequisites_cases` | Level-B language and runtime prerequisites of safe I/O: redirection, exceptions, GC and abnormal exit. |
+| [2058](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2058) | fn | `level_b_io_followups_cases` | Level-B follow-up I/O cases: stdin input, including CRLF and invalid UTF-8, and child processes. |
+| [2230](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2230) | fn | `level_d_cases` | Level-D pure-library cases. |
+| [2497](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2497) | fn | `level_e_cases` | Level-E application and ecosystem cases. |
+| [2683](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2683) | fn | `fixtures` | Every generated case, in generation order. |
 
 ## Items
 
 ### `Expected`
 
-**enum** · `pub(crate)` · [lines 27–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L27-L32)
+**enum** · `pub(crate)` · [lines 28–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L28-L37)
 
 ```rust
 enum Expected
 ```
 
-*undocumented.*
+The expected-result file a fixture writes.
 
-**Used by** (28): `Fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L50)), `write_fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L184)), `fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L228)), `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L304)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L334)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L380)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L405](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L405)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L456](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L456)), `build_error` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L517](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L517)), `core` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L537](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L537)), `core_invalid_arity` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L562](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L562)), `pending_stdlib` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L591](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L591)) and 16 more  
+**Used by** (28): `Fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L57)), `write_fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L199)), `fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L244)), `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L326)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L358](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L358)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L408](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L408)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L435](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L435)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L490](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L490)), `build_error` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L555](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L555)), `core` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L577](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L577)), `core_invalid_arity` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L604](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L604)), `pending_stdlib` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L635](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L635)) and 16 more  
 
 | Member | Description |
 | --- | --- |
-| `Edn` | — |
-| `Stdout` | — |
-| `Stderr` | — |
-| `None` | — |
+| `Edn` | `expected.edn`: the forms a reader case must produce. |
+| `Stdout` | `expected.stdout`: the program's standard output. |
+| `Stderr` | `expected.stderr`: diagnostic fragments a failing build must print. |
+| `None` | No expected file, for pending cases. |
 
 ### `Fixture`
 
-**struct** · `pub(crate)` · [lines 35–55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L35-L55)
+**struct** · `pub(crate)` · [lines 42–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L42-L62)
 
 ```rust
 struct Fixture
 ```
 
-*undocumented.*
+One generated conformance case: its `case.toml` fields, `input.clj`, expected
+file and extra fixture files.
 
-**Used by** (61): `write_fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L112)), `fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L229)), `with_extra_files` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L254)), `with_binary_files` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L262](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L262)), `with_run` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L269)), `with_expected_stderr` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L274)), `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L284](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L284)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L314](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L314)), `reader_expected_diff` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L343)), `reader_without_oracle` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L357)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L364](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L364)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L389](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L389)) and 49 more  
+**Used by** (61): `write_fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L127)), `fixture` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L245)), `with_extra_files` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L271](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L271)), `with_binary_files` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L280)), `with_run` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L288)), `with_expected_stderr` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L294](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L294)), `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L306)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L338)), `reader_expected_diff` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L369)), `reader_without_oracle` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L384](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L384)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L392](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L392)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L419](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L419)) and 49 more  
 **Calls** (1): [`Expected`](clojure-test-support-examples-generate_suite_rs)  
 
 | Member | Description |
@@ -131,57 +132,61 @@ struct Fixture
 
 ### `PEDESTAL_HELLO_SOURCE`
 
-**const** · `pub(crate)` · [lines 57–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L57-L79)
+**const** · `pub(crate)` · [lines 65–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L65-L87)
 
 ```rust
 const PEDESTAL_HELLO_SOURCE: &str
 ```
 
-*undocumented.*
+Source of the pending Pedestal hello-world project case.
 
-**Used by** (2): `PEDESTAL_PROJECT_FILES` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L90)), `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L641](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L641))  
+**Used by** (2): `PEDESTAL_PROJECT_FILES` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L99)), `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L687](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L687))  
 
 ### `PEDESTAL_PROJECT_FILES`
 
-**const** · `pub(crate)` · [lines 81–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L81-L99)
+**const** · `pub(crate)` · [lines 90–108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L90-L108)
 
 ```rust
 const PEDESTAL_PROJECT_FILES: &[(&str, &str)]
 ```
 
-*undocumented.*
+Project files (deps.edn and resources) of the Pedestal hello-world case.
 
-**Used by** (1): `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L644](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L644))  
+**Used by** (1): `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L690](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L690))  
 **Calls** (1): [`PEDESTAL_HELLO_SOURCE`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `main`
 
-**fn** · `pub(crate)` · [lines 101–110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L101-L110)
+**fn** · `pub(crate)` · [lines 112–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L112-L121)
 
 ```rust
 fn main()
 ```
 
-*undocumented.*
+Regenerates every fixture under tests/conformance, then rewrites the suite
+checksum file and prints its digest.
 
 **Calls** (3): [`fixtures`](clojure-test-support-examples-generate_suite_rs), [`write_fixture`](clojure-test-support-examples-generate_suite_rs), [`update_checksums`](clojure-test-support-src-checksum_rs)  
 
 ### `write_fixture`
 
-**fn** · `pub(crate)` · [lines 112–210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L112-L210)
+**fn** · `pub(crate)` · [lines 127–225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L127-L225)
 
 ```rust
 fn write_fixture(root: &Path, fixture: &Fixture)
 ```
 
-*undocumented.*
+Writes one fixture below its level directory.
 
-**Used by** (1): `main` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L105))  
+Generated files from a previous run are removed first, so a fixture never
+keeps a stale expected file. Panics on any I/O error.
+
+**Used by** (1): `main` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L116))  
 **Calls** (3): [`map`](clojure-span-src-lib_rs), [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `fixture`
 
-**fn** · `pub(crate)` · [lines 213–251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L213-L251)
+**fn** · `pub(crate)` · [lines 229–267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L229-L267)
 
 ```rust
 fn fixture(
@@ -203,13 +208,13 @@ fn fixture(
 ) -> Fixture
 ```
 
-*undocumented.*
+A fixture with every manifest field given and no extra files.
 
 **Calls** (2): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `with_extra_files`
 
-**fn** · `pub(crate)` · [lines 253–259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L253-L259)
+**fn** · `pub(crate)` · [lines 270–276](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L270-L276)
 
 ```rust
 fn with_extra_files(
@@ -218,14 +223,14 @@ fn with_extra_files(
 ) -> Fixture
 ```
 
-*undocumented.*
+`fixture` with extra text files, by path relative to the case.
 
-**Used by** (2): `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L626](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L626)), `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2043](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2043))  
+**Used by** (2): `pedestal_hello_world_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L672](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L672)), `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2114))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `with_binary_files`
 
-**fn** · `pub(crate)` · [lines 261–267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L261-L267)
+**fn** · `pub(crate)` · [lines 279–285](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L279-L285)
 
 ```rust
 fn with_binary_files(
@@ -234,40 +239,40 @@ fn with_binary_files(
 ) -> Fixture
 ```
 
-*undocumented.*
+`fixture` with extra binary files, by path relative to the case.
 
-**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1990](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1990))  
+**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2061](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2061))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `with_run`
 
-**fn** · `pub(crate)` · [lines 269–272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L269-L272)
+**fn** · `pub(crate)` · [lines 288–291](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L288-L291)
 
 ```rust
 fn with_run(mut fixture: Fixture, manifest_tail: &'static str) -> Fixture
 ```
 
-*undocumented.*
+`fixture` with TOML appended to its manifest, such as a ``run`` table.
 
-**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1989](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1989))  
+**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2060](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2060))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `with_expected_stderr`
 
-**fn** · `pub(crate)` · [lines 274–277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L274-L277)
+**fn** · `pub(crate)` · [lines 294–297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L294-L297)
 
 ```rust
 fn with_expected_stderr(mut fixture: Fixture, expected_stderr: &'static str) -> Fixture
 ```
 
-*undocumented.*
+`fixture` that also expects `expected_stderr` from the program.
 
-**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1902](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1902))  
+**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1971](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1971))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `reader`
 
-**fn** · `pub(crate)` · [lines 279–306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L279-L306)
+**fn** · `pub(crate)` · [lines 301–328](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L301-L328)
 
 ```rust
 fn reader(
@@ -278,15 +283,16 @@ fn reader(
 ) -> Fixture
 ```
 
-*undocumented.*
+An active level-A reader case whose output must equal `expected` and the JVM
+oracle.
 
-**Used by** (8): `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L327)), `reader_expected_diff` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L344](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L344)), `reader_without_oracle` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L358](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L358)), `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1108)), `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1468](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1468)), `append_to` in [regex.rs](clojure-test-support-examples-generate_suite-regex_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/regex.rs#L9)), `append_to` in [syntax_quote.rs](clojure-test-support-examples-generate_suite-syntax_quote_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/syntax_quote.rs#L8)), `run_oracle` in [oracle.rs](clojure-test-support-src-oracle_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/src/oracle.rs#L92))  
+**Used by** (8): `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L351](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L351)), `reader_expected_diff` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L370](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L370)), `reader_without_oracle` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L385)), `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1170)), `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1534](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1534)), `append_to` in [regex.rs](clojure-test-support-examples-generate_suite-regex_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite/regex.rs#L9)), `append_to` in [syntax_quote.rs](clojure-test-support-examples-generate_suite-syntax_quote_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite/syntax_quote.rs#L8)), `run_oracle` in [oracle.rs](clojure-test-support-src-oracle_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/src/oracle.rs#L92))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
-**Exercised by tests** (7): `discovers_and_sorts_valid_cases` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L78)), `rejects_duplicate_ids_and_missing_required_files` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L92)), `rejects_unknown_toml_fields_and_wrong_level_directories` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L106)), `detects_checksum_changes` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L369)), `verify_executes_all_targets_and_writes_reports` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L508](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L508)), `xfail_that_passes_fails_the_suite` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L664](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L664)), `manual_oracle_checks_version_and_can_bless` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L693](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L693))  
+**Exercised by tests** (7): `discovers_and_sorts_valid_cases` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L84)), `rejects_duplicate_ids_and_missing_required_files` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L98)), `rejects_unknown_toml_fields_and_wrong_level_directories` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L112)), `detects_checksum_changes` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L375](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L375)), `verify_executes_all_targets_and_writes_reports` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L514](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L514)), `xfail_that_passes_fails_the_suite` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L670](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L670)), `manual_oracle_checks_version_and_can_bless` in [mod.rs](clojure-test-support-tests-unit-lib-mod_rs) ([L699](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/tests/unit/lib/mod.rs#L699))  
 
 ### `reader_xfail`
 
-**fn** · `pub(crate)` · [lines 308–336](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L308-L336)
+**fn** · `pub(crate)` · [lines 332–360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L332-L360)
 
 ```rust
 fn reader_xfail(
@@ -298,14 +304,15 @@ fn reader_xfail(
 ) -> Fixture
 ```
 
-*undocumented.*
+A level-A reader case the native reader still rejects; `desired` is the JVM
+result and `tracking` the issue or spec.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1487](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1487))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1553](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1553))  
 **Calls** (4): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `reader_expected_diff`
 
-**fn** · `pub(crate)` · [lines 338–349](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L338-L349)
+**fn** · `pub(crate)` · [lines 364–375](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L364-L375)
 
 ```rust
 fn reader_expected_diff(
@@ -316,14 +323,15 @@ fn reader_expected_diff(
 ) -> Fixture
 ```
 
-*undocumented.*
+A reader case whose native output intentionally differs from the JVM in how
+metadata is shown.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1515](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1515))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1581](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1581))  
 **Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `reader_without_oracle`
 
-**fn** · `pub(crate)` · [lines 351–362](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L351-L362)
+**fn** · `pub(crate)` · [lines 378–389](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L378-L389)
 
 ```rust
 fn reader_without_oracle(
@@ -335,26 +343,26 @@ fn reader_without_oracle(
 ) -> Fixture
 ```
 
-*undocumented.*
+A reader case that the JVM oracle cannot check, for the given `reason`.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1507](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1507))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1573](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1573))  
 **Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `diagnostic`
 
-**fn** · `pub(crate)` · [lines 364–382](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L364-L382)
+**fn** · `pub(crate)` · [lines 392–410](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L392-L410)
 
 ```rust
 fn diagnostic(slug: &'static str, input: &'static str, code: &'static str) -> Fixture
 ```
 
-*undocumented.*
+A level-A case the reader must reject with diagnostic `code`.
 
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build`
 
-**fn** · `pub(crate)` · [lines 384–407](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L384-L407)
+**fn** · `pub(crate)` · [lines 414–437](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L414-L437)
 
 ```rust
 fn build(
@@ -365,13 +373,14 @@ fn build(
 ) -> Fixture
 ```
 
-*undocumented.*
+An active level-B build-run case whose stdout must equal `expected` and the
+JVM oracle.
 
 **Calls** (4): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs), [`sanitize`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_gc`
 
-**fn** · `pub(crate)` · [lines 409–418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L409-L418)
+**fn** · `pub(crate)` · [lines 440–449](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L440-L449)
 
 ```rust
 fn build_gc(
@@ -382,14 +391,14 @@ fn build_gc(
 ) -> Fixture
 ```
 
-*undocumented.*
+A `build` case that also runs under GC stress.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1574](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1574))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1640](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1640))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_expected_diff`
 
-**fn** · `pub(crate)` · [lines 420–432](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L420-L432)
+**fn** · `pub(crate)` · [lines 452–464](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L452-L464)
 
 ```rust
 fn build_expected_diff(
@@ -401,14 +410,14 @@ fn build_expected_diff(
 ) -> Fixture
 ```
 
-*undocumented.*
+A `build` case whose output intentionally differs from the JVM, for `reason`.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1587))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1653](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1653))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_xfail`
 
-**fn** · `pub(crate)` · [lines 434–458](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L434-L458)
+**fn** · `pub(crate)` · [lines 468–492](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L468-L492)
 
 ```rust
 fn build_xfail(
@@ -420,14 +429,15 @@ fn build_xfail(
 ) -> Fixture
 ```
 
-*undocumented.*
+A level-B build-run case without a native execution path yet; `desired` is
+the JVM output and `tracking` the issue or spec.
 
-**Used by** (6): `build_xfail_reason` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L469](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L469)), `build_active` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L483](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L483)), `native_build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L496](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L496)), `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1550](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1550)), `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1895](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1895)), `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1991](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1991))  
+**Used by** (6): `build_xfail_reason` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L504](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L504)), `build_active` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L519)), `native_build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L533](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L533)), `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1616](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1616)), `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1964](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1964)), `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2062](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2062))  
 **Calls** (4): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs), [`sanitize`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_xfail_reason`
 
-**fn** · `pub(crate)` · [lines 461–472](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L461-L472)
+**fn** · `pub(crate)` · [lines 496–507](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L496-L507)
 
 ```rust
 fn build_xfail_reason(
@@ -440,14 +450,14 @@ fn build_xfail_reason(
 ) -> Fixture
 ```
 
-*undocumented.*
+A `build_xfail` case with its own `reason`.
 
-**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1628](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1628))  
+**Used by** (1): `level_a_b_c_core_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1694))  
 **Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_active`
 
-**fn** · `pub(crate)` · [lines 475–488](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L475-L488)
+**fn** · `pub(crate)` · [lines 511–524](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L511-L524)
 
 ```rust
 fn build_active(
@@ -460,14 +470,14 @@ fn build_active(
 ) -> Fixture
 ```
 
-*undocumented.*
+A former `build_xfail` case promoted to active, keeping its tracking link.
 
-**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1903](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1903))  
+**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1972](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1972))  
 **Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `native_build_xfail`
 
-**fn** · `pub(crate)` · [lines 490–499](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L490-L499)
+**fn** · `pub(crate)` · [lines 527–536](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L527-L536)
 
 ```rust
 fn native_build_xfail(
@@ -478,51 +488,53 @@ fn native_build_xfail(
 ) -> Fixture
 ```
 
-*undocumented.*
+A `build_xfail` case for native I/O behavior the JVM oracle cannot check.
 
-**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1942](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1942))  
+**Used by** (1): `level_b_io_prerequisites_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2011](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2011))  
 **Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `build_error`
 
-**fn** · `pub(crate)` · [lines 501–519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L501-L519)
+**fn** · `pub(crate)` · [lines 539–557](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L539-L557)
 
 ```rust
 fn build_error(slug: &'static str, input: &'static str, code: &'static str) -> Fixture
 ```
 
-*undocumented.*
+A level-B case the analyzer must reject with diagnostic `code`.
 
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `core`
 
-**fn** · `pub(crate)` · [lines 521–539](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L521-L539)
+**fn** · `pub(crate)` · [lines 561–579](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L561-L579)
 
 ```rust
 fn core(slug: &'static str, body: &'static str, expected: &'static str) -> Fixture
 ```
 
-*undocumented.*
+An active level-C `clojure.core` case whose stdout must equal `expected` and
+the JVM oracle.
 
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `core_invalid_arity`
 
-**fn** · `pub(crate)` · [lines 541–564](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L541-L564)
+**fn** · `pub(crate)` · [lines 583–606](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L583-L606)
 
 ```rust
 fn core_invalid_arity(slug: &'static str, function: &'static str) -> Fixture
 ```
 
-*undocumented.*
+A level-C case calling `function` with no arguments, which must fail with the
+invalid-arity diagnostic E0103.
 
-**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2098](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2098))  
+**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2169))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `pending_stdlib`
 
-**fn** · `pub(crate)` · [lines 566–593](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L566-L593)
+**fn** · `pub(crate)` · [lines 610–637](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L610-L637)
 
 ```rust
 fn pending_stdlib(
@@ -533,14 +545,15 @@ fn pending_stdlib(
 ) -> Fixture
 ```
 
-*undocumented.*
+A pending level-C case for a documented namespace that the compiled path
+cannot load yet.
 
-**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2152))  
+**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2223))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `pending_project`
 
-**fn** · `pub(crate)` · [lines 595–623](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L595-L623)
+**fn** · `pub(crate)` · [lines 640–668](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L640-L668)
 
 ```rust
 fn pending_project(
@@ -552,27 +565,27 @@ fn pending_project(
 ) -> Fixture
 ```
 
-*undocumented.*
+A pending project case at `level`, waiting for a project execution path.
 
-**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2385)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2599](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2599))  
+**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2457](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2457)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2672](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2672))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `pedestal_hello_world_project`
 
-**fn** · `pub(crate)` · [lines 625–646](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L625-L646)
+**fn** · `pub(crate)` · [lines 671–692](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L671-L692)
 
 ```rust
 fn pedestal_hello_world_project() -> Fixture
 ```
 
-*undocumented.*
+The pending Pedestal hello-world API project case at level E.
 
-**Used by** (1): `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2604](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2604))  
+**Used by** (1): `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2677](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2677))  
 **Calls** (5): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`PEDESTAL_HELLO_SOURCE`](clojure-test-support-examples-generate_suite_rs), [`PEDESTAL_PROJECT_FILES`](clojure-test-support-examples-generate_suite_rs), [`with_extra_files`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `higher_level_build`
 
-**fn** · `pub(crate)` · [lines 649–685](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L649-L685)
+**fn** · `pub(crate)` · [lines 698–734](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L698-L734)
 
 ```rust
 fn higher_level_build(
@@ -586,14 +599,16 @@ fn higher_level_build(
 ) -> Fixture
 ```
 
-*undocumented.*
+An active level-D or level-E build-run case, optionally under GC stress.
 
-**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2162)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2428))  
+Panics for any other level.
+
+**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2234)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2501))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `higher_level_xfail`
 
-**fn** · `pub(crate)` · [lines 688–720](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L688-L720)
+**fn** · `pub(crate)` · [lines 739–771](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L739-L771)
 
 ```rust
 fn higher_level_xfail(
@@ -608,22 +623,24 @@ fn higher_level_xfail(
 ) -> Fixture
 ```
 
-*undocumented.*
+A level-D or level-E build-run case that still fails, with its oracle mode
+and reason.
 
-**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2298)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2520](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2520))  
+**Used by** (2): `level_d_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2370](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2370)), `level_e_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2593](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2593))  
 **Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `IoApi`
 
-**struct** · `pub(crate)` · [lines 723–730](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L723-L730)
+**struct** · `pub(crate)` · [lines 776–783](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L776-L783)
 
 ```rust
 struct IoApi
 ```
 
-*undocumented.*
+One I/O function and the expressions of its normal, boundary and invalid
+scenarios.
 
-**Used by** (2): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L743](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L743)), `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L885](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L885))  
+**Used by** (2): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L804](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L804)), `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L947](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L947))  
 
 | Member | Description |
 | --- | --- |
@@ -636,178 +653,185 @@ struct IoApi
 
 ### `IO_CASE_FILES`
 
-**const** · `pub(crate)` · [lines 732–737](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L732-L737)
+**const** · `pub(crate)` · [lines 786–791](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L786-L791)
 
 ```rust
 const IO_CASE_FILES: &[(&str, &str)]
 ```
 
-*undocumented.*
+Work directory files shared by the I/O cases.
 
-**Used by** (1): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L871](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L871))  
+**Used by** (1): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L932](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L932))  
 
 ### `SPIT_NORMAL_FILES`
 
-**const** · `pub(crate)` · [lines 739–739](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L739)
+**const** · `pub(crate)` · [lines 794–794](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L794)
 
 ```rust
 const SPIT_NORMAL_FILES: &[(&str, &str)]
 ```
 
-*undocumented.*
+The file `spit` must create in its normal scenario.
 
-**Used by** (1): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L874](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L874))  
+**Used by** (1): `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L935](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L935))  
 
 ### `INVALID_UTF8_FILE`
 
-**const** · `pub(crate)` · [lines 741–741](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L741)
+**const** · `pub(crate)` · [lines 797–797](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L797)
 
 ```rust
 const INVALID_UTF8_FILE: &[(&str, &[u8])]
 ```
 
-*undocumented.*
+A stdin file that is not valid UTF-8.
 
-**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2023](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2023))  
+**Used by** (1): `level_b_io_followups_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2094](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2094))  
 
 ### `io_api_case`
 
-**fn** · `pub(crate)` · [lines 743–880](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L743-L880)
+**fn** · `pub(crate)` · [lines 804–941](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L804-L941)
 
 ```rust
 fn io_api_case(api: IoApi, scenario: &'static str, expression: &'static str) -> Fixture
 ```
 
-*undocumented.*
+The case of one I/O function scenario.
 
-**Used by** (1): `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1439](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1439))  
+Implemented scenarios are active, the others xfail; boundary scenarios run
+under GC stress, and cases whose expression names a work file get the shared
+work directory. Cases outside clojure.core and clojure.edn run on Linux only.
+
+**Used by** (1): `io_api_cases` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L1501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1501))  
 **Calls** (7): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`IO_CASE_FILES`](clojure-test-support-examples-generate_suite_rs), [`IoApi`](clojure-test-support-examples-generate_suite_rs), [`SPIT_NORMAL_FILES`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs), [`sanitize`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `io_api_cases`
 
-**fn** · `pub(crate)` · [lines 882–1444](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L882-L1444)
+**fn** · `pub(crate)` · [lines 944–1506](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L944-L1506)
 
 ```rust
 fn io_api_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+The normal, boundary and invalid cases of every planned I/O function.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2621](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2621))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2695](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2695))  
 **Calls** (5): [`len`](clojure-span-src-lib_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`IoApi`](clojure-test-support-examples-generate_suite_rs), [`io_api_case`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `sanitize`
 
-**fn** · `pub(crate)` · [lines 1446–1459](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1446-L1459)
+**fn** · `pub(crate)` · [lines 1509–1522](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1509-L1522)
 
 ```rust
 fn sanitize(value: &str) -> &'static str
 ```
 
-*undocumented.*
+`value` with every non-alphanumeric ASCII character replaced by `_`.
 
-**Used by** (3): `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L394)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L445](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L445)), `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L744](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L744))  
+**Used by** (3): `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L424)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L479)), `io_api_case` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L805](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L805))  
 **Calls** (2): [`map`](clojure-span-src-lib_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `leak`
 
-**fn** · `pub(crate)` · [lines 1461–1463](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1461-L1463)
+**fn** · `pub(crate)` · [lines 1525–1527](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1525-L1527)
 
 ```rust
 fn leak(value: String) -> &'static str
 ```
 
-*undocumented.*
+Leaks `value` to get a static string; the generator is a short-lived process.
 
-**Used by** (20): `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L289)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L319)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L369)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L394)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L445](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L445)), `build_error` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L506](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L506)), `core` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L526](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L526)), `core_invalid_arity` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L545](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L545)), `pending_stdlib` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L575](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L575)), `pending_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L606](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L606)), `higher_level_build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L667](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L667)), `higher_level_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L702](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L702)) and 8 more  
+**Used by** (20): `reader` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L311)), `reader_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L343)), `diagnostic` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L397](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L397)), `build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L424)), `build_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L479)), `build_error` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L544)), `core` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L566](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L566)), `core_invalid_arity` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L587)), `pending_stdlib` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L619)), `pending_project` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L651](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L651)), `higher_level_build` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L716](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L716)), `higher_level_xfail` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L753)) and 8 more  
 
 ### `level_a_b_c_core_cases`
 
-**fn** · `pub(crate)` · [lines 1465–1846](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1465-L1846)
+**fn** · `pub(crate)` · [lines 1531–1912](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1531-L1912)
 
 ```rust
 fn level_a_b_c_core_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Reader, diagnostic, language-semantics and `clojure.core` cases of levels A
+to C.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2612](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2612))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2686](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2686))  
 **Calls** (10): [`map`](clojure-span-src-lib_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`build_expected_diff`](clojure-test-support-examples-generate_suite_rs), [`build_gc`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs), [`build_xfail_reason`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs), [`reader_expected_diff`](clojure-test-support-examples-generate_suite_rs), [`reader_without_oracle`](clojure-test-support-examples-generate_suite_rs), [`reader_xfail`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `level_b_stdout_baseline_cases`
 
-**fn** · `pub(crate)` · [lines 1848–1889](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1848-L1889)
+**fn** · `pub(crate)` · [lines 1915–1956](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1915-L1956)
 
 ```rust
 fn level_b_stdout_baseline_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Level-B cases of the executable `print`/`println` baseline.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2615](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2615))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2689))  
 **Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `level_b_io_prerequisites_cases`
 
-**fn** · `pub(crate)` · [lines 1891–1985](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1891-L1985)
+**fn** · `pub(crate)` · [lines 1960–2054](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L1960-L2054)
 
 ```rust
 fn level_b_io_prerequisites_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Level-B language and runtime prerequisites of safe I/O: redirection,
+exceptions, GC and abnormal exit.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2616](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2616))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2690](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2690))  
 **Calls** (6): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`build_active`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs), [`native_build_xfail`](clojure-test-support-examples-generate_suite_rs), [`with_expected_stderr`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `level_b_io_followups_cases`
 
-**fn** · `pub(crate)` · [lines 1987–2156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L1987-L2156)
+**fn** · `pub(crate)` · [lines 2058–2227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2058-L2227)
 
 ```rust
 fn level_b_io_followups_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Level-B follow-up I/O cases: stdin input, including CRLF and invalid UTF-8,
+and child processes.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2623](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2623))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2697](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2697))  
 **Calls** (10): [`map`](clojure-span-src-lib_rs), [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`INVALID_UTF8_FILE`](clojure-test-support-examples-generate_suite_rs), [`build_xfail`](clojure-test-support-examples-generate_suite_rs), [`core_invalid_arity`](clojure-test-support-examples-generate_suite_rs), [`pending_stdlib`](clojure-test-support-examples-generate_suite_rs), [`with_binary_files`](clojure-test-support-examples-generate_suite_rs), [`with_extra_files`](clojure-test-support-examples-generate_suite_rs), [`with_run`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `level_d_cases`
 
-**fn** · `pub(crate)` · [lines 2158–2422](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2158-L2422)
+**fn** · `pub(crate)` · [lines 2230–2494](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2230-L2494)
 
 ```rust
 fn level_d_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Level-D pure-library cases.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2624](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2624))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2698](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2698))  
 **Calls** (4): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`higher_level_build`](clojure-test-support-examples-generate_suite_rs), [`higher_level_xfail`](clojure-test-support-examples-generate_suite_rs), [`pending_project`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `level_e_cases`
 
-**fn** · `pub(crate)` · [lines 2424–2607](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2424-L2607)
+**fn** · `pub(crate)` · [lines 2497–2680](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2497-L2680)
 
 ```rust
 fn level_e_cases() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Level-E application and ecosystem cases.
 
-**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2625))  
+**Used by** (1): `fixtures` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L2699](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2699))  
 **Calls** (5): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`higher_level_build`](clojure-test-support-examples-generate_suite_rs), [`higher_level_xfail`](clojure-test-support-examples-generate_suite_rs), [`pedestal_hello_world_project`](clojure-test-support-examples-generate_suite_rs), [`pending_project`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `fixtures`
 
-**fn** · `pub(crate)` · [lines 2609–2627](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L2609-L2627)
+**fn** · `pub(crate)` · [lines 2683–2701](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L2683-L2701)
 
 ```rust
 fn fixtures() -> Vec<Fixture>
 ```
 
-*undocumented.*
+Every generated case, in generation order.
 
-**Used by** (1): `main` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite.rs#L104))  
+**Used by** (1): `main` in [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-test-support/examples/generate_suite.rs#L115))  
 **Calls** (8): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`io_api_cases`](clojure-test-support-examples-generate_suite_rs), [`level_a_b_c_core_cases`](clojure-test-support-examples-generate_suite_rs), [`level_b_io_followups_cases`](clojure-test-support-examples-generate_suite_rs), [`level_b_io_prerequisites_cases`](clojure-test-support-examples-generate_suite_rs), [`level_b_stdout_baseline_cases`](clojure-test-support-examples-generate_suite_rs), [`level_d_cases`](clojure-test-support-examples-generate_suite_rs), [`level_e_cases`](clojure-test-support-examples-generate_suite_rs)

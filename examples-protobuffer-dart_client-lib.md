@@ -1,8 +1,8 @@
 # `examples/protobuffer/dart_client/lib/`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Parent:** [examples/protobuffer/dart_client](examples-protobuffer-dart_client) · **Source:** [examples/protobuffer/dart_client/lib](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/dart_client/lib) · **Files:** 3 · **Functions:** 0 (0 documented)
+**Parent:** [examples/protobuffer/dart_client](examples-protobuffer-dart_client) · **Source:** [examples/protobuffer/dart_client/lib](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/examples/protobuffer/dart_client/lib) · **Files:** 3 · **Functions:** 0 (0 documented)
 
 ## Folders
 

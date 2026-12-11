@@ -1,8 +1,8 @@
 # `src/compiler/clojure-codegen/src/stats.rs`
 
-> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+> Generated from commit [`7fef2f6`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7fef2f626eeb801291bf2bf63e5ea1b15ce94882) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
 
-**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [stats.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs) · **Language:** Rust · **Lines:** 70 · **Functions:** 1 (1 documented)
+**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [stats.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs) · **Language:** Rust · **Lines:** 70 · **Functions:** 1 (1 documented)
 
 ## Overview
 
@@ -21,14 +21,14 @@ these counters never alters generated IR.
 
 | Line | Kind | Name | Summary |
 | ---: | --- | --- | --- |
-| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs#L7) | struct | `OptimizationStats` | Deterministic aggregate structural metrics for optional lowering. |
-| [38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs#L38) | method | `OptimizationStats::to_json` | Renders stable JSON without introducing a serialization dependency. |
+| [7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs#L7) | struct | `OptimizationStats` | Deterministic aggregate structural metrics for optional lowering. |
+| [38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs#L38) | method | `OptimizationStats::to_json` | Renders stable JSON without introducing a serialization dependency. |
 
 ## Items
 
 ### `OptimizationStats`
 
-**struct** · `pub` · [lines 7–34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs#L7-L34)
+**struct** · `pub` · [lines 7–34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs#L7-L34)
 
 ```rust
 pub struct OptimizationStats
@@ -36,8 +36,8 @@ pub struct OptimizationStats
 
 Deterministic aggregate structural metrics for optional lowering.
 
-**Used by** (5): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L46)), `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L146)), `FnGen` in [lib.rs](clojure-codegen-src-lib_rs) ([L438](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L438)), `new` in [lib.rs](clojure-codegen-src-lib_rs) ([L454](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L454)), `(top level)` in [stats.rs](clojure-codegen-src-stats_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs#L36))  
-**Exercised by tests** (2): `(top level)` in [gc_frame_elision.rs](clojure-codegen-tests-gc_frame_elision_rs) ([L4](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/gc_frame_elision.rs#L4)), `compile_stats` in [gc_frame_elision.rs](clojure-codegen-tests-gc_frame_elision_rs) ([L6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/gc_frame_elision.rs#L6))  
+**Used by** (5): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L71)), `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L174)), `FnGen` in [lib.rs](clojure-codegen-src-lib_rs) ([L484](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L484)), `new` in [lib.rs](clojure-codegen-src-lib_rs) ([L502](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/lib.rs#L502)), `(top level)` in [stats.rs](clojure-codegen-src-stats_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs#L36))  
+**Exercised by tests** (2): `(top level)` in [gc_frame_elision.rs](clojure-codegen-tests-gc_frame_elision_rs) ([L4](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/gc_frame_elision.rs#L4)), `compile_stats` in [gc_frame_elision.rs](clojure-codegen-tests-gc_frame_elision_rs) ([L6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/gc_frame_elision.rs#L6))  
 
 | Member | Description |
 | --- | --- |
@@ -55,7 +55,7 @@ Deterministic aggregate structural metrics for optional lowering.
 
 ### `OptimizationStats::to_json`
 
-**method** · `pub` · in `impl OptimizationStats` · [lines 38–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/stats.rs#L38-L68)
+**method** · `pub` · in `impl OptimizationStats` · [lines 38–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/src/stats.rs#L38-L68)
 
 ```rust
 pub fn to_json(&self) -> String
@@ -63,5 +63,5 @@ pub fn to_json(&self) -> String
 
 Renders stable JSON without introducing a serialization dependency.
 
-**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L400](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L400))  
-**Exercised by tests** (1): `adr15_reports_a_specialized_call_without_generic_argv_spills` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L180))
+**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L410](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-native-cli/src/main.rs#L410))  
+**Exercised by tests** (1): `adr15_reports_a_specialized_call_without_generic_argv_spills` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7fef2f626eeb801291bf2bf63e5ea1b15ce94882/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L180))
