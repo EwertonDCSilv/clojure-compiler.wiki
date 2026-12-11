@@ -1,23 +1,32 @@
 **clojure-compiler internals**
 
-- [[Home]]
-- [[Documentation Plan|Documentation-Plan]]
+- [Home](Home)
+- [Documentation Plan](Documentation-Plan)
+- [Code Reference](Code-Reference)
 
-*Pending (epic #685)*
+**Compiler crates**
 
-- Architecture Overview · Compilation Walkthrough
-- Foundations: Span, Diagnostics, Syntax
-- Reader
-- Bootstrap Interpreter
-- Analyzer: AST and Core Forms
-- Analyzer: Types, Interop and Async
-- Optimization IR
-- Codegen: Cranelift Lowering
-- Codegen: GC and ABI
-- Runtime: Values, GC and Collections
-- Runtime: Text, I/O and Network
-- Compiled Core and Stdlib
-- CLI and Project Build
-- Testing and Conformance
-- Development, Gates, CI and Benchmarks
-- How-To Guides · Glossary
+- [clojure-analyzer](clojure-analyzer)
+- [clojure-codegen](clojure-codegen)
+- [clojure-diagnostics](clojure-diagnostics)
+- [clojure-interp](clojure-interp)
+- [clojure-ir](clojure-ir)
+- [clojure-native-cli](clojure-native-cli)
+- [clojure-reader](clojure-reader)
+- [clojure-span](clojure-span)
+- [clojure-syntax](clojure-syntax)
+- [clojure-test-support](clojure-test-support)
+- [clojure-value](clojure-value)
+
+**Runtime and libraries**
+
+- [C runtime](clojure-codegen-runtime)
+- [Compiled stdlib](Folder-src-stdlib)
+
+**Tooling**
+
+- [scripts/](scripts)
+- [tests/](tests)
+- [benchmarks/](benchmarks)
+- [docs/](docs)
+- [specs/](specs)

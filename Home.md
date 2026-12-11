@@ -8,11 +8,20 @@ a C runtime. The wiki explains how the reader, analyzer, optimization IR, code
 generator, runtime, compiled core and test infrastructure work together. It links
 to the specifications, ADRs and rustdoc rather than repeating them.
 
-The guide is being written under epic
-[#685](https://github.com/EwertonDCSilv/clojure-compiler/issues/685). See the
-[[Documentation Plan|Documentation-Plan]] for scope, page standard and status.
+The wiki has two layers:
 
-## Where to start today
+- **[Code Reference](Code-Reference)**: generated from the source. It has one page
+  for every folder and every code file. Each page lists every function, method,
+  type, macro and test, with its signature, visibility, a permalink to its exact
+  lines and the documentation comment written in the source. Start with the
+  [folder tree](Code-Reference#folder-tree), a compiler crate in the sidebar, or the
+  [C runtime](clojure-codegen-runtime).
+- **Narrative guides**: architecture, the end-to-end compilation walkthrough and
+  per-component internals. These are written under epic
+  [#685](https://github.com/EwertonDCSilv/clojure-compiler/issues/685); see the
+  [Documentation Plan](Documentation-Plan) for scope, page standard and status.
+
+## Other entry points
 
 - Users: [README](https://github.com/EwertonDCSilv/clojure-compiler#readme) and
   [`docs/usage.md`](https://github.com/EwertonDCSilv/clojure-compiler/blob/master/docs/usage.md).
@@ -21,5 +30,6 @@ The guide is being written under epic
   [`specs/COMPILER_PIPELINE.md`](https://github.com/EwertonDCSilv/clojure-compiler/blob/master/specs/COMPILER_PIPELINE.md)
   and the [specification index](https://github.com/EwertonDCSilv/clojure-compiler/blob/master/specs/README.md).
 
-Pages are maintained in the main repository and published here, so do not edit
-them in the wiki directly.
+Reference pages are regenerated with `make wiki-reference WIKI_DIR=<wiki clone>`.
+Guide pages are maintained through the repository workflow. Do not edit either
+kind directly in the wiki: generated pages are overwritten.

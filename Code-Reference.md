@@ -1,0 +1,310 @@
+# Code Reference
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+This reference covers **every folder, module, file and function** of the repository. Each file page lists its file-level documentation, then every function, method, type, macro and test with its signature, visibility, a permalink to its exact lines and the documentation comment written in the source. The narrative guides listed in the [Documentation Plan](Documentation-Plan) explain how the pieces work together.
+
+| Tracked files | Code files with pages | Folder pages | Functions | Documented |
+| ---: | ---: | ---: | ---: | ---: |
+| 3432 | 412 | 287 | 3285 | 2303 (70.1%) |
+
+699 pages in total. Undocumented items are marked *undocumented* so that the gap is visible; their documentation belongs in the source, not in this wiki.
+
+## Coverage by language
+
+| Language | Files | Functions | Documented |
+| --- | ---: | ---: | ---: |
+| C | 40 | 757 | 626 (82.7%) |
+| Clojure | 38 | 703 | 614 (87.3%) |
+| Python | 12 | 257 | 90 (35.0%) |
+| Rust | 274 | 1491 | 956 (64.1%) |
+| Shell | 48 | 77 | 17 (22.1%) |
+
+## Folder tree
+
+- [.clj-kondo/](_clj-kondo) — 1 files
+- [.githooks/](_githooks) — 2 files
+- [.github/](_github) — 6 files
+  - [actions/](_github-actions) — 1 files
+    - [prepare-runner/](_github-actions-prepare-runner) — 1 files
+  - [workflows/](_github-workflows) — 2 files
+- [benchmarks/](benchmarks) — 173 files, 106 functions (33 documented)
+  - [cormen/](benchmarks-cormen) — 53 files, 4 functions (0 documented)
+    - [01-foundations-and-divide-conquer/](benchmarks-cormen-01-foundations-and-divide-conquer) — 5 files
+    - [02-sorting-and-order-statistics/](benchmarks-cormen-02-sorting-and-order-statistics) — 5 files
+    - [03-data-structures/](benchmarks-cormen-03-data-structures) — 5 files
+    - [04-dynamic-programming-and-greedy/](benchmarks-cormen-04-dynamic-programming-and-greedy) — 5 files
+    - [05-graph-algorithms/](benchmarks-cormen-05-graph-algorithms) — 5 files
+    - [06-number-theory-and-string-matching/](benchmarks-cormen-06-number-theory-and-string-matching) — 5 files
+    - [results/](benchmarks-cormen-results) — 18 files
+  - [cracking/](benchmarks-cracking) — 72 files, 14 functions (6 documented)
+    - [01-arrays-and-strings/](benchmarks-cracking-01-arrays-and-strings) — 6 files
+    - [02-linked-lists/](benchmarks-cracking-02-linked-lists) — 6 files
+    - [03-stacks-and-queues/](benchmarks-cracking-03-stacks-and-queues) — 6 files
+    - [04-trees-and-graphs/](benchmarks-cracking-04-trees-and-graphs) — 6 files
+    - [05-bit-manipulation/](benchmarks-cracking-05-bit-manipulation) — 6 files
+    - [06-math-and-logic/](benchmarks-cracking-06-math-and-logic) — 6 files
+    - [07-object-oriented-design/](benchmarks-cracking-07-object-oriented-design) — 6 files
+    - [08-recursion-and-dp/](benchmarks-cracking-08-recursion-and-dp) — 6 files
+    - [09-sorting-and-searching/](benchmarks-cracking-09-sorting-and-searching) — 6 files
+    - [10-moderate-problems/](benchmarks-cracking-10-moderate-problems) — 6 files
+    - [results/](benchmarks-cracking-results) — 7 files
+  - [exercism/](benchmarks-exercism) — 24 files, 5 functions (0 documented)
+    - [01-practice/](benchmarks-exercism-01-practice) — 7 files
+    - [02-concept/](benchmarks-exercism-02-concept) — 2 files
+    - [results/](benchmarks-exercism-results) — 7 files
+  - [http/](benchmarks-http) — 17 files, 13 functions (7 documented)
+    - [client/](benchmarks-http-client) — 1 files
+    - [jvm/](benchmarks-http-jvm) — 2 files
+    - [native/](benchmarks-http-native) — 1 files
+    - [protobuf-ui/](benchmarks-http-protobuf-ui) — 9 files, 10 functions (7 documented)
+    - [results/](benchmarks-http-results) — 2 files
+  - [results/](benchmarks-results) — 1 files
+- [config/](config) — 2 files
+- [docs/](docs) — 24 files
+  - [assets/](docs-assets) — 15 files
+    - [benchmarks/](docs-assets-benchmarks) — 14 files
+      - [cormen/](docs-assets-benchmarks-cormen) — 3 files
+      - [cracking/](docs-assets-benchmarks-cracking) — 3 files
+      - [exercism/](docs-assets-benchmarks-exercism) — 3 files
+      - [http/](docs-assets-benchmarks-http) — 4 files
+- [examples/](examples) — 56 files, 75 functions (9 documented)
+  - [protobuffer/](examples-protobuffer) — 43 files, 35 functions (7 documented)
+    - [dart_client/](examples-protobuffer-dart_client) — 7 files
+      - [bin/](examples-protobuffer-dart_client-bin) — 1 files
+      - [lib/](examples-protobuffer-dart_client-lib) — 3 files
+        - [proto/](examples-protobuffer-dart_client-lib-proto) — 3 files
+    - [flutter_web/](examples-protobuffer-flutter_web) — 28 files
+      - [lib/](examples-protobuffer-flutter_web-lib) — 4 files
+        - [proto/](examples-protobuffer-flutter_web-lib-proto) — 3 files
+      - [linux/](examples-protobuffer-flutter_web-linux) — 10 files
+        - [flutter/](examples-protobuffer-flutter_web-linux-flutter) — 4 files
+        - [runner/](examples-protobuffer-flutter_web-linux-runner) — 4 files
+      - [test/](examples-protobuffer-flutter_web-test) — 1 files
+      - [web/](examples-protobuffer-flutter_web-web) — 7 files
+        - [icons/](examples-protobuffer-flutter_web-web-icons) — 4 files
+    - [jvm/](examples-protobuffer-jvm) — 3 files, 14 functions (0 documented)
+      - [cljn/](examples-protobuffer-jvm-cljn) — 3 files, 14 functions (0 documented)
+        - [pedestal/](examples-protobuffer-jvm-cljn-pedestal) — 2 files, 9 functions (0 documented)
+- [scripts/](scripts) — 29 files, 144 functions (74 documented)
+- [specs/](specs) — 55 files
+  - [adr/](specs-adr) — 25 files
+  - [conformance/](specs-conformance) — 3 files
+- [src/](Folder-src) — 429 files, 2811 functions (2173 documented)
+  - [compiler/](Folder-src-compiler) — 413 files, 2634 functions (1996 documented)
+    - [clojure-analyzer/](clojure-analyzer) — 74 files, 417 functions (332 documented)
+      - [src/](clojure-analyzer-src) — 42 files, 373 functions (317 documented)
+        - [destructure/](clojure-analyzer-src-destructure) — 2 files, 31 functions (21 documented)
+        - [go_blocks/](clojure-analyzer-src-go_blocks) — 1 files, 22 functions (17 documented)
+        - [host_classes/](clojure-analyzer-src-host_classes) — 3 files, 2 functions (2 documented)
+        - [regex_dialect/](clojure-analyzer-src-regex_dialect) — 1 files, 33 functions (31 documented)
+      - [tests/](clojure-analyzer-tests) — 31 files, 44 functions (15 documented)
+        - [unit/](clojure-analyzer-tests-unit) — 31 files, 44 functions (15 documented)
+          - [catch_clauses/](clojure-analyzer-tests-unit-catch_clauses) — 1 files, 4 functions (3 documented)
+          - [comprehension/](clojure-analyzer-tests-unit-comprehension) — 1 files, 1 functions (0 documented)
+          - [conditional/](clojure-analyzer-tests-unit-conditional) — 1 files, 1 functions (0 documented)
+          - [core_names/](clojure-analyzer-tests-unit-core_names) — 1 files, 1 functions (0 documented)
+          - [destructure/](clojure-analyzer-tests-unit-destructure) — 1 files, 4 functions (2 documented)
+          - [expand/](clojure-analyzer-tests-unit-expand) — 1 files, 1 functions (0 documented)
+          - [fn_conditions/](clojure-analyzer-tests-unit-fn_conditions) — 1 files, 1 functions (0 documented)
+          - [go_blocks/](clojure-analyzer-tests-unit-go_blocks) — 1 files, 1 functions (1 documented)
+          - [host_classes/](clojure-analyzer-tests-unit-host_classes) — 3 files
+            - [java_io/](clojure-analyzer-tests-unit-host_classes-java_io) — 1 files
+            - [java_util/](clojure-analyzer-tests-unit-host_classes-java_util) — 1 files
+          - [interop/](clojure-analyzer-tests-unit-interop) — 1 files, 2 functions (0 documented)
+          - [jvm_interop/](clojure-analyzer-tests-unit-jvm_interop) — 1 files, 1 functions (0 documented)
+          - [letfn/](clojure-analyzer-tests-unit-letfn) — 1 files, 1 functions (0 documented)
+          - [lib/](clojure-analyzer-tests-unit-lib) — 1 files, 3 functions (1 documented)
+          - [loops/](clojure-analyzer-tests-unit-loops) — 1 files, 1 functions (1 documented)
+          - [named_fn/](clojure-analyzer-tests-unit-named_fn) — 1 files, 1 functions (0 documented)
+          - [prim_values/](clojure-analyzer-tests-unit-prim_values) — 1 files
+          - [protocol_interfaces/](clojure-analyzer-tests-unit-protocol_interfaces) — 1 files, 1 functions (0 documented)
+          - [protocol_interop/](clojure-analyzer-tests-unit-protocol_interop) — 1 files, 2 functions (1 documented)
+          - [quote/](clojure-analyzer-tests-unit-quote) — 1 files, 1 functions (0 documented)
+          - [record_fields/](clojure-analyzer-tests-unit-record_fields) — 1 files, 1 functions (0 documented)
+          - [records/](clojure-analyzer-tests-unit-records) — 1 files, 2 functions (0 documented)
+          - [refers/](clojure-analyzer-tests-unit-refers) — 1 files, 1 functions (0 documented)
+          - [reflection/](clojure-analyzer-tests-unit-reflection) — 1 files, 1 functions (0 documented)
+          - [regex_dialect/](clojure-analyzer-tests-unit-regex_dialect) — 1 files, 3 functions (2 documented)
+          - [reify/](clojure-analyzer-tests-unit-reify) — 1 files, 1 functions (0 documented)
+          - [threading/](clojure-analyzer-tests-unit-threading) — 1 files, 1 functions (1 documented)
+          - [top_level/](clojure-analyzer-tests-unit-top_level) — 1 files, 3 functions (0 documented)
+          - [type_names/](clojure-analyzer-tests-unit-type_names) — 1 files, 2 functions (1 documented)
+          - [var_objects/](clojure-analyzer-tests-unit-var_objects) — 1 files, 2 functions (2 documented)
+    - [clojure-codegen/](clojure-codegen) — 70 files, 932 functions (725 documented)
+      - [jvm_bridge/](clojure-codegen-jvm_bridge) — 2 files, 26 functions (26 documented)
+      - [runtime/](clojure-codegen-runtime) — 29 files, 608 functions (525 documented)
+      - [src/](clojure-codegen-src) — 23 files, 159 functions (96 documented)
+        - [ir_adapter/](clojure-codegen-src-ir_adapter) — 4 files, 18 functions (1 documented)
+        - [runtime_calls/](clojure-codegen-src-runtime_calls) — 3 files, 8 functions (8 documented)
+      - [tests/](clojure-codegen-tests) — 14 files, 139 functions (78 documented)
+        - [c/](clojure-codegen-tests-c) — 6 files, 121 functions (75 documented)
+        - [fuzz/](clojure-codegen-tests-fuzz) — 2 files, 2 functions (0 documented)
+        - [unit/](clojure-codegen-tests-unit) — 4 files, 6 functions (2 documented)
+          - [constants/](clojure-codegen-tests-unit-constants) — 1 files
+          - [gc_frame/](clojure-codegen-tests-unit-gc_frame) — 1 files
+          - [ir_adapter/](clojure-codegen-tests-unit-ir_adapter) — 1 files, 1 functions (0 documented)
+          - [lib/](clojure-codegen-tests-unit-lib) — 1 files, 5 functions (2 documented)
+    - [clojure-diagnostics/](clojure-diagnostics) — 3 files, 12 functions (11 documented)
+      - [src/](clojure-diagnostics-src) — 1 files, 12 functions (11 documented)
+      - [tests/](clojure-diagnostics-tests) — 1 files
+        - [unit/](clojure-diagnostics-tests-unit) — 1 files
+          - [lib/](clojure-diagnostics-tests-unit-lib) — 1 files
+    - [clojure-interp/](clojure-interp) — 24 files, 196 functions (63 documented)
+      - [src/](clojure-interp-src) — 14 files, 182 functions (62 documented)
+        - [pattern/](clojure-interp-src-pattern) — 2 files, 30 functions (7 documented)
+      - [tests/](clojure-interp-tests) — 9 files, 14 functions (1 documented)
+        - [unit/](clojure-interp-tests-unit) — 4 files, 7 functions (0 documented)
+          - [destructure/](clojure-interp-tests-unit-destructure) — 1 files, 3 functions (0 documented)
+          - [gensym/](clojure-interp-tests-unit-gensym) — 1 files
+          - [pattern/](clojure-interp-tests-unit-pattern) — 1 files, 1 functions (0 documented)
+          - [tests/](clojure-interp-tests-unit-tests) — 1 files, 3 functions (0 documented)
+    - [clojure-ir/](clojure-ir) — 10 files, 67 functions (29 documented)
+      - [src/](clojure-ir-src) — 7 files, 54 functions (28 documented)
+      - [tests/](clojure-ir-tests) — 2 files, 13 functions (1 documented)
+    - [clojure-native-cli/](clojure-native-cli) — 114 files, 603 functions (562 documented)
+      - [src/](clojure-native-cli-src) — 9 files, 503 functions (489 documented)
+        - [macroexpand/](clojure-native-cli-src-macroexpand) — 3 files, 25 functions (22 documented)
+      - [tests/](clojure-native-cli-tests) — 104 files, 100 functions (73 documented)
+        - [fixtures/](clojure-native-cli-tests-fixtures) — 57 files
+        - [unit/](clojure-native-cli-tests-unit) — 4 files, 7 functions (0 documented)
+          - [jvm_link/](clojure-native-cli-tests-unit-jvm_link) — 1 files, 1 functions (0 documented)
+          - [macroexpand/](clojure-native-cli-tests-unit-macroexpand) — 1 files, 2 functions (0 documented)
+          - [main/](clojure-native-cli-tests-unit-main) — 1 files, 1 functions (0 documented)
+          - [resources/](clojure-native-cli-tests-unit-resources) — 1 files, 3 functions (0 documented)
+    - [clojure-reader/](clojure-reader) — 81 files, 223 functions (186 documented)
+      - [data/](clojure-reader-data) — 3 files
+      - [src/](clojure-reader-src) — 23 files, 168 functions (139 documented)
+      - [tests/](clojure-reader-tests) — 54 files, 55 functions (47 documented)
+        - [fixtures/](clojure-reader-tests-fixtures) — 18 files
+        - [fuzz/](clojure-reader-tests-fuzz) — 2 files, 19 functions (19 documented)
+        - [fuzz-corpus/](clojure-reader-tests-fuzz-corpus) — 10 files
+        - [unit/](clojure-reader-tests-unit) — 19 files, 28 functions (24 documented)
+          - [anon_fn_args/](clojure-reader-tests-unit-anon_fn_args) — 1 files, 2 functions (2 documented)
+          - [char_literal/](clojure-reader-tests-unit-char_literal) — 1 files
+          - [decimal_literal/](clojure-reader-tests-unit-decimal_literal) — 1 files
+          - [discard/](clojure-reader-tests-unit-discard) — 1 files
+          - [duplicates/](clojure-reader-tests-unit-duplicates) — 1 files, 1 functions (0 documented)
+          - [form_reader/](clojure-reader-tests-unit-form_reader) — 1 files, 2 functions (2 documented)
+          - [integer_literal/](clojure-reader-tests-unit-integer_literal) — 1 files
+          - [lib/](clojure-reader-tests-unit-lib) — 1 files, 3 functions (1 documented)
+          - [metadata/](clojure-reader-tests-unit-metadata) — 1 files, 2 functions (2 documented)
+          - [namespaced_map/](clojure-reader-tests-unit-namespaced_map) — 1 files, 2 functions (2 documented)
+          - [reader_conditional/](clojure-reader-tests-unit-reader_conditional) — 1 files, 2 functions (2 documented)
+          - [record_literal/](clojure-reader-tests-unit-record_literal) — 1 files, 2 functions (2 documented)
+          - [span_contract/](clojure-reader-tests-unit-span_contract) — 1 files, 6 functions (6 documented)
+          - [string_literal/](clojure-reader-tests-unit-string_literal) — 1 files, 1 functions (0 documented)
+          - [symbol_token/](clojure-reader-tests-unit-symbol_token) — 1 files, 1 functions (1 documented)
+          - [symbolic_value/](clojure-reader-tests-unit-symbolic_value) — 1 files
+          - [syntax_quote/](clojure-reader-tests-unit-syntax_quote) — 1 files, 3 functions (3 documented)
+          - [tagged_literal/](clojure-reader-tests-unit-tagged_literal) — 1 files, 1 functions (1 documented)
+          - [trivia/](clojure-reader-tests-unit-trivia) — 1 files
+    - [clojure-span/](clojure-span) — 3 files, 18 functions (18 documented)
+      - [src/](clojure-span-src) — 1 files, 18 functions (18 documented)
+      - [tests/](clojure-span-tests) — 1 files
+        - [unit/](clojure-span-tests-unit) — 1 files
+          - [lib/](clojure-span-tests-unit-lib) — 1 files
+    - [clojure-syntax/](clojure-syntax) — 5 files, 18 functions (15 documented)
+      - [src/](clojure-syntax-src) — 2 files, 17 functions (15 documented)
+      - [tests/](clojure-syntax-tests) — 2 files, 1 functions (0 documented)
+        - [unit/](clojure-syntax-tests-unit) — 2 files, 1 functions (0 documented)
+          - [double_text/](clojure-syntax-tests-unit-double_text) — 1 files, 1 functions (0 documented)
+          - [lib/](clojure-syntax-tests-unit-lib) — 1 files
+    - [clojure-test-support/](clojure-test-support) — 26 files, 128 functions (37 documented)
+      - [examples/](clojure-test-support-examples) — 9 files, 56 functions (18 documented)
+        - [generate_suite/](clojure-test-support-examples-generate_suite) — 8 files, 18 functions (18 documented)
+      - [src/](clojure-test-support-src) — 10 files, 62 functions (17 documented)
+      - [tests/](clojure-test-support-tests) — 6 files, 10 functions (2 documented)
+        - [unit/](clojure-test-support-tests-unit) — 3 files, 9 functions (1 documented)
+          - [lib/](clojure-test-support-tests-unit-lib) — 2 files, 7 functions (1 documented)
+          - [reader_coverage/](clojure-test-support-tests-unit-reader_coverage) — 1 files, 2 functions (0 documented)
+    - [clojure-value/](clojure-value) — 3 files, 20 functions (18 documented)
+      - [src/](clojure-value-src) — 1 files, 20 functions (18 documented)
+      - [tests/](clojure-value-tests) — 1 files
+        - [unit/](clojure-value-tests-unit) — 1 files
+          - [lib/](clojure-value-tests-unit-lib) — 1 files
+  - [stdlib/](Folder-src-stdlib) — 16 files, 177 functions (177 documented)
+    - [cljn/](stdlib-cljn) — 8 files, 101 functions (101 documented)
+      - [http/](stdlib-cljn-http) — 2 files, 12 functions (12 documented)
+      - [pedestal/](stdlib-cljn-pedestal) — 4 files, 21 functions (21 documented)
+    - [clojure/](stdlib-clojure) — 8 files, 76 functions (76 documented)
+      - [core/](stdlib-clojure-core) — 2 files, 25 functions (25 documented)
+        - [async/](stdlib-clojure-core-async) — 1 files
+          - [impl/](stdlib-clojure-core-async-impl) — 1 files
+      - [java/](stdlib-clojure-java) — 1 files, 6 functions (6 documented)
+- [tests/](tests) — 2640 files, 149 functions (14 documented)
+  - [conformance/](tests-conformance) — 2531 files
+    - [level-a-syntax/](tests-conformance-level-a-syntax) — 503 files
+      - [architecture/](tests-conformance-level-a-syntax-architecture) — 9 files
+      - [collections/](tests-conformance-level-a-syntax-collections) — 54 files
+      - [diagnostics/](tests-conformance-level-a-syntax-diagnostics) — 69 files
+      - [lexical/](tests-conformance-level-a-syntax-lexical) — 9 files
+      - [literals/](tests-conformance-level-a-syntax-literals) — 130 files
+      - [metadata/](tests-conformance-level-a-syntax-metadata) — 34 files
+      - [reader-macros/](tests-conformance-level-a-syntax-reader-macros) — 174 files
+      - [source-mapping/](tests-conformance-level-a-syntax-source-mapping) — 6 files
+      - [trivia/](tests-conformance-level-a-syntax-trivia) — 18 files
+    - [level-b-semantics/](tests-conformance-level-b-semantics) — 404 files
+      - [arithmetic/](tests-conformance-level-b-semantics-arithmetic) — 27 files
+      - [closures/](tests-conformance-level-b-semantics-closures) — 12 files
+      - [collections/](tests-conformance-level-b-semantics-collections) — 36 files
+      - [control-flow/](tests-conformance-level-b-semantics-control-flow) — 33 files
+      - [destructuring/](tests-conformance-level-b-semantics-destructuring) — 21 files
+      - [errors/](tests-conformance-level-b-semantics-errors) — 21 files
+      - [exceptions/](tests-conformance-level-b-semantics-exceptions) — 15 files
+      - [functions/](tests-conformance-level-b-semantics-functions) — 36 files
+      - [gc/](tests-conformance-level-b-semantics-gc) — 9 files
+      - [io/](tests-conformance-level-b-semantics-io) — 64 files
+      - [lexical/](tests-conformance-level-b-semantics-lexical) — 3 files
+      - [macros/](tests-conformance-level-b-semantics-macros) — 46 files
+      - [multimethods/](tests-conformance-level-b-semantics-multimethods) — 15 files
+      - [namespaces/](tests-conformance-level-b-semantics-namespaces) — 12 files
+      - [records-protocols/](tests-conformance-level-b-semantics-records-protocols) — 33 files
+      - [references/](tests-conformance-level-b-semantics-references) — 12 files
+      - [symbols/](tests-conformance-level-b-semantics-symbols) — 9 files
+    - [level-c-stdlib/](tests-conformance-level-c-stdlib) — 1404 files
+      - [cljn-io/](tests-conformance-level-c-stdlib-cljn-io) — 656 files
+      - [cljn-process/](tests-conformance-level-c-stdlib-cljn-process) — 27 files
+      - [clojure-core/](tests-conformance-level-c-stdlib-clojure-core) — 565 files
+      - [clojure-core-async/](tests-conformance-level-c-stdlib-clojure-core-async) — 3 files
+      - [clojure-edn/](tests-conformance-level-c-stdlib-clojure-edn) — 20 files
+      - [clojure-java-io/](tests-conformance-level-c-stdlib-clojure-java-io) — 28 files
+      - [clojure-pprint/](tests-conformance-level-c-stdlib-clojure-pprint) — 18 files
+      - [clojure-set/](tests-conformance-level-c-stdlib-clojure-set) — 18 files
+      - [clojure-string/](tests-conformance-level-c-stdlib-clojure-string) — 45 files
+      - [clojure-test/](tests-conformance-level-c-stdlib-clojure-test) — 10 files
+      - [clojure-walk/](tests-conformance-level-c-stdlib-clojure-walk) — 14 files
+    - [level-d-pure-libraries/](tests-conformance-level-d-pure-libraries) — 105 files
+      - [errors/](tests-conformance-level-d-pure-libraries-errors) — 6 files
+      - [external/](tests-conformance-level-d-pure-libraries-external) — 41 files
+      - [functional/](tests-conformance-level-d-pure-libraries-functional) — 9 files
+      - [functional-library/](tests-conformance-level-d-pure-libraries-functional-library) — 2 files
+      - [macro-library/](tests-conformance-level-d-pure-libraries-macro-library) — 2 files
+      - [macros/](tests-conformance-level-d-pure-libraries-macros) — 3 files
+      - [metadata/](tests-conformance-level-d-pure-libraries-metadata) — 3 files
+      - [multiple-namespaces/](tests-conformance-level-d-pure-libraries-multiple-namespaces) — 2 files
+      - [namespaces/](tests-conformance-level-d-pure-libraries-namespaces) — 3 files
+      - [pedestal/](tests-conformance-level-d-pure-libraries-pedestal) — 12 files
+      - [persistent-structure-library/](tests-conformance-level-d-pure-libraries-persistent-structure-library) — 2 files
+      - [persistent-structures/](tests-conformance-level-d-pure-libraries-persistent-structures) — 9 files
+      - [protocol-record-library/](tests-conformance-level-d-pure-libraries-protocol-record-library) — 2 files
+      - [protocols-records/](tests-conformance-level-d-pure-libraries-protocols-records) — 6 files
+      - [sequences/](tests-conformance-level-d-pure-libraries-sequences) — 3 files
+    - [level-e-ecosystem/](tests-conformance-level-e-ecosystem) — 113 files
+      - [applications/](tests-conformance-level-e-ecosystem-applications) — 15 files
+      - [concurrency/](tests-conformance-level-e-ecosystem-concurrency) — 6 files
+      - [dependencies/](tests-conformance-level-e-ecosystem-dependencies) — 3 files
+      - [dynamic-loading/](tests-conformance-level-e-ecosystem-dynamic-loading) — 8 files
+      - [external-dependency/](tests-conformance-level-e-ecosystem-external-dependency) — 2 files
+      - [integrated-application/](tests-conformance-level-e-ecosystem-integrated-application) — 2 files
+      - [jar-classpath/](tests-conformance-level-e-ecosystem-jar-classpath) — 5 files
+      - [java-interop/](tests-conformance-level-e-ecosystem-java-interop) — 63 files
+      - [web-frameworks/](tests-conformance-level-e-ecosystem-web-frameworks) — 9 files
+    - [oracle/](tests-conformance-oracle) — 1 files
+  - [differential/](tests-differential) — 7 files
+    - [pedestal/](tests-differential-pedestal) — 7 files
+  - [regex/](tests-regex) — 1 files
+  - [scripts/](tests-scripts) — 26 files, 149 functions (14 documented)
+    - [fixtures/](tests-scripts-fixtures) — 8 files
+  - [upstream/](tests-upstream) — 75 files
+    - [pedestal/](tests-upstream-pedestal) — 75 files

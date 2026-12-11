@@ -1,0 +1,29 @@
+# `src/compiler/clojure-native-cli/tests/core_seqs.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-native-cli/tests](clojure-native-cli-tests) · **Source:** [core_seqs.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/core_seqs.rs) · **Language:** Rust · **Lines:** 45 · **Functions:** 0 (0 documented)
+
+## Overview
+
+Compiled-core sequence functions and the `seq?` primitive (#225).
+
+The expected output was produced by Clojure/JVM 1.12.5 from the same fixture.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/core_seqs.rs#L11) | test | `sequence_functions_match_jvm_output_with_and_without_gc_stress` | *test; its name states the checked behavior* |
+
+## Items
+
+### `sequence_functions_match_jvm_output_with_and_without_gc_stress`
+
+**test** · `private` · [lines 11–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/core_seqs.rs#L11-L45)
+
+```rust
+fn sequence_functions_match_jvm_output_with_and_without_gc_stress()
+```
+
+*test; its name states the checked behavior.*

@@ -1,0 +1,44 @@
+# `src/compiler/clojure-codegen/src/jvm_bridge.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-codegen/src](clojure-codegen-src) · **Source:** [jvm_bridge.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs) · **Language:** Rust · **Lines:** 14 · **Functions:** 0 (0 documented)
+
+## Overview
+
+Sources of the generic JVM bridge (ADR-0024 amendment, #459).
+
+`build --jvm-interop` appends `JVM_BRIDGE_C` to `crate::RUNTIME_C`,
+preceded by a prelude with the compiled bytes of `JVM_BRIDGE_JAVA` and the
+recorded classpath, and adds the JDK headers to the link. Other builds never
+include either source. ABI: the fragment installs the `jvm_hooks` of
+`runtime/00_types.c` and serves `cljn_jvm` opcodes 0–4 and 6.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs#L10) | const | `JVM_BRIDGE_C` | The C bridge fragment: `dlopen` of libjvm, conversions and exceptions. |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs#L13) | const | `JVM_BRIDGE_JAVA` | The Java source of `cljn.bridge.Invoke`, the JDK-only overload selector. |
+
+## Items
+
+### `JVM_BRIDGE_C`
+
+**const** · `pub` · [lines 10–10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs#L10)
+
+```rust
+pub const JVM_BRIDGE_C: &str
+```
+
+The C bridge fragment: `dlopen` of libjvm, conversions and exceptions.
+
+### `JVM_BRIDGE_JAVA`
+
+**const** · `pub` · [lines 13–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs#L13)
+
+```rust
+pub const JVM_BRIDGE_JAVA: &str
+```
+
+The Java source of `cljn.bridge.Invoke`, the JDK-only overload selector.

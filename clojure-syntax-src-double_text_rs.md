@@ -1,0 +1,103 @@
+# `src/compiler/clojure-syntax/src/double_text.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-syntax/src](clojure-syntax-src) · **Source:** [double_text.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs) · **Language:** Rust · **Lines:** 103 · **Functions:** 5 (5 documented)
+
+## Overview
+
+Renders finite `f64` values as `java.lang.Double.toString` does on JDK 19+.
+
+Clojure prints doubles through `Double.toString`, so printed reader forms
+match the JVM only with the same digits and layout. The digits form the
+shortest decimal (two digits at least) that rounds back to the value; when
+several decimals of that length do, the JDK picks the one closest to the
+value, breaking an exact tie toward an even last digit. Values with
+magnitude in `[1e-3, 1e7)` use plain
+notation (`1234567.0`, `0.001`); the others use computerized scientific
+notation (`1.0E10`, `4.9E-324`). Every result has at least one fraction
+digit and no other trailing zero.
+
+Non-finite values are the caller's concern: forms print them as `##Inf`,
+`##-Inf`, and `##NaN`.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L19) | struct | `Decimal` | Significant decimal digits and the exponent of the first one, so the value is `0.d1d2… × 10^(exponent + 1)`, or `d1.d2… × 10^exponent`. |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L29) | fn | `java_double_text` | Returns the `Double.toString` text of the finite value `x`. |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L41) | fn | `shortest_decimal` | Finds the decimal `Double.toString` prints for the non-negative finite `x`. |
+| [63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L63) | fn | `parse_exponential` | Splits Rust's `d.ddde±n` text into trimmed digits and exponent. |
+| [78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L78) | fn | `plain_text` | Formats `decimal` without an exponent, for exponents in `-3..7`. |
+| [94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L94) | fn | `scientific_text` | Formats `decimal` as `d.dddE±n`, with at least one fraction digit. |
+
+## Items
+
+### `Decimal`
+
+**struct** · `pub(in ::double_text)` · [lines 19–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L19-L24)
+
+```rust
+struct Decimal
+```
+
+Significant decimal digits and the exponent of the first one, so the value
+is `0.d1d2… × 10^(exponent + 1)`, or `d1.d2… × 10^exponent`.
+
+| Member | Description |
+| --- | --- |
+| `digits` | Significant digits without leading or trailing zeros (except `"0"`). |
+| `exponent` | The power of ten of the first digit. |
+
+### `java_double_text`
+
+**fn** · `pub(crate)` · [lines 29–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L29-L38)
+
+```rust
+pub(crate) fn java_double_text(x: f64) -> String
+```
+
+Returns the `Double.toString` text of the finite value `x`.
+
+The sign of negative zero is kept: `-0.0` renders as `"-0.0"`.
+
+### `shortest_decimal`
+
+**fn** · `pub(in ::double_text)` · [lines 41–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L41-L60)
+
+```rust
+fn shortest_decimal(x: f64) -> Decimal
+```
+
+Finds the decimal `Double.toString` prints for the non-negative finite `x`.
+
+### `parse_exponential`
+
+**fn** · `pub(in ::double_text)` · [lines 63–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L63-L75)
+
+```rust
+fn parse_exponential(text: &str) -> Decimal
+```
+
+Splits Rust's `d.ddde±n` text into trimmed digits and exponent.
+
+### `plain_text`
+
+**fn** · `pub(in ::double_text)` · [lines 78–91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L78-L91)
+
+```rust
+fn plain_text(decimal: &Decimal) -> String
+```
+
+Formats `decimal` without an exponent, for exponents in `-3..7`.
+
+### `scientific_text`
+
+**fn** · `pub(in ::double_text)` · [lines 94–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/src/double_text.rs#L94-L98)
+
+```rust
+fn scientific_text(decimal: &Decimal) -> String
+```
+
+Formats `decimal` as `d.dddE±n`, with at least one fraction digit.

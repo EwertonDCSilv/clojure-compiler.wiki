@@ -1,0 +1,104 @@
+# `src/compiler/clojure-analyzer/tests/unit/records/mod.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-analyzer/tests/unit/records](clojure-analyzer-tests-unit-records) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs) · **Language:** Rust · **Lines:** 79 · **Functions:** 2 (0 documented)
+
+## Overview
+
+Unit tests for records.rs.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L5) | fn | `split_source` | *undocumented* |
+| [14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L14) | test | `inline_methods_become_an_extend_type_with_fields_bound` | *test; its name states the checked behavior* |
+| [25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L25) | test | `plain_records_and_other_forms_are_unchanged` | *test; its name states the checked behavior* |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L32) | fn | `factories` | *undocumented* |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L41) | test | `every_record_gets_a_map_factory_right_after_it` | *test; its name states the checked behavior* |
+| [53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L53) | test | `a_record_without_fields_gets_a_factory_through_a_qualified_mention` | *test; its name states the checked behavior* |
+| [65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L65) | test | `unmentioned_factories_are_not_generated` | *test; its name states the checked behavior* |
+| [73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L73) | test | `records_with_inline_methods_get_their_factory_after_the_plain_record` | *test; its name states the checked behavior* |
+
+## Items
+
+### `split_source`
+
+**fn** · `private` · [lines 5–11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L5-L11)
+
+```rust
+fn split_source(source: &str) -> Vec<String>
+```
+
+*undocumented.*
+
+### `inline_methods_become_an_extend_type_with_fields_bound`
+
+**test** · `private` · [lines 14–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L14-L22)
+
+```rust
+fn inline_methods_become_an_extend_type_with_fields_bound()
+```
+
+*test; its name states the checked behavior.*
+
+### `plain_records_and_other_forms_are_unchanged`
+
+**test** · `private` · [lines 25–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L25-L30)
+
+```rust
+fn plain_records_and_other_forms_are_unchanged()
+```
+
+*test; its name states the checked behavior.*
+
+### `factories`
+
+**fn** · `private` · [lines 32–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L32-L38)
+
+```rust
+fn factories(source: &str) -> Vec<String>
+```
+
+*undocumented.*
+
+### `every_record_gets_a_map_factory_right_after_it`
+
+**test** · `private` · [lines 41–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L41-L50)
+
+```rust
+fn every_record_gets_a_map_factory_right_after_it()
+```
+
+*test; its name states the checked behavior.*
+
+### `a_record_without_fields_gets_a_factory_through_a_qualified_mention`
+
+**test** · `private` · [lines 53–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L53-L62)
+
+```rust
+fn a_record_without_fields_gets_a_factory_through_a_qualified_mention()
+```
+
+*test; its name states the checked behavior.*
+
+### `unmentioned_factories_are_not_generated`
+
+**test** · `private` · [lines 65–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L65-L70)
+
+```rust
+fn unmentioned_factories_are_not_generated()
+```
+
+*test; its name states the checked behavior.*
+
+### `records_with_inline_methods_get_their_factory_after_the_plain_record`
+
+**test** · `private` · [lines 73–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L73-L79)
+
+```rust
+fn records_with_inline_methods_get_their_factory_after_the_plain_record()
+```
+
+*test; its name states the checked behavior.*

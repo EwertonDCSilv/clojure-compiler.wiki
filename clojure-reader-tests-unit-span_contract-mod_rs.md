@@ -1,0 +1,111 @@
+# `src/compiler/clojure-reader/tests/unit/span_contract/mod.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-reader/tests/unit/span_contract](clojure-reader-tests-unit-span_contract) · **Source:** [mod.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs) · **Language:** Rust · **Lines:** 416 · **Functions:** 6 (6 documented)
+
+## Overview
+
+Span contract of forms built by reader macros (#85).
+
+The contract is specified in `specs/READER_SPAN_SPEC.md`. The corpus test
+checks its structural rules on every level-A fixture; the snapshot test pins
+the exact spans of each reader macro, so any change shows up as a failure
+that must be reviewed as a breaking change of the span contract.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L13) | fn | `children` | Returns the direct children of `form` in source order of construction. |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L23) | fn | `is_edge_trivia` | Reports whether `c` is trivia that a non-empty span must not start or end with. |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L29) | fn | `check` | Checks the structural span rules for `form` inside `parent`, returning the first violation found. |
+| [62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L62) | fn | `inputs` | Lists every level-A conformance input below `dir`. |
+| [74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L74) | test | `every_level_a_fixture_keeps_spans_inside_the_file_and_their_parents` | *test; its name states the checked behavior* |
+| [98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L98) | fn | `snapshot` | Renders `form` and its descendants, one per line, as `node start..end`. |
+| [116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L116) | fn | `spans_of` | Reads `source` in namespace `app`, where `s` aliases `clojure.string`, and renders the spans of every form. |
+| [412](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L412) | test | `reader_macro_spans_match_their_snapshots` | *test; its name states the checked behavior* |
+
+## Items
+
+### `children`
+
+**fn** · `private` · [lines 13–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L13-L20)
+
+```rust
+fn children(form: &SForm) -> Vec<&SForm>
+```
+
+Returns the direct children of `form` in source order of construction.
+
+### `is_edge_trivia`
+
+**fn** · `private` · [lines 23–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L23-L25)
+
+```rust
+fn is_edge_trivia(c: char) -> bool
+```
+
+Reports whether `c` is trivia that a non-empty span must not start or end with.
+
+### `check`
+
+**fn** · `private` · [lines 29–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L29-L59)
+
+```rust
+fn check(form: &SForm, parent: (u32, u32), text: &str) -> Result<(), String>
+```
+
+Checks the structural span rules for `form` inside `parent`, returning the
+first violation found.
+
+### `inputs`
+
+**fn** · `private` · [lines 62–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L62-L71)
+
+```rust
+fn inputs(dir: &Path, out: &mut Vec<PathBuf>)
+```
+
+Lists every level-A conformance input below `dir`.
+
+### `every_level_a_fixture_keeps_spans_inside_the_file_and_their_parents`
+
+**test** · `private` · [lines 74–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L74-L95)
+
+```rust
+fn every_level_a_fixture_keeps_spans_inside_the_file_and_their_parents()
+```
+
+*test; its name states the checked behavior.*
+
+### `snapshot`
+
+**fn** · `private` · [lines 98–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L98-L112)
+
+```rust
+fn snapshot(form: &SForm, depth: usize, out: &mut String)
+```
+
+Renders `form` and its descendants, one per line, as `node start..end`.
+
+### `spans_of`
+
+**fn** · `private` · [lines 116–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L116-L123)
+
+```rust
+fn spans_of(source: &str) -> String
+```
+
+Reads `source` in namespace `app`, where `s` aliases `clojure.string`, and
+renders the spans of every form.
+
+### `reader_macro_spans_match_their_snapshots`
+
+**test** · `private` · [lines 412–416](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/span_contract/mod.rs#L412-L416)
+
+```rust
+fn reader_macro_spans_match_their_snapshots()
+```
+
+*test; its name states the checked behavior.*

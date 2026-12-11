@@ -1,0 +1,177 @@
+# `src/compiler/clojure-codegen/runtime/97_string_builder.c`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-codegen/runtime](clojure-codegen-runtime) · **Source:** [97_string_builder.c](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c) · **Language:** C · **Lines:** 147 · **Functions:** 11 (11 documented)
+
+## Overview
+
+Mutable string builders backing `java.lang.StringBuilder` (ADR-0021, #324).
+
+A T_SBUILDER object owns a malloc'd WTF-8 buffer that grows geometrically, so
+`append` is amortized O(appended bytes). Lengths visible to Clojure count UTF-16
+units, as for strings. The logical capacity follows the JVM rule (initial 16, n
+or 16 + length; on overflow max(needed, 2 * old + 2)) and is reported by
+`.capacity`; it is bookkeeping only and never sizes the byte buffer, so a large
+requested capacity does not allocate.
+
+INVARIANT: the buffer holds no adjacent high/low surrogate pair; a high half
+ending the content joins a low half starting the appended text, as in
+cljn_str_concat (#322).
+
+Ownership: the builder owns `buf`; gc_sweep frees it. The GC treats the builder
+as a leaf: it references no Value. GC: only the constructor and toString
+allocate GC objects; append reallocates malloc memory and is not a safepoint.
+ABI: counterparts in clojure-codegen/src/runtime_abi.rs (`sb_*` fields).
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L23) | enum | `(anonymous)` | Initial capacity of `(StringBuilder.)` and the extra room of `(StringBuilder. |
+| [26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L26) | c function | `sbuilder_require` | Abort unless `v` is a string builder; generated callers guarantee the type. |
+| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L35) | c function | `sbuilder_units` | Number of UTF-16 units of WTF-8 bytes `data[0..len)`. |
+| [45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L45) | c function | `sbuilder_next_capacity` | JVM logical capacity after content grows to `units` from capacity `old`: unchanged when it fits, else max(units, 2 * old + 2). |
+| [55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L55) | c function | `sbuilder_reserve` | Ensure `b->buf` has room for `extra` more bytes, doubling its byte size. |
+| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L77) | c function | `sbuilder_append_bytes` | Append `n` WTF-8 bytes to `b`, joining a surrogate pair across the boundary. |
+| [95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L95) | c function | `cljn_sb_new` | `(StringBuilder. |
+| [114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L114) | c function | `cljn_sb_append` | `(.append sb s)` for string `s`: append its text to builder `sb` and return `sb`. |
+| [126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L126) | c function | `cljn_sb_to_string` | `(.toString sb)`: a fresh runtime string with the current content of builder `sb`. |
+| [133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L133) | c function | `cljn_sb_length` | `(.length sb)`: the content length of builder `sb` in UTF-16 units, as a fixnum. |
+| [139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L139) | c function | `cljn_sb_capacity` | `(.capacity sb)`: the JVM logical capacity of builder `sb`, as a fixnum. |
+| [144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L144) | c function | `cljn_sbp` | Whether `x` is a string builder, as a boolean Value. |
+
+## Items
+
+### `(anonymous)`
+
+**enum** · [lines 23–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L23)
+
+```c
+enum { SBUILDER_DEFAULT_CAPACITY = 16 };
+```
+
+Initial capacity of `(StringBuilder.)` and the extra room of
+`(StringBuilder. s)` on the JVM.
+
+### `sbuilder_require`
+
+**c function** · `static` · [lines 26–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L26-L32)
+
+```c
+static StrBuilder *sbuilder_require(Value v)
+```
+
+Abort unless `v` is a string builder; generated callers guarantee the type.
+
+### `sbuilder_units`
+
+**c function** · `static` · [lines 35–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L35-L41)
+
+```c
+static int64_t sbuilder_units(const char *data, size_t len)
+```
+
+Number of UTF-16 units of WTF-8 bytes `data[0..len)`. Pure. O(len).
+
+### `sbuilder_next_capacity`
+
+**c function** · `static` · [lines 45–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L45-L51)
+
+```c
+static int64_t sbuilder_next_capacity(int64_t old, int64_t units)
+```
+
+JVM logical capacity after content grows to `units` from capacity `old`:
+unchanged when it fits, else max(units, 2 * old + 2). Pure.
+
+### `sbuilder_reserve`
+
+**c function** · `static` · [lines 55–73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L55-L73)
+
+```c
+static void sbuilder_reserve(StrBuilder *b, size_t extra)
+```
+
+Ensure `b->buf` has room for `extra` more bytes, doubling its byte size.
+Ownership: `b` keeps the (re)allocated buffer. Fatal on overflow or OOM.
+
+### `sbuilder_append_bytes`
+
+**c function** · `static` · [lines 77–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L77-L88)
+
+```c
+static void sbuilder_append_bytes(StrBuilder *b, const char *data, size_t n)
+```
+
+Append `n` WTF-8 bytes to `b`, joining a surrogate pair across the boundary.
+Does not allocate GC objects. O(n) amortized.
+
+### `cljn_sb_new`
+
+**c function** · `extern` · [lines 95–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L95-L106)
+
+```c
+Value cljn_sb_new(Value capacity)
+```
+
+`(StringBuilder. n)`: allocate an empty builder with logical capacity `capacity`
+(a fixnum >= 0, checked by the compiled core). Allocates one GC object and no
+byte buffer. Fatal on a non-fixnum or negative argument. O(1).
+
+### `cljn_sb_append`
+
+**c function** · `extern` · [lines 114–119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L114-L119)
+
+```c
+Value cljn_sb_append(Value sb, Value s)
+```
+
+`(.append sb s)` for string `s`: append its text to builder `sb` and return
+`sb`. Converting other values with `str` is the compiled core's job. Does not
+allocate GC objects, so neither argument needs rooting for this call. Fatal on
+wrong types or OOM. O(len(s)) amortized.
+
+### `cljn_sb_to_string`
+
+**c function** · `extern` · [lines 126–129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L126-L129)
+
+```c
+Value cljn_sb_to_string(Value sb)
+```
+
+`(.toString sb)`: a fresh runtime string with the current content of builder
+`sb`. GC: `sb` must be rooted by the caller across the allocation. Fatal on a
+non-builder. O(length).
+
+### `cljn_sb_length`
+
+**c function** · `extern` · [lines 133–135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L133-L135)
+
+```c
+Value cljn_sb_length(Value sb)
+```
+
+`(.length sb)`: the content length of builder `sb` in UTF-16 units, as a
+fixnum. Does not allocate; fatal on a non-builder. O(1).
+
+### `cljn_sb_capacity`
+
+**c function** · `extern` · [lines 139–141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L139-L141)
+
+```c
+Value cljn_sb_capacity(Value sb)
+```
+
+`(.capacity sb)`: the JVM logical capacity of builder `sb`, as a fixnum. Does
+not allocate; fatal on a non-builder. O(1).
+
+### `cljn_sbp`
+
+**c function** · `extern` · [lines 144–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/97_string_builder.c#L144-L146)
+
+```c
+Value cljn_sbp(Value x)
+```
+
+Whether `x` is a string builder, as a boolean Value. Does not allocate. O(1).

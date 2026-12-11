@@ -8,6 +8,20 @@ guide** to the compiler, in the spirit of
 [GCC Internals](https://gcc.gnu.org/onlinedocs/gccint/). It is a plan, not the
 guide itself: pages marked *pending* below do not exist yet.
 
+## Status: generated code reference
+
+The [Code Reference](Code-Reference) is published. It is generated from the source
+by `scripts/wiki_reference` and covers every folder, module, file and function:
+
+- 700 pages from 412 code files and 287 folders, at commit `7da6c85`;
+- every function, method, type, macro and test, with its signature, visibility,
+  line permalink and source documentation;
+- items without a doc comment marked *undocumented*.
+
+Missing documentation for undocumented items is added in the source, where the
+`docs-check` gate keeps it current. It is not written in the wiki. The narrative
+guides below build on this reference.
+
 ## Why a wiki guide
 
 The in-code documentation is complete and enforced. `make docs-check`

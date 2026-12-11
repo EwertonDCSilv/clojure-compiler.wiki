@@ -1,0 +1,79 @@
+# `src/compiler/clojure-interp/src/host.rs`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-interp/src](clojure-interp-src) · **Source:** [host.rs](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs) · **Language:** Rust · **Lines:** 107 · **Functions:** 4 (2 documented)
+
+## Overview
+
+Build-time host functions and macros for user macros (issue #268).
+
+User macros and the definitions they read run in this interpreter while the
+build expands. Pedestal reads configuration there (`System/getProperty`,
+`System/getenv`, classpath resources). The interpreter resolves a qualified
+call by its name, so these natives are installed under their simple names:
+
+- `getProperty`: nil, since the build has no JVM system properties;
+- `getenv`: the build process's environment variable, or nil;
+- `resource`: nil, since no classpath resources are bundled;
+- `valueOf`: `Boolean/valueOf`, true only for `"true"` ignoring case.
+
+Configuration is therefore read at build time, once, from the build environment.
+The module also provides `boolean?`, `qualified-symbol?` and the `when-let` macro.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L21) | fn | `install` | *undocumented* |
+| [29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L29) | fn | `one` | *undocumented* |
+| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L40) | fn | `install_natives` | Installs the build-time host natives into `it`. |
+| [77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L77) | fn | `expand_macro` | Expands the build-time macros this module owns, or returns `None`. |
+
+## Items
+
+### `install`
+
+**fn** · `pub(in ::host)` · [lines 21–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L21-L27)
+
+```rust
+fn install(
+    it: &mut Interp,
+    name: &'static str,
+    f: impl Fn(&[Value]) -> Result<Value, String> + 'static,
+)
+```
+
+*undocumented.*
+
+### `one`
+
+**fn** · `pub(in ::host)` · [lines 29–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L29-L37)
+
+```rust
+fn one<'a>(name: &str, args: &'a [Value]) -> Result<&'a Value, String>
+```
+
+*undocumented.*
+
+### `install_natives`
+
+**fn** · `pub(crate)` · [lines 40–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L40-L72)
+
+```rust
+pub(crate) fn install_natives(it: &mut Interp)
+```
+
+Installs the build-time host natives into `it`.
+
+### `expand_macro`
+
+**fn** · `pub(crate)` · [lines 77–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L77-L106)
+
+```rust
+pub(crate) fn expand_macro(name: &str, args: &[SForm], span: Span, temp: String) -> Option<SForm>
+```
+
+Expands the build-time macros this module owns, or returns `None`.
+
+`(when-let [b v] body...)` becomes `(let* [t v] (if t (let [b t] body...) nil))`.

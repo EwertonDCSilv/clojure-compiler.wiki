@@ -1,0 +1,49 @@
+# `examples/demo.clj`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [examples](examples) · **Source:** [demo.clj](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj) · **Language:** Clojure · **Lines:** 19 · **Functions:** 3 (0 documented)
+
+## Overview
+
+*This file has no file-level documentation comment.*
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L5) | defn | `factorial` | *undocumented* |
+| [9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L9) | defn | `fib` | *undocumented* |
+| [12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L12) | defn | `-main` | *undocumented* |
+
+## Items
+
+### `factorial`
+
+**defn** · `public` · [lines 5–7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L5-L7)
+
+```clojure
+(defn factorial [n])
+```
+
+*undocumented.*
+
+### `fib`
+
+**defn** · `public` · [lines 9–10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L9-L10)
+
+```clojure
+(defn fib [n])
+```
+
+*undocumented.*
+
+### `-main`
+
+**defn** · `public` · [lines 12–16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L12-L16)
+
+```clojure
+(defn -main [])
+```
+
+*undocumented.*

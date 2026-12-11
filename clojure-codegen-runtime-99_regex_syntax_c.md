@@ -1,0 +1,482 @@
+# `src/compiler/clojure-codegen/runtime/99_regex_syntax.c`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-codegen/runtime](clojure-codegen-runtime) · **Source:** [99_regex_syntax.c](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c) · **Language:** C · **Lines:** 445 · **Functions:** 27 (25 documented)
+
+## Overview
+
+Regular expressions, part 1 of 4: syntax (ADR-0022, #371).
+
+The runtime compiles a closed subset of java.util.regex.Pattern syntax to a
+small instruction program (99_regex_program.c) that a priority NFA runs
+(99_regex_match.c). This fragment holds the shared program and parse-tree
+types and limits, and the lexical layer of the parser: escapes, class
+shorthands and character classes (`rxp_*`), classifying every failure as
+outside the dialect (E0150) or invalid (E0151), the same classes and messages
+as the analyzer's build-time recognizer (clojure-analyzer regex_dialect.rs).
+
+Ownership: the parser's node and range arenas are malloc'd and owned by the
+caller of `rxp_parse` (99_regex_program.c frees them). Nothing here allocates
+Values, throws or touches the GC.
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L18) | enum | `(anonymous)` | Limits of ADR-0022 §8. |
+| [27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L27) | enum | `(anonymous)` | Instruction opcodes. |
+| [32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L32) | enum | `(anonymous)` | Assertion kinds: `^`/`\A`, `\z`, `$`/`\Z` (end of input or before a final line terminator), multiline `^` and `$`, `\b` and `\B`. |
+| [35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L35) | enum | `(anonymous)` | Leaf and parser flags. |
+| [40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L40) | struct | `(anonymous)` | One instruction: CHAR (x = code point), CLASS (ranges [x, x+y)), SPLIT (prefer x, then y), JMP x, SAVE (slot x), ASSERT (kind x), MARK (register x), CHECK (reg… |
+| [41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L41) | struct | `(anonymous)` | *undocumented* |
+| [44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L44) | struct | `RxHeader` | Serialized program header; `ngroups` counts group 0, `depth` is the deepest nesting of MARK/CHECK loops (at most RX_MAX_NULLABLE_DEPTH). |
+| [54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L54) | enum | `(anonymous)` | Node kinds of the parse tree; CAT and ALT are binary. |
+| [57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L57) | struct | `(anonymous)` | `a`/`b`: code point, class first/count, group index, repeat min/max (-1 for none) or assertion kind; `left`/`right`: child node indices. |
+| [60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L60) | enum | `(anonymous)` | Error classes: a construct outside the dialect, or an invalid pattern. |
+| [62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L62) | struct | `RxParser` | *undocumented* |
+| [80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L80) | c function | `rxp_fail` | Records the first error at the current position; returns -1. |
+| [91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L91) | c function | `rx_reserve` | Grows `*buf` (of `*cap` items of `size` bytes) to hold `need` items; returns 0 when allocation fails. |
+| [109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L109) | c function | `rxp_node` | Appends a node and returns its index, or -1 on allocation failure. |
+| [125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L125) | c function | `rxp_join` | Joins two nodes with CAT or ALT; -1 operands propagate. |
+| [138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L138) | c function | `rxp_range` | Appends the range [lo, hi]; returns 0 on allocation failure. |
+| [150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L150) | c function | `rx_digit` | ASCII character tests, independent of the C locale. |
+| [153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L153) | c function | `rx_alpha` | *undocumented* |
+| [156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L156) | c function | `rx_lower` | *undocumented* |
+| [160](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L160) | c function | `rx_hex_digit` | The value of hexadecimal digit `c`, or -1. |
+| [169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L169) | c function | `rx_line_terminator` | Whether `cp` is one of Java's line terminators. |
+| [174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L174) | c function | `rx_word` | Whether `cp` is an ASCII word character ([A-Za-z0-9_]), as `\w` and `\b`. |
+| [180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L180) | c function | `rx_fold` | ASCII lower case of `cp` (the only folding of `(?i)` without UNICODE_CASE). |
+| [185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L185) | c function | `rxp_peek_cp` | The code point at byte `pos` of the source, and its byte length in `*n`. |
+| [190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L190) | c function | `rxp_skip_comment_line` | Skips a `#` comment up to, not including, the next line terminator. |
+| [202](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L202) | c function | `rxp_skip_comments` | In comments mode, skips whitespace and `#` comments to the end of the line. |
+| [219](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L219) | c function | `rxp_peek` | The next significant source byte, or -1 at the end. |
+| [225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L225) | c function | `rxp_hex` | Reads `digits` hexadecimal digits as a code point, or -1. |
+| [237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L237) | c function | `rxp_hex_braced` | `\x{h...}`: a braced hexadecimal code point up to U+10FFFF, or -1. |
+| [251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L251) | c function | `rxp_octal` | `\0ooo`: one to three octal digits with a value up to 0377, or -1. |
+| [264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L264) | enum | `(anonymous)` | A parsed escape: a literal code point, a class shorthand (`cls` is one of dDwWsS), an assertion (`cp` is its kind) or the start of `\Q` quoting. |
+| [265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L265) | struct | `(anonymous)` | *undocumented* |
+| [269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L269) | c function | `rx_control_escape` | The code point of a control escape letter (`\t`, `\n`, `\r`, `\f`, `\a`, `\e`), or -1 for another letter. |
+| [283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L283) | c function | `rxp_numeric_escape` | Parses a numeric escape after `\x`, `\u` or `\0` into `out->cp`; returns -1 with an error for malformed digits. |
+| [298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L298) | c function | `rxp_letter_escape` | Classifies an escape letter that is neither control, numeric nor shorthand: assertions and `\Q` outside classes; other letters are invalid or outside the diale… |
+| [319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L319) | c function | `rxp_escape` | Parses the escape after a backslash at `p->pos` into `out`; returns -1 with an error, else 0. |
+| [355](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L355) | c function | `rxp_shorthand` | Adds the ranges of shorthand `cls` (dDwWsS), complementing the upper-case forms over all code points; returns 0 on allocation failure. |
+| [379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L379) | c function | `rxp_class_endpoint` | Parses one class endpoint: a literal or escaped code point into `*cp` (returns 1), a shorthand added to the ranges (returns 2), or -1 with an error. |
+| [399](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L399) | c function | `rxp_class_item` | Parses one class item: an endpoint, a shorthand or a range `lo-hi`. |
+| [419](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L419) | c function | `rxp_class` | Parses a class after `[`: optional `^`, items, `]`; a leading `]` is literal. |
+
+## Items
+
+### `(anonymous)`
+
+**enum** · [lines 18–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L18-L24)
+
+```c
+enum
+```
+
+Limits of ADR-0022 §8.
+
+### `(anonymous)`
+
+**enum** · [lines 27–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L27-L28)
+
+```c
+enum { RXO_CHAR, RXO_ANY, RXO_CLASS, RXO_SPLIT, RXO_JMP, RXO_SAVE, RXO_ASSERT,
+```
+
+Instruction opcodes.
+
+### `(anonymous)`
+
+**enum** · [lines 32–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L32)
+
+```c
+enum { RXA_BEGIN, RXA_END, RXA_END_LINE, RXA_BOL, RXA_EOL, RXA_WORD, RXA_NOT_WORD };
+```
+
+Assertion kinds: `^`/`\A`, `\z`, `$`/`\Z` (end of input or before a final line
+terminator), multiline `^` and `$`, `\b` and `\B`.
+
+### `(anonymous)`
+
+**enum** · [lines 35–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L35)
+
+```c
+enum { RXF_ICASE = 1, RXF_DOTALL = 2, RXF_MULTI = 4, RXF_COMMENTS = 8, RXF_NEGATE = 16 };
+```
+
+Leaf and parser flags.
+
+### `(anonymous)`
+
+**struct** · [lines 40–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L40)
+
+```c
+typedef struct { uint8_t op; uint8_t flags; int32_t x; int32_t y; } RxInst;
+```
+
+One instruction: CHAR (x = code point), CLASS (ranges [x, x+y)), SPLIT
+(prefer x, then y), JMP x, SAVE (slot x), ASSERT (kind x), MARK (register x),
+CHECK (register x; exit to y when the iteration was empty).
+
+### `(anonymous)`
+
+**struct** · [lines 41–41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L41)
+
+```c
+typedef struct { uint32_t lo; uint32_t hi; } RxRange;
+```
+
+*undocumented.*
+
+### `RxHeader`
+
+**struct** · [lines 44–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L44-L51)
+
+```c
+typedef struct
+```
+
+Serialized program header; `ngroups` counts group 0, `depth` is the deepest
+nesting of MARK/CHECK loops (at most RX_MAX_NULLABLE_DEPTH).
+
+### `(anonymous)`
+
+**enum** · [lines 54–54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L54)
+
+```c
+enum { RXN_EMPTY, RXN_CHAR, RXN_ANY, RXN_CLASS, RXN_CAT, RXN_ALT, RXN_GROUP, RXN_REPEAT, RXN_ASSERT };
+```
+
+Node kinds of the parse tree; CAT and ALT are binary.
+
+### `(anonymous)`
+
+**struct** · [lines 57–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L57)
+
+```c
+typedef struct { uint8_t kind; uint8_t flags; uint8_t greedy; int32_t a; int32_t b; int32_t left; int32_t right; } RxNode;
+```
+
+`a`/`b`: code point, class first/count, group index, repeat min/max (-1 for
+none) or assertion kind; `left`/`right`: child node indices.
+
+### `(anonymous)`
+
+**enum** · [lines 60–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L60)
+
+```c
+enum { RXE_NONE, RXE_DIALECT, RXE_INVALID };
+```
+
+Error classes: a construct outside the dialect, or an invalid pattern.
+
+### `RxParser`
+
+**struct** · [lines 62–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L62-L77)
+
+```c
+typedef struct
+```
+
+*undocumented.*
+
+### `rxp_fail`
+
+**c function** · `static` · [lines 80–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L80-L87)
+
+```c
+static int32_t rxp_fail(RxParser *p, int error, const char *message)
+```
+
+Records the first error at the current position; returns -1.
+
+### `rx_reserve`
+
+**c function** · `static` · [lines 91–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L91-L106)
+
+```c
+static int rx_reserve(void **buf, size_t *cap, size_t need, size_t size)
+```
+
+Grows `*buf` (of `*cap` items of `size` bytes) to hold `need` items; returns
+0 when allocation fails. Ownership stays with the caller.
+
+### `rxp_node`
+
+**c function** · `static` · [lines 109–122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L109-L122)
+
+```c
+static int32_t rxp_node(RxParser *p, int kind, int32_t a, int32_t b)
+```
+
+Appends a node and returns its index, or -1 on allocation failure.
+
+### `rxp_join`
+
+**c function** · `static` · [lines 125–135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L125-L135)
+
+```c
+static int32_t rxp_join(RxParser *p, int kind, int32_t left, int32_t right)
+```
+
+Joins two nodes with CAT or ALT; -1 operands propagate.
+
+### `rxp_range`
+
+**c function** · `static` · [lines 138–147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L138-L147)
+
+```c
+static int rxp_range(RxParser *p, uint32_t lo, uint32_t hi)
+```
+
+Appends the range [lo, hi]; returns 0 on allocation failure.
+
+### `rx_digit`
+
+**c function** · `static` · [lines 150–152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L150-L152)
+
+```c
+static int rx_digit(int c)
+```
+
+ASCII character tests, independent of the C locale.
+
+### `rx_alpha`
+
+**c function** · `static` · [lines 153–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L153-L155)
+
+```c
+static int rx_alpha(int c)
+```
+
+*undocumented.*
+
+### `rx_lower`
+
+**c function** · `static` · [lines 156–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L156-L158)
+
+```c
+static int rx_lower(int c)
+```
+
+*undocumented.*
+
+### `rx_hex_digit`
+
+**c function** · `static` · [lines 160–166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L160-L166)
+
+```c
+static int rx_hex_digit(int c)
+```
+
+The value of hexadecimal digit `c`, or -1.
+
+### `rx_line_terminator`
+
+**c function** · `static` · [lines 169–171](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L169-L171)
+
+```c
+static int rx_line_terminator(int64_t cp)
+```
+
+Whether `cp` is one of Java's line terminators.
+
+### `rx_word`
+
+**c function** · `static` · [lines 174–177](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L174-L177)
+
+```c
+static int rx_word(int64_t cp)
+```
+
+Whether `cp` is an ASCII word character ([A-Za-z0-9_]), as `\w` and `\b`.
+
+### `rx_fold`
+
+**c function** · `static` · [lines 180–182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L180-L182)
+
+```c
+static int64_t rx_fold(int64_t cp)
+```
+
+ASCII lower case of `cp` (the only folding of `(?i)` without UNICODE_CASE).
+
+### `rxp_peek_cp`
+
+**c function** · `static` · [lines 185–187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L185-L187)
+
+```c
+static uint32_t rxp_peek_cp(const RxParser *p, int *n)
+```
+
+The code point at byte `pos` of the source, and its byte length in `*n`.
+
+### `rxp_skip_comment_line`
+
+**c function** · `static` · [lines 190–199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L190-L199)
+
+```c
+static void rxp_skip_comment_line(RxParser *p)
+```
+
+Skips a `#` comment up to, not including, the next line terminator.
+
+### `rxp_skip_comments`
+
+**c function** · `static` · [lines 202–216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L202-L216)
+
+```c
+static void rxp_skip_comments(RxParser *p)
+```
+
+In comments mode, skips whitespace and `#` comments to the end of the line.
+
+### `rxp_peek`
+
+**c function** · `static` · [lines 219–222](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L219-L222)
+
+```c
+static int rxp_peek(RxParser *p)
+```
+
+The next significant source byte, or -1 at the end.
+
+### `rxp_hex`
+
+**c function** · `static` · [lines 225–234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L225-L234)
+
+```c
+static int64_t rxp_hex(RxParser *p, int digits)
+```
+
+Reads `digits` hexadecimal digits as a code point, or -1.
+
+### `rxp_hex_braced`
+
+**c function** · `static` · [lines 237–248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L237-L248)
+
+```c
+static int64_t rxp_hex_braced(RxParser *p)
+```
+
+`\x{h...}`: a braced hexadecimal code point up to U+10FFFF, or -1.
+
+### `rxp_octal`
+
+**c function** · `static` · [lines 251–260](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L251-L260)
+
+```c
+static int64_t rxp_octal(RxParser *p)
+```
+
+`\0ooo`: one to three octal digits with a value up to 0377, or -1.
+
+### `(anonymous)`
+
+**enum** · [lines 264–264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L264)
+
+```c
+enum { RXX_CHAR, RXX_CLASS, RXX_ASSERT, RXX_QUOTE };
+```
+
+A parsed escape: a literal code point, a class shorthand (`cls` is one of
+dDwWsS), an assertion (`cp` is its kind) or the start of `\Q` quoting.
+
+### `(anonymous)`
+
+**struct** · [lines 265–265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L265)
+
+```c
+typedef struct { int kind; int64_t cp; int cls; } RxEscape;
+```
+
+*undocumented.*
+
+### `rx_control_escape`
+
+**c function** · `static` · [lines 269–279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L269-L279)
+
+```c
+static int64_t rx_control_escape(uint32_t c)
+```
+
+The code point of a control escape letter (`\t`, `\n`, `\r`, `\f`, `\a`, `\e`),
+or -1 for another letter.
+
+### `rxp_numeric_escape`
+
+**c function** · `static` · [lines 283–293](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L283-L293)
+
+```c
+static int rxp_numeric_escape(RxParser *p, uint32_t c, RxEscape *out)
+```
+
+Parses a numeric escape after `\x`, `\u` or `\0` into `out->cp`; returns -1
+with an error for malformed digits.
+
+### `rxp_letter_escape`
+
+**c function** · `static` · [lines 298–315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L298-L315)
+
+```c
+static int rxp_letter_escape(RxParser *p, uint32_t c, int in_class, RxEscape *out)
+```
+
+Classifies an escape letter that is neither control, numeric nor shorthand:
+assertions and `\Q` outside classes; other letters are invalid or outside the
+dialect. Returns -1 with an error, else 0.
+
+### `rxp_escape`
+
+**c function** · `static` · [lines 319–347](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L319-L347)
+
+```c
+static int rxp_escape(RxParser *p, int in_class, RxEscape *out)
+```
+
+Parses the escape after a backslash at `p->pos` into `out`; returns -1 with an
+error, else 0.
+
+### `rxp_shorthand`
+
+**c function** · `static` · [lines 355–375](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L355-L375)
+
+```c
+static int rxp_shorthand(RxParser *p, int cls)
+```
+
+Adds the ranges of shorthand `cls` (dDwWsS), complementing the upper-case
+forms over all code points; returns 0 on allocation failure.
+
+### `rxp_class_endpoint`
+
+**c function** · `static` · [lines 379–396](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L379-L396)
+
+```c
+static int rxp_class_endpoint(RxParser *p, int64_t *cp)
+```
+
+Parses one class endpoint: a literal or escaped code point into `*cp` (returns
+1), a shorthand added to the ranges (returns 2), or -1 with an error.
+
+### `rxp_class_item`
+
+**c function** · `static` · [lines 399–416](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L399-L416)
+
+```c
+static int rxp_class_item(RxParser *p)
+```
+
+Parses one class item: an endpoint, a shorthand or a range `lo-hi`.
+
+### `rxp_class`
+
+**c function** · `static` · [lines 419–444](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/99_regex_syntax.c#L419-L444)
+
+```c
+static int32_t rxp_class(RxParser *p)
+```
+
+Parses a class after `[`: optional `^`, items, `]`; a leading `]` is literal.

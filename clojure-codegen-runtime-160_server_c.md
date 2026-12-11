@@ -1,0 +1,362 @@
+# `src/compiler/clojure-codegen/runtime/160_server.c`
+
+> Generated from commit [`7da6c85`](https://github.com/EwertonDCSilv/clojure-compiler/tree/7da6c85e79a293e349e688ecb8c7389f608f3496) by `scripts/wiki_reference`. Do not edit in the wiki; regenerate instead.
+
+**Folder:** [src/compiler/clojure-codegen/runtime](clojure-codegen-runtime) · **Source:** [160_server.c](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c) · **Language:** C · **Lines:** 419 · **Functions:** 25 (24 documented)
+
+## Overview
+
+Loopback HTTP/1.1 provider (ADR-0013 Gate 4, §3/§4; ADR-0025).
+
+A narrow synchronous socket provider that the Clojure service loop drives; the
+C side never retains or invokes a Clojure closure. accept returns the next
+complete request from any persistent connection, respond answers the
+connection that produced it, and the connection table of 155_http_connections.c
+keeps the rest open. Requests are parsed by the strict parser (150_http.c).
+The listener binds 127.0.0.1 unless the caller names an IPv4 address (#645);
+port 0 yields an ephemeral port readable through
+getsockname.
+
+ABI: no descriptor, sockaddr, or FILE* becomes a Clojure integer or collection.
+GC: the handle is a leaf whose sweep closes leaked descriptors; explicit close
+is idempotent. The listener is nonblocking and every client receive and send
+passes MSG_DONTWAIT, so one stuck peer cannot hang the loop.
+
+SIGINT/SIGTERM become a stop request through a self-pipe once the server opens,
+or once a program without a server calls process-stop-handler! (#647).
+
+## Contents
+
+| Line | Kind | Name | Summary |
+| ---: | --- | --- | --- |
+| [43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L43) | c function | `http_stop_handler` | *undocumented* |
+| [55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L55) | c function | `http_install_signals` | Install the stop handler once. |
+| [72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L72) | c function | `cljn_process_stop_handler` | (process-stop-handler!) -> nil. |
+| [80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L80) | c function | `cljn_process_stop_requested` | (process-stop-requested?) -> boolean. |
+| [87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L87) | c function | `net_throw` | Build and throw a categorized network error. |
+| [100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L100) | c function | `http_configure_listener` | Make the listener nonblocking, so an accept after a stale readiness event returns EAGAIN instead of blocking (#477). |
+| [106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L106) | c function | `http_server_conns` | The connection table of a new server, watching `listen_fd` and the stop pipe. |
+| [123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L123) | c function | `http_port_of` | Port number of `port_v`; dies unless it is a fixnum in 0..65535. |
+| [134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L134) | c function | `http_host_address` | IPv4 address of the dotted-quad string `host_v` (#645), in network byte order. |
+| [156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L156) | c function | `http_server_listen` | Bind `address` (network byte order) and `port`, listen with a SOMAXCONN backlog (the kernel caps it at net.core.somaxconn) and return the server handle. |
+| [184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L184) | c function | `cljn_http_server_open` | (http-server-open port) -> handle. |
+| [192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L192) | c function | `cljn_http_server_open_host` | (http-server-open port host) -> handle (#645). |
+| [198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L198) | c function | `cljn_http_server_port` | (http-server-port server) -> the bound port (after ephemeral assignment). |
+| [217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L217) | c function | `http_accept_one` | Accept one pending connection and receive its first bytes at once: a client usually sends its request right after connecting. |
+| [233](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L233) | c function | `http_handle_events` | Dispatch one batch of `n` readiness events. |
+| [252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L252) | c function | `http_next_request` | Block until a connection holds a request and return its slot, or -1 when the server must stop (stop request, stop pipe or EINTR). |
+| [280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L280) | c function | `http_drop_unanswered` | Close the connection of a request that was taken but never answered. |
+| [295](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L295) | c function | `http_take_request` | Make slot `i` the connection being answered and return its parsed request. |
+| [317](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L317) | c function | `cljn_http_server_accept` | (http-server-accept server) -> request map, or nil when the server must stop. |
+| [328](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L328) | c function | `http_wait_writable` | Wait up to HTTP_WRITE_TIMEOUT_MS until `fd` accepts more bytes. |
+| [338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L338) | c function | `http_send_all` | Send all `len` bytes of `p` on `fd` without blocking in send. |
+| [357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L357) | c function | `http_finish_current` | After the response of the current request: close its connection, or keep it and serve or await its next request. |
+| [376](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L376) | c function | `cljn_http_server_respond` | (http-server-respond server response) -> nil. |
+| [394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L394) | c function | `cljn_http_server_stop` | (http-server-stop server) -> nil. |
+| [407](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L407) | c function | `cljn_http_server_close` | (http-server-close server) -> nil. |
+
+## Items
+
+### `http_stop_handler`
+
+**c function** · `static` · [lines 43–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L43-L51)
+
+```c
+static void http_stop_handler(int sig)
+```
+
+*undocumented.*
+
+### `http_install_signals`
+
+**c function** · `static` · [lines 55–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L55-L65)
+
+```c
+static void http_install_signals(void)
+```
+
+Install the stop handler once. Without a pipe (descriptor exhaustion) the
+signals still set the flag; only the wakeup of a blocked accept is lost, and
+poll then returns on EINTR.
+
+### `cljn_process_stop_handler`
+
+**c function** · `extern` · [lines 72–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L72-L75)
+
+```c
+Value cljn_process_stop_handler(void)
+```
+
+(process-stop-handler!) -> nil. Installs the SIGINT/SIGTERM handler the HTTP
+server uses, so a program without a server, such as a consumer loop, can poll
+process-stop-requested? and leave through its normal path, running its
+`finally` forms (#647). Afterwards those signals no longer terminate the
+process. Idempotent; allocates nothing.
+
+### `cljn_process_stop_requested`
+
+**c function** · `extern` · [lines 80–82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L80-L82)
+
+```c
+Value cljn_process_stop_requested(void)
+```
+
+(process-stop-requested?) -> boolean. True once SIGINT or SIGTERM arrived after
+the handler was installed (by process-stop-handler! or http-server-open), or
+after http-server-stop. Reads the atomic flag; allocates nothing (#647).
+
+### `net_throw`
+
+**c function** · `static` · [lines 87–96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L87-L96)
+
+```c
+static void net_throw(const char *kind, const char *op, int status, int err)
+```
+
+Build and throw a categorized network error.
+GC: builds the map in a no-GC region, because its keyword arguments are
+unrooted between allocations; the unwind restores `gc_disabled` (#477).
+
+### `http_configure_listener`
+
+**c function** · `static` · [lines 100–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L100-L102)
+
+```c
+static void http_configure_listener(int fd)
+```
+
+Make the listener nonblocking, so an accept after a stale readiness event
+returns EAGAIN instead of blocking (#477).
+
+### `http_server_conns`
+
+**c function** · `static` · [lines 106–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L106-L121)
+
+```c
+static HttpConns *http_server_conns(int listen_fd)
+```
+
+The connection table of a new server, watching `listen_fd` and the stop pipe.
+Closes `listen_fd` and throws server-failed (500) when the table cannot be
+created.
+
+### `http_port_of`
+
+**c function** · `static` · [lines 123–128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L123-L128)
+
+```c
+static uint16_t http_port_of(Value port_v)
+```
+
+Port number of `port_v`; dies unless it is a fixnum in 0..65535.
+
+### `http_host_address`
+
+**c function** · `static` · [lines 134–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L134-L146)
+
+```c
+static uint32_t http_host_address(Value host_v)
+```
+
+IPv4 address of the dotted-quad string `host_v` (#645), in network byte order.
+Throws :invalid-host for a non-string, an empty or over-long text, or any text
+that inet_pton rejects (names such as "localhost" and IPv6 are not resolved).
+GC: allocates only to build the thrown error.
+
+### `http_server_listen`
+
+**c function** · `static` · [lines 156–180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L156-L180)
+
+```c
+static Value http_server_listen(uint32_t address, uint16_t port)
+```
+
+Bind `address` (network byte order) and `port`, listen with a SOMAXCONN backlog
+(the kernel caps it at net.core.somaxconn) and return the server handle.
+Handshakes wait in this queue between two waits of the serving thread; a short
+queue made Linux drop the final ACK and stall clients for a TCP retransmission
+(#344). Throws server-failed (500) when the epoll set cannot be created.
+GC: collects once before allocating the handle, so the garbage of program
+startup does not share the first budget cycle with the first requests and
+inflate the peak heap (#577); callers keep live values rooted.
+
+### `cljn_http_server_open`
+
+**c function** · `extern` · [lines 184–186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L184-L186)
+
+```c
+Value cljn_http_server_open(Value port_v)
+```
+
+(http-server-open port) -> handle. Binds 127.0.0.1:port (0 = ephemeral); see
+http_server_listen for the backlog and GC contract.
+
+### `cljn_http_server_open_host`
+
+**c function** · `extern` · [lines 192–195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L192-L195)
+
+```c
+Value cljn_http_server_open_host(Value port_v, Value host_v)
+```
+
+(http-server-open port host) -> handle (#645). Binds the IPv4 address `host`
+("0.0.0.0" for every interface, as a container needs); an invalid host throws
+{:cljn.error/domain :http :kind :invalid-host} before any socket is created.
+GC: as cljn_http_server_open; `host_v` must be rooted by the caller.
+
+### `cljn_http_server_port`
+
+**c function** · `extern` · [lines 198–206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L198-L206)
+
+```c
+Value cljn_http_server_port(Value sv)
+```
+
+(http-server-port server) -> the bound port (after ephemeral assignment).
+
+### `http_accept_one`
+
+**c function** · `static` · [lines 217–229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L217-L229)
+
+```c
+static int http_accept_one(HttpServer *s, int64_t now)
+```
+
+Accept one pending connection and receive its first bytes at once: a client
+usually sends its request right after connecting. Returns 1 when a connection
+was accepted and 0 when none was pending. While accepts succeed, the next
+request first tries a direct accept, up to HTTP_EAGER_ACCEPTS in a row, so a
+stream of new connections costs no epoll_wait (ADR-0025 §5). Throws
+accept-failed (500) on errors other than EAGAIN, EINTR and a handshake aborted
+by its peer.
+
+### `http_handle_events`
+
+**c function** · `static` · [lines 233–244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L233-L244)
+
+```c
+static int http_handle_events(HttpServer *s, const struct epoll_event *ev, int n, int64_t now)
+```
+
+Dispatch one batch of `n` readiness events. Returns 0 when the stop pipe fired
+and 1 otherwise. A stale event of a connection no longer reading is ignored.
+
+### `http_next_request`
+
+**c function** · `static` · [lines 252–277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L252-L277)
+
+```c
+static int http_next_request(HttpServer *s)
+```
+
+Block until a connection holds a request and return its slot, or -1 when the
+server must stop (stop request, stop pipe or EINTR). Idle connections are
+closed at most once per HTTP_IDLE_SWEEP_MS. Throws accept-timeout (408) after
+HTTP_ACCEPT_TIMEOUT_MS without a request and poll-failed (500) on wait errors.
+
+### `http_drop_unanswered`
+
+**c function** · `static` · [lines 280–286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L280-L286)
+
+```c
+static void http_drop_unanswered(HttpServer *s)
+```
+
+Close the connection of a request that was taken but never answered.
+
+### `http_take_request`
+
+**c function** · `static` · [lines 295–311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L295-L311)
+
+```c
+static Value http_take_request(HttpServer *s, int i)
+```
+
+Make slot `i` the connection being answered and return its parsed request.
+The connection is closed after the response unless the request parses and
+allows persistence (ADR-0025 §3). Throws request-too-large (413) for a request
+that cannot fit and the parser's categorized errors.
+GC: copies the request into a string; `s` must be rooted.
+
+### `cljn_http_server_accept`
+
+**c function** · `extern` · [lines 317–325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L317-L325)
+
+```c
+Value cljn_http_server_accept(Value sv)
+```
+
+(http-server-accept server) -> request map, or nil when the server must stop.
+Waits on every persistent connection and the listener, and returns the next
+complete request in FIFO order, one per connection per turn (ADR-0025 §4).
+A request taken earlier and never answered has its connection closed.
+
+### `http_wait_writable`
+
+**c function** · `static` · [lines 328–334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L328-L334)
+
+```c
+static int http_wait_writable(int fd)
+```
+
+Wait up to HTTP_WRITE_TIMEOUT_MS until `fd` accepts more bytes.
+
+### `http_send_all`
+
+**c function** · `static` · [lines 338–353](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L338-L353)
+
+```c
+static int http_send_all(int fd, const char *p, size_t len)
+```
+
+Send all `len` bytes of `p` on `fd` without blocking in send. Returns 1 when every byte
+was sent and 0 when the peer is gone or stayed unwritable too long.
+
+### `http_finish_current`
+
+**c function** · `static` · [lines 357–367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L357-L367)
+
+```c
+static void http_finish_current(HttpServer *s, int sent)
+```
+
+After the response of the current request: close its connection, or keep it
+and serve or await its next request.
+
+### `cljn_http_server_respond`
+
+**c function** · `extern` · [lines 376–390](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L376-L390)
+
+```c
+Value cljn_http_server_respond(Value sv, Value response)
+```
+
+(http-server-respond server response) -> nil. Serializes into one buffer of
+the exact size and sends it to the connection of the current request without
+an intermediate GC string (#476). The response carries `connection: close`
+and the connection closes unless it persists (ADR-0025 §3). Does nothing
+without a current request. Throws the categorized serialize error for an
+invalid response before any byte is sent; the request stays current.
+GC: allocates no heap object; `response` must be rooted.
+
+### `cljn_http_server_stop`
+
+**c function** · `extern` · [lines 394–403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L394-L403)
+
+```c
+Value cljn_http_server_stop(Value sv)
+```
+
+(http-server-stop server) -> nil. Requests a graceful stop: sets the atomic flag
+and wakes a blocked accept through the self-pipe. Safe from a dispatch path.
+
+### `cljn_http_server_close`
+
+**c function** · `extern` · [lines 407–418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L407-L418)
+
+```c
+Value cljn_http_server_close(Value sv)
+```
+
+(http-server-close server) -> nil. Idempotent; closes every connection, the
+epoll set and the listener.
