@@ -8,6 +8,11 @@
 
 Unit tests for metadata.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 7 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (6), [lib.rs](clojure-span-src-lib_rs) (4), [lib.rs](clojure-syntax-src-lib_rs) (2), [metadata.rs](clojure-reader-src-metadata_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,8 @@ fn printed(source: &str) -> String
 
 Reads one form from `source` and prints it as `clojure-native read` does.
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `first_error`
 
 **fn** · `private` · [lines 12–16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/metadata/mod.rs#L12-L16)
@@ -43,6 +50,8 @@ fn first_error(source: &str) -> (&'static str, u32, u32)
 ```
 
 Reads `source` and returns the first diagnostic's code and byte range.
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `shorthand_descriptors_normalize_to_maps`
 
@@ -64,6 +73,8 @@ fn chained_metadata_merges_outer_over_inner()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `metadata_applies_to_symbols_and_collections`
 
 **test** · `private` · [lines 60–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/metadata/mod.rs#L60-L72)
@@ -73,6 +84,8 @@ fn metadata_applies_to_symbols_and_collections()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `invalid_descriptor_is_rejected_before_the_target`
 
@@ -84,6 +97,8 @@ fn invalid_descriptor_is_rejected_before_the_target()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `metadata_on_a_value_without_metadata_is_rejected`
 
 **test** · `private` · [lines 96–117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/metadata/mod.rs#L96-L117)
@@ -93,6 +108,8 @@ fn metadata_on_a_value_without_metadata_is_rejected()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `missing_forms_keep_the_prefix_diagnostic`
 
@@ -113,3 +130,5 @@ fn entries_of_each_descriptor_kind()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (6): [`metadata_entries`](clojure-reader-src-metadata_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)

@@ -23,6 +23,13 @@ PatternSyntaxException (`re-pattern`);
 - `capitalize` maps ASCII letters only (#229).
 Non-string arguments fail through the runtime's fatal diagnostic path.
 
+## At a glance
+
+- **Defines:** 17 defn, 4 defn-
+- **Entry points** (public or exported): `join`, `starts-with?`, `ends-with?`, `index-of`, `includes?`, `replace`, `replace-first`, `split`, `upper-case`, `lower-case`, `trim`, `triml`, `trimr`, `blank?`, `last-index-of` and 2 more
+- **Used by:** [connector.clj](examples-protobuffer-jvm-cljn-pedestal-connector_clj) (1), [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) (1), [io.clj](stdlib-clojure-java-io_clj) (1)
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (18)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -61,6 +68,8 @@ Non-string arguments fail through the runtime's fatal diagnostic path.
 
 Returns true when `x` is a java.util.regex.Pattern.
 
+**Calls** (1): [`instance?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `as-text`
 
 **defn-** · `private` · [lines 25–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L25-L28)
@@ -70,6 +79,8 @@ Returns true when `x` is a java.util.regex.Pattern.
 ```
 
 Returns `x` as a string when it is a char or string, for match arguments.
+
+**Used by** (4): `index-of` in [string.clj](stdlib-clojure-string_clj) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L54)), `replace` in [string.clj](stdlib-clojure-string_clj) ([L72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L72)), `replace-first` in [string.clj](stdlib-clojure-string_clj) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L81)), `last-index-of` in [string.clj](stdlib-clojure-string_clj) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L133))  
 
 ### `join`
 
@@ -84,6 +95,8 @@ Returns the items of `coll` converted with `str` and joined, eagerly.
 
 With `separator`, it is placed between consecutive items; nil items become
 empty strings, as on the JVM.
+
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`interpose`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `starts-with?`
 
@@ -105,6 +118,8 @@ Returns true when string `s` begins with string `substr`.
 
 Returns true when string `s` ends with string `substr`.
 
+**Used by** (1): `strip-cr` in [string.clj](stdlib-clojure-string_clj) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L145))  
+
 ### `index-of`
 
 **defn** · `public` · [lines 49–54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L49-L54)
@@ -118,6 +133,9 @@ Returns the index of `value` (a string or char) in `s` at or after `from`, or ni
 
 Indices count UTF-16 units, as on the JVM (#322).
 
+**Used by** (1): `replace-first` in [string.clj](stdlib-clojure-string_clj) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L82))  
+**Calls** (1): [`as-text`](stdlib-clojure-string_clj)  
+
 ### `includes?`
 
 **defn** · `public` · [lines 56–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L56-L59)
@@ -127,6 +145,8 @@ Indices count UTF-16 units, as on the JVM (#322).
 ```
 
 Returns true when string `s` contains string `substr`.
+
+**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L60))  
 
 ### `replace`
 
@@ -144,6 +164,9 @@ quotes the next character as in Java, or a function of the match's groups
 (shaped as `re-find` returns them) whose string result is taken literally.
 Eager.
 
+**Used by** (2): `(top level)` in [string.clj](stdlib-clojure-string_clj) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L18)), `replace-first` in [string.clj](stdlib-clojure-string_clj) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L76))  
+**Calls** (4): [`__cljn-regex-replace`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`re-find`](clojure-native-cli-src-core_compiled_clj), [`as-text`](stdlib-clojure-string_clj)  
+
 ### `replace-first`
 
 **defn** · `public` · [lines 74–85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L74-L85)
@@ -155,6 +178,8 @@ Eager.
 Returns `s` with the first `match` replaced by `replacement`, with the
 argument forms of `replace`: strings or chars literally, or a Pattern with a
 Java replacement string or a function of the match's groups.
+
+**Calls** (5): [`__cljn-regex-replace`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj), [`as-text`](stdlib-clojure-string_clj), [`index-of`](stdlib-clojure-string_clj), [`replace`](stdlib-clojure-string_clj)  
 
 ### `split`
 
@@ -170,6 +195,9 @@ java.util.regex.Pattern.split: with `limit` positive at most `limit` parts
 (the last holds the rest), negative all parts, and 0 (the default) all parts
 without trailing empty strings. A zero-width match at the start makes no
 leading empty part; without any match the result is `[s]`.
+
+**Used by** (3): `path-segments` in [connector.clj](examples-protobuffer-jvm-cljn-pedestal-connector_clj) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/connector.clj#L11)), `drop-trailing-empty` in [string.clj](stdlib-clojure-string_clj) ([L148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L148)), `split-lines` in [string.clj](stdlib-clojure-string_clj) ([L156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L156))  
+**Calls** (3): [`__cljn-regex-split`](clojure-native-cli-src-core_compiled_clj), [`empty`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `upper-case`
 
@@ -190,6 +218,8 @@ Returns `s` with ASCII letters in upper case; other characters are unchanged.
 ```
 
 Returns `s` with ASCII letters in lower case; other characters are unchanged.
+
+**Used by** (1): `request-map` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L24))  
 
 ### `trim`
 
@@ -231,6 +261,8 @@ Returns `s` without trailing ASCII whitespace.
 
 Returns true when `s` is nil, empty, or only ASCII whitespace.
 
+**Calls** (1): [`empty`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `last-index-of`
 
 **defn** · `public` · [lines 126–140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L126-L140)
@@ -245,6 +277,8 @@ Returns the index of the last `value` (a string or char) in `s` at or before
 
 Indices count UTF-16 units, as on the JVM (#322). O(n*m).
 
+**Calls** (1): [`as-text`](stdlib-clojure-string_clj)  
+
 ### `strip-cr`
 
 **defn-** · `private` · [lines 142–145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L142-L145)
@@ -255,6 +289,9 @@ Indices count UTF-16 units, as on the JVM (#322). O(n*m).
 
 Returns `line` without one trailing carriage return.
 
+**Used by** (1): `split-lines` in [string.clj](stdlib-clojure-string_clj) ([L167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L167))  
+**Calls** (2): [`subs`](clojure-native-cli-src-core_compiled_clj), [`ends-with?`](stdlib-clojure-string_clj)  
+
 ### `drop-trailing-empty`
 
 **defn-** · `private` · [lines 147–153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L147-L153)
@@ -264,6 +301,8 @@ Returns `line` without one trailing carriage return.
 ```
 
 Returns vector `lines` without its trailing empty strings, as Java's split does.
+
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`subvec`](clojure-native-cli-src-core_compiled_clj), [`split`](stdlib-clojure-string_clj)  
 
 ### `split-lines`
 
@@ -279,6 +318,8 @@ Returns a vector of the lines of `s`, split on `\
 
 Trailing empty lines are dropped and an empty `s` gives `[""]`, as on the JVM.
 Eager; needs no regex.
+
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj), [`split`](stdlib-clojure-string_clj), [`strip-cr`](stdlib-clojure-string_clj)  
 
 ### `capitalize`
 

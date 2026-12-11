@@ -8,6 +8,11 @@
 
 Unit tests for macroexpand.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 9 test
+- **Depends on:** [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) (4), [context.rs](clojure-reader-src-context_rs) (4), [lib.rs](clojure-span-src-lib_rs) (4), [lib.rs](clojure-value-src-lib_rs) (4), [lib.rs](clojure-syntax-src-lib_rs) (2), [definition.rs](clojure-native-cli-src-macroexpand-definition_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -36,6 +41,8 @@ fn read(source: &str) -> Vec<SForm>
 
 *undocumented.*
 
+**Calls** (3): [`Resolver`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `expanded`
 
 **fn** · `private` · [lines 10–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L10-L17)
@@ -45,6 +52,8 @@ fn expanded(source: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (3): [`expand_user_macros`](clojure-native-cli-src-macroexpand_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `namespaces_without_macros_pass_through_unchanged`
 
@@ -65,6 +74,8 @@ fn defmacro_is_removed_and_calls_expand_with_the_call_span()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`expand_user_macros`](clojure-native-cli-src-macroexpand_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs)  
 
 ### `quoted_forms_and_other_namespaces_are_not_expanded`
 
@@ -106,6 +117,8 @@ fn failures_name_skipped_helpers()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`expand_user_macros`](clojure-native-cli-src-macroexpand_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `defmacro_parsing_accepts_docstrings_attribute_maps_and_arities`
 
 **test** · `private` · [lines 72–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L72-L95)
@@ -116,6 +129,8 @@ fn defmacro_parsing_accepts_docstrings_attribute_maps_and_arities()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`parse_defmacro`](clojure-native-cli-src-macroexpand-definition_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `each_source_file_starts_in_user_even_after_another_namespace`
 
 **test** · `private` · [lines 98–119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/macroexpand/mod.rs#L98-L119)
@@ -125,6 +140,8 @@ fn each_source_file_starts_in_user_even_after_another_namespace()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`expand_user_macros`](clojure-native-cli-src-macroexpand_rs), [`Resolver`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `threading_forms_thread_before_their_user_macro_steps_expand`
 

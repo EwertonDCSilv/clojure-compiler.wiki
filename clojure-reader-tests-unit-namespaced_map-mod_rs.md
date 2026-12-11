@@ -8,6 +8,11 @@
 
 Unit tests for namespaced_map.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 8 test
+- **Depends on:** [context.rs](clojure-reader-src-context_rs) (6), [lib.rs](clojure-reader-src-lib_rs) (4), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -36,6 +41,8 @@ fn printed(source: &str) -> String
 Reads `source` in the namespace `app`, where `s` aliases `clojure.string`,
 and prints its forms as `clojure-native read` does.
 
+**Calls** (5): [`ReaderContext`](clojure-reader-src-context_rs), [`Resolver`](clojure-reader-src-context_rs), [`with_alias`](clojure-reader-src-context_rs), [`read_all_with_context`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `first_error`
 
 **fn** · `private` · [lines 19–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/namespaced_map/mod.rs#L19-L27)
@@ -46,6 +53,8 @@ fn first_error(source: &str) -> (&'static str, u32, u32)
 
 Reads `source` in the same context and returns the first diagnostic's code
 and byte range.
+
+**Calls** (4): [`ReaderContext`](clojure-reader-src-context_rs), [`Resolver`](clojure-reader-src-context_rs), [`with_alias`](clojure-reader-src-context_rs), [`read_all_with_context`](clojure-reader-src-lib_rs)  
 
 ### `explicit_namespace_qualifies_simple_keyword_and_symbol_keys`
 
@@ -117,6 +126,8 @@ fn auto_resolution_needs_a_known_alias_and_a_reader_context()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `the_map_spans_the_whole_literal`
 
 **test** · `private` · [lines 126–129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/namespaced_map/mod.rs#L126-L129)
@@ -126,3 +137,5 @@ fn the_map_spans_the_whole_literal()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)

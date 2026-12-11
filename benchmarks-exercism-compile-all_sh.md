@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 5 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -50,6 +54,8 @@ categorize()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L278](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L278))  
+
 ### `sanitize_field`
 
 **shell function** · [lines 154–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L154-L156)
@@ -60,6 +66,8 @@ sanitize_field()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L279))  
+
 ### `source_role`
 
 **shell function** · [lines 158–169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L158-L169)
@@ -69,3 +77,5 @@ source_role()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [compile-all.sh](benchmarks-exercism-compile-all_sh) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/exercism/compile-all.sh#L211))

@@ -13,6 +13,12 @@ intentionally eager unless their docstring states short-circuit behavior.
 Differences from the JVM implementation are part of the current subset
 contract rather than promises of future compatibility.
 
+## At a glance
+
+- **Defines:** 17 def, 1 defmethod, 1 defmulti, 300 defn, 133 defn-
+- **Entry points** (public or exported): `zero?`, `pos?`, `neg?`, `even?`, `odd?`, `max`, `min`, `reduce`, `reduced`, `reduced?`, `unreduced`, `map`, `filter`, `remove`, `reverse` and 287 more
+- **Used by:** [async.clj](stdlib-clojure-core-async_clj) (33), [io.clj](stdlib-cljn-io_clj) (28), [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) (18), [string.clj](stdlib-clojure-string_clj) (18), [walk.clj](stdlib-clojure-walk_clj) (6), [reader-resolution-export.clj](scripts-reader-resolution-export_clj) (5), [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) (4), [io.clj](stdlib-clojure-java-io_clj) (3), [set.clj](stdlib-clojure-set_clj) (3), [demo.clj](examples-demo_clj) (2), [io.clj](examples-protobuffer-jvm-cljn-io_clj) (2), [connector.clj](examples-protobuffer-jvm-cljn-pedestal-connector_clj) (2) and 1 more files
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -482,6 +488,8 @@ contract rather than promises of future compatibility.
 
 Returns true when numeric `n` equals zero.
 
+**Used by** (9): `write-response!` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L79)), `range` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L238](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L238)), `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L651](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L651)), `__cljn-host-Math-floorDiv-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1401](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1401)), `pop-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2020](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2020)), `pop-queue` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2028](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2028)), `read-byte!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2504](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2504)), `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2753)), `split-taken` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3646](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3646))  
+
 ### `pos?`
 
 **defn** · `public` · [lines 13–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L13-L15)
@@ -491,6 +499,8 @@ Returns true when numeric `n` equals zero.
 ```
 
 Returns true when numeric `n` is greater than zero.
+
+**Used by** (8): `declaration` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L49)), `repeat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L211)), `range` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L241)), `parse-radix-digits` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1429](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1429)), `peek` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2014](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2014)), `__cljn-host-hasRemaining-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3012](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3012)), `__cljn-regex-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3662](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3662)), `drop-trailing-empty` in [string.clj](stdlib-clojure-string_clj) ([L151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L151))  
 
 ### `neg?`
 
@@ -502,6 +512,8 @@ Returns true when numeric `n` is greater than zero.
 
 Returns true when numeric `n` is less than zero.
 
+**Used by** (18): `__cljn-host-lastIndexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L990](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L990)), `region-in-bounds?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1005](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1005)), `__cljn-host-new-StringBuilder-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1146)), `__cljn-host-Math-floorDiv-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1403)), `url-escape-byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1641](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1641)), `simple-class-name` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1816](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1816)), `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2573](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2573)), `base64-illegal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2708](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2708)), `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2752](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2752)), `__cljn-host-new-ByteArrayOutputStream-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2858](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2858)), `__cljn-host-ByteBuffer-allocate-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2990](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2990)), `a-byte?` in [io.clj](stdlib-cljn-io_clj) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/io.clj#L25)) and 6 more  
+
 ### `even?`
 
 **defn** · `public` · [lines 19–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L19-L21)
@@ -512,6 +524,8 @@ Returns true when numeric `n` is less than zero.
 
 Returns true when fixnum `n` is evenly divisible by two.
 
+**Used by** (2): `-main` in [demo.clj](examples-demo_clj) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L15)), `odd?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L24))  
+
 ### `odd?`
 
 **defn** · `public` · [lines 22–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L22-L24)
@@ -521,6 +535,8 @@ Returns true when fixnum `n` is evenly divisible by two.
 ```
 
 Returns true when fixnum `n` is not even.
+
+**Calls** (1): [`even?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `max`
 
@@ -540,6 +556,9 @@ pairwise. A call with two arguments compiles to an inline fixnum comparison
 not converted (`(max 3 2.5)` is 3); there is no numeric tower beyond fixnums
 and doubles.
 
+**Used by** (1): `__cljn-host-append-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1153))  
+**Calls** (1): [`reduced`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `min`
 
 **defn** · `public` · [lines 36–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L36-L46)
@@ -558,6 +577,9 @@ pairwise. A call with two arguments compiles to an inline fixnum comparison
 not converted (`(min 1 2.5)` is 1); there is no numeric tower beyond fixnums
 and doubles.
 
+**Used by** (3): `radix-digit-values` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L639](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L639)), `__cljn-host-lastIndexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L988](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L988)), `__cljn-host-encode-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2682](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2682))  
+**Calls** (1): [`reduced`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `reduce-items`
 
 **defn-** · `private` · [lines 48–56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L48-L56)
@@ -567,6 +589,9 @@ and doubles.
 ```
 
 Folds `f` over the items of sequential `coll` from `acc`, honoring `reduced`.
+
+**Used by** (1): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L115))  
+**Calls** (3): [`reduced`](clojure-native-cli-src-core_compiled_clj), [`reduced?`](clojure-native-cli-src-core_compiled_clj), [`unreduced`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `map-entries`
 
@@ -578,6 +603,9 @@ Folds `f` over the items of sequential `coll` from `acc`, honoring `reduced`.
 
 Returns the `[k v]` entries of map `m` as a vector, in its iteration order.
 
+**Used by** (1): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L106))  
+**Calls** (1): [`reduce-kv`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `reduce-vector`
 
 **defn-** · `private` · [lines 66–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L66-L75)
@@ -588,6 +616,9 @@ Returns the `[k v]` entries of map `m` as a vector, in its iteration order.
 
 Folds `f` over persistent vector `v` from index `i` and `acc`, honoring
 `reduced`. Reads items with `nth`, so it allocates no seq of `v` (#484).
+
+**Used by** (1): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L104))  
+**Calls** (4): [`reduced`](clojure-native-cli-src-core_compiled_clj), [`reduced?`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`unreduced`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `reduce-init-object?`
 
@@ -602,6 +633,9 @@ object whose slot 0 is its `reduce` method as a function of `[f init]`.
 
 The quoted class symbol is built on each evaluation, so `reduce` calls this
 only for host objects (see `reduce`).
+
+**Used by** (1): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L110))  
+**Calls** (1): [`class`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `reduce`
 
@@ -623,6 +657,8 @@ reified
 result is returned as is; it has no items, so reducing it without `acc` throws
 `:unsupported-host-call`, where the JVM fails to make a seq of it.
 
+**Calls** (9): [`empty`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`map-entries`](clojure-native-cli-src-core_compiled_clj), [`reduce-init-object?`](clojure-native-cli-src-core_compiled_clj), [`reduce-items`](clojure-native-cli-src-core_compiled_clj), [`reduce-vector`](clojure-native-cli-src-core_compiled_clj), [`reduced`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `reduced`
 
 **defn** · `public` · [lines 128–134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L128-L134)
@@ -636,6 +672,9 @@ Wraps `x` so that `reduce` and `reduce-kv` stop and return `x`.
 Natively a reduced value is the marker map `{:cljn-reduced x}` (the JVM uses a
 `clojure.lang.Reduced` box), so such a literal map also counts as reduced.
 
+**Used by** (8): `max` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L26)), `min` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L37)), `reduce-items` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L49)), `reduce-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L68)), `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L90)), `reduced?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L137)), `unreduced` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L142)), `reduce-kv` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3319))  
+**Calls** (1): [`reduce-kv`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `reduced?`
 
 **defn** · `public` · [lines 136–139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L136-L139)
@@ -646,6 +685,9 @@ Natively a reduced value is the marker map `{:cljn-reduced x}` (the JVM uses a
 
 Returns true when `x` was produced by `reduced`.
 
+**Used by** (4): `reduce-items` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L54)), `reduce-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L72)), `unreduced` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L144)), `reduce-kv` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3325))  
+**Calls** (1): [`reduced`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `unreduced`
 
 **defn** · `public` · [lines 141–144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L141-L144)
@@ -655,6 +697,9 @@ Returns true when `x` was produced by `reduced`.
 ```
 
 Returns the value wrapped by `reduced`, or `x` itself when it is not reduced.
+
+**Used by** (3): `reduce-items` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L55)), `reduce-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L73)), `reduce-kv` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3325))  
+**Calls** (2): [`reduced`](clojure-native-cli-src-core_compiled_clj), [`reduced?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `map`
 
@@ -718,6 +763,8 @@ Eagerly returns a list of at most the first `n` items of `coll`.
 
 Non-positive `n` returns an empty list; this implementation is not lazy.
 
+**Calls** (1): [`empty`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `repeat`
 
 **defn** · `public` · [lines 199–213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L199-L213)
@@ -733,6 +780,9 @@ consume item by item; `count`, `str` and printing throw `{:kind
 :infinite-sequence}` where the JVM never returns. `(repeat n x)` eagerly
 returns a list of `n` copies of `x`; non-positive `n` returns an empty list.
 There are no general lazy seqs natively.
+
+**Used by** (3): `pad-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L717](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L717)), `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2576](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2576)), `__cljn-host-ByteBuffer-allocate-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2992](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2992))  
+**Calls** (5): [`interleave`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`zipmap`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `drop`
 
@@ -763,6 +813,9 @@ Eagerly returns a list of numbers from `start` (inclusive, default 0) to `end`
 The infinite zero-argument form is not available, and a zero `step` (an
 infinite sequence on the JVM) throws an `ex-info` with `:kind :invalid-input`.
 
+**Used by** (13): `-main` in [demo.clj](examples-demo_clj) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L15)), `subvec` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L267)), `host-out-of-bounds` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L889](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L889)), `__cljn-host-charAt-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L911](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L911)), `host-substring` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L921](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L921)), `__cljn-host-regionMatches-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1010](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1010)), `byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1211)), `__cljn-host-Integer-parseInt-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1457](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1457)), `__cljn-host-Integer-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1463](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1463)), `__cljn-host-Integer-valueOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1470](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1470)), `__cljn-host-Long-parseLong-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1491](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1491)), `utf8-bad-second-of-4?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1675](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1675)) and 1 more  
+**Calls** (3): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `into`
 
 **defn** · `public` · [lines 247–253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L247-L253)
@@ -776,6 +829,8 @@ Eagerly conjoins every item from `from` into collection `to`.
 Uses transient mutation internally when supported, but returns a persistent
 value and preserves the observable collection semantics.
 
+**Used by** (20): `request-map` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L32)), `owners` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L19)), `graph` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L82)), `interleave` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L368](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L368)), `utf8-decode-replacing` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1716](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1716)), `remaining-bytes!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2512](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2512)), `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2578](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2578)), `__cljn-host-new-StringTokenizer-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2792](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2792)), `__cljn-host-unread-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2882](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2882)), `__cljn-host-new-InputStreamReader-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2913](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2913)), `concat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3166)), `vec` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3369)) and 8 more  
+
 ### `mapv`
 
 **defn** · `public` · [lines 255–261](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L255-L261)
@@ -787,6 +842,8 @@ value and preserves the observable collection semantics.
 
 Eagerly applies `f` to every item in `coll`, or to one item of each of several
 collections up to the shortest, and returns a persistent vector.
+
+**Calls** (1): [`vec`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `subvec`
 
@@ -804,6 +861,9 @@ Eager: the range is copied, where the JVM shares structure with `v`. Throws an
 `ex-info` with `:kind :index-out-of-bounds` unless 0 <= start <= end <= count,
 where the JVM throws IndexOutOfBoundsException.
 
+**Used by** (5): `pop-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2022](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2022)), `pop-queue` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2030](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2030)), `channel-write!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3021](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3021)), `regex-groups` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3561](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3561)), `drop-trailing-empty` in [string.clj](stdlib-clojure-string_clj) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L153))  
+**Calls** (2): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `indexed-pairs`
 
 **defn-** · `private` · [lines 280–286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L280-L286)
@@ -813,6 +873,8 @@ where the JVM throws IndexOutOfBoundsException.
 ```
 
 Returns a vector of `[index item]` pairs for the items of `coll`, from 0.
+
+**Used by** (1): `map-indexed` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L294](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L294))  
 
 ### `map-indexed`
 
@@ -827,6 +889,8 @@ Returns a seq of `(f index item)` for the items of `coll`, with indices from 0.
 Eager, like the native `map` (the JVM's is lazy); nil or an empty collection
 yields an empty seq. Only the two-argument arity is provided (no transducer).
 
+**Calls** (3): [`empty`](clojure-native-cli-src-core_compiled_clj), [`indexed-pairs`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `next`
 
 **defn** · `public` · [lines 296–301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L296-L301)
@@ -839,6 +903,9 @@ Returns the items of `coll` after the first as a seq, or nil when none remain.
 
 Unlike `rest`, it never returns an empty seq. Eager like the native seqs.
 
+**Used by** (18): `repeat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L201)), `butlast` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L329](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L329)), `drop-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L339](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L339)), `take-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L349](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L349)), `interleave` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L368](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L368)), `or-calls` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L394)), `format` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L732](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L732)), `__cljn-host-replaceAll-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1072](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1072)), `url-encode-step!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1579](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1579)), `read-byte!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2495](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2495)), `tokenizer-start` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2806](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2806)), `__cljn-host-nextToken-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2821](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2821)) and 6 more  
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `seq-of`
 
 **defn-** · `private` · [lines 303–306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L303-L306)
@@ -848,6 +915,9 @@ Unlike `rest`, it never returns an empty seq. Eager like the native seqs.
 ```
 
 Returns the items of `coll` as a seq; an empty or nil `coll` gives `()`.
+
+**Used by** (6): `keep` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L313](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L313)), `drop-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L340)), `take-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L350](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L350)), `interleave` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L362](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L362)), `distinct` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L379)), `partition-by` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3488](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3488))  
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `keep`
 
@@ -861,6 +931,9 @@ Returns a seq of the non-nil results of `(f item)` for the items of `coll`.
 
 Eager (the JVM's is lazy); `false` results are kept. No transducer arity.
 
+**Used by** (1): `group-by` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3332](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3332))  
+**Calls** (2): [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `drop-last`
 
 **defn** · `public` · [lines 319–322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L319-L322)
@@ -871,6 +944,8 @@ Eager (the JVM's is lazy); `false` results are kept. No transducer arity.
 ```
 
 Returns a seq of the items of `coll` without the last `n` (default 1). Eager.
+
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `butlast`
 
@@ -883,6 +958,8 @@ Returns a seq of the items of `coll` without the last `n` (default 1). Eager.
 Returns a seq of all items of `coll` but the last, or nil when `coll` has at most
 one item. Eager, as on the JVM.
 
+**Calls** (2): [`next`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `drop-while`
 
 **defn** · `public` · [lines 333–340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L333-L340)
@@ -893,6 +970,9 @@ one item. Eager, as on the JVM.
 
 Returns a seq of the items of `coll` starting at the first for which `pred` is
 falsey. Eager (the JVM's is lazy); nil gives `()`.
+
+**Used by** (2): `split-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L353](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L353)), `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L651](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L651))  
+**Calls** (3): [`next`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `take-while`
 
@@ -905,6 +985,9 @@ falsey. Eager (the JVM's is lazy); nil gives `()`.
 Returns a seq of the leading items of `coll` for which `pred` is truthy.
 Eager (the JVM's is lazy); nil or no match gives `()`. No transducer arity.
 
+**Used by** (1): `split-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L353](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L353))  
+**Calls** (3): [`next`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `split-with`
 
 **defn** · `public` · [lines 352–356](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L352-L356)
@@ -915,6 +998,8 @@ Eager (the JVM's is lazy); nil or no match gives `()`. No transducer arity.
 
 Returns `[(take-while pred coll) (drop-while pred coll)]`. Eager (the JVM's
 halves are lazy); each half is a seq, `()` when empty.
+
+**Calls** (2): [`drop-while`](clojure-native-cli-src-core_compiled_clj), [`take-while`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `interleave`
 
@@ -930,6 +1015,9 @@ Returns a seq of the first item of each collection, then the second, and so
 on, stopping at the shortest; `()` with no collections. Eager (the JVM's is
 lazy).
 
+**Used by** (1): `repeat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L201))  
+**Calls** (5): [`into`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `distinct`
 
 **defn** · `public` · [lines 371–379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L371-L379)
@@ -940,6 +1028,9 @@ lazy).
 
 Returns a seq of the items of `coll` without duplicates, keeping first
 occurrences in order. Eager (the JVM's is lazy); no transducer arity.
+
+**Used by** (1): `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L68))  
+**Calls** (2): [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `constantly`
 
@@ -962,6 +1053,9 @@ Returns a function that accepts any arguments and always returns `x`.
 `(or (f a) (f b) ...)` over `items`: the first truthy value, else the last
 value (nil without items). Short-circuits.
 
+**Used by** (1): `some-fn` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L413](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L413))  
+**Calls** (2): [`next`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `some-fn`
 
 **defn** · `public` · [lines 397–418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L397-L418)
@@ -977,6 +1071,8 @@ predicates the last falsey value is returned when nothing matches (nil with no
 arguments or more than three), and further arguments are tried argument by
 argument; with more predicates the result is then nil and further arguments
 are tried predicate by predicate.
+
+**Calls** (1): [`or-calls`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `every-pred`
 
@@ -1001,6 +1097,8 @@ result is a boolean.
 Returns true when `x` is a number: natively an integer (a Long or a Byte,
 #461) or a double, as there are no ratios, bignums or other boxed numeric
 classes.
+
+**Used by** (1): `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2568](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2568))  
 
 ### `true?`
 
@@ -1056,6 +1154,8 @@ Evaluation stops at the first truthy result.
 
 Returns true when `x` is not nil; `false` is a value, so `(some? false)` is true.
 
+**Used by** (11): `interleave` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L367)), `format-flag?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L671](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L671)), `__cljn-host-contains-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L946](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L946)), `slf4j-log!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2195)), `piped-source!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2472](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2472)), `__cljn-host-connect-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2534](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2534)), `qualified-ident?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3082](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3082)), `qualified-symbol?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3092](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3092)), `qualified-keyword?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3097](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3097)), `merge-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3277)), `__go` in [async.clj](stdlib-clojure-core-async_clj) ([L289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L289))  
+
 ### `atom`
 
 **defn** · `public` · [lines 487–490](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L487-L490)
@@ -1066,6 +1166,8 @@ Returns true when `x` is not nil; `false` is a value, so `(some? false)` is true
 
 Returns an atom holding `x`. No validators, metadata or watches natively.
 
+**Used by** (10): `deref` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L528](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L528)), `reset!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L547](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L547)), `swap!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L557](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L557)), `compare-and-set!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L570](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L570)), `memoize` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L582](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L582)), `embedded-resources` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1859](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1859)), `var-table` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2052](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2052)), `slf4j-loggers` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2149)), `regex-literals` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3526](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3526)), `dispatch-queue` in [async.clj](stdlib-clojure-core-async_clj) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L36))  
+
 ### `volatile!`
 
 **defn** · `public` · [lines 492–495](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L492-L495)
@@ -1075,6 +1177,8 @@ Returns an atom holding `x`. No validators, metadata or watches natively.
 ```
 
 Returns a volatile holding `x`.
+
+**Used by** (2): `<!!` in [async.clj](stdlib-clojure-core-async_clj) ([L238](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L238)), `>!!` in [async.clj](stdlib-clojure-core-async_clj) ([L251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L251))  
 
 ### `volatile?`
 
@@ -1107,6 +1211,8 @@ to it.
 
 Returns true when `x` is a delay, realized or not.
 
+**Used by** (1): `force` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L544))  
+
 ### `realized?`
 
 **defn** · `public` · [lines 516–520](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L516-L520)
@@ -1118,6 +1224,8 @@ Returns true when `x` is a delay, realized or not.
 Returns true when delay `x` has been forced, or when `x` is a future (#432),
 whose body has always run.
 
+**Calls** (1): [`future-object?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `var?`
 
 **defn** · `public` · [lines 522–525](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L522-L525)
@@ -1127,6 +1235,8 @@ whose body has always run.
 ```
 
 Returns true when `x` is a Var object, as `(var x)` and `#'x` return (#366).
+
+**Used by** (2): `deref` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L536](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L536)), `var-setter` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2078](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2078))  
 
 ### `deref`
 
@@ -1143,6 +1253,9 @@ threw.
 
 Other values are fatal; there is no blocking deref with a timeout.
 
+**Used by** (11): `force` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L544)), `swap!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L559](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L559)), `vswap!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L567](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L567)), `compare-and-set!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L575](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L575)), `memoize` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L584](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L584)), `future-value` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1327)), `__cljn-var` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2060](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2060)), `with-bindings*` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2105)), `__cljn-host-LoggerFactory-getLogger-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2165)), `slf4j-enabled?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2175)), `__cljn-regex-literal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3549](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3549))  
+**Calls** (4): [`atom`](clojure-native-cli-src-core_compiled_clj), [`future-object?`](clojure-native-cli-src-core_compiled_clj), [`future-value`](clojure-native-cli-src-core_compiled_clj), [`var?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `force`
 
 **defn** · `public` · [lines 541–544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L541-L544)
@@ -1152,6 +1265,8 @@ Other values are fatal; there is no blocking deref with a timeout.
 ```
 
 Returns the value of delay `x`, forcing it once, or `x` when it is not a delay.
+
+**Calls** (2): [`delay?`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `reset!`
 
@@ -1163,6 +1278,9 @@ Returns the value of delay `x`, forcing it once, or `x` when it is not a delay.
 
 Sets atom `a` to `v` and returns `v`.
 
+**Used by** (4): `swap!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L559](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L559)), `compare-and-set!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L576](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L576)), `__cljn-resources-init!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1866](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1866)), `run-next!` in [async.clj](stdlib-clojure-core-async_clj) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L59))  
+**Calls** (1): [`atom`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `vreset!`
 
 **defn** · `public` · [lines 551–554](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L551-L554)
@@ -1172,6 +1290,8 @@ Sets atom `a` to `v` and returns `v`.
 ```
 
 Sets volatile `v` to `x` and returns `x`.
+
+**Used by** (3): `vswap!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L567](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L567)), `<!!` in [async.clj](stdlib-clojure-core-async_clj) ([L241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L241)), `>!!` in [async.clj](stdlib-clojure-core-async_clj) ([L254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L254))  
 
 ### `swap!`
 
@@ -1187,6 +1307,9 @@ Sets volatile `v` to `x` and returns `x`.
 Sets atom `a` to `(apply f @a args)` and returns the new value. Single-threaded:
 `f` runs exactly once.
 
+**Used by** (5): `memoize` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L587)), `__cljn-var` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2062](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2062)), `__cljn-host-LoggerFactory-getLogger-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2167)), `__cljn-regex-literal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3551](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3551)), `dispatch!` in [async.clj](stdlib-clojure-core-async_clj) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L41))  
+**Calls** (3): [`atom`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`reset!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `vswap!`
 
 **defn** · `public` · [lines 564–567](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L564-L567)
@@ -1196,6 +1319,8 @@ Sets atom `a` to `(apply f @a args)` and returns the new value. Single-threaded:
 ```
 
 Sets volatile `v` to `(apply f @v args)` and returns the new value.
+
+**Calls** (2): [`deref`](clojure-native-cli-src-core_compiled_clj), [`vreset!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `compare-and-set!`
 
@@ -1210,6 +1335,8 @@ it did.
 
 Compares with `=`, where the JVM compares identity.
 
+**Calls** (3): [`atom`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`reset!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `memoize`
 
 **defn** · `public` · [lines 579–588](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L579-L588)
@@ -1219,6 +1346,8 @@ Compares with `=`, where the JVM compares identity.
 ```
 
 Returns a function that caches the results of `f` by argument list, eagerly.
+
+**Calls** (3): [`atom`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`swap!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `*print-length*`
 
@@ -1252,6 +1381,9 @@ does not consult it; it exists so code can bind it (#293).
 
 Returns decimal text `digits` with commas between groups of three digits.
 
+**Used by** (1): `format-arg` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L661](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L661))  
+**Calls** (1): [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-byte?`
 
 **defn** · `public` · [lines 610–614](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L610-L614)
@@ -1263,6 +1395,9 @@ Returns decimal text `digits` with commas between groups of three digits.
 Whether `x` is a native java.lang.Byte (#461), the immediate value that `byte`
 and `unchecked-byte` return; its class code 1019 matches cljn_type_key.
 
+**Used by** (3): `__cljn-long?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L619)), `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L650](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L650)), `aset` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2606](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2606))  
+**Calls** (1): [`byte`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-long?`
 
 **defn** · `public` · [lines 616–619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L616-L619)
@@ -1272,6 +1407,8 @@ and `unchecked-byte` return; its class code 1019 matches cljn_type_key.
 ```
 
 Whether `x` is a java.lang.Long: an integer that is not a Byte (#461).
+
+**Calls** (1): [`__cljn-byte?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `format-integer`
 
@@ -1283,6 +1420,9 @@ Whether `x` is a java.lang.Long: an integer that is not a Byte (#461).
 
 Returns `arg` when it is an integer; otherwise throws `:invalid-input` naming
 directive `directive`.
+
+**Used by** (2): `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L649](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L649)), `format-arg` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L660](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L660))  
+**Calls** (2): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`format`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `radix-digit-values`
 
@@ -1297,6 +1437,9 @@ integer `v` in base 2^`digit-bits`, as the JVM formats a negative Byte (8 bits)
 or Long (64 bits) in hex or octal; the top digit keeps only the bits left.
 Uses floored `mod` and exact `quot`, so negative values shift arithmetically.
 
+**Used by** (1): `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L650](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L650))  
+**Calls** (1): [`min`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `radix-text`
 
 **defn-** · `private` · [lines 644–652](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L644-L652)
@@ -1309,6 +1452,9 @@ Text of integer `arg` in base 2^`digit-bits` (4 hex, 3 octal), lowercase and
 without leading zeros: a Byte in 8-bit and any other integer in 64-bit two's
 complement, as `java.util.Formatter` renders Byte and Long values (#461).
 
+**Used by** (1): `format-arg` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L662](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L662))  
+**Calls** (7): [`__cljn-byte?`](clojure-native-cli-src-core_compiled_clj), [`drop-while`](clojure-native-cli-src-core_compiled_clj), [`format-integer`](clojure-native-cli-src-core_compiled_clj), [`radix-digit-values`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `format-arg`
 
 **defn-** · `private` · [lines 654–666](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L654-L666)
@@ -1320,6 +1466,9 @@ complement, as `java.util.Formatter` renders Byte and Long values (#461).
 Returns the unpadded text of `arg` for conversion `conversion` (`s`, `d`, `x`,
 `X` or `o`), with `d` comma-grouped when `grouped?`.
 
+**Used by** (1): `format-directive` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L729](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L729))  
+**Calls** (5): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`format`](clojure-native-cli-src-core_compiled_clj), [`format-integer`](clojure-native-cli-src-core_compiled_clj), [`group-digits`](clojure-native-cli-src-core_compiled_clj), [`radix-text`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `format-flag?`
 
 **defn-** · `private` · [lines 668–671](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L668-L671)
@@ -1329,6 +1478,9 @@ Returns the unpadded text of `arg` for conversion `conversion` (`s`, `d`, `x`,
 ```
 
 Whether flag character `flag` occurs in the flags text `flags`.
+
+**Used by** (4): `scan-chars` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L677](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L677)), `check-flags` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L707](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L707)), `pad-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L720](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L720)), `format-directive` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L729](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L729))  
+**Calls** (1): [`some?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `scan-chars`
 
@@ -1341,6 +1493,9 @@ Whether flag character `flag` occurs in the flags text `flags`.
 The index of the first character of `s` at or after `i` outside the string
 `allowed`.
 
+**Used by** (1): `directive-at` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L691](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L691))  
+**Calls** (2): [`format-flag?`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `decimal-value`
 
 **defn-** · `private` · [lines 681–684](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L681-L684)
@@ -1350,6 +1505,8 @@ The index of the first character of `s` at or after `i` outside the string
 ```
 
 The value of the decimal digit text `digits`.
+
+**Used by** (1): `directive-at` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L696](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L696))  
 
 ### `directive-at`
 
@@ -1363,6 +1520,9 @@ Returns `[flags width conversion length]` of the format directive at index `i`
 (a `%`) of `fmt`: the flags text over `-`, `0` and `,`, the width or nil, the
 one-character conversion and the directive's length.
 
+**Used by** (1): `format` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L747](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L747))  
+**Calls** (5): [`decimal-value`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`format`](clojure-native-cli-src-core_compiled_clj), [`scan-chars`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `check-flags`
 
 **defn-** · `private` · [lines 700–709](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L700-L709)
@@ -1374,6 +1534,9 @@ one-character conversion and the directive's length.
 Throws `:invalid-input` when `flags` do not apply to `conversion`, as
 `java.util.Formatter` rejects them: `-` and `0` need a width, `0` a numeric
 conversion and `,` the `d` conversion.
+
+**Used by** (1): `format-directive` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L728](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L728))  
+**Calls** (4): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`format`](clojure-native-cli-src-core_compiled_clj), [`format-flag?`](clojure-native-cli-src-core_compiled_clj), [`not=`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `pad-text`
 
@@ -1387,6 +1550,9 @@ Pads `text` to `width` (nil for none): left-justified with spaces for flag `-`,
 with zeros after any sign for flag `0`, and right-justified with spaces
 otherwise.
 
+**Used by** (1): `format-directive` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L729](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L729))  
+**Calls** (3): [`format-flag?`](clojure-native-cli-src-core_compiled_clj), [`repeat`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `format-directive`
 
 **defn-** · `private` · [lines 725–729](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L725-L729)
@@ -1396,6 +1562,9 @@ otherwise.
 ```
 
 The text of directive `[flags width conversion]` applied to `arg`.
+
+**Used by** (1): `format` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L753))  
+**Calls** (4): [`check-flags`](clojure-native-cli-src-core_compiled_clj), [`format-arg`](clojure-native-cli-src-core_compiled_clj), [`format-flag?`](clojure-native-cli-src-core_compiled_clj), [`pad-text`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `format`
 
@@ -1416,6 +1585,9 @@ Eager. Other conversions, precision, argument indexes and flags that do not
 apply throw `ex-info` with `:kind :invalid-input`; grouping always uses commas,
 where the JVM follows the default locale.
 
+**Used by** (7): `sha256` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L23)), `format-integer` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L627](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L627)), `format-arg` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L665](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L665)), `directive-at` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L687](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L687)), `check-flags` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L705](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L705)), `slf4j-log!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2191](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2191)), `base64-illegal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2710](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2710))  
+**Calls** (5): [`directive-at`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`format-directive`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `empty`
 
 **defn** · `public` · [lines 756–766](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L756-L766)
@@ -1426,6 +1598,8 @@ where the JVM follows the default locale.
 
 Returns an empty collection of the same kind as `coll` (sorted collections stay
 sorted), or nil for nil and non-collections.
+
+**Used by** (32): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L89)), `take` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L191](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L191)), `map-indexed` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L292](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L292)), `next` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L299](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L299)), `region-in-bounds?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1003](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1003)), `__cljn-host-replace-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1056](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1056)), `__cljn-host-new-StringBuilder-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1131)), `__cljn-host-new-StringBuilder-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1137)), `__cljn-host-getStackTrace-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1269)), `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1283)), `__cljn-host-PersistentQueue-EMPTY` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1992](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1992)), `peek` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2009](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2009)) and 20 more  
 
 ### `list?`
 
@@ -1438,6 +1612,8 @@ sorted), or nil for nil and non-collections.
 Returns true when `x` is a list. Native lists and seqs share one representation,
 so a realized seq also counts, unlike the JVM's lazy seqs.
 
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `meta`
 
 **defn** · `public` · [lines 774–777](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L774-L777)
@@ -1447,6 +1623,8 @@ so a realized seq also counts, unlike the JVM's lazy seqs.
 ```
 
 Returns nil: native values carry no metadata.
+
+**Used by** (1): `(top level)` in [reader-resolution-export.clj](scripts-reader-resolution-export_clj) ([L6](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/reader-resolution-export.clj#L6))  
 
 ### `with-meta`
 
@@ -1468,6 +1646,8 @@ Returns `x` unchanged: native values carry no metadata.
 
 Returns true when `x` is a record instance created by `defrecord`.
 
+**Used by** (3): `__cljn-instance-map?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L868](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L868)), `__cljn-record-field` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2405](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2405)), `walk` in [walk.clj](stdlib-clojure-walk_clj) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L36))  
+
 ### `builtin-type`
 
 **defn-** · `private` · [lines 789–813](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L789-L813)
@@ -1480,6 +1660,9 @@ Returns the JVM class name symbol for the built-in class code `k` of
 `__cljn-class-code`, or `java.lang.Object` for a type without one. Codes 1014
 to 1018 match CLASS_CODE_* in runtime/105_class_hierarchy.c (#417, #413), and
 1019 is the Byte key of cljn_type_key (#461).
+
+**Used by** (1): `type` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L835](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L835))  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`key`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `type`
 
@@ -1502,6 +1685,9 @@ rather than `ns.Name`, lists and seqs report `clojure.lang.ISeq`, functions
 `clojure.lang.PersistentVector`. Instances of registered host classes such as
 the Throwable family return their class name symbol (#325).
 
+**Used by** (9): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L113)), `builtin-type` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L791](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L791)), `class` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L841](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L841)), `instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L854](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L854)), `host-unsupported` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L880](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L880)), `print-method` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2383)), `not=` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3119)), `ex-info` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3188](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3188)), `key` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3358](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3358))  
+**Calls** (2): [`builtin-type`](clojure-native-cli-src-core_compiled_clj), [`class`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `class`
 
 **defn** · `public` · [lines 837–845](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L837-L845)
@@ -1516,6 +1702,9 @@ symbol, so `(= String (class "s"))` holds. Native values have no classes: the
 result is the name `type` reports, so maps give `clojure.lang.PersistentArrayMap`
 or another concrete map class, seqs `clojure.lang.ISeq`, functions
 `clojure.lang.IFn`, and a record its name keyword rather than its JVM class.
+
+**Used by** (25): `(top level)` in [reader-resolution-export.clj](scripts-reader-resolution-export_clj) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/reader-resolution-export.clj#L9)), `reduce-init-object?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L81)), `builtin-type` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L790](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L790)), `type` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L827](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L827)), `instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L852](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L852)), `host-unsupported` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L885](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L885)), `throwable-class?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1180)), `host-throwable` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1202](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1202)), `__cljn-host-new-throwable-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1221)), `__cljn-host-new-throwable-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1226](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1226)), `__cljn-host-new-throwable-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1236](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1236)), `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1283)) and 13 more  
+**Calls** (1): [`type`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `instance?`
 
@@ -1533,6 +1722,9 @@ symbol, one of its JVM superclasses or interfaces, so
 exactly or as `java.lang.Object` here. A class written literally with a predicate, as in
 `(instance? String x)`, is resolved by the compiler instead.
 
+**Used by** (3): `__cljn-instance-map?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L865](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L865)), `__cljn-closeable-instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3027](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3027)), `pattern?` in [string.clj](stdlib-clojure-string_clj) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L23))  
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-instance-map?`
 
 **defn** · `public` · [lines 863–868](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L863-L868)
@@ -1544,6 +1736,8 @@ exactly or as `java.lang.Object` here. A class written literally with a predicat
 Returns true when `x` is a `clojure.lang.IPersistentMap` on the JVM: a map or
 a record. Backs `(instance? IPersistentMap x)`; `map?` is false for native
 records.
+
+**Calls** (2): [`instance?`](clojure-native-cli-src-core_compiled_clj), [`record?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `host-unsupported`
 
@@ -1557,6 +1751,9 @@ Throws the error of host member `member` called on `x`, whose type lacks it:
 `ex-info` with `{:kind :unsupported-host-call :member member :type t}`, where the
 JVM throws IllegalArgumentException.
 
+**Used by** (88): `__cljn-host-length-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L907](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L907)), `__cljn-host-charAt-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L915](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L915)), `__cljn-host-substring-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L931)), `__cljn-host-substring-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L938](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L938)), `__cljn-host-contains-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L947](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L947)), `__cljn-host-indexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L968](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L968)), `__cljn-host-lastIndexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L993](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L993)), `__cljn-host-regionMatches-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1015](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1015)), `__cljn-host-startsWith-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1031](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1031)), `__cljn-host-endsWith-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1045](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1045)), `__cljn-host-replace-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1062](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1062)), `__cljn-host-replaceAll-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1078](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1078)) and 76 more  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `host-out-of-bounds`
 
 **defn-** · `private` · [lines 888–894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L888-L894)
@@ -1568,6 +1765,9 @@ JVM throws IllegalArgumentException.
 Throws the error of String index `detail` out of range for `length` units:
 `ex-info` with `{:kind :index-out-of-bounds}`, where the JVM throws
 StringIndexOutOfBoundsException.
+
+**Used by** (2): `__cljn-host-charAt-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L917](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L917)), `host-substring` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L925](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L925))  
+**Calls** (2): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-length-0`
 
@@ -1581,6 +1781,8 @@ StringIndexOutOfBoundsException.
 the size in bytes of File `s` (#431). Other receivers throw
 `:unsupported-host-call`.
 
+**Calls** (3): [`file-length`](clojure-native-cli-src-core_compiled_clj), [`file-object?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-charAt-1`
 
 **defn** · `public` · [lines 909–917](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L909-L917)
@@ -1593,6 +1795,8 @@ the size in bytes of File `s` (#431). Other receivers throw
 character outside the BMP. An index out of range throws `:index-out-of-bounds`;
 other receivers throw `:unsupported-host-call`.
 
+**Calls** (3): [`host-out-of-bounds`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `host-substring`
 
 **defn-** · `private` · [lines 919–925](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L919-L925)
@@ -1604,6 +1808,9 @@ other receivers throw `:unsupported-host-call`.
 Returns UTF-16 units `begin` to `end` of string `s` for `.substring`, or throws
 `:index-out-of-bounds` for a range the JVM rejects.
 
+**Used by** (2): `__cljn-host-substring-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L931)), `__cljn-host-substring-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L938](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L938))  
+**Calls** (3): [`host-out-of-bounds`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-substring-1`
 
 **defn** · `public` · [lines 927–931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L927-L931)
@@ -1614,6 +1821,8 @@ Returns UTF-16 units `begin` to `end` of string `s` for `.substring`, or throws
 
 `(.substring s begin)`: UTF-16 units `begin` to the end of string `s`. A bad
 index throws `:index-out-of-bounds`; other receivers `:unsupported-host-call`.
+
+**Calls** (2): [`host-substring`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-substring-2`
 
@@ -1627,6 +1836,8 @@ index throws `:index-out-of-bounds`; other receivers `:unsupported-host-call`.
 of string `s`; a bound may split a character outside the BMP. A bad range throws
 `:index-out-of-bounds`; other receivers `:unsupported-host-call`.
 
+**Calls** (2): [`host-substring`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-contains-1`
 
 **defn** · `public` · [lines 940–947](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L940-L947)
@@ -1639,6 +1850,8 @@ of string `s`; a bound may split a character outside the BMP. A bad range throws
 string occurs in every string. A non-string `sub` throws
 `:unsupported-host-call`, where the JVM accepts any CharSequence (#453).
 
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `code-point-text`
 
 **defn-** · `private` · [lines 949–957](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L949-L957)
@@ -1649,6 +1862,8 @@ string occurs in every string. A non-string `sub` throws
 
 The string of code point `cp`, a surrogate pair above U+FFFF, or nil outside
 0..U+10FFFF.
+
+**Used by** (1): `__cljn-host-indexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L966](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L966))  
 
 ### `__cljn-host-indexOf-2`
 
@@ -1664,6 +1879,9 @@ point, as `String.indexOf(int)` (ring.util.codec passes `(int \=)`, #453); a
 code point outside Unicode is never found. Any other `sub` throws
 `:unsupported-host-call`, as the JVM's reflective call does for a char.
 
+**Used by** (1): `__cljn-host-indexOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L976](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L976))  
+**Calls** (2): [`code-point-text`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-indexOf-1`
 
 **defn** · `public` · [lines 972–976](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L972-L976)
@@ -1674,6 +1892,8 @@ code point outside Unicode is never found. Any other `sub` throws
 
 `(.indexOf s sub)`: the UTF-16 index of string or code point `sub` in string
 `s`, or -1; see `__cljn-host-indexOf-2`.
+
+**Calls** (1): [`__cljn-host-indexOf-2`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-lastIndexOf-2`
 
@@ -1689,6 +1909,9 @@ code point outside Unicode is never found. Any other `sub` throws
 `sub`). A non-string `sub` throws `:unsupported-host-call`, as the JVM's
 reflective call does for a char.
 
+**Used by** (1): `__cljn-host-lastIndexOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L999](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L999))  
+**Calls** (4): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`min`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-lastIndexOf-1`
 
 **defn** · `public` · [lines 995–999](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L995-L999)
@@ -1700,6 +1923,8 @@ reflective call does for a char.
 `(.lastIndexOf s sub)`: the last UTF-16 index of string `sub` in string `s`, or
 -1; see `__cljn-host-lastIndexOf-2`.
 
+**Calls** (1): [`__cljn-host-lastIndexOf-2`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `region-in-bounds?`
 
 **defn-** · `private` · [lines 1001–1005](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1001-L1005)
@@ -1710,6 +1935,9 @@ reflective call does for a char.
 
 Whether `length` units from `offset` fit in string `s`, a negative `length`
 counting as an empty region, as String.regionMatches checks its offsets.
+
+**Used by** (1): `__cljn-host-regionMatches-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1016](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1016))  
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-regionMatches-4`
 
@@ -1725,6 +1953,9 @@ units of string `s` from `offset` equal those of string `other` from
 valid offsets is true. Five parameters mirror the JVM method and its receiver.
 Other receivers throw `:unsupported-host-call`.
 
+**Used by** (1): `__cljn-host-startsWith-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1030](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1030))  
+**Calls** (4): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj), [`region-in-bounds?`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-startsWith-2`
 
 **defn** · `public` · [lines 1022–1031](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1022-L1031)
@@ -1739,6 +1970,9 @@ a valid offset is true, as on the JVM. A non-string `s` or `prefix`, or a
 non-integer `offset`, throws `:unsupported-host-call` where the JVM throws
 NullPointerException or ClassCastException.
 
+**Used by** (2): `__cljn-host-startsWith-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1035](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1035)), `__cljn-host-endsWith-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1044](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1044))  
+**Calls** (2): [`__cljn-host-regionMatches-4`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-startsWith-1`
 
 **defn** · `public` · [lines 1033–1037](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1033-L1037)
@@ -1750,6 +1984,8 @@ NullPointerException or ClassCastException.
 `(.startsWith s prefix)`: whether string `s` begins with string `prefix`; see
 `__cljn-host-startsWith-2`.
 
+**Calls** (1): [`__cljn-host-startsWith-2`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-endsWith-1`
 
 **defn** · `public` · [lines 1039–1045](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1039-L1045)
@@ -1760,6 +1996,8 @@ NullPointerException or ClassCastException.
 
 `(.endsWith s suffix)`: whether string `s` ends with string `suffix`, comparing
 UTF-16 units; see `__cljn-host-startsWith-2` for the failure behavior.
+
+**Calls** (2): [`__cljn-host-startsWith-2`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-replace-2`
 
@@ -1776,6 +2014,8 @@ non-ASCII text the native unit is a byte, where the JVM's is a UTF-16 unit.
 Other argument types throw `:unsupported-host-call`, where the JVM throws
 IllegalArgumentException or NullPointerException.
 
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`empty`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-replaceAll-2`
 
 **defn** · `public` · [lines 1069–1078](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1069-L1078)
@@ -1790,6 +2030,8 @@ pattern text `regex` replaced by the Java replacement string `replacement`
 pattern throws PatternSyntaxException as `re-pattern`; non-string arguments
 throw `:unsupported-host-call`.
 
+**Calls** (4): [`__cljn-regex-replace`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`re-pattern`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-toLowerCase-0`
 
 **defn** · `public` · [lines 1080–1084](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1080-L1084)
@@ -1801,6 +2043,8 @@ throw `:unsupported-host-call`.
 `(.toLowerCase s)`: string `s` with ASCII letters in lower case. Other
 receivers throw `:unsupported-host-call`.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-toUpperCase-0`
 
 **defn** · `public` · [lines 1086–1090](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1086-L1090)
@@ -1811,6 +2055,8 @@ receivers throw `:unsupported-host-call`.
 
 `(.toUpperCase s)`: string `s` with ASCII letters in upper case. Other
 receivers throw `:unsupported-host-call`.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-equalsIgnoreCase-1`
 
@@ -1824,6 +2070,8 @@ receivers throw `:unsupported-host-call`.
 ignoring ASCII case; a non-string `other`, such as nil, is false, as on the JVM.
 A non-string receiver throws `:unsupported-host-call`.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `compiler-char-map`
 
 **def** · `private` · [lines 1102–1107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1102-L1107)
@@ -1833,6 +2081,8 @@ A non-string receiver throws `:unsupported-host-call`.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-host-Compiler-CHAR_MAP` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1114))  
 
 ### `__cljn-host-Compiler-CHAR_MAP`
 
@@ -1845,6 +2095,8 @@ A non-string receiver throws `:unsupported-host-call`.
 `Compiler/CHAR_MAP`: the map from characters to the munged name text of
 Clojure 1.12.5 (#360), with the same 24 entries; its iteration order differs
 from the JVM's hash map.
+
+**Calls** (1): [`compiler-char-map`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-toString-0`
 
@@ -1859,6 +2111,8 @@ returns its own text and a StringBuilder a fresh string with its content. A nil
 receiver throws `:unsupported-host-call`, where the JVM throws
 NullPointerException.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `host-negative-size`
 
 **defn-** · `private` · [lines 1124–1128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1124-L1128)
@@ -1870,6 +2124,9 @@ NullPointerException.
 Throws the error of negative StringBuilder capacity `n`: `ex-info` with
 `{:kind :negative-array-size}`, where the JVM throws NegativeArraySizeException.
 
+**Used by** (1): `__cljn-host-new-StringBuilder-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1146))  
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-StringBuilder-0`
 
 **defn** · `public` · [lines 1130–1134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1130-L1134)
@@ -1880,6 +2137,8 @@ Throws the error of negative StringBuilder capacity `n`: `ex-info` with
 
 `(StringBuilder.)`: a new empty mutable builder of capacity 16. Its content is
 native WTF-8 text whose lengths count UTF-16 units.
+
+**Calls** (1): [`empty`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-StringBuilder-1`
 
@@ -1893,6 +2152,8 @@ native WTF-8 text whose lengths count UTF-16 units.
 (negative throws `:negative-array-size`); for a string or builder, one holding its
 text with capacity 16 plus its length. Capacity is bookkeeping only and allocates
 nothing up front. Other arguments throw `:unsupported-host-call`.
+
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`host-negative-size`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-append-1`
 
@@ -1908,6 +2169,8 @@ on the JVM; a high surrogate ending the content joins a low surrogate starting
 the text. Grows capacity to max(needed, 2 * old + 2). Amortized O(text). Other
 receivers throw `:unsupported-host-call`.
 
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`max`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-capacity-0`
 
 **defn** · `public` · [lines 1162–1170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1162-L1170)
@@ -1919,6 +2182,8 @@ receivers throw `:unsupported-host-call`.
 `(.capacity x)`: the logical capacity of StringBuilder `x` under the JVM
 growth rule, or the size of java.nio.ByteBuffer `x` (#422). Other receivers
 throw `:unsupported-host-call`.
+
+**Calls** (2): [`byte-buffer?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `throwable-class?`
 
@@ -1932,6 +2197,9 @@ Whether class name symbol `c` names a registered Throwable class. Keep in sync
 with the Throwable family of clojure-analyzer/src/host_classes.rs and its
 java_io, java_nio and java_util modules.
 
+**Used by** (1): `throwable?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1199))  
+**Calls** (1): [`class`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `throwable?`
 
 **defn-** · `private` · [lines 1195–1199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1195-L1199)
@@ -1943,6 +2211,9 @@ java_io, java_nio and java_util modules.
 Whether `x` is a native Throwable instance; values thrown directly (data maps,
 keywords) are not.
 
+**Used by** (7): `__cljn-host-new-throwable-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1232](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1232)), `throwable-slot` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1254)), `__cljn-host-getStackTrace-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1272)), `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1288)), `slf4j-log!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2195)), `ex-message` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3213)), `ex-cause` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3218))  
+**Calls** (1): [`throwable-class?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `host-throwable`
 
 **defn-** · `private` · [lines 1201–1205](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1201-L1205)
@@ -1953,6 +2224,9 @@ keywords) are not.
 
 Returns a new instance of Throwable class symbol `cls` with `message`, `cause`
 and `data` (non-nil only for ExceptionInfo).
+
+**Used by** (23): `byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1217)), `__cljn-host-new-throwable-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1223)), `__cljn-host-new-throwable-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1231](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1231)), `__cljn-host-new-throwable-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1238](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1238)), `future-value` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1332](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1332)), `arithmetic-error` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1393)), `number-format-error` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1408](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1408)), `__cljn-host-Charset-forName-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1542](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1542)), `url-decoder-error` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1611](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1611)), `__cljn-host-loadClass-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1852](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1852)), `illegal-state` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2005](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2005)), `pipe-error` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2460)) and 11 more  
+**Calls** (1): [`class`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `byte`
 
@@ -1969,6 +2243,9 @@ Long of the same value. A double truncates toward zero. Values outside
 on the JVM; `unchecked-byte` truncates instead. A non-number is a fatal
 numeric error, where the JVM throws ClassCastException.
 
+**Used by** (61): `__cljn-byte?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L611](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L611)), `__cljn-host-replace-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1057](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1057)), `url-append-escaped!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1569](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1569)), `url-escape-byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1625)), `utf8-continuation?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1648](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1648)), `utf8-step-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1653](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1653)), `utf8-step-3` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1662](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1662)), `utf8-bad-second-of-4?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1675](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1675)), `utf8-step-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1683](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1683)), `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1697](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1697)), `utf8-decode-replacing` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1710](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1710)), `output-stream-write!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2416](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2416)) and 49 more  
+**Calls** (2): [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-throwable-0`
 
 **defn** · `public` · [lines 1220–1223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1220-L1223)
@@ -1978,6 +2255,8 @@ numeric error, where the JVM throws ClassCastException.
 ```
 
 `(Class.)` for Throwable class symbol `cls`: no message and no cause.
+
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-throwable-1`
 
@@ -1991,6 +2270,8 @@ numeric error, where the JVM throws ClassCastException.
 message; a throwable `x` is the cause and its `toString` the message, as on the
 JVM. Other arguments throw `:unsupported-host-call`.
 
+**Calls** (4): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-throwable-2`
 
 **defn** · `public` · [lines 1235–1238](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1235-L1238)
@@ -2000,6 +2281,8 @@ JVM. Other arguments throw `:unsupported-host-call`.
 ```
 
 `(Class. message cause)` for Throwable class symbol `cls`.
+
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-ExceptionInfo-2`
 
@@ -2011,6 +2294,8 @@ JVM. Other arguments throw `:unsupported-host-call`.
 
 `(clojure.lang.ExceptionInfo. message data)`: the same value as `ex-info`.
 
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-ExceptionInfo-3`
 
 **defn** · `public` · [lines 1245–1248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1245-L1248)
@@ -2020,6 +2305,8 @@ JVM. Other arguments throw `:unsupported-host-call`.
 ```
 
 `(clojure.lang.ExceptionInfo. message data cause)`: the same value as `ex-info`.
+
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `throwable-slot`
 
@@ -2032,6 +2319,9 @@ JVM. Other arguments throw `:unsupported-host-call`.
 Slot `i` of throwable `t` for host member `member`; other receivers throw
 `:unsupported-host-call`.
 
+**Used by** (2): `__cljn-host-getMessage-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1259)), `__cljn-host-getCause-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1264))  
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getMessage-0`
 
 **defn** · `public` · [lines 1256–1259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1256-L1259)
@@ -2042,6 +2332,9 @@ Slot `i` of throwable `t` for host member `member`; other receivers throw
 
 `(.getMessage t)`: the message of throwable `t`, or nil.
 
+**Used by** (1): `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1289))  
+**Calls** (1): [`throwable-slot`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getCause-0`
 
 **defn** · `public` · [lines 1261–1264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1261-L1264)
@@ -2051,6 +2344,9 @@ Slot `i` of throwable `t` for host member `member`; other receivers throw
 ```
 
 `(.getCause t)`: the cause of throwable `t`, or nil.
+
+**Used by** (1): `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1290))  
+**Calls** (1): [`throwable-slot`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getStackTrace-0`
 
@@ -2063,6 +2359,8 @@ Slot `i` of throwable `t` for host member `member`; other receivers throw
 `(.getStackTrace t)` of a Throwable or Thread `t`: an empty vector, since native
 frames are not reported; the JVM returns an array of StackTraceElement.
 
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`thread?`](clojure-native-cli-src-core_compiled_clj), [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getData-0`
 
 **defn** · `public` · [lines 1274–1279](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1274-L1279)
@@ -2072,6 +2370,9 @@ frames are not reported; the JVM returns an array of StackTraceElement.
 ```
 
 `(.getData e)`: the data map of ExceptionInfo `e`.
+
+**Used by** (1): `bean` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1294](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1294))  
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `bean`
 
@@ -2087,6 +2388,8 @@ are not reported), `:suppressed` (empty) and, for ExceptionInfo, `:data`. The JV
 returns a live proxy map over any object; natively the map is eager and other
 values throw `:unsupported-host-call`.
 
+**Calls** (7): [`__cljn-host-getCause-0`](clojure-native-cli-src-core_compiled_clj), [`__cljn-host-getData-0`](clojure-native-cli-src-core_compiled_clj), [`__cljn-host-getMessage-0`](clojure-native-cli-src-core_compiled_clj), [`class`](clojure-native-cli-src-core_compiled_clj), [`empty`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `future-object?`
 
 **defn-** · `private` · [lines 1303–1306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1303-L1306)
@@ -2097,6 +2400,9 @@ values throw `:unsupported-host-call`.
 
 Whether `x` is a future from `future-call`.
 
+**Used by** (5): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L514](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L514)), `realized?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L520](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L520)), `deref` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L537](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L537)), `future?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1338)), `future-done?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1344](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1344))  
+**Calls** (1): [`future-call`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `future-outcome`
 
 **defn-** · `private` · [lines 1308–1311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1308-L1311)
@@ -2106,6 +2412,8 @@ Whether `x` is a future from `future-call`.
 ```
 
 `[true v]` when calling `f` returns `v`, `[false e]` when it throws `e`.
+
+**Used by** (1): `future-call` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1322))  
 
 ### `future-call`
 
@@ -2122,6 +2430,9 @@ the agent pool; a body that blocks or never ends blocks the caller. A
 non-function `f` throws `:unsupported-host-call`, where the JVM fails on deref.
 There is no `future-cancel`.
 
+**Used by** (2): `future-object?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1304)), `future?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1336](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1336))  
+**Calls** (2): [`future-outcome`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `future-value`
 
 **defn-** · `private` · [lines 1325–1333](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1325-L1333)
@@ -2133,6 +2444,9 @@ There is no `future-cancel`.
 The value of future `fut`, or a java.util.concurrent.ExecutionException over
 what its body threw, as `deref` of a failed JVM future throws.
 
+**Used by** (2): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L514](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L514)), `deref` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L537](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L537))  
+**Calls** (2): [`deref`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `future?`
 
 **defn** · `public` · [lines 1335–1338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1335-L1338)
@@ -2142,6 +2456,8 @@ what its body threw, as `deref` of a failed JVM future throws.
 ```
 
 Returns true when `x` is a future from `future` or `future-call`.
+
+**Calls** (2): [`future-call`](clojure-native-cli-src-core_compiled_clj), [`future-object?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `future-done?`
 
@@ -2153,6 +2469,8 @@ Returns true when `x` is a future from `future` or `future-call`.
 
 Returns true for future `fut`, whose body has always run (#432). Other values
 throw `:unsupported-host-call`, where the JVM throws ClassCastException.
+
+**Calls** (2): [`future-object?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `shutdown-agents`
 
@@ -2187,6 +2505,9 @@ value; `str` gives `class.method(file:line)`.
 Slot `i` of StackTraceElement `e` for host member `member`; other receivers
 throw `:unsupported-host-call`.
 
+**Used by** (4): `__cljn-host-getClassName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1369)), `__cljn-host-getMethodName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1374](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1374)), `__cljn-host-getFileName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1379)), `__cljn-host-getLineNumber-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1384](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1384))  
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getClassName-0`
 
 **defn** · `public` · [lines 1366–1369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1366-L1369)
@@ -2196,6 +2517,8 @@ throw `:unsupported-host-call`.
 ```
 
 `(.getClassName e)`: the class name of StackTraceElement `e`.
+
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`frame-slot`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getMethodName-0`
 
@@ -2207,6 +2530,8 @@ throw `:unsupported-host-call`.
 
 `(.getMethodName e)`: the method name of StackTraceElement `e`.
 
+**Calls** (1): [`frame-slot`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getFileName-0`
 
 **defn** · `public` · [lines 1376–1379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1376-L1379)
@@ -2216,6 +2541,8 @@ throw `:unsupported-host-call`.
 ```
 
 `(.getFileName e)`: the file name of StackTraceElement `e`, or nil.
+
+**Calls** (1): [`frame-slot`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getLineNumber-0`
 
@@ -2227,6 +2554,8 @@ throw `:unsupported-host-call`.
 
 `(.getLineNumber e)`: the line number of StackTraceElement `e`.
 
+**Calls** (1): [`frame-slot`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `arithmetic-error`
 
 **defn-** · `private` · [lines 1390–1393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1390-L1393)
@@ -2236,6 +2565,9 @@ throw `:unsupported-host-call`.
 ```
 
 Throws java.lang.ArithmeticException with `message`.
+
+**Used by** (1): `__cljn-host-Math-floorDiv-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1401](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1401))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Math-floorDiv-2`
 
@@ -2248,6 +2580,8 @@ Throws java.lang.ArithmeticException with `message`.
 `(Math/floorDiv x y)`: the largest integer not above x / y. A zero `y` throws
 ArithmeticException "/ by zero"; non-integers throw `:unsupported-host-call`.
 
+**Calls** (5): [`arithmetic-error`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`not=`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `number-format-error`
 
 **defn-** · `private` · [lines 1405–1408](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1405-L1408)
@@ -2257,6 +2591,9 @@ ArithmeticException "/ by zero"; non-integers throw `:unsupported-host-call`.
 ```
 
 Throws java.lang.NumberFormatException with `message`.
+
+**Used by** (3): `parse-radix-digits` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1434](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1434)), `parse-decimal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1452](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1452)), `__cljn-host-Integer-valueOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1475))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `radix-digit`
 
@@ -2269,6 +2606,8 @@ Throws java.lang.NumberFormatException with `message`.
 The value of char `c` as a digit of `radix` (2..36): ASCII `0`-`9`, then `a`-`z`
 or `A`-`Z` from 10; nil for any other char or a value not below `radix`. Unlike
 the JVM's Character/digit, non-ASCII digits are rejected.
+
+**Used by** (1): `parse-radix-digits` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1440](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1440))  
 
 ### `parse-radix-digits`
 
@@ -2283,6 +2622,9 @@ Parses string `s`, an optional sign and digits of `radix`, as an integer in
 parses; any other text or a value out of range throws NumberFormatException
 `For input string`, suffixed `under radix r` outside radix 10 (JDK 17+).
 
+**Used by** (2): `parse-decimal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1453](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1453)), `__cljn-host-Integer-valueOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1479))  
+**Calls** (3): [`number-format-error`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`radix-digit`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `parse-decimal`
 
 **defn-** · `private` · [lines 1446–1454](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1446-L1454)
@@ -2295,6 +2637,9 @@ Parses `s` for static `member` within [`lo`, `hi`]: nil throws
 NumberFormatException "Cannot parse null string", a non-string
 `:unsupported-host-call`.
 
+**Used by** (4): `__cljn-host-Integer-parseInt-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1460)), `__cljn-host-Integer-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1466](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1466)), `__cljn-host-Long-parseLong-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1495](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1495)), `__cljn-host-Long-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1501))  
+**Calls** (3): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`number-format-error`](clojure-native-cli-src-core_compiled_clj), [`parse-radix-digits`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Integer-parseInt-1`
 
 **defn** · `public` · [lines 1456–1460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1456-L1460)
@@ -2306,6 +2651,9 @@ NumberFormatException "Cannot parse null string", a non-string
 `(Integer/parseInt s)`: decimal string `s` as an integer in the 32-bit range;
 malformed or out-of-range text throws NumberFormatException.
 
+**Used by** (1): `__cljn-host-Integer-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1464](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1464))  
+**Calls** (2): [`parse-decimal`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Integer-valueOf-1`
 
 **defn** · `public` · [lines 1462–1466](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1462-L1466)
@@ -2316,6 +2664,8 @@ malformed or out-of-range text throws NumberFormatException.
 
 `(Integer/valueOf s)`: decimal string `s` as an integer in the 32-bit range, as
 `__cljn-host-Integer-parseInt-1` (the JVM boxes the same value).
+
+**Calls** (3): [`__cljn-host-Integer-parseInt-1`](clojure-native-cli-src-core_compiled_clj), [`parse-decimal`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Integer-valueOf-2`
 
@@ -2330,6 +2680,8 @@ in the 32-bit range, as ring.util.codec parses `%XX` escapes (#452). Malformed
 or out-of-range text, nil, or a radix outside 2..36 throws NumberFormatException
 with the JVM's message; a non-string `s` throws `:unsupported-host-call`.
 
+**Calls** (4): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`number-format-error`](clojure-native-cli-src-core_compiled_clj), [`parse-radix-digits`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-byteValue-0`
 
 **defn** · `public` · [lines 1481–1488](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1481-L1488)
@@ -2341,6 +2693,8 @@ with the JVM's message; a non-string `s` throws `:unsupported-host-call`.
 `(.byteValue n)`: the low 8 bits of integer `n` as a signed Byte (two's
 complement truncation, as Number.byteValue); a double is first truncated toward
 zero. Other receivers throw `:unsupported-host-call`.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Long-parseLong-1`
 
@@ -2354,6 +2708,9 @@ zero. Other receivers throw `:unsupported-host-call`.
 runtime's 63-bit fixnums, narrower than the JVM's 64-bit long; text outside it
 throws NumberFormatException.
 
+**Used by** (1): `__cljn-host-Long-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1499](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1499))  
+**Calls** (2): [`parse-decimal`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Long-valueOf-1`
 
 **defn** · `public` · [lines 1497–1501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1497-L1501)
@@ -2365,6 +2722,8 @@ throws NumberFormatException.
 `(Long/valueOf s)`: decimal string `s` as an integer, as
 `__cljn-host-Long-parseLong-1` (the JVM boxes the same value).
 
+**Calls** (2): [`__cljn-host-Long-parseLong-1`](clojure-native-cli-src-core_compiled_clj), [`parse-decimal`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `url-between?`
 
 **defn-** · `private` · [lines 1510–1513](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1510-L1513)
@@ -2374,6 +2733,8 @@ throws NumberFormatException.
 ```
 
 Whether integer `x` lies in [`low`, `high`]; native `<=` takes two arguments.
+
+**Used by** (5): `url-unreserved?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1563](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1563)), `url-encode-step!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1588](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1588)), `url-hex-value` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1619)), `utf8-continuation?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1650](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1650)), `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1704](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1704))  
 
 ### `utf-8-name?`
 
@@ -2385,6 +2746,8 @@ Whether integer `x` lies in [`low`, `high`]; native `<=` takes two arguments.
 
 Whether `charset-name` is a string naming UTF-8: `UTF-8` or `UTF8`, any case.
 
+**Used by** (2): `utf-8-charset?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1526](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1526)), `__cljn-host-Charset-forName-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1540](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1540))  
+
 ### `utf-8-charset`
 
 **def** · `private` · [lines 1523–1523](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1523)
@@ -2394,6 +2757,8 @@ Whether `charset-name` is a string naming UTF-8: `UTF-8` or `UTF8`, any case.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-host-Charset-forName-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1540](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1540))  
 
 ### `utf-8-charset?`
 
@@ -2405,6 +2770,9 @@ Whether `charset-name` is a string naming UTF-8: `UTF-8` or `UTF8`, any case.
 
 Whether `charset` is UTF-8: a name accepted by `utf-8-name?` or the Charset
 value of `Charset/forName`.
+
+**Used by** (2): `url-utf-8!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1552](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1552)), `__cljn-host-new-String-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2642](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2642))  
+**Calls** (1): [`utf-8-name?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Charset-forName-1`
 
@@ -2420,6 +2788,8 @@ the name as message, where the JVM supports every installed charset and throws
 IllegalCharsetNameException for a malformed name; nil throws
 IllegalArgumentException `Null charset name`.
 
+**Calls** (4): [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`utf-8-charset`](clojure-native-cli-src-core_compiled_clj), [`utf-8-name?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `url-utf-8!`
 
 **defn-** · `private` · [lines 1547–1553](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1547-L1553)
@@ -2432,6 +2802,9 @@ Throws `:unsupported-host-call` for `member` unless `charset` is UTF-8, by name
 (`UTF-8` or `UTF8`, any case) or as the Charset of `Charset/forName`; the JVM
 supports every installed charset.
 
+**Used by** (5): `__cljn-host-URLEncoder-encode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1599](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1599)), `__cljn-host-URLDecoder-decode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1741](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1741)), `__cljn-host-getBytes-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2548](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2548)), `__cljn-host-new-InputStreamReader-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2916](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2916)), `__cljn-host-new-OutputStreamWriter-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2938](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2938))  
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`utf-8-charset?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `url-hex-digits`
 
 **def** · `private` · [lines 1555–1556](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1555-L1556)
@@ -2441,6 +2814,8 @@ supports every installed charset.
 ```
 
 *undocumented.*
+
+**Used by** (1): `url-append-escaped!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1574](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1574))  
 
 ### `url-unreserved?`
 
@@ -2453,6 +2828,9 @@ supports every installed charset.
 Whether char `c` is left unencoded by URLEncoder: ASCII letters, digits and
 `.-*_`.
 
+**Used by** (1): `url-encode-step!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1586](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1586))  
+**Calls** (1): [`url-between?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `url-append-escaped!`
 
 **defn-** · `private` · [lines 1568–1575](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1568-L1575)
@@ -2462,6 +2840,9 @@ Whether char `c` is left unencoded by URLEncoder: ASCII letters, digits and
 ```
 
 Appends each byte (0..255) of `bs` to StringBuilder `sb` as `%XX`.
+
+**Used by** (1): `url-encode-step!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1589](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1589))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`url-hex-digits`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `url-encode-step!`
 
@@ -2474,6 +2855,9 @@ Appends each byte (0..255) of `bs` to StringBuilder `sb` as `%XX`.
 Appends the encoding of the UTF-16 unit at index `i` of `units` (a surrogate
 pair counts as one character) to `sb` and returns the next index. A lone
 surrogate encodes as `%3F`, as the JVM's replacement `?`.
+
+**Used by** (1): `__cljn-host-URLEncoder-encode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1605](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1605))  
+**Calls** (4): [`next`](clojure-native-cli-src-core_compiled_clj), [`url-append-escaped!`](clojure-native-cli-src-core_compiled_clj), [`url-between?`](clojure-native-cli-src-core_compiled_clj), [`url-unreserved?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-URLEncoder-encode-2`
 
@@ -2488,6 +2872,8 @@ ASCII letters, digits and `.-*_` unchanged, space as `+`, every other
 character as `%XX` of its UTF-8 bytes (uppercase hex). Eager, O(n). Only UTF-8
 is supported; another charset throws `:unsupported-host-call`.
 
+**Calls** (3): [`url-encode-step!`](clojure-native-cli-src-core_compiled_clj), [`url-utf-8!`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `url-decoder-error`
 
 **defn-** · `private` · [lines 1608–1611](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1608-L1611)
@@ -2497,6 +2883,9 @@ is supported; another charset throws `:unsupported-host-call`.
 ```
 
 An IllegalArgumentException with message `URLDecoder: ` and `detail`.
+
+**Used by** (2): `url-escape-byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1632](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1632)), `url-decode-run!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1731](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1731))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `url-hex-value`
 
@@ -2508,6 +2897,9 @@ An IllegalArgumentException with message `URLDecoder: ` and `detail`.
 
 The value of ASCII hex digit char `c`, or nil. Unlike the JVM's
 Character/digit, non-ASCII digits are not accepted.
+
+**Used by** (1): `url-escape-byte` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1637](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1637))  
+**Calls** (1): [`url-between?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `url-escape-byte`
 
@@ -2522,6 +2914,9 @@ parsed as `Integer/parseInt` with radix 16 does (a leading `+` or `-` is a
 sign). Throws URLDecoder's IllegalArgumentException for a non-hex character
 (with the JVM's NumberFormatException text) or a negative value.
 
+**Used by** (1): `url-decode-run!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1729](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1729))  
+**Calls** (4): [`byte`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`url-decoder-error`](clojure-native-cli-src-core_compiled_clj), [`url-hex-value`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `utf8-replacement`
 
 **def** · `private` · [lines 1645–1645](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1645)
@@ -2531,6 +2926,8 @@ sign). Throws URLDecoder's IllegalArgumentException for a non-hex character
 ```
 
 *undocumented.*
+
+**Used by** (4): `utf8-step-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1657](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1657)), `utf8-step-3` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1669](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1669)), `utf8-step-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1690](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1690)), `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1707](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1707))  
 
 ### `utf8-continuation?`
 
@@ -2542,6 +2939,9 @@ sign). Throws URLDecoder's IllegalArgumentException for a non-hex character
 
 Whether byte `b` (nil at the end of input) is a UTF-8 continuation byte.
 
+**Used by** (4): `utf8-step-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1658](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1658)), `utf8-step-3` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1667](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1667)), `utf8-bad-second-of-4?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1678](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1678)), `utf8-step-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1689))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`url-between?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `utf8-step-2`
 
 **defn-** · `private` · [lines 1652–1659](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1652-L1659)
@@ -2551,6 +2951,9 @@ Whether byte `b` (nil at the end of input) is a UTF-8 continuation byte.
 ```
 
 The [bytes next-index] step for 2-byte lead `b1` at index `i` of `bs`.
+
+**Used by** (1): `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1704](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1704))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`utf8-continuation?`](clojure-native-cli-src-core_compiled_clj), [`utf8-replacement`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `utf8-step-3`
 
@@ -2563,6 +2966,9 @@ The [bytes next-index] step for 2-byte lead `b1` at index `i` of `bs`.
 The [bytes next-index] step for 3-byte lead `b1` at index `i` of `bs`; an
 overlong form, a bad continuation or a surrogate is replaced as the JDK does.
 
+**Used by** (1): `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1705](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1705))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`utf8-continuation?`](clojure-native-cli-src-core_compiled_clj), [`utf8-replacement`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `utf8-bad-second-of-4?`
 
 **defn-** · `private` · [lines 1674–1680](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1674-L1680)
@@ -2574,6 +2980,9 @@ overlong form, a bad continuation or a surrogate is replaced as the JDK does.
 Whether `b2` cannot follow 4-byte lead `b1` (out of range or not a
 continuation byte).
 
+**Used by** (1): `utf8-step-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1687](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1687))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj), [`utf8-continuation?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `utf8-step-4`
 
 **defn-** · `private` · [lines 1682–1694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1682-L1694)
@@ -2584,6 +2993,9 @@ continuation byte).
 
 The [bytes next-index] step for 4-byte lead `b1` (240..247) at index `i` of
 `bs`, following the JDK's replacement lengths.
+
+**Used by** (1): `utf8-step` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1706](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1706))  
+**Calls** (4): [`byte`](clojure-native-cli-src-core_compiled_clj), [`utf8-bad-second-of-4?`](clojure-native-cli-src-core_compiled_clj), [`utf8-continuation?`](clojure-native-cli-src-core_compiled_clj), [`utf8-replacement`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `utf8-step`
 
@@ -2597,6 +3009,9 @@ Decodes the sequence at index `i` of byte vector `bs` as `new String(bytes,
 UTF_8)` does: returns [valid-utf8-bytes next-index], with U+FFFD for a
 malformed sequence and a nil index when decoding stops at a truncated end.
 
+**Used by** (1): `utf8-decode-replacing` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1715](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1715))  
+**Calls** (6): [`byte`](clojure-native-cli-src-core_compiled_clj), [`url-between?`](clojure-native-cli-src-core_compiled_clj), [`utf8-replacement`](clojure-native-cli-src-core_compiled_clj), [`utf8-step-2`](clojure-native-cli-src-core_compiled_clj), [`utf8-step-3`](clojure-native-cli-src-core_compiled_clj), [`utf8-step-4`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `utf8-decode-replacing`
 
 **defn-** · `private` · [lines 1709–1717](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1709-L1717)
@@ -2606,6 +3021,9 @@ malformed sequence and a nil index when decoding stops at a truncated end.
 ```
 
 The string of byte vector `bs` (0..255), malformed UTF-8 replaced by U+FFFD.
+
+**Used by** (3): `url-decode-run!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1732](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1732)), `decode-utf-8` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2622](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2622)), `__cljn-host-new-InputStreamReader-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2918](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2918))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj), [`utf8-step`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `url-decode-run!`
 
@@ -2618,6 +3036,9 @@ The string of byte vector `bs` (0..255), malformed UTF-8 replaced by U+FFFD.
 Decodes the run of `%XX` escapes starting at index `i` of `units`, appends its
 UTF-8 text to `sb` and returns the index after it. Throws IllegalArgumentException
 for an escape with fewer than two characters left.
+
+**Used by** (1): `__cljn-host-URLDecoder-decode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1750](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1750))  
+**Calls** (3): [`url-decoder-error`](clojure-native-cli-src-core_compiled_clj), [`url-escape-byte`](clojure-native-cli-src-core_compiled_clj), [`utf8-decode-replacing`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-URLDecoder-decode-2`
 
@@ -2633,6 +3054,8 @@ replaced by U+FFFD. An illegal or incomplete escape throws IllegalArgumentExcept
 with the JVM's message. Eager, O(n). Only UTF-8 is supported; another charset
 throws `:unsupported-host-call`.
 
+**Calls** (3): [`url-decode-run!`](clojure-native-cli-src-core_compiled_clj), [`url-utf-8!`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Boolean-valueOf-1`
 
 **defn** · `public` · [lines 1754–1762](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1754-L1762)
@@ -2644,6 +3067,8 @@ throws `:unsupported-host-call`.
 `(Boolean/valueOf x)`: a boolean `x` itself; for a string, true exactly when it
 equals "true" ignoring case; nil is false.
 
+**Calls** (3): [`boolean`](clojure-native-cli-src-core_compiled_clj), [`boolean?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-System-getenv-1`
 
 **defn** · `public` · [lines 1764–1767](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1764-L1767)
@@ -2653,6 +3078,8 @@ equals "true" ignoring case; nil is false.
 ```
 
 `(System/getenv variable)`: the process environment variable `variable`, or nil.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-System-getenv-0`
 
@@ -2678,6 +3105,8 @@ the JVM returns an unmodifiable java.util.Map.
 `line.separator`, `file.separator` and `path.separator` are defined; there is
 no `-D` option.
 
+**Used by** (1): `__cljn-host-System-getProperty-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1789](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1789))  
+
 ### `__cljn-host-System-getProperty-1`
 
 **defn** · `public` · [lines 1788–1792](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1788-L1792)
@@ -2688,6 +3117,8 @@ no `-D` option.
 
 `(System/getProperty property)`: see `__cljn-host-System-getProperty-2`; nil
 when undefined.
+
+**Calls** (1): [`__cljn-host-System-getProperty-2`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-System-console-0`
 
@@ -2712,6 +3143,8 @@ Eagerly returns the class name of `x`, as `class` does, for one argument.
 Native class values are names rather than JVM Class objects; nil returns nil
 instead of throwing the JVM's NullPointerException.
 
+**Calls** (1): [`class`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `simple-class-name`
 
 **defn-** · `private` · [lines 1811–1818](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1811-L1818)
@@ -2721,6 +3154,9 @@ instead of throwing the JVM's NullPointerException.
 ```
 
 The part of class name string `n` after its last dot.
+
+**Used by** (1): `__cljn-host-getSimpleName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1825](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1825))  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getSimpleName-0`
 
@@ -2733,6 +3169,8 @@ The part of class name string `n` after its last dot.
 `(.getSimpleName c)`: the name of class `c` without its package. Receivers
 other than a class name symbol throw `:unsupported-host-call`.
 
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`simple-class-name`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `main-thread`
 
 **def** · `private` · [lines 1830–1831](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1830-L1831)
@@ -2742,6 +3180,8 @@ other than a class name symbol throw `:unsupported-host-call`.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-host-Thread-currentThread-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1894))  
 
 ### `thread?`
 
@@ -2753,6 +3193,8 @@ other than a class name symbol throw `:unsupported-host-call`.
 
 Whether `x` is the native Thread.
 
+**Used by** (4): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1266](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1266)), `__cljn-host-getStackTrace-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1272)), `__cljn-host-getContextClassLoader-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1842](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1842)), `__cljn-host-getName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1904](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1904))  
+
 ### `__cljn-host-getContextClassLoader-0`
 
 **defn** · `public` · [lines 1838–1844](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1838-L1844)
@@ -2763,6 +3205,8 @@ Whether `x` is the native Thread.
 
 `(.getContextClassLoader thread)`: the native class loader of Thread `thread`,
 which loads no class (#367). Other receivers throw `:unsupported-host-call`.
+
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`thread?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-loadClass-1`
 
@@ -2776,6 +3220,8 @@ which loads no class (#367). Other receivers throw `:unsupported-host-call`.
 `name`, as compiled programs cannot load classes; the JVM loads the class when
 it is on the classpath.
 
+**Calls** (2): [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `embedded-resources`
 
 **def** · `private` · [lines 1859–1859](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1859)
@@ -2785,6 +3231,9 @@ it is on the classpath.
 ```
 
 *undocumented.*
+
+**Used by** (2): `__cljn-resources-init!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1866](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1866)), `__cljn-resource` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1876](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1876))  
+**Calls** (1): [`atom`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-resources-init!`
 
@@ -2797,6 +3246,8 @@ it is on the classpath.
 Installs the map of embedded resource names to contents `resources`; called
 once by the form that `clojure-native build` generates for its declared
 `--resource-path` roots, never by user code (#409). Returns nil.
+
+**Calls** (2): [`embedded-resources`](clojure-native-cli-src-core_compiled_clj), [`reset!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-resource`
 
@@ -2812,6 +3263,9 @@ declared root holds that name (#409). Names are relative paths with `/`
 separators, compared verbatim: unlike the JVM, a directory or a leading `/` is
 never found, and the classpath is not searched.
 
+**Used by** (1): `resource` in [io.clj](stdlib-clojure-java-io_clj) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L76))  
+**Calls** (1): [`embedded-resources`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getMethod-2`
 
 **defn** · `public` · [lines 1879–1883](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1879-L1883)
@@ -2822,6 +3276,8 @@ never found, and the classpath is not searched.
 
 `(.getMethod class name parameter-types)`: always throws
 `:unsupported-host-call`; there is no native reflection.
+
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-invoke-2`
 
@@ -2834,6 +3290,8 @@ never found, and the classpath is not searched.
 `(.invoke method target args)`: always throws `:unsupported-host-call`; there
 is no native reflection.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Thread-currentThread-0`
 
 **defn** · `public` · [lines 1891–1894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1891-L1894)
@@ -2843,6 +3301,8 @@ is no native reflection.
 ```
 
 `(Thread/currentThread)`: the runtime's single thread, always the same object.
+
+**Calls** (1): [`main-thread`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getName-0`
 
@@ -2857,6 +3317,8 @@ keyword for a record class), the name of Thread `x`, `main`, the name of
 slf4j Logger `x` (#367), or the last name of File `x` (#431). Other receivers
 throw `:unsupported-host-call`.
 
+**Calls** (6): [`class`](clojure-native-cli-src-core_compiled_clj), [`file-last-name`](clojure-native-cli-src-core_compiled_clj), [`file-object?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`ident?`](clojure-native-cli-src-core_compiled_clj), [`thread?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `atomic-long?`
 
 **defn-** · `private` · [lines 1909–1912](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1909-L1912)
@@ -2866,6 +3328,8 @@ throw `:unsupported-host-call`.
 ```
 
 Whether `x` is a native AtomicLong.
+
+**Used by** (1): `atomic-value` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1931))  
 
 ### `__cljn-host-new-AtomicLong-0`
 
@@ -2878,6 +3342,8 @@ Whether `x` is a native AtomicLong.
 `(AtomicLong.)`: a mutable box holding 0. `str` gives its value. The runtime is
 single-threaded, so every update is trivially atomic.
 
+**Calls** (1): [`update`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-AtomicLong-1`
 
 **defn** · `public` · [lines 1920–1925](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1920-L1925)
@@ -2887,6 +3353,8 @@ single-threaded, so every update is trivially atomic.
 ```
 
 `(AtomicLong. n)`: a mutable box holding integer `n`.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `atomic-value`
 
@@ -2899,6 +3367,9 @@ single-threaded, so every update is trivially atomic.
 The value of AtomicLong `a` for host member `member`; other receivers throw
 `:unsupported-host-call`.
 
+**Used by** (8): `__cljn-host-get-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1936](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1936)), `__cljn-host-set-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1941](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1941)), `__cljn-host-incrementAndGet-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1948](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1948)), `__cljn-host-decrementAndGet-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1954](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1954)), `__cljn-host-getAndIncrement-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1959](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1959)), `__cljn-host-addAndGet-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1966](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1966)), `__cljn-host-getAndSet-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1971](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1971)), `__cljn-host-compareAndSet-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1979](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1979))  
+**Calls** (2): [`atomic-long?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-get-0`
 
 **defn** · `public` · [lines 1933–1936](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1933-L1936)
@@ -2908,6 +3379,8 @@ The value of AtomicLong `a` for host member `member`; other receivers throw
 ```
 
 `(.get a)`: the value of AtomicLong `a`.
+
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-set-1`
 
@@ -2919,6 +3392,8 @@ The value of AtomicLong `a` for host member `member`; other receivers throw
 
 `(.set a n)`: stores `n` in AtomicLong `a`; returns nil, as the JVM's void.
 
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-incrementAndGet-0`
 
 **defn** · `public` · [lines 1945–1948](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1945-L1948)
@@ -2928,6 +3403,8 @@ The value of AtomicLong `a` for host member `member`; other receivers throw
 ```
 
 `(.incrementAndGet a)`: adds one to AtomicLong `a` and returns the new value.
+
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-decrementAndGet-0`
 
@@ -2940,6 +3417,8 @@ The value of AtomicLong `a` for host member `member`; other receivers throw
 `(.decrementAndGet a)`: subtracts one from AtomicLong `a` and returns the new
 value.
 
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getAndIncrement-0`
 
 **defn** · `public` · [lines 1956–1961](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1956-L1961)
@@ -2949,6 +3428,8 @@ value.
 ```
 
 `(.getAndIncrement a)`: adds one to AtomicLong `a` and returns the old value.
+
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-addAndGet-1`
 
@@ -2960,6 +3441,8 @@ value.
 
 `(.addAndGet a n)`: adds `n` to AtomicLong `a` and returns the new value.
 
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getAndSet-1`
 
 **defn** · `public` · [lines 1968–1973](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1968-L1973)
@@ -2969,6 +3452,8 @@ value.
 ```
 
 `(.getAndSet a n)`: stores `n` in AtomicLong `a` and returns the old value.
+
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-compareAndSet-2`
 
@@ -2981,6 +3466,8 @@ value.
 `(.compareAndSet a expected n)`: stores `n` in AtomicLong `a` and returns true
 when its value equals `expected`; otherwise returns false.
 
+**Calls** (1): [`atomic-value`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `empty-queue`
 
 **def** · `private` · [lines 1988–1989](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1988-L1989)
@@ -2990,6 +3477,8 @@ when its value equals `expected`; otherwise returns false.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-host-PersistentQueue-EMPTY` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1995](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1995))  
 
 ### `__cljn-host-PersistentQueue-EMPTY`
 
@@ -3002,6 +3491,8 @@ when its value equals `expected`; otherwise returns false.
 `PersistentQueue/EMPTY`: the empty FIFO queue; `conj` adds at the back, `peek`
 and `pop` work at the front.
 
+**Calls** (3): [`empty`](clojure-native-cli-src-core_compiled_clj), [`empty-queue`](clojure-native-cli-src-core_compiled_clj), [`pop`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `queue?`
 
 **defn-** · `private` · [lines 1997–2000](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1997-L2000)
@@ -3012,6 +3503,8 @@ and `pop` work at the front.
 
 Whether `x` is a native PersistentQueue.
 
+**Used by** (1): `pop` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2043](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2043))  
+
 ### `illegal-state`
 
 **defn-** · `private` · [lines 2002–2005](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2002-L2005)
@@ -3021,6 +3514,9 @@ Whether `x` is a native PersistentQueue.
 ```
 
 Throws IllegalStateException with `message`.
+
+**Used by** (3): `pop-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2021](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2021)), `pop` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2044](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2044)), `var-setter` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2080](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2080))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `peek`
 
@@ -3034,6 +3530,9 @@ Returns the item `pop` would remove: the last item of a vector, the first of a
 list, seq or PersistentQueue, and nil for nil or an empty collection. Constant
 time for vectors and queues.
 
+**Used by** (7): `pop` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2033](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2033)), `drop-trailing-empty` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3637](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3637)), `run-next!` in [async.clj](stdlib-clojure-core-async_clj) ([L58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L58)), `offer!` in [async.clj](stdlib-clojure-core-async_clj) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L143)), `accept-pending-put!` in [async.clj](stdlib-clojure-core-async_clj) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L182)), `take-from-puts!` in [async.clj](stdlib-clojure-core-async_clj) ([L191](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L191)), `take!` in [async.clj](stdlib-clojure-core-async_clj) ([L208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L208))  
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`pop`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `pop-vector`
 
 **defn-** · `private` · [lines 2017–2022](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2017-L2022)
@@ -3044,6 +3543,9 @@ time for vectors and queues.
 
 Vector `v` without its last item; throws IllegalStateException when empty.
 
+**Used by** (1): `pop` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2042](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2042))  
+**Calls** (5): [`empty`](clojure-native-cli-src-core_compiled_clj), [`illegal-state`](clojure-native-cli-src-core_compiled_clj), [`pop`](clojure-native-cli-src-core_compiled_clj), [`subvec`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `pop-queue`
 
 **defn-** · `private` · [lines 2024–2030](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2024-L2030)
@@ -3053,6 +3555,9 @@ Vector `v` without its last item; throws IllegalStateException when empty.
 ```
 
 PersistentQueue `q` without its front item; an empty queue is returned as is.
+
+**Used by** (1): `pop` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2043](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2043))  
+**Calls** (2): [`subvec`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `pop`
 
@@ -3069,6 +3574,9 @@ returned unchanged. Eager: vectors and queues are copied in linear time, where
 the JVM shares structure in constant time. Other collections are popped as
 lists, where the JVM throws ClassCastException.
 
+**Used by** (9): `__cljn-host-PersistentQueue-EMPTY` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1993](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1993)), `peek` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2008](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2008)), `pop-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2021](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2021)), `drop-trailing-empty` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3638](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3638)), `run-next!` in [async.clj](stdlib-clojure-core-async_clj) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L59)), `offer!` in [async.clj](stdlib-clojure-core-async_clj) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L144)), `accept-pending-put!` in [async.clj](stdlib-clojure-core-async_clj) ([L183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L183)), `take-from-puts!` in [async.clj](stdlib-clojure-core-async_clj) ([L192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L192)), `take!` in [async.clj](stdlib-clojure-core-async_clj) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L207))  
+**Calls** (6): [`empty`](clojure-native-cli-src-core_compiled_clj), [`illegal-state`](clojure-native-cli-src-core_compiled_clj), [`peek`](clojure-native-cli-src-core_compiled_clj), [`pop-queue`](clojure-native-cli-src-core_compiled_clj), [`pop-vector`](clojure-native-cli-src-core_compiled_clj), [`queue?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `var-table`
 
 **def** · `private` · [lines 2052–2052](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2052)
@@ -3078,6 +3586,9 @@ lists, where the JVM throws ClassCastException.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-var` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2060](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2060))  
+**Calls** (1): [`atom`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-var`
 
@@ -3092,6 +3603,8 @@ with `getter`, a function of no arguments returning the var's value, and
 `setter`, a function of one argument storing it (nil for a `defn`). `(var x)`
 lowers to this call; there is no `alter-var-root` or `intern` natively.
 
+**Calls** (3): [`deref`](clojure-native-cli-src-core_compiled_clj), [`swap!`](clojure-native-cli-src-core_compiled_clj), [`var-table`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `make-array`
 
 **defn** · `public` · [lines 2065–2071](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2065-L2071)
@@ -3104,6 +3617,8 @@ Always throws: compiled programs have no Java arrays. The `ex-info` carries
 `:kind :unsupported`; the JVM returns an array of `n` default values of class
 `c`.
 
+**Calls** (2): [`class`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `var-setter`
 
 **defn-** · `private` · [lines 2073–2081](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2073-L2081)
@@ -3115,6 +3630,9 @@ Always throws: compiled programs have no Java arrays. The `ex-info` carries
 The setter of Var `v`; a non-Var throws `:unsupported-host-call`, and a Var
 without one (a `defn`) throws IllegalStateException with the JVM's message.
 
+**Used by** (2): `check-vars` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2087](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2087)), `set-vars!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2093](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2093))  
+**Calls** (3): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`illegal-state`](clojure-native-cli-src-core_compiled_clj), [`var?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `check-vars`
 
 **defn-** · `private` · [lines 2083–2087](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2083-L2087)
@@ -3125,6 +3643,9 @@ without one (a `defn`) throws IllegalStateException with the JVM's message.
 
 Throws unless every element of `vars` is a Var that can be bound.
 
+**Used by** (1): `with-bindings*` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2104))  
+**Calls** (1): [`var-setter`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `set-vars!`
 
 **defn-** · `private` · [lines 2089–2093](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2089-L2093)
@@ -3134,6 +3655,9 @@ Throws unless every element of `vars` is a Var that can be bound.
 ```
 
 Stores each value of `values` in the Var with the same index in `vars`.
+
+**Used by** (1): `with-bindings*` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2106))  
+**Calls** (1): [`var-setter`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `with-bindings*`
 
@@ -3149,6 +3673,8 @@ result of `f`. Every Var is checked before any is set. Natively any global
 `def` can be bound, as with `binding`, where the JVM requires `^:dynamic`; a
 `defn` Var throws IllegalStateException as a non-dynamic Var does.
 
+**Calls** (5): [`check-vars`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`key`](clojure-native-cli-src-core_compiled_clj), [`set-vars!`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `eval`
 
 **defn** · `public` · [lines 2112–2118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2112-L2118)
@@ -3161,6 +3687,8 @@ Always throws: compiled programs cannot evaluate forms at run time. The
 `ex-info` carries `:kind :unsupported` and the `:form`; the JVM compiles and
 runs `form` instead.
 
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `slf4j-level-names`
 
 **def** · `private` · [lines 2128–2128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2128)
@@ -3170,6 +3698,8 @@ runs `form` instead.
 ```
 
 *undocumented.*
+
+**Used by** (1): `slf4j-write!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2184))  
 
 ### `slf4j-rank`
 
@@ -3182,6 +3712,8 @@ runs `form` instead.
 The rank of level name `text` (trace 0 to error 4, off 5), ignoring case;
 info (2) for nil or an unknown name, as slf4j-simple falls back to INFO.
 
+**Used by** (1): `slf4j-threshold` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2145))  
+
 ### `slf4j-threshold`
 
 **def** · `private` · [lines 2145–2145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2145)
@@ -3191,6 +3723,9 @@ info (2) for nil or an unknown name, as slf4j-simple falls back to INFO.
 ```
 
 *undocumented.*
+
+**Used by** (1): `slf4j-enabled?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2175))  
+**Calls** (1): [`slf4j-rank`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `slf4j-loggers`
 
@@ -3202,6 +3737,9 @@ info (2) for nil or an unknown name, as slf4j-simple falls back to INFO.
 
 *undocumented.*
 
+**Used by** (1): `__cljn-host-LoggerFactory-getLogger-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2165))  
+**Calls** (1): [`atom`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `slf4j-logger-name`
 
 **defn-** · `private` · [lines 2151–2157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2151-L2157)
@@ -3211,6 +3749,9 @@ info (2) for nil or an unknown name, as slf4j-simple falls back to INFO.
 ```
 
 The logger name of `x`: a string, or the name of a class value.
+
+**Used by** (1): `__cljn-host-LoggerFactory-getLogger-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2164))  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`ident?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-LoggerFactory-getLogger-1`
 
@@ -3224,6 +3765,8 @@ The logger name of `x`: a string, or the name of a class value.
 name of a class value; the same object for an equal name. Other arguments
 throw `:unsupported-host-call`.
 
+**Calls** (5): [`class`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`slf4j-logger-name`](clojure-native-cli-src-core_compiled_clj), [`slf4j-loggers`](clojure-native-cli-src-core_compiled_clj), [`swap!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `slf4j-enabled?`
 
 **defn-** · `private` · [lines 2170–2176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2170-L2176)
@@ -3234,6 +3777,9 @@ throw `:unsupported-host-call`.
 
 Whether Logger `l` writes level rank `rank`; other receivers throw for host
 member `member`.
+
+**Used by** (6): `slf4j-log!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2197)), `__cljn-host-isTraceEnabled-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2204)), `__cljn-host-isDebugEnabled-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2209](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2209)), `__cljn-host-isInfoEnabled-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2214](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2214)), `__cljn-host-isWarnEnabled-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2219](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2219)), `__cljn-host-isErrorEnabled-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2224](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2224))  
+**Calls** (3): [`deref`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`slf4j-threshold`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `slf4j-write!`
 
@@ -3246,6 +3792,9 @@ member `member`.
 Writes the line of `message` at level rank `rank` for Logger `l` to stderr,
 then the toString of Throwable `t` when non-nil; slf4j-simple prints the full
 stack trace there, and native throwables have no frames.
+
+**Used by** (1): `slf4j-log!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2198))  
+**Calls** (1): [`slf4j-level-names`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `slf4j-log!`
 
@@ -3260,6 +3809,9 @@ Logger `l` enables it, for host member `member`; returns nil. A second
 argument that is not a Throwable (an slf4j format argument) throws
 `:unsupported-host-call`.
 
+**Used by** (10): `__cljn-host-trace-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2229)), `__cljn-host-trace-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2234)), `__cljn-host-debug-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2239](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2239)), `__cljn-host-debug-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2244)), `__cljn-host-info-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2249)), `__cljn-host-info-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2254)), `__cljn-host-warn-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2259](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2259)), `__cljn-host-warn-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2264)), `__cljn-host-error-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2269)), `__cljn-host-error-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2274))  
+**Calls** (6): [`format`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj), [`slf4j-write!`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj), [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-isTraceEnabled-0`
 
 **defn** · `public` · [lines 2201–2204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2201-L2204)
@@ -3269,6 +3821,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.isTraceEnabled logger)`: whether the threshold is trace.
+
+**Calls** (1): [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-isDebugEnabled-0`
 
@@ -3280,6 +3834,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.isDebugEnabled logger)`: whether the threshold is debug or lower.
 
+**Calls** (1): [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-isInfoEnabled-0`
 
 **defn** · `public` · [lines 2211–2214](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2211-L2214)
@@ -3289,6 +3845,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.isInfoEnabled logger)`: whether the threshold is info or lower.
+
+**Calls** (1): [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-isWarnEnabled-0`
 
@@ -3300,6 +3858,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.isWarnEnabled logger)`: whether the threshold is warn or lower.
 
+**Calls** (1): [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-isErrorEnabled-0`
 
 **defn** · `public` · [lines 2221–2224](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2221-L2224)
@@ -3309,6 +3869,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.isErrorEnabled logger)`: whether the threshold is error or lower.
+
+**Calls** (1): [`slf4j-enabled?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-trace-1`
 
@@ -3320,6 +3882,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.trace logger message)`: logs `message` at TRACE; returns nil.
 
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-trace-2`
 
 **defn** · `public` · [lines 2231–2234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2231-L2234)
@@ -3329,6 +3893,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.trace logger message throwable)`: logs at TRACE with `throwable`.
+
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-debug-1`
 
@@ -3340,6 +3906,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.debug logger message)`: logs `message` at DEBUG; returns nil.
 
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-debug-2`
 
 **defn** · `public` · [lines 2241–2244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2241-L2244)
@@ -3349,6 +3917,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.debug logger message throwable)`: logs at DEBUG with `throwable`.
+
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-info-1`
 
@@ -3360,6 +3930,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.info logger message)`: logs `message` at INFO; returns nil.
 
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-info-2`
 
 **defn** · `public` · [lines 2251–2254](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2251-L2254)
@@ -3369,6 +3941,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.info logger message throwable)`: logs at INFO with `throwable`.
+
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-warn-1`
 
@@ -3380,6 +3954,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.warn logger message)`: logs `message` at WARN; returns nil.
 
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-warn-2`
 
 **defn** · `public` · [lines 2261–2264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2261-L2264)
@@ -3389,6 +3965,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.warn logger message throwable)`: logs at WARN with `throwable`.
+
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-error-1`
 
@@ -3400,6 +3978,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 `(.error logger message)`: logs `message` at ERROR; returns nil.
 
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-error-2`
 
 **defn** · `public` · [lines 2271–2274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2271-L2274)
@@ -3409,6 +3989,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(.error logger message throwable)`: logs at ERROR with `throwable`.
+
+**Calls** (1): [`slf4j-log!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `slf4j-mdc`
 
@@ -3420,6 +4002,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 
 *undocumented.*
 
+**Used by** (1): `__cljn-host-MDC-getMDCAdapter-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2283))  
+
 ### `__cljn-host-MDC-getMDCAdapter-0`
 
 **defn** · `public` · [lines 2280–2283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2280-L2283)
@@ -3429,6 +4013,8 @@ argument that is not a Throwable (an slf4j format argument) throws
 ```
 
 `(MDC/getMDCAdapter)`: the no-op MDC adapter, always the same object.
+
+**Calls** (1): [`slf4j-mdc`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `mdc-noop`
 
@@ -3441,6 +4027,9 @@ argument that is not a Throwable (an slf4j format argument) throws
 Returns nil for MDC adapter `a`; other receivers throw for host member
 `member`.
 
+**Used by** (6): `__cljn-host-get-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2295](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2295)), `__cljn-host-put-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2300)), `__cljn-host-remove-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2305)), `__cljn-host-clear-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2310](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2310)), `__cljn-host-setContextMap-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2315)), `__cljn-host-getCopyOfContextMap-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2320))  
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-get-1`
 
 **defn** · `public` · [lines 2292–2295](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2292-L2295)
@@ -3450,6 +4039,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 ```
 
 `(.get mdc key)`: nil, as the no-op adapter stores nothing.
+
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-put-2`
 
@@ -3461,6 +4052,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 
 `(.put mdc key value)`: does nothing; returns nil.
 
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-remove-1`
 
 **defn** · `public` · [lines 2302–2305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2302-L2305)
@@ -3470,6 +4063,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 ```
 
 `(.remove mdc key)`: does nothing; returns nil.
+
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-clear-0`
 
@@ -3481,6 +4076,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 
 `(.clear mdc)`: does nothing; returns nil.
 
+**Calls** (1): [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-setContextMap-1`
 
 **defn** · `public` · [lines 2312–2315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2312-L2315)
@@ -3491,6 +4088,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 
 `(.setContextMap mdc m)`: does nothing; returns nil.
 
+**Calls** (1): [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getCopyOfContextMap-0`
 
 **defn** · `public` · [lines 2317–2320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2317-L2320)
@@ -3500,6 +4099,8 @@ Returns nil for MDC adapter `a`; other receivers throw for host member
 ```
 
 `(.getCopyOfContextMap mdc)`: nil, as the no-op adapter returns null.
+
+**Calls** (1): [`mdc-noop`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `filterv`
 
@@ -3563,6 +4164,9 @@ Offsets count UTF-16 units, as on the JVM (#322); a bound inside a character
 outside the BMP keeps its surrogate half. Offsets out of range are fatal, where
 the JVM throws StringIndexOutOfBoundsException.
 
+**Used by** (17): `group-digits` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L603](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L603)), `radix-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L652](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L652)), `scan-chars` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L677](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L677)), `directive-at` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L695](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L695)), `pad-text` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L722](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L722)), `format` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L746](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L746)), `host-substring` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L924](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L924)), `__cljn-host-lastIndexOf-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L991](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L991)), `__cljn-host-regionMatches-4` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1019](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1019)), `simple-class-name` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1817](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1817)), `__cljn-host-nextToken-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2831](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2831)), `append-escaped` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3720](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3720)) and 5 more  
+**Calls** (1): [`range`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `pr-str`
 
 **defn** · `public` · [lines 2356–2366](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2356-L2366)
@@ -3577,6 +4181,8 @@ Returns the `pr` form of the arguments as one string, separated by spaces.
 
 Eager. Strings are quoted with escapes and characters printed by name at every
 level, as on the JVM (#350); `*print-readably*` is not supported.
+
+**Used by** (2): `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L72)), `print-method` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2380))  
 
 ### `print-method`
 
@@ -3595,6 +4201,9 @@ native form. Unlike the JVM, other values (numbers, strings, collections) never
 call it, and `*print-readably*`, `print-dup` and `:type` metadata dispatch are
 not supported.
 
+**Used by** (2): `print-method :default` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2387](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2387)), `print-with-method` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2391](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2391))  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`pr-str`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `print-method :default`
 
 **defmethod** · `public` · [lines 2387–2388](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2387-L2388)
@@ -3605,6 +4214,8 @@ not supported.
 
 *undocumented.*
 
+**Calls** (1): [`print-method`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `print-with-method`
 
 **defn-** · `private` · [lines 2390–2395](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2390-L2395)
@@ -3614,6 +4225,9 @@ not supported.
 ```
 
 Returns the text `(print-method x w)` writes to a fresh string Writer.
+
+**Used by** (1): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2397](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2397))  
+**Calls** (1): [`print-method`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-record-field`
 
@@ -3628,6 +4242,8 @@ program: the value of that field of record `r`. A value that is not a record
 with that field throws `ex-info` with `{:kind :unsupported-host-call}`, where
 the JVM throws IllegalArgumentException.
 
+**Calls** (3): [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`record?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `output-stream-write!`
 
 **defn-** · `private` · [lines 2415–2426](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2415-L2426)
@@ -3640,6 +4256,9 @@ Writes `x` to native byte output stream `out` (#413): byte array `x` as is, an
 integer as the byte `(mod x 256)` as java.io.OutputStream.write(int) does, and
 a string or character as its UTF-8 bytes, for the OutputStreamWriter view.
 Returns nil; other arguments throw `:unsupported-host-call`.
+
+**Used by** (1): `__cljn-host-write-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2432](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2432))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-write-1`
 
@@ -3656,6 +4275,8 @@ ByteArrayOutputStream, or an OutputStreamWriter over one, see
 writer view. On a WritableByteChannel, see `channel-write!` (#422). Another receiver or argument throws `ex-info` with `{:kind
 :unsupported-host-call}`, where the JVM throws IllegalArgumentException.
 
+**Calls** (6): [`byte`](clojure-native-cli-src-core_compiled_clj), [`channel-write!`](clojure-native-cli-src-core_compiled_clj), [`ex-info`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`output-stream-write!`](clojure-native-cli-src-core_compiled_clj), [`writable-channel?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `piped-input?`
 
 **defn-** · `private` · [lines 2452–2455](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2452-L2455)
@@ -3666,6 +4287,8 @@ writer view. On a WritableByteChannel, see `channel-write!` (#422). Another rece
 
 Whether `x` is a java.io.PipedInputStream host object.
 
+**Used by** (5): `native-input` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2481](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2481)), `input-stream?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2492](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2492)), `__cljn-host-connect-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2533](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2533)), `__cljn-host-close-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2899](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2899)), `__cljn-closeable-instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3031](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3031))  
+
 ### `pipe-error`
 
 **defn-** · `private` · [lines 2457–2460](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2457-L2460)
@@ -3675,6 +4298,9 @@ Whether `x` is a java.io.PipedInputStream host object.
 ```
 
 Throws java.io.IOException with `message`, as the JVM pipe does.
+
+**Used by** (2): `piped-source!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2471](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2471)), `__cljn-host-connect-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2534](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2534))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `piped-source!`
 
@@ -3689,6 +4315,9 @@ bytes written to the connected output so far: with one thread, the writer of
 `piped-input-stream` has finished by then, while a JVM reader would block for
 later writes. An unconnected or closed pipe throws IOException.
 
+**Used by** (1): `native-input` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2481](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2481))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`pipe-error`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `native-input`
 
 **defn-** · `private` · [lines 2478–2481](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2478-L2481)
@@ -3699,6 +4328,9 @@ later writes. An unconnected or closed pipe throws IOException.
 
 The native byte input stream that input stream `in` reads from.
 
+**Used by** (2): `read-byte!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2503](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2503)), `remaining-bytes!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2513](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2513))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`piped-input?`](clojure-native-cli-src-core_compiled_clj), [`piped-source!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `pushback-input?`
 
 **defn-** · `private` · [lines 2483–2486](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2483-L2486)
@@ -3708,6 +4340,8 @@ The native byte input stream that input stream `in` reads from.
 ```
 
 Whether `x` is a java.io.PushbackInputStream host object.
+
+**Used by** (6): `input-stream?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2492](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2492)), `read-byte!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2498](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2498)), `remaining-bytes!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2509](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2509)), `__cljn-host-unread-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2887](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2887)), `__cljn-host-close-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2898](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2898)), `__cljn-closeable-instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3031](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3031))  
 
 ### `input-stream?`
 
@@ -3720,6 +4354,9 @@ Whether `x` is a java.io.PushbackInputStream host object.
 Whether `x` is a java.io.InputStream view: a native byte input stream, a
 PushbackInputStream or a PipedInputStream.
 
+**Used by** (4): `__cljn-host-new-PushbackInputStream-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2871](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2871)), `__cljn-host-read-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2879](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2879)), `__cljn-host-new-InputStreamReader-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2917](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2917)), `__cljn-host-Channels-newChannel-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3041](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3041))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`piped-input?`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `read-byte!`
 
 **defn-** · `private` · [lines 2494–2504](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2494-L2504)
@@ -3731,6 +4368,9 @@ PushbackInputStream or a PipedInputStream.
 The next byte (0..255) of input stream `in`, or -1 at its end; pushed-back
 bytes come first.
 
+**Used by** (1): `__cljn-host-read-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2879](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2879))  
+**Calls** (6): [`byte`](clojure-native-cli-src-core_compiled_clj), [`native-input`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `remaining-bytes!`
 
 **defn-** · `private` · [lines 2506–2513](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2506-L2513)
@@ -3740,6 +4380,9 @@ bytes come first.
 ```
 
 A vector of the bytes (0..255) left in input stream `in`, consuming them.
+
+**Used by** (1): `__cljn-host-new-InputStreamReader-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2918](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2918))  
+**Calls** (4): [`into`](clojure-native-cli-src-core_compiled_clj), [`native-input`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-PipedInputStream-0`
 
@@ -3763,6 +4406,8 @@ reads without a second thread (#432).
 `(PipedOutputStream.)`: a new native byte output stream, without the JVM's
 1024-byte pipe buffer, so writes never block (#432).
 
+**Calls** (1): [`byte`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-connect-1`
 
 **defn** · `public` · [lines 2527–2535](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2527-L2535)
@@ -3775,6 +4420,8 @@ reads without a second thread (#432).
 returns nil. A connected pipe throws IOException `Already connected`; other
 arguments throw `:unsupported-host-call`.
 
+**Calls** (4): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`pipe-error`](clojure-native-cli-src-core_compiled_clj), [`piped-input?`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getBytes-0`
 
 **defn** · `public` · [lines 2537–2541](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2537-L2541)
@@ -3785,6 +4432,9 @@ arguments throw `:unsupported-host-call`.
 
 `(.getBytes s)`: the UTF-8 bytes of string `s`, the JVM default charset since
 JDK 18. Other receivers throw `:unsupported-host-call`.
+
+**Used by** (1): `__cljn-host-getBytes-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2544))  
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getBytes-1`
 
@@ -3798,6 +4448,8 @@ JDK 18. Other receivers throw `:unsupported-host-call`.
 by name or as a Charset value (#452); other charsets throw
 `:unsupported-host-call` (#432).
 
+**Calls** (2): [`__cljn-host-getBytes-0`](clojure-native-cli-src-core_compiled_clj), [`url-utf-8!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `byte-octet`
 
 **defn-** · `private` · [lines 2556–2559](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2556-L2559)
@@ -3807,6 +4459,8 @@ by name or as a Charset value (#452); other charsets throw
 ```
 
 The octet 0..255 of the low 8 bits of number `x`, as Number.byteValue keeps.
+
+**Used by** (2): `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2570](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2570)), `aset` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2608](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2608))  
 
 ### `byte-array`
 
@@ -3823,6 +4477,9 @@ init)` `size` copies of number `init`, or the first `size` items of collection
 `init` followed by zeros. Eager, O(n). A negative size throws
 `:unsupported-host-call`, where the JVM throws NegativeArraySizeException.
 
+**Used by** (2): `bytes` in [io.clj](examples-protobuffer-jvm-cljn-io_clj) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L7)), `response-bytes` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L49))  
+**Calls** (8): [`byte`](clojure-native-cli-src-core_compiled_clj), [`byte-octet`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`number?`](clojure-native-cli-src-core_compiled_clj), [`repeat`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `byte-index!`
 
 **defn-** · `private` · [lines 2580–2587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2580-L2587)
@@ -3833,6 +4490,9 @@ init)` `size` copies of number `init`, or the first `size` items of collection
 
 Throws ArrayIndexOutOfBoundsException with the JVM's message unless integer
 `i` indexes byte array `bs`.
+
+**Used by** (2): `aget` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2596](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2596)), `aset` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2607](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2607))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `aget`
 
@@ -3847,6 +4507,8 @@ outside the array throws ArrayIndexOutOfBoundsException; any other array type
 throws `:unsupported-host-call`, as byte arrays are the only native arrays.
 O(1).
 
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`byte-index!`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `aset`
 
 **defn** · `public` · [lines 2600–2610](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2600-L2610)
@@ -3860,6 +4522,8 @@ An index outside the array throws ArrayIndexOutOfBoundsException. As the JVM's
 reflective call, a non-Byte value (such as a long) throws, here
 `:unsupported-host-call`; so does any other array type. O(1).
 
+**Calls** (5): [`__cljn-byte?`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`byte-index!`](clojure-native-cli-src-core_compiled_clj), [`byte-octet`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `alength`
 
 **defn** · `public` · [lines 2612–2616](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2612-L2616)
@@ -3870,6 +4534,9 @@ reflective call, a non-Byte value (such as a long) throws, here
 
 Returns the number of items of byte array `array`; any other value throws
 `:unsupported-host-call`. O(1).
+
+**Used by** (2): `byte-count` in [io.clj](examples-protobuffer-jvm-cljn-io_clj) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/io.clj#L21)), `write-response!` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L79))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `decode-utf-8`
 
@@ -3882,6 +4549,9 @@ Returns the number of items of byte array `array`; any other value throws
 The string of byte array `bs` decoded as UTF-8, malformed input replaced by
 U+FFFD as `new String(bytes, UTF_8)` does.
 
+**Used by** (2): `__cljn-host-new-String-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2630](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2630)), `__cljn-host-new-String-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2642](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2642))  
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`utf8-decode-replacing`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-String-1`
 
 **defn** · `public` · [lines 2624–2632](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2624-L2632)
@@ -3893,6 +4563,8 @@ U+FFFD as `new String(bytes, UTF_8)` does.
 `(String. x)`: byte array `x` decoded as UTF-8 (the JVM default charset), with
 malformed input replaced by U+FFFD, or a string `x` itself. Other values throw
 `:unsupported-host-call`.
+
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`decode-utf-8`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-String-2`
 
@@ -3907,6 +4579,8 @@ name or a Charset value, with malformed input replaced by U+FFFD. Another
 charset name throws UnsupportedEncodingException with the name as message, as
 the JVM does only for names it does not support.
 
+**Calls** (5): [`byte`](clojure-native-cli-src-core_compiled_clj), [`decode-utf-8`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`utf-8-charset?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `base64-alphabet`
 
 **def** · `private` · [lines 2647–2648](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2647-L2648)
@@ -3916,6 +4590,8 @@ the JVM does only for names it does not support.
 ```
 
 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+**Used by** (1): `base64-encode-unit` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2666](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2666))  
 
 ### `__cljn-host-Base64-getEncoder-0`
 
@@ -3948,6 +4624,9 @@ ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
 Appends to vector `out` the four ASCII codes encoding the `k` (1..3) octets of
 byte array `bs` at index `i`, padded with `=` (61).
 
+**Used by** (1): `__cljn-host-encode-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2682](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2682))  
+**Calls** (2): [`base64-alphabet`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-encode-1`
 
 **defn** · `public` · [lines 2673–2684](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2673-L2684)
@@ -3960,6 +4639,8 @@ byte array `bs` at index `i`, padded with `=` (61).
 array `bs`, padded with `=`. Eager, O(n). Other receivers or arguments throw
 `:unsupported-host-call`.
 
+**Calls** (4): [`base64-encode-unit`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`min`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `base64-error`
 
 **defn-** · `private` · [lines 2686–2689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2686-L2689)
@@ -3969,6 +4650,9 @@ array `bs`, padded with `=`. Eager, O(n). Other receivers or arguments throw
 ```
 
 Throws IllegalArgumentException with the JDK Base64 decoder's `message`.
+
+**Used by** (4): `base64-illegal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2709](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2709)), `base64-padding-end` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2718](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2718)), `base64-flush` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2730](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2730)), `__cljn-host-decode-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2777](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2777))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `base64-value`
 
@@ -3980,6 +4664,8 @@ Throws IllegalArgumentException with the JDK Base64 decoder's `message`.
 
 The sextet of ASCII code `b` in the basic alphabet, -2 for `=`, or -1.
 
+**Used by** (1): `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2748](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2748))  
+
 ### `base64-illegal`
 
 **defn-** · `private` · [lines 2703–2710](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2703-L2710)
@@ -3990,6 +4676,9 @@ The sextet of ASCII code `b` in the basic alphabet, -2 for `=`, or -1.
 
 Throws the error of illegal input byte `b` (0..255), named in signed
 lowercase hex as the JDK's Integer.toString(b, 16).
+
+**Used by** (1): `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2752](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2752))  
+**Calls** (4): [`base64-error`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`format`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `base64-padding-end`
 
@@ -4003,6 +4692,9 @@ The index after the `=` padding that ends a unit at index `sp` (just past the
 first `=`) with `shift` bits pending, as the JDK decoder accepts it; a lone
 `=` after two sextets or a `=` opening a unit throws.
 
+**Used by** (1): `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2750](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2750))  
+**Calls** (3): [`base64-error`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`not=`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `base64-flush`
 
 **defn-** · `private` · [lines 2723–2731](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2723-L2731)
@@ -4014,6 +4706,9 @@ first `=`) with `shift` bits pending, as the JDK decoder accepts it; a lone
 Appends to `out` the octets left in `bits` when decoding stops with `shift`;
 a unit with a single sextet throws.
 
+**Used by** (1): `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2746](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2746))  
+**Calls** (1): [`base64-error`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `base64-emit`
 
 **defn-** · `private` · [lines 2733–2736](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2733-L2736)
@@ -4023,6 +4718,8 @@ a unit with a single sextet throws.
 ```
 
 Appends the three octets of the 24-bit unit `bits` to `out`.
+
+**Used by** (1): `base64-decode-octets` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2753](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2753))  
 
 ### `base64-decode-octets`
 
@@ -4036,6 +4733,9 @@ Decodes vector `src` of input bytes (0..255) as the JDK basic decoder:
 returns `[octets end]`, where `end` is the index after the last consumed byte
 (padding included). Illegal bytes and malformed padding throw.
 
+**Used by** (1): `__cljn-host-decode-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2778](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2778))  
+**Calls** (8): [`base64-emit`](clojure-native-cli-src-core_compiled_clj), [`base64-flush`](clojure-native-cli-src-core_compiled_clj), [`base64-illegal`](clojure-native-cli-src-core_compiled_clj), [`base64-padding-end`](clojure-native-cli-src-core_compiled_clj), [`base64-value`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `base64-source`
 
 **defn-** · `private` · [lines 2757–2763](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2757-L2763)
@@ -4046,6 +4746,9 @@ returns `[octets end]`, where `end` is the index after the last consumed byte
 
 The input bytes (0..255) of `.decode` argument `x`: a byte array, or a
 string encoded as ISO-8859-1 (other characters become `?`); nil otherwise.
+
+**Used by** (1): `__cljn-host-decode-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2772](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2772))  
+**Calls** (1): [`byte`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-decode-1`
 
@@ -4061,6 +4764,8 @@ malformed padding or bytes after the padding throw IllegalArgumentException
 with the JDK's message. Eager, O(n). Other receivers or arguments throw
 `:unsupported-host-call`.
 
+**Calls** (5): [`base64-decode-octets`](clojure-native-cli-src-core_compiled_clj), [`base64-error`](clojure-native-cli-src-core_compiled_clj), [`base64-source`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-StringTokenizer-2`
 
 **defn** · `public` · [lines 2785–2793](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2785-L2793)
@@ -4074,6 +4779,8 @@ are the UTF-16 units of string `delims`; a host object with slots `[s
 delimiter-set position]`. Delimiters are never returned as tokens. Other
 arguments throw `:unsupported-host-call`.
 
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `tokenizer-skip`
 
 **defn-** · `private` · [lines 2795–2803](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2795-L2803)
@@ -4084,6 +4791,8 @@ arguments throw `:unsupported-host-call`.
 
 The first index at or after `i` of string `s` whose unit is (when `in?`) or
 is not (when not `in?`) in set `delims`, or the length of `s`.
+
+**Used by** (2): `tokenizer-start` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2811](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2811)), `__cljn-host-nextToken-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2829](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2829))  
 
 ### `tokenizer-start`
 
@@ -4097,6 +4806,9 @@ The index of the next token of StringTokenizer `t` for host member `member`,
 or the length of its string when no token remains; other receivers throw
 `:unsupported-host-call`.
 
+**Used by** (2): `__cljn-host-hasMoreTokens-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2818](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2818)), `__cljn-host-nextToken-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2825](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2825))  
+**Calls** (3): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`tokenizer-skip`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-hasMoreTokens-0`
 
 **defn** · `public` · [lines 2815–2818](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2815-L2818)
@@ -4106,6 +4818,8 @@ or the length of its string when no token remains; other receivers throw
 ```
 
 `(.hasMoreTokens t)`: whether StringTokenizer `t` has another token.
+
+**Calls** (1): [`tokenizer-start`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-nextToken-0`
 
@@ -4119,6 +4833,8 @@ or the length of its string when no token remains; other receivers throw
 non-delimiter units, advancing past it; with no token left, throws
 NoSuchElementException without a message.
 
+**Calls** (5): [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj), [`tokenizer-skip`](clojure-native-cli-src-core_compiled_clj), [`tokenizer-start`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-MapEntry-2`
 
 **defn** · `public` · [lines 2833–2838](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2833-L2838)
@@ -4131,6 +4847,8 @@ NoSuchElementException without a message.
 entries are natively (RUNTIME_SPEC), so `key` and `val` read it. Unlike the
 JVM, its class is the vector class and `map-entry?` is not provided.
 
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`key`](clojure-native-cli-src-core_compiled_clj), [`val`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-ByteArrayInputStream-1`
 
 **defn** · `public` · [lines 2840–2844](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2840-L2844)
@@ -4142,6 +4860,8 @@ JVM, its class is the vector class and `map-entry?` is not provided.
 `(ByteArrayInputStream. b)`: a native byte input stream over byte array `b`.
 Another argument throws `:unsupported-host-call`.
 
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-ByteArrayOutputStream-0`
 
 **defn** · `public` · [lines 2846–2849](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2846-L2849)
@@ -4151,6 +4871,8 @@ Another argument throws `:unsupported-host-call`.
 ```
 
 `(ByteArrayOutputStream.)`: a new native byte output stream.
+
+**Calls** (1): [`byte`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-ByteArrayOutputStream-1`
 
@@ -4164,6 +4886,8 @@ Another argument throws `:unsupported-host-call`.
 only validated. A negative size throws IllegalArgumentException, as on the
 JVM, and a non-integer `:unsupported-host-call`.
 
+**Calls** (4): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-toByteArray-0`
 
 **defn** · `public` · [lines 2862–2865](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2862-L2865)
@@ -4173,6 +4897,8 @@ JVM, and a non-integer `:unsupported-host-call`.
 ```
 
 `(.toByteArray out)`: the bytes written so far to byte output stream `out`.
+
+**Calls** (2): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-PushbackInputStream-1`
 
@@ -4185,6 +4911,8 @@ JVM, and a non-integer `:unsupported-host-call`.
 `(PushbackInputStream. in)`: a stream reading input stream `in` that can push
 one byte back.
 
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`input-stream?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-read-0`
 
 **defn** · `public` · [lines 2875–2879](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2875-L2879)
@@ -4195,6 +4923,8 @@ one byte back.
 
 `(.read in)`: the next byte (0..255) of input stream `in`, or -1 at its end.
 Other receivers throw `:unsupported-host-call`.
+
+**Calls** (5): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`input-stream?`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`read-byte!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-unread-1`
 
@@ -4208,6 +4938,8 @@ Other receivers throw `:unsupported-host-call`.
 Its buffer holds one byte, as by default on the JVM: a second unread before a
 read throws java.io.IOException `Push back buffer is full`.
 
+**Calls** (6): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-close-0`
 
 **defn** · `public` · [lines 2892–2903](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2892-L2903)
@@ -4220,6 +4952,8 @@ read throws java.io.IOException `Push back buffer is full`.
 PushbackInputStream or a channel (#422); returns nil. Other receivers throw
 `:unsupported-host-call`.
 
+**Calls** (5): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`piped-input?`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj), [`readable-channel?`](clojure-native-cli-src-core_compiled_clj), [`writable-channel?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-flush-0`
 
 **defn** · `public` · [lines 2905–2908](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2905-L2908)
@@ -4229,6 +4963,8 @@ PushbackInputStream or a channel (#422); returns nil. Other receivers throw
 ```
 
 `(.flush w)`: flushes writer or output stream `w`; returns nil.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-InputStreamReader-2`
 
@@ -4243,6 +4979,9 @@ decoded as UTF-8, malformed input replaced by U+FFFD as on the JVM. The bytes
 are read eagerly into a native string reader. Charsets other than UTF-8
 throw `:unsupported-host-call`.
 
+**Used by** (1): `__cljn-host-new-InputStreamReader-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2922](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2922))  
+**Calls** (6): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`input-stream?`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj), [`remaining-bytes!`](clojure-native-cli-src-core_compiled_clj), [`url-utf-8!`](clojure-native-cli-src-core_compiled_clj), [`utf8-decode-replacing`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-InputStreamReader-1`
 
 **defn** · `public` · [lines 2921–2925](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2921-L2925)
@@ -4254,6 +4993,8 @@ throw `:unsupported-host-call`.
 `(InputStreamReader. in)`: see `__cljn-host-new-InputStreamReader-2`; the
 default charset is UTF-8, as on JDK 18 and later.
 
+**Calls** (1): [`__cljn-host-new-InputStreamReader-2`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-PushbackReader-1`
 
 **defn** · `public` · [lines 2927–2931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2927-L2931)
@@ -4264,6 +5005,8 @@ default charset is UTF-8, as on JDK 18 and later.
 
 `(PushbackReader. r)`: native reader `r` itself, which already supports
 pushing one character back.
+
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-OutputStreamWriter-2`
 
@@ -4277,6 +5020,9 @@ pushing one character back.
 text writes (`*out*` bindings, `.write`) append UTF-8, so the writer has no
 buffer of its own. Charsets other than UTF-8 throw `:unsupported-host-call`.
 
+**Used by** (1): `__cljn-host-new-OutputStreamWriter-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2942](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2942))  
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`url-utf-8!`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-OutputStreamWriter-1`
 
 **defn** · `public` · [lines 2941–2945](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2941-L2945)
@@ -4288,6 +5034,8 @@ buffer of its own. Charsets other than UTF-8 throw `:unsupported-host-call`.
 `(OutputStreamWriter. out)`: see `__cljn-host-new-OutputStreamWriter-2`, in
 UTF-8.
 
+**Calls** (1): [`__cljn-host-new-OutputStreamWriter-2`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `byte-buffer?`
 
 **defn-** · `private` · [lines 2952–2955](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2952-L2955)
@@ -4297,6 +5045,8 @@ UTF-8.
 ```
 
 Whether `x` is a java.nio.ByteBuffer host object.
+
+**Used by** (3): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1160](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1160)), `__cljn-host-capacity-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1169)), `buffer-member` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2976](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2976))  
 
 ### `writable-channel?`
 
@@ -4308,6 +5058,8 @@ Whether `x` is a java.nio.ByteBuffer host object.
 
 Whether `x` is a channel from `Channels/newChannel` over an output stream.
 
+**Used by** (4): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2411](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2411)), `__cljn-host-write-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2438](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2438)), `__cljn-host-close-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2900](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2900)), `__cljn-closeable-instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3032](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3032))  
+
 ### `readable-channel?`
 
 **defn-** · `private` · [lines 2962–2965](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2962-L2965)
@@ -4318,6 +5070,8 @@ Whether `x` is a channel from `Channels/newChannel` over an output stream.
 
 Whether `x` is a channel from `Channels/newChannel` over an input stream.
 
+**Used by** (4): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2411](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2411)), `__cljn-host-close-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2900](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2900)), `__cljn-closeable-instance?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3032](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3032)), `__cljn-host-Channels-newInputStream-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3050](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3050))  
+
 ### `byte-buffer-of`
 
 **defn-** · `private` · [lines 2967–2970](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2967-L2970)
@@ -4327,6 +5081,9 @@ Whether `x` is a channel from `Channels/newChannel` over an input stream.
 ```
 
 A ByteBuffer over byte array `b`, positioned at 0 with its whole size as limit.
+
+**Used by** (2): `__cljn-host-ByteBuffer-wrap-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2982](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2982)), `__cljn-host-ByteBuffer-allocate-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2992](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2992))  
+**Calls** (1): [`byte`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `buffer-member`
 
@@ -4339,6 +5096,9 @@ A ByteBuffer over byte array `b`, positioned at 0 with its whole size as limit.
 Slot `i` of ByteBuffer `bb` for member `member`; other receivers throw
 `:unsupported-host-call`.
 
+**Used by** (4): `__cljn-host-position-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2997](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2997)), `__cljn-host-limit-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3002](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3002)), `__cljn-host-remaining-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3007](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3007)), `channel-write!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3019](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3019))  
+**Calls** (2): [`byte-buffer?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-ByteBuffer-wrap-1`
 
 **defn** · `public` · [lines 2978–2982](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2978-L2982)
@@ -4349,6 +5109,8 @@ Slot `i` of ByteBuffer `bb` for member `member`; other receivers throw
 
 `(ByteBuffer/wrap b)`: a buffer over byte array `b` (shared, as on the JVM,
 though native byte arrays are immutable).
+
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`byte-buffer-of`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-ByteBuffer-allocate-1`
 
@@ -4361,6 +5123,8 @@ though native byte arrays are immutable).
 `(ByteBuffer/allocate n)`: a buffer of `n` zero bytes. A negative `n` throws
 IllegalArgumentException with the JVM message.
 
+**Calls** (6): [`byte-buffer-of`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`neg?`](clojure-native-cli-src-core_compiled_clj), [`repeat`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-position-0`
 
 **defn** · `public` · [lines 2994–2997](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2994-L2997)
@@ -4370,6 +5134,8 @@ IllegalArgumentException with the JVM message.
 ```
 
 `(.position bb)`: the index of the next byte ByteBuffer `bb` gives.
+
+**Calls** (3): [`buffer-member`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-limit-0`
 
@@ -4381,6 +5147,8 @@ IllegalArgumentException with the JVM message.
 
 `(.limit bb)`: the index after the last byte ByteBuffer `bb` gives.
 
+**Calls** (2): [`buffer-member`](clojure-native-cli-src-core_compiled_clj), [`byte`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-remaining-0`
 
 **defn** · `public` · [lines 3004–3007](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3004-L3007)
@@ -4391,6 +5159,9 @@ IllegalArgumentException with the JVM message.
 
 `(.remaining bb)`: the bytes left between position and limit of `bb`.
 
+**Used by** (1): `__cljn-host-hasRemaining-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3012](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3012))  
+**Calls** (1): [`buffer-member`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-hasRemaining-0`
 
 **defn** · `public` · [lines 3009–3012](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3009-L3012)
@@ -4400,6 +5171,8 @@ IllegalArgumentException with the JVM message.
 ```
 
 `(.hasRemaining bb)`: whether ByteBuffer `bb` has bytes left.
+
+**Calls** (2): [`__cljn-host-remaining-0`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `channel-write!`
 
@@ -4413,6 +5186,9 @@ IllegalArgumentException with the JVM message.
 ByteBuffer `bb` to the channel's stream, moves `bb`'s position to its limit
 and returns the number of bytes written.
 
+**Used by** (2): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2411](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2411)), `__cljn-host-write-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2433](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2433))  
+**Calls** (2): [`buffer-member`](clojure-native-cli-src-core_compiled_clj), [`subvec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-closeable-instance?`
 
 **defn** · `public` · [lines 3026–3032](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3026-L3032)
@@ -4425,6 +5201,8 @@ Internal: `(instance? java.io.Closeable x)` (#431): true for native streams,
 readers and writers, PushbackInputStream and PipedInputStream objects and
 channels.
 
+**Calls** (5): [`instance?`](clojure-native-cli-src-core_compiled_clj), [`piped-input?`](clojure-native-cli-src-core_compiled_clj), [`pushback-input?`](clojure-native-cli-src-core_compiled_clj), [`readable-channel?`](clojure-native-cli-src-core_compiled_clj), [`writable-channel?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Channels-newChannel-1`
 
 **defn** · `public` · [lines 3034–3043](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3034-L3043)
@@ -4435,6 +5213,8 @@ channels.
 
 `(Channels/newChannel stream)`: a writable channel over native byte output
 stream `stream`, or a readable channel over input stream `stream`.
+
+**Calls** (3): [`byte`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`input-stream?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Channels-newInputStream-1`
 
@@ -4448,6 +5228,8 @@ stream `stream`, or a readable channel over input stream `stream`.
 channel from `Channels/newChannel`, read from its current position; the JVM
 returns a new stream over the channel.
 
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`readable-channel?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `boolean`
 
 **defn** · `public` · [lines 3054–3057](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3054-L3057)
@@ -4458,6 +5240,8 @@ returns a new stream over the channel.
 
 Returns true when `x` is truthy and false for nil and false.
 
+**Used by** (3): `__cljn-host-Boolean-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1755](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1755)), `boolean?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3060](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3060)), `compare-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3374](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3374))  
+
 ### `boolean?`
 
 **defn** · `public` · [lines 3059–3062](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3059-L3062)
@@ -4467,6 +5251,9 @@ Returns true when `x` is truthy and false for nil and false.
 ```
 
 Returns true when `x` is the boolean `true` or `false`.
+
+**Used by** (1): `__cljn-host-Boolean-valueOf-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1759](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1759))  
+**Calls** (1): [`boolean`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `simple-keyword?`
 
@@ -4488,6 +5275,8 @@ Returns true when `x` is a keyword without a namespace.
 
 Returns true when `x` is a keyword or a symbol.
 
+**Used by** (4): `__cljn-host-getName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1903](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1903)), `slf4j-logger-name` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2156)), `simple-ident?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3077](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3077)), `qualified-ident?` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3082](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3082))  
+
 ### `simple-ident?`
 
 **defn** · `public` · [lines 3074–3077](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3074-L3077)
@@ -4498,6 +5287,8 @@ Returns true when `x` is a keyword or a symbol.
 
 Returns true when `x` is a keyword or symbol without a namespace.
 
+**Calls** (1): [`ident?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `qualified-ident?`
 
 **defn** · `public` · [lines 3079–3082](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3079-L3082)
@@ -4507,6 +5298,8 @@ Returns true when `x` is a keyword or symbol without a namespace.
 ```
 
 Returns true when `x` is a keyword or symbol with a namespace.
+
+**Calls** (2): [`ident?`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `simple-symbol?`
 
@@ -4528,6 +5321,8 @@ Returns true when `x` is a symbol without a namespace.
 
 Returns true when `x` is a symbol with a namespace.
 
+**Calls** (1): [`some?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `qualified-keyword?`
 
 **defn** · `public` · [lines 3094–3097](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3094-L3097)
@@ -4537,6 +5332,8 @@ Returns true when `x` is a symbol with a namespace.
 ```
 
 Returns true when `x` is a keyword with a namespace.
+
+**Calls** (1): [`some?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `array-map`
 
@@ -4577,6 +5374,9 @@ Returns true when the arguments are not all equal: the negation of `=`.
 Accepts one or more arguments of any type; `(not= x)` is false, as on the JVM.
 Comparison is eager and stops at the first unequal adjacent pair.
 
+**Used by** (4): `check-flags` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L709](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L709)), `__cljn-host-Math-floorDiv-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1403)), `base64-padding-end` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2719](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2719)), `expand-replacement` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3744](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3744))  
+**Calls** (1): [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `comp`
 
 **defn** · `public` · [lines 3130–3145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3130-L3145)
@@ -4593,6 +5393,8 @@ Returns the composition of `fs`, applied right to left.
 With no function it returns `identity` and with one it returns that function.
 The rightmost function receives every argument of a call, as on the JVM; zero
 to three arguments avoid `apply`.
+
+**Used by** (2): `(top level)` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L93)), `(top level)` in [reader-resolution-export.clj](scripts-reader-resolution-export_clj) ([L5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/reader-resolution-export.clj#L5))  
 
 ### `identity`
 
@@ -4641,6 +5443,9 @@ Eager (the JVM's is lazy); accepts any number of collections, nil or empty
 ones contributing nothing. The last collection is copied into a list first,
 because native `cons` onto a vector drops it (#287).
 
+**Used by** (3): `mapcat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3178)), `partition-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3461)), `partial` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3508](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3508))  
+**Calls** (2): [`into`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `mapcat`
 
 **defn** · `public` · [lines 3173–3178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3173-L3178)
@@ -4652,6 +5457,9 @@ because native `cons` onto a vector drops it (#287).
 Eagerly concatenates the collections returned by applying `f` to `coll`.
 
 The result starts as a list and this subset accepts one input collection.
+
+**Used by** (2): `libspec` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L41)), `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L66))  
+**Calls** (1): [`concat`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `count-if`
 
@@ -4678,6 +5486,9 @@ the JVM. The value is a native host object: `type` returns its class, `catch`
 of ExceptionInfo, RuntimeException, Exception or Throwable selects it, and
 `str` gives `clojure.lang.ExceptionInfo: msg {data}`.
 
+**Used by** (24): `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L111)), `range` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L230](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L230)), `subvec` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L268)), `format-integer` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L627](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L627)), `format-arg` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L665](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L665)), `directive-at` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L694)), `check-flags` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L705](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L705)), `format` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L740](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L740)), `host-unsupported` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L881](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L881)), `host-out-of-bounds` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L890](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L890)), `host-negative-size` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1125)), `__cljn-host-new-ExceptionInfo-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1241)) and 12 more  
+**Calls** (3): [`class`](clojure-native-cli-src-core_compiled_clj), [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `ex-data`
 
 **defn** · `public` · [lines 3198–3208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3198-L3208)
@@ -4702,6 +5513,8 @@ a `:kind`, where the JVM throws exceptions of specific classes.
 
 Returns the message of throwable `e`, or nil for other values.
 
+**Calls** (1): [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `ex-cause`
 
 **defn** · `public` · [lines 3215–3218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3215-L3218)
@@ -4711,6 +5524,8 @@ Returns the message of throwable `e`, or nil for other values.
 ```
 
 Returns the cause of throwable `e`, or nil for other values.
+
+**Calls** (1): [`throwable?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `read`
 
@@ -4739,6 +5554,9 @@ Returns the value at the key path `ks` in nested associative `m`.
 Returns `not-found` (or nil) when a key is absent; an empty path returns `m`.
 Lookups use `get`, so they also index vectors by position.
 
+**Used by** (1): `update-in` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3270](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3270))  
+**Calls** (1): [`key`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `assoc-in`
 
 **defn** · `public` · [lines 3248–3256](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3248-L3256)
@@ -4752,6 +5570,9 @@ Associates `v` at the key path `ks` in nested associative `m`.
 Missing levels are created as maps; vectors are updated by index. The path
 must contain at least one key.
 
+**Used by** (1): `update-in` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3268))  
+**Calls** (1): [`key`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `update`
 
 **defn** · `public` · [lines 3258–3263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3258-L3263)
@@ -4763,6 +5584,8 @@ must contain at least one key.
 Returns `m` with the value at `k` replaced by `(apply f old args)`.
 
 `old` is nil when `k` is absent. Supports any number of extra arguments.
+
+**Used by** (3): `__cljn-host-new-AtomicLong-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1916](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1916)), `offer!` in [async.clj](stdlib-clojure-core-async_clj) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L149)), `take!` in [async.clj](stdlib-clojure-core-async_clj) ([L218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L218))  
 
 ### `update-in`
 
@@ -4776,6 +5599,8 @@ Applies `f` with `args` to the value at the key path `ks` in nested `m`.
 
 Missing levels are created as maps, as `assoc-in` does.
 
+**Calls** (3): [`assoc-in`](clojure-native-cli-src-core_compiled_clj), [`get-in`](clojure-native-cli-src-core_compiled_clj), [`key`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `merge-with`
 
 **defn** · `public` · [lines 3272–3283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3272-L3283)
@@ -4787,6 +5612,8 @@ Missing levels are created as maps, as `assoc-in` does.
 Returns the maps merged left to right, combining the values of a key present
 in several maps with `(f earlier later)`; nil when every map is nil or there
 are none. Eager; a nil map is skipped.
+
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`some?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `merge`
 
@@ -4800,6 +5627,8 @@ Returns a map with the entries of each map in `maps`, later keys winning.
 
 Nil maps are skipped; with no non-nil map the result is nil, as on the JVM.
 Eager; copies entries with `assoc`.
+
+**Used by** (2): `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L67)), `merge-sort` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3393))  
 
 ### `select-keys`
 
@@ -4825,6 +5654,9 @@ Returns a map pairing each key of `ks` with the value at the same position of `v
 
 Stops at the shorter collection; a repeated key keeps its last value.
 
+**Used by** (1): `repeat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L201))  
+**Calls** (1): [`key`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `reduce-kv`
 
 **defn** · `public` · [lines 3315–3327](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3315-L3327)
@@ -4838,6 +5670,9 @@ Folds `(f acc k v)` over the entries of map `m`, or the index/value pairs of a v
 Nil folds to `init`. Map entries follow the map's iteration order; a step
 returning `(reduced x)` stops the fold with `x`.
 
+**Used by** (5): `map-entries` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L61)), `reduced` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L129)), `map-invert` in [set.clj](stdlib-clojure-set_clj) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L70)), `walk-entries` in [walk.clj](stdlib-clojure-walk_clj) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L21)), `stringify-map` in [walk.clj](stdlib-clojure-walk_clj) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/walk.clj#L74))  
+**Calls** (3): [`reduced`](clojure-native-cli-src-core_compiled_clj), [`reduced?`](clojure-native-cli-src-core_compiled_clj), [`unreduced`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `group-by`
 
 **defn** · `public` · [lines 3329–3338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3329-L3338)
@@ -4850,6 +5685,8 @@ Returns a map from each value of `(f x)` to the vector of items `x` that produce
 
 Items keep their order inside each group. Eager.
 
+**Calls** (1): [`keep`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `sequential?`
 
 **defn** · `public` · [lines 3342–3344](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3342-L3344)
@@ -4859,6 +5696,8 @@ Items keep their order inside each group. Eager.
 ```
 
 Returns true for vectors and native seqs (lists and cons cells).
+
+**Used by** (3): `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L69)), `flatten-into` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3428)), `flatten` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3435](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3435))  
 
 ### `seq`
 
@@ -4873,6 +5712,9 @@ Returns a seq of `coll`, or nil when it is empty or nil.
 Supports lists, vectors, sets, strings (their UTF-16 units, #216/#322) and maps and
 records (their `[k v]` entries, #316); the result is eager.
 
+**Used by** (31): `dispatch` in [connector.clj](examples-protobuffer-jvm-cljn-pedestal-connector_clj) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/connector.clj#L34)), `reduce-vector` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L68)), `reduce` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L92)), `repeat` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L200](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L200)), `map-indexed` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L289)), `next` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L297)), `seq-of` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L304)), `keep` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L309](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L309)), `drop-last` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L320)), `butlast` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L325)), `drop-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L334)), `take-while` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L343)) and 19 more  
+**Calls** (1): [`empty`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `key`
 
 **defn** · `public` · [lines 3356–3360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3356-L3360)
@@ -4884,6 +5726,9 @@ records (their `[k v]` entries, #316); the result is eager.
 Returns the key of map entry `e`. Entries are `[k v]` vectors natively (there
 is no MapEntry type), so any two-item vector is accepted.
 
+**Used by** (18): `(top level)` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L93)), `(top level)` in [reader-resolution-export.clj](scripts-reader-resolution-export_clj) ([L5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/reader-resolution-export.clj#L5)), `builtin-type` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L793](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L793)), `with-bindings*` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2096](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2096)), `__cljn-host-get-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2293](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2293)), `__cljn-host-put-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2298)), `__cljn-host-remove-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2303](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2303)), `__cljn-host-new-MapEntry-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2835](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2835)), `get-in` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3235](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3235)), `assoc-in` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3249)), `update-in` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3266](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3266)), `merge-with` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3273](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3273)) and 6 more  
+**Calls** (1): [`type`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `val`
 
 **defn** · `public` · [lines 3362–3365](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3362-L3365)
@@ -4894,6 +5739,8 @@ is no MapEntry type), so any two-item vector is accepted.
 
 Returns the value of map entry `e`, a `[k v]` vector natively.
 
+**Used by** (7): `__cljn-host-new-MapEntry-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2835](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2835)), `offer!` in [async.clj](stdlib-clojure-core-async_clj) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L136)), `put!` in [async.clj](stdlib-clojure-core-async_clj) ([L157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L157)), `accept-pending-put!` in [async.clj](stdlib-clojure-core-async_clj) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L182)), `take-from-puts!` in [async.clj](stdlib-clojure-core-async_clj) ([L191](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L191)), `>!!` in [async.clj](stdlib-clojure-core-async_clj) ([L247](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L247)), `__put` in [async.clj](stdlib-clojure-core-async_clj) ([L301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L301))  
+
 ### `vec`
 
 **defn** · `public` · [lines 3367–3369](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3367-L3369)
@@ -4903,6 +5750,9 @@ Returns the value of map entry `e`, a `[k v]` vector natively.
 ```
 
 Returns a vector with the items of `coll`, or an empty vector for nil.
+
+**Used by** (15): `path-segments` in [connector.clj](examples-protobuffer-jvm-cljn-pedestal-connector_clj) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/connector.clj#L8)), `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L68)), `graph` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L88)), `(top level)` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L92)), `mapv` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L261](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L261)), `__cljn-host-URLEncoder-encode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1600](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1600)), `__cljn-host-URLDecoder-decode-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1742](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1742)), `with-bindings*` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2102)), `remaining-bytes!` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2512](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2512)), `byte-array` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2576](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2576)), `__cljn-host-ByteBuffer-allocate-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L2992](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L2992)), `merge-sort` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3398)) and 3 more  
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `compare-with`
 
@@ -4917,6 +5767,9 @@ Applies comparator `c` as the JVM `AFunction.compare` does.
 A boolean result means `a` precedes `b` when true; when false, `(c b a)`
 decides between 1 and 0. Numeric results are returned unchanged.
 
+**Used by** (2): `merge-sorted` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3389](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3389)), `sort-by` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3414](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3414))  
+**Calls** (1): [`boolean`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `merge-sorted`
 
 **defn-** · `private` · [lines 3382–3390](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3382-L3390)
@@ -4927,6 +5780,9 @@ decides between 1 and 0. Numeric results are returned unchanged.
 
 Merges sorted vectors `xs` and `ys` under `c`, keeping `xs` first on ties.
 
+**Used by** (1): `merge-sort` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3398))  
+**Calls** (2): [`compare-with`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `merge-sort`
 
 **defn-** · `private` · [lines 3392–3398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3392-L3398)
@@ -4936,6 +5792,9 @@ Merges sorted vectors `xs` and `ys` under `c`, keeping `xs` first on ties.
 ```
 
 Stable merge sort of vector `v` under comparator `c`. O(n log n).
+
+**Used by** (1): `sort` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3406](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3406))  
+**Calls** (4): [`merge`](clojure-native-cli-src-core_compiled_clj), [`merge-sorted`](clojure-native-cli-src-core_compiled_clj), [`sort`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `sort`
 
@@ -4950,6 +5809,9 @@ Returns the items of `coll` sorted by `compare` or comparator `c`.
 
 The sort is stable and eager; the result is a list, `()` when empty.
 
+**Used by** (5): `node` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L68)), `(top level)` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L92)), `merge-sort` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3393)), `sort-by` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3412](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3412)), `__cljn-host-listFiles-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3949](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3949))  
+**Calls** (3): [`merge-sort`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `sort-by`
 
 **defn** · `public` · [lines 3409–3414](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3409-L3414)
@@ -4962,6 +5824,9 @@ The sort is stable and eager; the result is a list, `()` when empty.
 Returns the items of `coll` sorted by `(keyfn item)`, with `compare` or `c`.
 
 Stable and eager, as `sort`.
+
+**Used by** (2): `(top level)` in [pedestal-upstream-export.clj](scripts-pedestal-upstream-export_clj) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pedestal-upstream-export.clj#L93)), `(top level)` in [reader-resolution-export.clj](scripts-reader-resolution-export_clj) ([L5](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/reader-resolution-export.clj#L5))  
+**Calls** (2): [`compare-with`](clojure-native-cli-src-core_compiled_clj), [`sort`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `list*`
 
@@ -4978,6 +5843,8 @@ Returns a seq of the leading items followed by the items of the last argument.
 
 The last argument is a collection or nil; `(list* nil)` is nil.
 
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `flatten-into`
 
 **defn-** · `private` · [lines 3425–3428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3425-L3428)
@@ -4987,6 +5854,9 @@ The last argument is a collection or nil; `(list* nil)` is nil.
 ```
 
 Conjoins the leaves of sequential `x` onto vector `acc`, depth first.
+
+**Used by** (1): `flatten` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3435](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3435))  
+**Calls** (1): [`sequential?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `flatten`
 
@@ -5000,6 +5870,8 @@ Returns the non-sequential leaves of nested vectors and lists, in order.
 
 Nil and non-sequential arguments give `()`. Eager.
 
+**Calls** (3): [`flatten-into`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`sequential?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `interpose`
 
 **defn** · `public` · [lines 3438–3446](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3438-L3446)
@@ -5009,6 +5881,9 @@ Nil and non-sequential arguments give `()`. Eager.
 ```
 
 Returns the items of `coll` separated by `sep`. Eager; `()` when empty.
+
+**Used by** (1): `join` in [string.clj](stdlib-clojure-string_clj) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L37))  
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `partition-with`
 
@@ -5024,6 +5899,9 @@ When `opts` contains `:pad`, a final short chunk is completed from it (possibly
 still short, and kept even for a nil pad); otherwise incomplete chunks are
 dropped.
 
+**Used by** (1): `partition` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3468](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3468))  
+**Calls** (3): [`concat`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `partition`
 
 **defn** · `public` · [lines 3464–3470](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3464-L3470)
@@ -5038,6 +5916,8 @@ Returns lists of `n` items taken every `step` items (default `n`) of `coll`.
 
 With `pad`, a final incomplete chunk is completed from it, as on the JVM. Eager.
 
+**Calls** (1): [`partition-with`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `extend-runs`
 
 **defn-** · `private` · [lines 3472–3479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3472-L3479)
@@ -5048,6 +5928,9 @@ With `pad`, a final incomplete chunk is completed from it, as on the JVM. Eager.
 
 Returns `[runs run k]` after adding `x`, whose key is `kx`, to the current run, or
 after closing the run and starting a new one when the key changes.
+
+**Used by** (1): `partition-by` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3486](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3486))  
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `partition-by`
 
@@ -5060,6 +5943,8 @@ after closing the run and starting a new one when the key changes.
 Returns a seq of lists of consecutive items of `coll` for which `(f item)` returns
 the same value; a change of value starts a new list. Calls `f` once per item.
 Eager (the JVM's is lazy); empty or nil `coll` gives `()`.
+
+**Calls** (3): [`extend-runs`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj), [`seq-of`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `juxt`
 
@@ -5096,6 +5981,8 @@ Supports one to three defaults; further arguments pass through.
 
 Returns `f` with `args` supplied before the arguments of each later call.
 
+**Calls** (1): [`concat`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `regex-literals`
 
 **def** · `private` · [lines 3525–3526](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3525-L3526)
@@ -5105,6 +5992,9 @@ Returns `f` with `args` supplied before the arguments of each later call.
 ```
 
 *undocumented.*
+
+**Used by** (1): `__cljn-regex-literal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3549](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3549))  
+**Calls** (1): [`atom`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `pattern?`
 
@@ -5129,6 +6019,9 @@ java.util.regex.PatternSyntaxException, whose Portuguese message names the
 problem, its UTF-16 index and the pattern, when `source` is invalid, outside
 the ADR-0022 dialect or above its limits (the JVM message differs).
 
+**Used by** (3): `__cljn-regex-literal` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3550](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3550)), `re-pattern` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3597](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3597)), `__cljn-host-Pattern-compile-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3799](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3799))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-regex-literal`
 
 **defn** · `public` · [lines 3545–3552](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3545-L3552)
@@ -5139,6 +6032,8 @@ the ADR-0022 dialect or above its limits (the JVM message differs).
 
 Internal: the Pattern of the regex literal at site `site` with text `source`,
 compiled on first evaluation; the analyzer has already validated it.
+
+**Calls** (4): [`compile-pattern`](clojure-native-cli-src-core_compiled_clj), [`deref`](clojure-native-cli-src-core_compiled_clj), [`regex-literals`](clojure-native-cli-src-core_compiled_clj), [`swap!`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `regex-groups`
 
@@ -5151,6 +6046,9 @@ compiled on first evaluation; the analyzer has already validated it.
 The value of an engine match: the matched string without groups, else the
 vector of the whole match and every group (nil when unset), as re-groups.
 
+**Used by** (4): `re-matches` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3607](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3607)), `re-find` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3614](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3614)), `re-seq` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3632](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3632)), `replace-match` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3761](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3761))  
+**Calls** (1): [`subvec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `regex-operands`
 
 **defn-** · `private` · [lines 3563–3570](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3563-L3570)
@@ -5161,6 +6059,9 @@ vector of the whole match and every group (nil when unset), as re-groups.
 
 Throws `:unsupported-host-call` for `fname` unless `re` is a Pattern and `s` a
 string (the JVM throws ClassCastException or NullPointerException).
+
+**Used by** (5): `re-matches` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3606](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3606)), `re-find` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3613](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3613)), `re-seq` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3631](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3631)), `__cljn-regex-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3655](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3655)), `__cljn-regex-replace` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3772](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3772))  
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `regex-search`
 
@@ -5173,6 +6074,8 @@ string (the JVM throws ClassCastException or NullPointerException).
 The engine match of Pattern `re` in string `s` at or after cursor `from`, or
 nil, also when `from` is nil (the search is exhausted).
 
+**Used by** (3): `re-find` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3614](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3614)), `regex-matches-from` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3622](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3622)), `__cljn-regex-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3659](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3659))  
+
 ### `regex-resume`
 
 **defn-** · `private` · [lines 3579–3586](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3579-L3586)
@@ -5184,6 +6087,9 @@ nil, also when `from` is nil (the search is exhausted).
 The cursor after match `m` of `s` where the next search starts: its end, or
 one code point further for an empty match (nil at the end of `s`), as
 Matcher.find advances.
+
+**Used by** (2): `regex-matches-from` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3623](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3623)), `__cljn-regex-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3664](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3664))  
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `re-pattern`
 
@@ -5199,6 +6105,9 @@ IllegalArgumentException) for a pattern that is invalid, outside the ADR-0022
 dialect, or above its limits; the JVM accepts the constructs outside the
 dialect, such as lookarounds and backreferences.
 
+**Used by** (5): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1051](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1051)), `__cljn-host-replaceAll-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1073](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1073)), `__cljn-host-Pattern-compile-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3796](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3796)), `file-normalize` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3831](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3831)), `file-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3866](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3866))  
+**Calls** (2): [`compile-pattern`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `re-matches`
 
 **defn** · `public` · [lines 3600–3607](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3600-L3607)
@@ -5212,6 +6121,9 @@ matched string when `re` has no groups, else a vector of the match and each
 group (nil for a group that did not participate). Eager. Patterns follow the
 ADR-0022 subset of java.util.regex; there is no Matcher arity.
 
+**Used by** (1): `re-find` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3611](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3611))  
+**Calls** (2): [`regex-groups`](clojure-native-cli-src-core_compiled_clj), [`regex-operands`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `re-find`
 
 **defn** · `public` · [lines 3609–3614](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3609-L3614)
@@ -5223,6 +6135,9 @@ ADR-0022 subset of java.util.regex; there is no Matcher arity.
 Returns the leftmost-first match of Pattern `re` in string `s`, shaped as
 `re-matches` returns it, or nil. Eager. The Matcher arity is not supported.
 
+**Used by** (3): `re-seq` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3628](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3628)), `file-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3866](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3866)), `replace` in [string.clj](stdlib-clojure-string_clj) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L67))  
+**Calls** (4): [`re-matches`](clojure-native-cli-src-core_compiled_clj), [`regex-groups`](clojure-native-cli-src-core_compiled_clj), [`regex-operands`](clojure-native-cli-src-core_compiled_clj), [`regex-search`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `regex-matches-from`
 
 **defn-** · `private` · [lines 3616–3624](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3616-L3624)
@@ -5233,6 +6148,9 @@ Returns the leftmost-first match of Pattern `re` in string `s`, shaped as
 
 The engine matches of `re` in `s` from cursor `from`, in order, with
 Matcher.find's advance past empty matches.
+
+**Used by** (2): `re-seq` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3632](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3632)), `__cljn-regex-replace` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3773](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3773))  
+**Calls** (3): [`empty`](clojure-native-cli-src-core_compiled_clj), [`regex-resume`](clojure-native-cli-src-core_compiled_clj), [`regex-search`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `re-seq`
 
@@ -5246,6 +6164,8 @@ Returns the successive matches of Pattern `re` in string `s`, each shaped as
 `re-find` returns it, or nil when there is none. An empty match advances the
 search by one code point. Eager natively: the JVM returns a lazy sequence.
 
+**Calls** (6): [`empty`](clojure-native-cli-src-core_compiled_clj), [`re-find`](clojure-native-cli-src-core_compiled_clj), [`regex-groups`](clojure-native-cli-src-core_compiled_clj), [`regex-matches-from`](clojure-native-cli-src-core_compiled_clj), [`regex-operands`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `drop-trailing-empty`
 
 **defn-** · `private` · [lines 3634–3639](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3634-L3639)
@@ -5255,6 +6175,8 @@ search by one code point. Eager natively: the JVM returns a lazy sequence.
 ```
 
 Vector `parts` without its trailing empty strings.
+
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`peek`](clojure-native-cli-src-core_compiled_clj), [`pop`](clojure-native-cli-src-core_compiled_clj), [`seq`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `split-taken`
 
@@ -5266,6 +6188,9 @@ Vector `parts` without its trailing empty strings.
 
 The parts of a split of `s` whose matches were taken up to cursor `index`,
 with the rest of `s` appended, trailing empty strings removed for limit 0.
+
+**Used by** (1): `__cljn-regex-split` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3661](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3661))  
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-regex-split`
 
@@ -5281,6 +6206,9 @@ positive, all parts when negative, and without trailing empty strings when 0;
 a zero-width match at the start makes no leading empty part, and no match
 gives `[s]`. Returns a vector.
 
+**Used by** (1): `split` in [string.clj](stdlib-clojure-string_clj) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L94))  
+**Calls** (6): [`empty`](clojure-native-cli-src-core_compiled_clj), [`pos?`](clojure-native-cli-src-core_compiled_clj), [`regex-operands`](clojure-native-cli-src-core_compiled_clj), [`regex-resume`](clojure-native-cli-src-core_compiled_clj), [`regex-search`](clojure-native-cli-src-core_compiled_clj), [`split-taken`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `replacement-error`
 
 **defn-** · `private` · [lines 3669–3673](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3669-L3673)
@@ -5292,6 +6220,9 @@ gives `[s]`. Returns a vector.
 Throws IllegalArgumentException with `message`, as Matcher replacement
 parsing does on the JVM.
 
+**Used by** (2): `replacement-group` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3694)), `append-escaped` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3715](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3715))  
+**Calls** (1): [`host-throwable`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `replacement-digit`
 
 **defn-** · `private` · [lines 3675–3681](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3675-L3681)
@@ -5301,6 +6232,8 @@ parsing does on the JVM.
 ```
 
 The value of decimal digit char `c`, or nil for another char or nil.
+
+**Used by** (1): `replacement-group` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3696](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3696))  
 
 ### `replacement-group`
 
@@ -5317,6 +6250,9 @@ Throws IllegalArgumentException for a missing or non-digit index and for
 `${…}` (there are no named groups natively), and IndexOutOfBoundsException
 for a group the pattern lacks, as on the JVM.
 
+**Used by** (1): `append-group` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3728](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3728))  
+**Calls** (3): [`host-throwable`](clojure-native-cli-src-core_compiled_clj), [`replacement-digit`](clojure-native-cli-src-core_compiled_clj), [`replacement-error`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `append-escaped`
 
 **defn-** · `private` · [lines 3707–3721](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3707-L3721)
@@ -5329,6 +6265,9 @@ Appends the code point after the backslash at index `i` of `replacement`
 (UTF-16 units `units`) to `sb`; returns the index after it. Throws
 IllegalArgumentException when the backslash ends the replacement.
 
+**Used by** (1): `expand-replacement` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3749](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3749))  
+**Calls** (2): [`replacement-error`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `append-group`
 
 **defn-** · `private` · [lines 3723–3732](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3723-L3732)
@@ -5340,6 +6279,9 @@ IllegalArgumentException when the backslash ends the replacement.
 Appends the group named by the `$` reference at index `i` of `units` for
 engine match `m` to `sb` (nothing for an unset group); returns the index
 after the reference.
+
+**Used by** (1): `expand-replacement` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3751](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3751))  
+**Calls** (1): [`replacement-group`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `expand-replacement`
 
@@ -5354,6 +6296,9 @@ builder `sb` with Java's rules: `$n` is group n and a backslash takes the
 next character literally. Literal runs are copied whole, so surrogate pairs
 stay intact. Returns `sb`.
 
+**Used by** (1): `replace-match` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3760](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3760))  
+**Calls** (6): [`append-escaped`](clojure-native-cli-src-core_compiled_clj), [`append-group`](clojure-native-cli-src-core_compiled_clj), [`next`](clojure-native-cli-src-core_compiled_clj), [`not=`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj), [`vec`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `replace-match`
 
 **defn-** · `private` · [lines 3754–3764](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3754-L3764)
@@ -5365,6 +6310,9 @@ stay intact. Returns `sb`.
 Appends the replacement of engine match `m` to `sb`: `replacement` expanded
 as a Java replacement string, or the string a function returns for the
 match's groups, taken literally.
+
+**Used by** (1): `__cljn-regex-replace` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3780](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3780))  
+**Calls** (3): [`expand-replacement`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`regex-groups`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-regex-replace`
 
@@ -5379,6 +6327,9 @@ Internal: `clojure.string/replace` (`first?` false) or `replace-first`
 replacement string or a function of the match's groups returning a string.
 Returns `s` itself when nothing matches. Eager.
 
+**Used by** (5): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1051](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1051)), `__cljn-host-replaceAll-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1077](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1077)), `file-normalize` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3831](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3831)), `replace` in [string.clj](stdlib-clojure-string_clj) ([L71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L71)), `replace-first` in [string.clj](stdlib-clojure-string_clj) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/string.clj#L80))  
+**Calls** (3): [`regex-matches-from`](clojure-native-cli-src-core_compiled_clj), [`regex-operands`](clojure-native-cli-src-core_compiled_clj), [`replace-match`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-pattern-0`
 
 **defn** · `public` · [lines 3787–3793](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3787-L3793)
@@ -5390,6 +6341,8 @@ Returns `s` itself when nothing matches. Eager.
 `(.pattern p)`: the source string of Pattern `p`. Other receivers throw
 `:unsupported-host-call`.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-Pattern-compile-1`
 
 **defn** · `public` · [lines 3795–3800](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3795-L3800)
@@ -5399,6 +6352,8 @@ Returns `s` itself when nothing matches. Eager.
 ```
 
 `(Pattern/compile s)`: `re-pattern` of string `s` (flags are not supported).
+
+**Calls** (3): [`compile-pattern`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`re-pattern`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-Pattern-quote-1`
 
@@ -5411,6 +6366,8 @@ Returns `s` itself when nothing matches. Eager.
 `(Pattern/quote s)`: a pattern string matching `s` literally, `\Q…\E`
 quoted with each `\E` inside `s` escaped as on the JVM.
 
+**Calls** (1): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `file-object?`
 
 **defn-** · `private` · [lines 3816–3819](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3816-L3819)
@@ -5420,6 +6377,8 @@ quoted with each `\E` inside `s` escaped as on the JVM.
 ```
 
 Whether `x` is a java.io.File host object.
+
+**Used by** (5): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L896](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L896)), `__cljn-host-length-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L906](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L906)), `__cljn-host-getName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1906](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1906)), `file-path` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3825](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3825)), `__cljn-host-new-File-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3854](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3854))  
 
 ### `file-path`
 
@@ -5432,6 +6391,9 @@ Whether `x` is a java.io.File host object.
 The path of File `f`, or `:unsupported-host-call` for `member` on another
 receiver.
 
+**Used by** (11): `__cljn-host-getPath-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3876](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3876)), `file-last-name` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3881](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3881)), `__cljn-host-getParent-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3887](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3887)), `__cljn-host-getAbsolutePath-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3893](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3893)), `__cljn-host-exists-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3907](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3907)), `__cljn-host-isDirectory-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3912](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3912)), `__cljn-host-isFile-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3917](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3917)), `file-length` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3923](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3923)), `__cljn-host-lastModified-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3931](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3931)), `__cljn-host-delete-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3938](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3938)), `__cljn-host-listFiles-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3947](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3947))  
+**Calls** (2): [`file-object?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `file-normalize`
 
 **defn-** · `private` · [lines 3827–3835](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3827-L3835)
@@ -5443,6 +6405,9 @@ receiver.
 `path` as java.io.File stores it on Unix: repeated slashes collapse into one
 and a trailing slash is dropped, except for the root itself.
 
+**Used by** (2): `new-file` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3840](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3840)), `__cljn-host-getAbsolutePath-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3894))  
+**Calls** (4): [`__cljn-regex-replace`](clojure-native-cli-src-core_compiled_clj), [`into`](clojure-native-cli-src-core_compiled_clj), [`re-pattern`](clojure-native-cli-src-core_compiled_clj), [`subs`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `new-file`
 
 **defn-** · `private` · [lines 3837–3840](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3837-L3840)
@@ -5452,6 +6417,9 @@ and a trailing slash is dropped, except for the root itself.
 ```
 
 A File over `path`, normalized.
+
+**Used by** (3): `__cljn-host-new-File-1` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3847](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3847)), `__cljn-host-new-File-2` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3857](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3857)), `__cljn-host-listFiles-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3949](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3949))  
+**Calls** (1): [`file-normalize`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-new-File-1`
 
@@ -5465,6 +6433,8 @@ A File over `path`, normalized.
 `path` throws `:unsupported-host-call`, where the JVM throws
 NullPointerException for nil.
 
+**Calls** (2): [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`new-file`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-new-File-2`
 
 **defn** · `public` · [lines 3849–3860](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3849-L3860)
@@ -5477,6 +6447,8 @@ NullPointerException for nil.
 or nil (then `child` alone). An empty parent string resolves `child` against
 the root, as on the JVM. No I/O.
 
+**Calls** (4): [`empty`](clojure-native-cli-src-core_compiled_clj), [`file-object?`](clojure-native-cli-src-core_compiled_clj), [`host-unsupported`](clojure-native-cli-src-core_compiled_clj), [`new-file`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `file-split`
 
 **defn-** · `private` · [lines 3862–3871](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3862-L3871)
@@ -5488,6 +6460,9 @@ the root, as on the JVM. No I/O.
 `[parent name]` of normalized path `path`: parent is nil without a slash, and
 `/` for a child of the root, as java.io.File reports them.
 
+**Used by** (2): `file-last-name` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3881](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3881)), `__cljn-host-getParent-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3887](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3887))  
+**Calls** (2): [`re-find`](clojure-native-cli-src-core_compiled_clj), [`re-pattern`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getPath-0`
 
 **defn** · `public` · [lines 3873–3876](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3873-L3876)
@@ -5498,6 +6473,8 @@ the root, as on the JVM. No I/O.
 
 `(.getPath f)`: the normalized path of File `f`.
 
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `file-last-name`
 
 **defn-** · `private` · [lines 3878–3881](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3878-L3881)
@@ -5507,6 +6484,9 @@ the root, as on the JVM. No I/O.
 ```
 
 The last name of File `f`'s path, `getName` on the JVM.
+
+**Used by** (2): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L896](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L896)), `__cljn-host-getName-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L1906](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L1906))  
+**Calls** (2): [`file-path`](clojure-native-cli-src-core_compiled_clj), [`file-split`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getParent-0`
 
@@ -5519,6 +6499,8 @@ The last name of File `f`'s path, `getName` on the JVM.
 `(.getParent f)`: the path of File `f` without its last name, or nil when it
 has no parent.
 
+**Calls** (2): [`file-path`](clojure-native-cli-src-core_compiled_clj), [`file-split`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-getAbsolutePath-0`
 
 **defn** · `public` · [lines 3889–3894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3889-L3894)
@@ -5529,6 +6511,9 @@ has no parent.
 
 `(.getAbsolutePath f)`: the path of File `f`, resolved against the process
 working directory when relative; `..` and `.` are kept, as on the JVM.
+
+**Used by** (1): `__cljn-host-getCanonicalPath-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L3901](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3901))  
+**Calls** (2): [`file-normalize`](clojure-native-cli-src-core_compiled_clj), [`file-path`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-getCanonicalPath-0`
 
@@ -5542,6 +6527,8 @@ working directory when relative; `..` and `.` are kept, as on the JVM.
 resolved when it exists. A missing path is normalized lexically (`.` and `..`
 removed); the JVM still resolves the links of its existing prefix.
 
+**Calls** (1): [`__cljn-host-getAbsolutePath-0`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-exists-0`
 
 **defn** · `public` · [lines 3904–3907](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3904-L3907)
@@ -5551,6 +6538,8 @@ removed); the JVM still resolves the links of its existing prefix.
 ```
 
 `(.exists f)`: whether the path of File `f` names an existing file.
+
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-isDirectory-0`
 
@@ -5562,6 +6551,8 @@ removed); the JVM still resolves the links of its existing prefix.
 
 `(.isDirectory f)`: whether File `f` names an existing directory.
 
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-isFile-0`
 
 **defn** · `public` · [lines 3914–3917](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3914-L3917)
@@ -5571,6 +6562,8 @@ removed); the JVM still resolves the links of its existing prefix.
 ```
 
 `(.isFile f)`: whether File `f` names an existing regular file.
+
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `file-length`
 
@@ -5582,6 +6575,9 @@ removed); the JVM still resolves the links of its existing prefix.
 
 The size in bytes of File `f`, or 0 when it does not exist, as `length` on
 the JVM.
+
+**Used by** (2): `(top level)` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L896](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L896)), `__cljn-host-length-0` in [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) ([L906](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L906))  
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-lastModified-0`
 
@@ -5595,6 +6591,8 @@ the JVM.
 the epoch, or 0 when it does not exist. The native value has second
 precision (a multiple of 1000); the JVM keeps the file system's precision.
 
+**Calls** (1): [`file-path`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `__cljn-host-delete-0`
 
 **defn** · `public` · [lines 3934–3940](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/core_compiled.clj#L3934-L3940)
@@ -5605,6 +6603,8 @@ precision (a multiple of 1000); the JVM keeps the file system's precision.
 
 `(.delete f)`: deletes the file or empty directory of File `f` and returns
 whether it did; a missing path or a failure returns false, as on the JVM.
+
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`file-path`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-listFiles-0`
 
@@ -5617,6 +6617,8 @@ whether it did; a missing path or a failure returns false, as on the JVM.
 `(.listFiles f)`: a vector of Files for the entries of directory `f`, sorted
 by name, or nil when `f` is not a directory. The JVM returns an array in file
 system order.
+
+**Calls** (3): [`file-path`](clojure-native-cli-src-core_compiled_clj), [`new-file`](clojure-native-cli-src-core_compiled_clj), [`sort`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `__cljn-host-File-separator`
 

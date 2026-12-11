@@ -15,6 +15,13 @@ cadeia de interceptors; test-request e o caminho de rede a executam pelo MESMO
 caminho (ADR-0013 §2, aceitação #3), validando a requisição na entrada e a
 resposta na saída (§10). Sem sockets, threads ou async neste subconjunto P1.
 
+## At a glance
+
+- **Defines:** 4 defn, 1 defn-
+- **Entry points** (public or exported): `create-connector`, `with-interceptors`, `create-router-connector`, `test-request`
+- **Used by:** [native_http_server.clj](examples-native_http_server_clj) (1)
+- **Depends on:** [request.clj](stdlib-cljn-http-request_clj) (2), [chain.clj](stdlib-cljn-pedestal-chain_clj) (1), [route.clj](stdlib-cljn-pedestal-route_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -38,6 +45,9 @@ resposta na saída (§10). Sem sockets, threads ou async neste subconjunto P1.
 Envolve um handler (fn requisição->resposta) como interceptor terminal cujo
 :enter fixa a resposta no contexto.
 
+**Used by** (1): `create-connector` in [connector.clj](stdlib-cljn-pedestal-connector_clj) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L30))  
+**Calls** (1): [`request`](stdlib-cljn-http-request_clj)  
+
 ### `create-connector`
 
 **defn** · `public` · [lines 22–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L22-L30)
@@ -48,6 +58,9 @@ Envolve um handler (fn requisição->resposta) como interceptor terminal cujo
 
 Conector a partir de um `handler` único (fn requisição->resposta). Lança um mapa
 de erro categorizado se `handler` for nil (ADR-0013 §7). Não abre rede.
+
+**Used by** (1): `-main` in [native_http_server.clj](examples-native_http_server_clj) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native_http_server.clj#L36))  
+**Calls** (1): [`handler-interceptor`](stdlib-cljn-pedestal-connector_clj)  
 
 ### `with-interceptors`
 
@@ -70,6 +83,8 @@ Conector a partir de uma cadeia explícita de `interceptors` (vetor).
 Conector cuja cadeia é o interceptor de roteamento para `routes` (ADR-0013 §10).
 Rotas ambíguas são rejeitadas na criação (via route/router).
 
+**Calls** (1): [`router`](stdlib-cljn-pedestal-route_clj)  
+
 ### `test-request`
 
 **defn** · `public` · [lines 43–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L43-L50)
@@ -81,3 +96,5 @@ Rotas ambíguas são rejeitadas na criação (via route/router).
 Despacha a `request` pela cadeia de interceptors do conector — o mesmo caminho
 que a rede usaria. Valida a requisição na entrada e a resposta na saída, lançando
 mapas de erro categorizados em caso de forma inválida. Não abre sockets.
+
+**Calls** (2): [`request`](stdlib-cljn-http-request_clj), [`execute`](stdlib-cljn-pedestal-chain_clj)

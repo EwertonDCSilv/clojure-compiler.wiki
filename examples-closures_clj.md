@@ -8,6 +8,11 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 7 defn
+- **Entry points** (public or exported): `my-map`, `my-reduce`, `adder`, `compose`, `dobro`, `mais1`, `-main`
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -32,6 +37,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L28))  
+
 ### `my-reduce`
 
 **defn** · `public` · [lines 11–14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L11-L14)
@@ -41,6 +48,8 @@
 ```
 
 *undocumented.*
+
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L29))  
 
 ### `adder`
 
@@ -52,6 +61,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L30))  
+
 ### `compose`
 
 **defn** · `public` · [lines 21–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L21-L22)
@@ -61,6 +72,8 @@
 ```
 
 *undocumented.*
+
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L32))  
 
 ### `dobro`
 
@@ -72,6 +85,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L32))  
+
 ### `mais1`
 
 **defn** · `public` · [lines 25–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L25)
@@ -82,6 +97,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [closures.clj](examples-closures_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L32))  
+
 ### `-main`
 
 **defn** · `public` · [lines 27–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/closures.clj#L27-L33)
@@ -91,3 +108,5 @@
 ```
 
 *undocumented.*
+
+**Calls** (6): [`adder`](examples-closures_clj), [`compose`](examples-closures_clj), [`dobro`](examples-closures_clj), [`mais1`](examples-closures_clj), [`my-map`](examples-closures_clj), [`my-reduce`](examples-closures_clj)

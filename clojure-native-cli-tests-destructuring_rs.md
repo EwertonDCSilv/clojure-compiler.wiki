@@ -12,6 +12,10 @@ The expected output of the shared fixture was produced by Clojure/JVM 1.12.5
 (`java -cp 'target/benchmark-clojure/clojure-1.12.5/*' clojure.main
 tests/fixtures/destructuring/sequential.clj`).
 
+## At a glance
+
+- **Defines:** 2 fn, 3 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

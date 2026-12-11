@@ -8,6 +8,12 @@
 
 Native clojure.java.io contracts and explicit JVM differences (issue #232).
 
+## At a glance
+
+- **Defines:** 3 const, 7 fn
+- **Used by:** [clojure_set.rs](clojure-test-support-examples-generate_suite-clojure_set_rs) (1)
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (9)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -35,6 +41,8 @@ const PORTABLE: &str
 
 *undocumented.*
 
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L24))  
+
 ### `PORTABLE_STDOUT`
 
 **const** · `pub(in ::clojure_java_io)` · [lines 7–8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L7-L8)
@@ -44,6 +52,8 @@ const PORTABLE_STDOUT: &str
 ```
 
 *undocumented.*
+
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L24))  
 
 ### `FILES`
 
@@ -55,6 +65,8 @@ const FILES: &[(&str, &str)]
 
 *undocumented.*
 
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L26))  
+
 ### `append_to`
 
 **fn** · `pub(crate)` · [lines 17–31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L17-L31)
@@ -64,6 +76,8 @@ pub(super) fn append_to(mut cases: Vec<Fixture>) -> Vec<Fixture>
 ```
 
 Appends portable ownership cases and intentional native API boundaries.
+
+**Calls** (8): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`FILES`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`PORTABLE`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`PORTABLE_STDOUT`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`io_case`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`native_paths`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`options`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`resource`](clojure-test-support-examples-generate_suite-clojure_java_io_rs)  
 
 ### `io_case`
 
@@ -75,6 +89,9 @@ fn io_case(slug: &'static str, input: &'static str, expected: &'static str) -> F
 
 Creates an active native/JVM executable contract with a fixed issue reference.
 
+**Used by** (5): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L24)), `representation` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L64)), `resource` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L70)), `options` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L82)), `native_paths` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L100))  
+**Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)  
+
 ### `difference`
 
 **fn** · `pub(in ::clojure_java_io)` · [lines 55–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L55-L60)
@@ -84,6 +101,9 @@ fn difference(mut case: Fixture, reason: &'static str) -> Fixture
 ```
 
 Keeps native expectations separate from JVM File, classloader and option behavior.
+
+**Used by** (4): `representation` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L64)), `resource` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L70)), `options` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L81)), `append_to` in [clojure_set.rs](clojure-test-support-examples-generate_suite-clojure_set_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_set.rs#L12))  
+**Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)  
 
 ### `representation`
 
@@ -95,6 +115,8 @@ fn representation() -> Fixture
 
 Records path strings rather than JVM File objects without filesystem effects.
 
+**Calls** (3): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`difference`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`io_case`](clojure-test-support-examples-generate_suite-clojure_java_io_rs)  
+
 ### `resource`
 
 **fn** · `pub(in ::clojure_java_io)` · [lines 69–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L69-L77)
@@ -104,6 +126,9 @@ fn resource() -> Fixture
 ```
 
 Rejects lookup explicitly instead of pretending that a native classpath exists.
+
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L29))  
+**Calls** (3): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`difference`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`io_case`](clojure-test-support-examples-generate_suite-clojure_java_io_rs)  
 
 ### `options`
 
@@ -115,6 +140,9 @@ fn options() -> Fixture
 
 Options fail before truncation, unlike JVM append/encoding support.
 
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L29))  
+**Calls** (3): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`difference`](clojure-test-support-examples-generate_suite-clojure_java_io_rs), [`io_case`](clojure-test-support-examples-generate_suite-clojure_java_io_rs)  
+
 ### `native_paths`
 
 **fn** · `pub(in ::clojure_java_io)` · [lines 99–128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L99-L128)
@@ -124,3 +152,6 @@ fn native_paths() -> Fixture
 ```
 
 Native tagged paths and structured errors do not have a JVM counterpart.
+
+**Used by** (1): `append_to` in [clojure_java_io.rs](clojure-test-support-examples-generate_suite-clojure_java_io_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_java_io.rs#L29))  
+**Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`io_case`](clojure-test-support-examples-generate_suite-clojure_java_io_rs)

@@ -13,6 +13,10 @@ The JVM-matched results are covered by the conformance case
 contracts: the body runs before `future` returns, and a charset other than
 UTF-8 is a catchable host error.
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

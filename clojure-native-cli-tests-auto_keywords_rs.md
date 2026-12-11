@@ -8,6 +8,10 @@
 
 CLI contracts for static-source auto-keywords and per-file namespace isolation.
 
+## At a glance
+
+- **Defines:** 5 fn, 5 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

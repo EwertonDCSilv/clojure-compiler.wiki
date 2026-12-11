@@ -8,6 +8,11 @@
 
 Unit tests for expand.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 17 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (2), [conditional.rs](clojure-analyzer-src-conditional_rs) (1), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -43,6 +48,8 @@ fn expanded(source: &str) -> String
 
 *undocumented.*
 
+**Calls** (3): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `expands_conditional_macros`
 
 **test** · `private` · [lines 15–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/expand/mod.rs#L15-L24)
@@ -72,6 +79,8 @@ fn expands_boolean_macros_without_double_evaluation()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`nil`](clojure-analyzer-src-conditional_rs)  
 
 ### `expands_both_threading_directions_and_symbol_steps`
 
@@ -122,6 +131,8 @@ fn extend_protocol_preserves_target_and_method_spans()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `extend_protocol_keeps_quoted_and_malformed_declarations_for_diagnostics`
 

@@ -13,6 +13,10 @@ Native verification must not require Java. The tests that need a JDK
 `make test-jvm-bridge`. The tests without a JDK run in the default suite.
 Expected outputs were produced by Clojure 1.12.5 on the JVM.
 
+## At a glance
+
+- **Defines:** 3 fn, 5 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -58,6 +62,8 @@ fn stdout(output: &Output) -> String
 
 Asserts that `output` succeeded and returns its stdout.
 
+**Exercised by tests** (3): `bridged_program_matches_the_jvm_under_gc_stress` in [jvm_bridge.rs](clojure-native-cli-tests-jvm_bridge_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L96)), `recorded_classpath_loads_third_party_classes` in [jvm_bridge.rs](clojure-native-cli-tests-jvm_bridge_rs) ([L123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L123)), `missing_jvm_is_a_catchable_error` in [jvm_bridge.rs](clojure-native-cli-tests-jvm_bridge_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L139))  
+
 ### `default_build_keeps_unregistered_classes_as_e0140`
 
 **test** · `private` · [lines 72–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L72-L78)
@@ -88,6 +94,8 @@ fn bridged_program_matches_the_jvm_under_gc_stress()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`stdout`](clojure-native-cli-tests-jvm_bridge_rs)  
+
 ### `recorded_classpath_loads_third_party_classes`
 
 **test** · `private` · [lines 108–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L108-L146)
@@ -98,6 +106,8 @@ fn recorded_classpath_loads_third_party_classes()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`stdout`](clojure-native-cli-tests-jvm_bridge_rs)  
+
 ### `missing_jvm_is_a_catchable_error`
 
 **test** · `private` · [lines 134–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/jvm_bridge.rs#L134-L146)
@@ -107,3 +117,5 @@ fn missing_jvm_is_a_catchable_error()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`stdout`](clojure-native-cli-tests-jvm_bridge_rs)

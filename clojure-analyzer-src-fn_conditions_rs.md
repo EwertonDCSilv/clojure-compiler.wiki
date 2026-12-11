@@ -26,6 +26,11 @@ self-reference (`crate::named_fn`) and destructuring (`crate::destructure`),
 which both wrap the body and would hide the map; destructured names are therefore
 visible to the conditions, as on the JVM.
 
+## At a glance
+
+- **Defines:** 8 fn
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (21), [lib.rs](clojure-span-src-lib_rs) (12), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (2), [conditional.rs](clojure-analyzer-src-conditional_rs) (1), [destructure.rs](clojure-analyzer-src-destructure_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -55,6 +60,8 @@ Rewrites the condition maps of every method of `(head args...)`, or returns
 `head` must be `fn`, `defn`, or `defn-`; other heads return `None`. The name,
 docstring, and attribute map before the methods are kept unchanged.
 
+**Calls** (5): [`prefix_len`](clojure-analyzer-src-destructure_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `rewrite_methods`
 
 **fn** · `pub(in ::fn_conditions)` · [lines 47–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L47-L65)
@@ -69,6 +76,8 @@ Rewrites a single ``params` body...` method or a sequence of
 Forms that are not arity lists (such as a trailing `defn` attribute map) are
 copied unchanged.
 
+**Calls** (7): [`rewrite_arity`](clojure-analyzer-src-fn_conditions_rs), [`rewrite_body`](clojure-analyzer-src-fn_conditions_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `rewrite_arity`
 
 **fn** · `pub(in ::fn_conditions)` · [lines 68–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L68-L76)
@@ -78,6 +87,9 @@ fn rewrite_arity(method: &SForm) -> Option<SForm>
 ```
 
 Rewrites one `(`params` body...)` arity list, or returns `None`.
+
+**Used by** (1): `rewrite_methods` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L56))  
+**Calls** (5): [`rewrite_body`](clojure-analyzer-src-fn_conditions_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `rewrite_body`
 
@@ -92,6 +104,9 @@ Replaces a leading condition map of `body` with its assertions.
 Returns `None` when `body` does not start with a map followed by more forms, or
 when `:pre`/`:post` is present but is not a vector of forms.
 
+**Used by** (2): `rewrite_methods` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L50)), `rewrite_arity` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L73))  
+**Calls** (8): [`checked_result`](clojure-analyzer-src-fn_conditions_rs), [`condition_forms`](clojure-analyzer-src-fn_conditions_rs), [`do_form`](clojure-analyzer-src-fn_conditions_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `condition_forms`
 
 **fn** · `pub(in ::fn_conditions)` · [lines 104–114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L104-L114)
@@ -103,6 +118,9 @@ fn condition_forms(pairs: &[(SForm, SForm)], key: &str) -> Option<Vec<SForm>>
 The forms under keyword `key` of a condition map: empty when absent, `None`
 when the value is not a vector.
 
+**Used by** (1): `rewrite_body` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L90))  
+**Calls** (4): [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `checked_result`
 
 **fn** · `pub(in ::fn_conditions)` · [lines 117–127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L117-L127)
@@ -112,6 +130,9 @@ fn checked_result(body: &[SForm], post: &[SForm], span: Span) -> SForm
 ```
 
 `(let* [% (do body...)] (clojure.core/assert post)... %)`.
+
+**Used by** (1): `rewrite_body` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L95))  
+**Calls** (6): [`do_form`](clojure-analyzer-src-fn_conditions_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `assertion`
 
@@ -123,6 +144,8 @@ fn assertion(condition: &SForm) -> SForm
 
 `(clojure.core/assert condition)`, spanned at the condition.
 
+**Calls** (5): [`assert`](clojure-analyzer-src-conditional_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `do_form`
 
 **fn** · `pub(in ::fn_conditions)` · [lines 142–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L142-L146)
@@ -132,3 +155,6 @@ fn do_form(body: &[SForm], span: Span) -> SForm
 ```
 
 `(do body...)`.
+
+**Used by** (2): `rewrite_body` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L97)), `checked_result` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L120))  
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

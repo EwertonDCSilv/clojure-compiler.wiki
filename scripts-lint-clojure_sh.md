@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 1 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +29,5 @@ lint_scope()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [lint-clojure.sh](scripts-lint-clojure_sh) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/lint-clojure.sh#L32))

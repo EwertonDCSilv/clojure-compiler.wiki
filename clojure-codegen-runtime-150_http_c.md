@@ -24,6 +24,14 @@ the exception handler restores gc_disabled.
 Planned: an incremental socket read loop bounds and buffers bytes before
 calling this; sockets, poll, and signal handling are separate Gate 4 work.
 
+## At a glance
+
+- **Defines:** 19 c function, 1 struct
+- **Entry points** (public or exported): `cljn_parse_http_request`, `cljn_serialize_http_response`
+- **Used by:** [160_server.c](clojure-codegen-runtime-160_server_c) (4), [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) (2)
+- **Depends on:** [10_gc.c](clojure-codegen-runtime-10_gc_c) (9), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (7), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (6), [90_print.c](clojure-codegen-runtime-90_print_c) (6), [100_exceptions.c](clojure-codegen-runtime-100_exceptions_c) (2), [00_types.c](clojure-codegen-runtime-00_types_c) (1), [30_vector.c](clojure-codegen-runtime-30_vector_c) (1), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (6), [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) (2), [http_parse_fuzz.c](clojure-codegen-tests-fuzz-http_parse_fuzz_c) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -61,6 +69,9 @@ static void http_throw(const char *kind, int status)
 
 Build and throw a categorized parse error (caller already disabled the GC).
 
+**Used by** (1): `cljn_parse_http_request` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L58))  
+**Calls** (4): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c)  
+
 ### `http_token_char`
 
 **c function** · `static` · [lines 36–48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L36-L48)
@@ -70,6 +81,8 @@ static int http_token_char(unsigned char c)
 ```
 
 RFC 7230 token character (field-name and method bytes).
+
+**Used by** (2): `cljn_parse_http_request` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L66)), `http_check_header` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L273](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L273))  
 
 ### `cljn_parse_http_request`
 
@@ -81,6 +94,10 @@ Value cljn_parse_http_request(Value sv)
 
 (parse-http-request s) -> request map, or throws a categorized error.
 
+**Used by** (2): `http_take_request` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L308](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L308)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L596](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L596))  
+**Calls** (9): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`http_throw`](clojure-codegen-runtime-150_http_c), [`http_token_char`](clojure-codegen-runtime-150_http_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_assoc`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+**Exercised by tests** (2): `parse_one` in [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_http.c#L21)), `LLVMFuzzerTestOneInput` in [http_parse_fuzz.c](clojure-codegen-tests-fuzz-http_parse_fuzz_c) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/fuzz/http_parse_fuzz.c#L23))  
+
 ### `http_reason`
 
 **c function** · `static` · [lines 170–192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L170-L192)
@@ -91,6 +108,8 @@ static const char *http_reason(int64_t s)
 
 Reason phrase for a status code (empty when unknown; the status is authoritative).
 
+**Used by** (1): `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L326))  
+
 ### `sb_num`
 
 **c function** · `static` · [lines 193–197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L193-L197)
@@ -100,6 +119,9 @@ static void sb_num(SB *b, int64_t x)
 ```
 
 *undocumented.*
+
+**Used by** (1): `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L392](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L392))  
+**Calls** (1): [`sb_write`](clojure-codegen-runtime-90_print_c)  
 
 ### `http_ser_throw`
 
@@ -113,6 +135,9 @@ Throw the categorized serialize error map for `kind`.
 GC: builds the map in a no-GC region, because its keyword arguments are
 unrooted between allocations; the unwind restores `gc_disabled`.
 
+**Used by** (4): `http_check_header_text` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L251)), `http_check_header` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L266](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L266)), `http_resp_read_headers` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L293](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L293)), `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L323](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L323))  
+**Calls** (4): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c)  
+
 ### `HttpResp`
 
 **struct** · [lines 218–227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L218-L227)
@@ -124,6 +149,9 @@ typedef struct
 A validated response view (#476). Pointers borrow from the response map, so
 the map must stay rooted until the view is written. `order` lists header
 indices in lowercase lexical order for deterministic bytes (ADR-0013 §5).
+
+**Used by** (7): `http_resp_read_headers` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L289)), `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L319)), `http_resp_trailer` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L360)), `http_resp_size` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L366](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L366)), `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L389](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L389)), `cljn_serialize_http_response` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L424)), `cljn_http_server_respond` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L379))  
+**Exercised by tests** (1): `http_test_render` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L99))  
 
 ### `http_get_named`
 
@@ -137,6 +165,9 @@ Look up the keyword `name` in `map` without allocating. Keywords are interned
 (#478): when no live keyword has this text, no map holds it as a key. Does not
 allocate or collect; `map` must be rooted.
 
+**Used by** (1): `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L322))  
+**Calls** (2): [`kw_intern_find`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_get`](clojure-codegen-runtime-40_hash_collections_c)  
+
 ### `http_header_lines`
 
 **c function** · `static` · [lines 240–242](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L240-L242)
@@ -146,6 +177,9 @@ static int64_t http_header_lines(Value hv)
 ```
 
 Header lines value `hv` yields: each element of a vector, else one (#646).
+
+**Used by** (3): `http_check_header` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L275](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L275)), `http_resp_size` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L373](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L373)), `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L399](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L399))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
 
 ### `http_header_line`
 
@@ -157,6 +191,9 @@ static Value http_header_line(Value hv, int64_t i)
 
 Line `i` of value `hv`: element `i` of a vector, else `hv` itself (#646).
 
+**Used by** (3): `http_check_header` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L277)), `http_resp_size` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L374](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L374)), `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L401](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L401))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`pv_nth`](clojure-codegen-runtime-30_vector_c)  
+
 ### `http_check_header_text`
 
 **c function** · `static` · [lines 250–257](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L250-L257)
@@ -166,6 +203,9 @@ static void http_check_header_text(Value v)
 ```
 
 Throw :invalid-header unless `v` is a string free of CR, LF and NUL.
+
+**Used by** (1): `http_check_header` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L277))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`http_ser_throw`](clojure-codegen-runtime-150_http_c)  
 
 ### `http_check_header`
 
@@ -179,6 +219,9 @@ Throw unless header `hk` (a token keyword, not content-length or
 transfer-encoding) maps to a valid string or to a non-empty vector of valid
 strings, one response line each (#646).
 
+**Used by** (1): `http_resp_read_headers` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L298))  
+**Calls** (6): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`http_check_header_text`](clojure-codegen-runtime-150_http_c), [`http_header_line`](clojure-codegen-runtime-150_http_c), [`http_header_lines`](clojure-codegen-runtime-150_http_c), [`http_ser_throw`](clojure-codegen-runtime-150_http_c), [`http_token_char`](clojure-codegen-runtime-150_http_c)  
+
 ### `http_header_cmp`
 
 **c function** · `static` · [lines 281–286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L281-L286)
@@ -189,6 +232,8 @@ static int http_header_cmp(const Str *a, const Str *b)
 
 Lexical comparison of two header-name keywords (shorter prefix first).
 
+**Used by** (1): `http_resp_read_headers` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L304))  
+
 ### `http_resp_read_headers`
 
 **c function** · `static` · [lines 289–312](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L289-L312)
@@ -198,6 +243,9 @@ static void http_resp_read_headers(Value headers, HttpResp *r)
 ```
 
 Validate the :headers array-map into `r` and sort its indices (n <= 64).
+
+**Used by** (1): `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L340))  
+**Calls** (5): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`HttpResp`](clojure-codegen-runtime-150_http_c), [`http_check_header`](clojure-codegen-runtime-150_http_c), [`http_header_cmp`](clojure-codegen-runtime-150_http_c), [`http_ser_throw`](clojure-codegen-runtime-150_http_c)  
 
 ### `http_resp_read`
 
@@ -211,6 +259,10 @@ Validate `resp` into the view `r` (#476). Throws the categorized
 serialize error for an invalid status, body or header; dies when `resp`
 is not a map. GC: does not allocate except to build a thrown error.
 
+**Used by** (2): `cljn_serialize_http_response` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L425](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L425)), `cljn_http_server_respond` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L380))  
+**Calls** (8): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`HttpResp`](clojure-codegen-runtime-150_http_c), [`http_get_named`](clojure-codegen-runtime-150_http_c), [`http_reason`](clojure-codegen-runtime-150_http_c), [`http_resp_read_headers`](clojure-codegen-runtime-150_http_c), [`http_ser_throw`](clojure-codegen-runtime-150_http_c)  
+**Exercised by tests** (1): `http_test_render` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L100))  
+
 ### `http_decimal_width`
 
 **c function** · `static` · [lines 344–351](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L344-L351)
@@ -220,6 +272,8 @@ static size_t http_decimal_width(uint64_t x)
 ```
 
 Number of decimal characters of the non-negative `x`.
+
+**Used by** (1): `http_resp_size` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L367))  
 
 ### `http_resp_trailer`
 
@@ -232,6 +286,9 @@ static const char *http_resp_trailer(const HttpResp *r, size_t *len)
 Header block terminator after content-length: with `connection: close` unless
 the connection persists.
 
+**Used by** (2): `http_resp_size` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L377](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L377)), `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L411](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L411))  
+**Calls** (1): [`HttpResp`](clojure-codegen-runtime-150_http_c)  
+
 ### `http_resp_size`
 
 **c function** · `static` · [lines 366–380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L366-L380)
@@ -241,6 +298,10 @@ static size_t http_resp_size(const HttpResp *r)
 ```
 
 Exact byte size of the response `http_resp_write` produces from `r`.
+
+**Used by** (1): `http_resp_write` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L390](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L390))  
+**Calls** (5): [`HttpResp`](clojure-codegen-runtime-150_http_c), [`http_decimal_width`](clojure-codegen-runtime-150_http_c), [`http_header_line`](clojure-codegen-runtime-150_http_c), [`http_header_lines`](clojure-codegen-runtime-150_http_c), [`http_resp_trailer`](clojure-codegen-runtime-150_http_c)  
+**Exercised by tests** (1): `http_test_render` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L101))  
 
 ### `http_resp_write`
 
@@ -255,6 +316,10 @@ size: status line, sorted application headers (one line per element of a
 vector value, in vector order), computed content-length,
 `connection: close` unless `r->keep_alive`, and the body. Ownership: `b`
 stays with the caller.
+
+**Used by** (2): `cljn_serialize_http_response` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L428)), `cljn_http_server_respond` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L385))  
+**Calls** (10): [`HttpResp`](clojure-codegen-runtime-150_http_c), [`http_header_line`](clojure-codegen-runtime-150_http_c), [`http_header_lines`](clojure-codegen-runtime-150_http_c), [`http_resp_size`](clojure-codegen-runtime-150_http_c), [`http_resp_trailer`](clojure-codegen-runtime-150_http_c), [`sb_num`](clojure-codegen-runtime-150_http_c), [`sb_putc`](clojure-codegen-runtime-90_print_c), [`sb_reserve`](clojure-codegen-runtime-90_print_c), [`sb_str`](clojure-codegen-runtime-90_print_c), [`sb_write`](clojure-codegen-runtime-90_print_c)  
+**Exercised by tests** (1): `http_test_render` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L104))  
 
 ### `cljn_serialize_http_response`
 
@@ -271,3 +336,7 @@ array-map com até 64 headers); um valor vetor de strings vira uma linha por
 elemento, na ordem do vetor (#646). Não confia na normalização em Clojure.
 GC: aloca só a string de resultado (#476); `resp` deve estar rooteado.
 Throws: erro categorizado de :serialize para status/headers/corpo inválidos.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L597](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L597))  
+**Calls** (5): [`HttpResp`](clojure-codegen-runtime-150_http_c), [`http_resp_read`](clojure-codegen-runtime-150_http_c), [`http_resp_write`](clojure-codegen-runtime-150_http_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`sb_init`](clojure-codegen-runtime-90_print_c)  
+**Exercised by tests** (3): `main` in [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_http.c#L95)), `test_http_serialize_allocates_only_its_result` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L144)), `http_test_serialize_error` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L843](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L843))

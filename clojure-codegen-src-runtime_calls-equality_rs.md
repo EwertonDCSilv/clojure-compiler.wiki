@@ -20,6 +20,12 @@ GC: operands stay rooted by `FnGen::operand` until the result is computed;
 the inline paths do not allocate and `cljn_eq` does not allocate either.
 Evaluation order is unchanged: the left operand is evaluated first.
 
+## At a glance
+
+- **Defines:** 1 fn, 2 method
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (1)
+- **Depends on:** [constants.rs](clojure-codegen-src-constants_rs) (5), [ast.rs](clojure-analyzer-src-ast_rs) (3), [lib.rs](clojure-codegen-src-lib_rs) (3), [lib.rs](clojure-diagnostics-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -44,6 +50,9 @@ Lowers a binary `(= a b)` call.
 
 Propagates operand lowering failures.
 
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2828](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2828))  
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`fix_cmp2`](clojure-codegen-src-lib_rs), [`equal_to_fixnum_literal`](clojure-codegen-src-runtime_calls-equality_rs), [`literal_equals`](clojure-codegen-src-runtime_calls-equality_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
+
 ### `crate::FnGen::equal_to_fixnum_literal`
 
 **method** · `pub(in ::runtime_calls::equality)` · in `impl crate::FnGen` · [lines 41–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L41-L60)
@@ -60,6 +69,9 @@ Compares `other` with the immediates equal to a fixnum literal. The
 literal itself has no effect, so evaluating only `other` keeps the
 observable evaluation order.
 
+**Used by** (1): `gen_equality` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L33))  
+**Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`FALSEV`](clojure-codegen-src-constants_rs), [`FixnumLiteralEquals`](clojure-codegen-src-constants_rs), [`TRUEV`](clojure-codegen-src-constants_rs), [`gc_popn`](clojure-codegen-src-lib_rs), [`konst`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
+
 ### `literal_equals`
 
 **fn** · `pub(in ::runtime_calls::equality)` · [lines 64–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L64-L69)
@@ -69,3 +81,6 @@ fn literal_equals(ast: &Ast) -> Option<FixnumLiteralEquals>
 ```
 
 The immediates equal to `ast` when it is a fixnum literal.
+
+**Used by** (1): `gen_equality` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L29))  
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`FixnumLiteralEquals`](clojure-codegen-src-constants_rs), [`fixnum_literal_equals`](clojure-codegen-src-constants_rs)

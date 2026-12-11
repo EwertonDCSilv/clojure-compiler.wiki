@@ -8,6 +8,10 @@
 
 Process contracts for reader and interpreter commands shipped in the image.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

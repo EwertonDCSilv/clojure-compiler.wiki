@@ -8,6 +8,11 @@
 
 Unit tests for reader_conditional.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 10 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (3), [reader_conditional.rs](clojure-reader-src-reader_conditional_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +42,8 @@ fn printed(source: &str) -> String
 
 Reads `source` and prints its forms as `clojure-native read` does.
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `first_error`
 
 **fn** · `private` · [lines 17–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/reader_conditional/mod.rs#L17-L21)
@@ -47,6 +54,8 @@ fn first_error(source: &str) -> (&'static str, u32, u32)
 
 Reads `source` and returns the first diagnostic's code and byte range.
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `native_features_and_default_match_in_source_order`
 
 **test** · `private` · [lines 24–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/reader_conditional/mod.rs#L24-L42)
@@ -56,6 +65,8 @@ fn native_features_and_default_match_in_source_order()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`is_native_feature`](clojure-reader-src-reader_conditional_rs)  
 
 ### `no_matching_branch_reads_as_nothing`
 
@@ -146,3 +157,5 @@ fn a_selected_form_keeps_its_span()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)

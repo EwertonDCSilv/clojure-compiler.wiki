@@ -8,6 +8,11 @@
 
 The unit-test layout guard accepts nested mirrors and still rejects broken ones.
 
+## At a glance
+
+- **Defines:** 1 class, 5 py function
+- **Entry points** (public or exported): `setUp`, `check`, `test_nested_mirror_is_accepted`, `test_missing_nested_mirror_is_rejected`, `test_inline_module_remains_rejected`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

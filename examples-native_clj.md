@@ -8,6 +8,11 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 5 defn
+- **Entry points** (public or exported): `fib`, `fatorial`, `ate`, `saudacao`, `-main`
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -40,6 +45,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [native.clj](examples-native_clj) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native.clj#L29))  
+
 ### `ate`
 
 **defn** · `public` · [lines 18–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native.clj#L18-L21)
@@ -49,6 +56,8 @@
 ```
 
 *undocumented.*
+
+**Used by** (1): `-main` in [native.clj](examples-native_clj) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native.clj#L30))  
 
 ### `saudacao`
 
@@ -60,6 +69,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [native.clj](examples-native_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native.clj#L32))  
+
 ### `-main`
 
 **defn** · `public` · [lines 26–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/native.clj#L26-L33)
@@ -69,3 +80,5 @@
 ```
 
 *undocumented.*
+
+**Calls** (3): [`ate`](examples-native_clj), [`fatorial`](examples-native_clj), [`saudacao`](examples-native_clj)

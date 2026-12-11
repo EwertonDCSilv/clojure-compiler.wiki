@@ -14,6 +14,12 @@ mode (#83): the reader reports E0032 at the prefix and never reads,
 resolves, or evaluates the form that follows. The runtime readers enforce
 the same policy (`specs/IO_SPEC.md`).
 
+## At a glance
+
+- **Defines:** 1 method
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-diagnostics-src-lib_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,3 +43,6 @@ The caller has consumed `#` at `start` and peeked `=`.
 INVARIANT: only `#=` is consumed and spanned. The following form is
 never read, so a malformed form cannot replace E0032 and nothing after
 the prefix is resolved or evaluated.
+
+**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L287](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L287))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs)

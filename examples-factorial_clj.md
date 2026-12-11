@@ -8,6 +8,11 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 3 defn
+- **Entry points** (public or exported): `fatorial-acc`, `loopar`, `-main`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

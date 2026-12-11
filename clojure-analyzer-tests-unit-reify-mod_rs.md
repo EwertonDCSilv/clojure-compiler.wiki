@@ -8,6 +8,11 @@
 
 Unit tests for reify.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-syntax-src-lib_rs) (2), [reify.rs](clojure-analyzer-src-reify_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@ fn expanded(source: &str) -> Option<String>
 ```
 
 *undocumented.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `a_reduce_init_reify_is_a_host_object_holding_its_method`
 
@@ -59,6 +66,8 @@ fn the_unsupported_message_names_the_interface()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`unsupported_message`](clojure-analyzer-src-reify_rs), [`read_all`](clojure-reader-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `other_interfaces_and_shapes_are_left_alone`
 

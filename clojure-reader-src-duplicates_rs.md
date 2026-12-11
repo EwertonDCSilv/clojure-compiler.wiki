@@ -16,6 +16,13 @@ equals `-0.0`, every `##NaN` is the same value (the JVM reader shares one
 boxed NaN), and regex literals never equal anything. Forms that could only
 coincide at run time, such as `x` and `y`, are distinct.
 
+## At a glance
+
+- **Defines:** 1 enum, 7 fn, 1 method
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (5)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (6), [lib.rs](clojure-span-src-lib_rs) (3), [lib.rs](clojure-diagnostics-src-lib_rs) (2)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -41,6 +48,8 @@ pub(crate) enum DistinctEntries
 ```
 
 Literal whose entries must be pairwise distinct.
+
+**Used by** (4): `reject_duplicates` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L36)), `(top level)` in [lib.rs](clojure-reader-src-lib_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L25)), `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L280)), `map_from_items` in [lib.rs](clojure-reader-src-lib_rs) ([L440](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L440))  
 
 | Member | Description |
 | --- | --- |
@@ -68,6 +77,9 @@ the first occurrence.
 
 Returns E0031 when two entries have equal read values.
 
+**Used by** (2): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L280)), `map_from_items` in [lib.rs](clojure-reader-src-lib_rs) ([L440](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L440))  
+**Calls** (7): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_note`](clojure-diagnostics-src-lib_rs), [`DistinctEntries`](clojure-reader-src-duplicates_rs), [`first_duplicate`](clojure-reader-src-duplicates_rs), [`line_column`](clojure-reader-src-duplicates_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `first_duplicate`
 
 **fn** · `pub(in ::duplicates)` · [lines 63–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L63-L77)
@@ -83,6 +95,10 @@ Returns the earliest pair `(first, repeated)` of entries with equal values.
 Runs in time linear in the total size of the entries, plus sorting inside
 nested sets and maps.
 
+**Used by** (1): `reject_duplicates` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L39))  
+**Calls** (2): [`value_key`](clojure-reader-src-duplicates_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `first_duplicate_returns_the_earliest_repeat` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L44))  
+
 ### `value_key`
 
 **fn** · `pub(in ::duplicates)` · [lines 83–100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L83-L100)
@@ -96,6 +112,10 @@ Builds a key that two forms share exactly when their read values are equal.
 Returns `None` for a form that equals no other literal: a regex, or a
 collection that contains one.
 
+**Used by** (3): `first_duplicate` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L68)), `item_keys` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L114)), `pair_keys` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L123))  
+**Calls** (5): [`float_key`](clojure-reader-src-duplicates_rs), [`item_keys`](clojure-reader-src-duplicates_rs), [`pair_keys`](clojure-reader-src-duplicates_rs), [`sorted`](clojure-reader-src-duplicates_rs), [`Form`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `key` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L8))  
+
 ### `float_key`
 
 **fn** · `pub(in ::duplicates)` · [lines 103–111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L103-L111)
@@ -105,6 +125,8 @@ fn float_key(value: f64) -> String
 ```
 
 Keys a float so that `0.0` matches `-0.0` and every NaN matches NaN.
+
+**Used by** (1): `value_key` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L90))  
 
 ### `item_keys`
 
@@ -116,6 +138,9 @@ fn item_keys(items: &[SForm]) -> Option<Vec<String>>
 
 *undocumented.*
 
+**Used by** (1): `value_key` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L95))  
+**Calls** (3): [`value_key`](clojure-reader-src-duplicates_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `pair_keys`
 
 **fn** · `pub(in ::duplicates)` · [lines 117–128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L117-L128)
@@ -125,6 +150,9 @@ fn pair_keys(pairs: &[(SForm, SForm)]) -> Option<Vec<String>>
 ```
 
 *undocumented.*
+
+**Used by** (1): `value_key` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L97))  
+**Calls** (3): [`value_key`](clojure-reader-src-duplicates_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `sorted`
 
@@ -136,6 +164,8 @@ fn sorted(mut keys: Vec<String>) -> Vec<String>
 
 *undocumented.*
 
+**Used by** (1): `value_key` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L96))  
+
 ### `line_column`
 
 **fn** · `pub(in ::duplicates)` · [lines 137–140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L137-L140)
@@ -146,3 +176,7 @@ fn line_column(text: &str, offset: u32) -> (usize, usize)
 
 Converts a byte offset into a one-based line and character column, with
 the same LF, CR, and CRLF line rule as the diagnostics `clojure_span::SourceMap`.
+
+**Used by** (1): `reject_duplicates` in [duplicates.rs](clojure-reader-src-duplicates_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/duplicates.rs#L46))  
+**Calls** (1): [`line_col_of`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `line_column_counts_characters_after_the_last_newline` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L52))

@@ -22,6 +22,12 @@ Core-macro expansion mirrors the bootstrap interpreter without creating a
 dependency on it; destructuring is implemented only for the compiled pipeline.
 Generated symbols use a deterministic per-call counter.
 
+## At a glance
+
+- **Defines:** 5 fn, 3 method, 1 struct
+- **Entry points** (public or exported): `expand_all`
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (18), [lib.rs](clojure-span-src-lib_rs) (9), [destructure.rs](clojure-analyzer-src-destructure_rs) (3), [core_names.rs](clojure-analyzer-src-core_names_rs) (2), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (2), [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -52,6 +58,8 @@ Source spans are preserved or inherited from the enclosing macro call.
 Malformed macro forms remain unexpanded so semantic analysis can issue the
 appropriate source diagnostic.
 
+**Calls** (5): [`Expander`](clojure-analyzer-src-expand_rs), [`expand_protocol`](clojure-analyzer-src-expand_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `expand_protocol`
 
 **fn** · `pub(in ::expand)` · [lines 42–82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L42-L82)
@@ -67,6 +75,9 @@ before returning any declarations so malformed tails cannot be discarded.
 A method is `(name `params` body...)` or, with several arities (#364),
 `(name (`params` body...) ...)`; parameters are simple symbols without `&`.
 
+**Used by** (1): `expand_all` in [expand.rs](clojure-analyzer-src-expand_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L31))  
+**Calls** (6): [`names_form`](clojure-analyzer-src-core_names_rs), [`method_arities_ok`](clojure-analyzer-src-expand_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `simple_params`
 
 **fn** · `pub(in ::expand)` · [lines 85–92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L85-L92)
@@ -76,6 +87,9 @@ fn simple_params(params: &SForm) -> bool
 ```
 
 Whether `params` is a vector of simple, non-`&` symbols.
+
+**Used by** (1): `method_arities_ok` in [expand.rs](clojure-analyzer-src-expand_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L101))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `method_arities_ok`
 
@@ -88,6 +102,9 @@ fn method_arities_ok(forms: &[SForm]) -> bool
 Whether the forms after a protocol method name are ``params` body...` or one
 or more `(`params` body...)` arities, each with simple parameters.
 
+**Used by** (1): `expand_protocol` in [expand.rs](clojure-analyzer-src-expand_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L73))  
+**Calls** (4): [`simple_params`](clojure-analyzer-src-expand_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `Expander`
 
 **struct** · `pub(in ::expand)` · [lines 109–111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L109-L111)
@@ -97,6 +114,8 @@ struct Expander
 ```
 
 *undocumented.*
+
+**Used by** (2): `expand_all` in [expand.rs](clojure-analyzer-src-expand_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L28)), `(top level)` in [expand.rs](clojure-analyzer-src-expand_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L113))  
 
 | Member | Description |
 | --- | --- |
@@ -122,6 +141,8 @@ fn expand(&mut self, f: SForm) -> SForm
 
 *undocumented.*
 
+**Calls** (9): [`builtin_name`](clojure-analyzer-src-core_names_rs), [`try_expand`](clojure-analyzer-src-expand_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `Expander::try_expand`
 
 **method** · `pub(in ::expand)` · in `impl Expander` · [lines 173–322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L173-L322)
@@ -132,6 +153,9 @@ fn try_expand(&mut self, name: &str, args: &[SForm], span: Span) -> Option<SForm
 
 Performs one supported macro rewrite, or returns `None`.
 
+**Used by** (1): `expand` in [expand.rs](clojure-analyzer-src-expand_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L129))  
+**Calls** (8): [`expand_fn`](clojure-analyzer-src-destructure_rs), [`expand_let`](clojure-analyzer-src-destructure_rs), [`expand_loop`](clojure-analyzer-src-destructure_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `thread_into`
 
 **fn** · `pub(crate)` · [lines 326–342](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L326-L342)
@@ -141,3 +165,5 @@ pub(crate) fn thread_into(step: &SForm, expr: SForm, first: bool, span: Span) ->
 ```
 
 Inserts `expr` first for `->` or last for `->>` in one threading step.
+
+**Calls** (5): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

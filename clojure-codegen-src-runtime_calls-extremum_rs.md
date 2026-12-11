@@ -19,6 +19,12 @@ tagged fixnums is the order of their values and no untagging is needed.
 GC: both operands stay rooted by `FnGen::operand` until the result is
 chosen; the slow path does not allocate.
 
+## At a glance
+
+- **Defines:** 1 method
+- **Used by:** [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) (1)
+- **Depends on:** [lib.rs](clojure-codegen-src-lib_rs) (3), [ast.rs](clojure-analyzer-src-ast_rs) (2), [builder.rs](clojure-ir-src-builder_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -40,3 +46,6 @@ Lowers a binary `Prim::Max` or `Prim::Min` call.
 #### Errors
 
 Propagates operand lowering failures.
+
+**Used by** (1): `gen_runtime_call` in [runtime_calls.rs](clojure-codegen-src-runtime_calls_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls.rs#L34))  
+**Calls** (8): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`call2`](clojure-codegen-src-lib_rs), [`fix_both_guard`](clojure-codegen-src-lib_rs), [`gc_popn`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)

@@ -24,6 +24,13 @@ replaces an equal key in place or is appended, as `RT.assoc` does. Tags are
 kept as written; resolving them belongs to later stages, as on the JVM.
 Positional `:line`/`:column` metadata on lists is not added here (#80).
 
+## At a glance
+
+- **Defines:** 5 fn, 1 method, 1 type
+- **Used by:** [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) (5), [lib.rs](clojure-reader-src-lib_rs) (2)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (9), [lib.rs](clojure-span-src-lib_rs) (5), [lib.rs](clojure-diagnostics-src-lib_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (2), [prefix_form.rs](clojure-reader-src-prefix_form_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-metadata-mod_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -48,6 +55,9 @@ pub(crate) type MetadataPairs = Vec<(SForm, SForm)>;
 
 Key/value entries of a normalized metadata map, in insertion order.
 
+**Used by** (6): `metadata_entries` in [metadata.rs](clojure-reader-src-metadata_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L31)), `merge_metadata` in [metadata.rs](clojure-reader-src-metadata_rs) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L63)), `split_metadata` in [metadata.rs](clojure-reader-src-metadata_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L78)), `metadata_span` in [metadata.rs](clojure-reader-src-metadata_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L95)), `(top level)` in [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/syntax_quote.rs#L9)), `explicit_metadata` in [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) ([L306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/syntax_quote.rs#L306))  
+**Calls** (1): [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `metadata_entries`
 
 **fn** · `pub(crate)` · [lines 31–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L31-L50)
@@ -61,6 +71,10 @@ when Clojure rejects the descriptor kind.
 
 Metadata attached to the descriptor itself is ignored, as on the JVM.
 
+**Used by** (3): `split_metadata` in [metadata.rs](clojure-reader-src-metadata_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L82)), `read_meta` in [metadata.rs](clojure-reader-src-metadata_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L115)), `explicit_metadata` in [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) ([L318](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/syntax_quote.rs#L318))  
+**Calls** (7): [`MetadataPairs`](clojure-reader-src-metadata_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `entries_of_each_descriptor_kind` in [mod.rs](clojure-reader-tests-unit-metadata-mod_rs) ([L130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/metadata/mod.rs#L130))  
+
 ### `accepts_metadata`
 
 **fn** · `pub(crate)` · [lines 54–59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L54-L59)
@@ -71,6 +85,9 @@ pub(crate) fn accepts_metadata(target: &Form) -> bool
 
 Whether the form `target` can carry metadata, like a Clojure `IMeta`
 value read from source.
+
+**Used by** (2): `read_meta` in [metadata.rs](clojure-reader-src-metadata_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L124)), `explicit_metadata` in [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) ([L311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/syntax_quote.rs#L311))  
+**Calls** (1): [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `merge_metadata`
 
@@ -83,6 +100,9 @@ pub(crate) fn merge_metadata(mut inner: MetadataPairs, outer: MetadataPairs) -> 
 Adds the `outer` entries to `inner`: an equal key is replaced in place and
 a new key is appended, so outer metadata wins.
 
+**Used by** (2): `read_meta` in [metadata.rs](clojure-reader-src-metadata_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L136)), `explicit_metadata` in [syntax_quote.rs](clojure-reader-src-syntax_quote_rs) ([L325](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/syntax_quote.rs#L325))  
+**Calls** (1): [`MetadataPairs`](clojure-reader-src-metadata_rs)  
+
 ### `split_metadata`
 
 **fn** · `pub(in ::metadata)` · [lines 78–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L78-L87)
@@ -93,6 +113,9 @@ fn split_metadata(target: SForm) -> (SForm, MetadataPairs)
 
 Splits `target` into the unannotated form and the entries already attached
 to it by an inner `^`.
+
+**Used by** (1): `read_meta` in [metadata.rs](clojure-reader-src-metadata_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L122))  
+**Calls** (4): [`MetadataPairs`](clojure-reader-src-metadata_rs), [`metadata_entries`](clojure-reader-src-metadata_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `metadata_span`
 
@@ -108,6 +131,9 @@ Span of the metadata map built from the descriptor at `descriptor` and the
 INVARIANT: the map runs from the descriptor's first character to the last
 character of the last descriptor it merges, so it never covers the trivia
 before the target and always contains the spans of its entries.
+
+**Used by** (1): `read_meta` in [metadata.rs](clojure-reader-src-metadata_rs) ([L135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/metadata.rs#L135))  
+**Calls** (2): [`MetadataPairs`](clojure-reader-src-metadata_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `crate::Reader::read_meta`
 
@@ -125,3 +151,6 @@ attaches the normalized metadata to `form`.
 E0033 when the source ends before the descriptor or the target, E0027
 for an invalid descriptor or a target that cannot carry metadata, and
 otherwise any error of the two forms.
+
+**Used by** (2): `read_form` in [lib.rs](clojure-reader-src-lib_rs) ([L267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L267)), `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L290))  
+**Calls** (13): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs), [`accepts_metadata`](clojure-reader-src-metadata_rs), [`merge_metadata`](clojure-reader-src-metadata_rs), [`metadata_entries`](clojure-reader-src-metadata_rs), [`metadata_span`](clojure-reader-src-metadata_rs), [`split_metadata`](clojure-reader-src-metadata_rs), [`read_required_form`](clojure-reader-src-prefix_form_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

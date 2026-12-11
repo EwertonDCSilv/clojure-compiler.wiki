@@ -8,6 +8,11 @@
 
 Regex lexical fixtures and the explicit engine/validation boundary.
 
+## At a glance
+
+- **Defines:** 1 fn
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ pub(super) fn append_to(mut cases: Vec<Fixture>) -> Vec<Fixture>
 ```
 
 Appends regex fixtures without touching unrelated generated expectations.
+
+**Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`reader`](clojure-test-support-examples-generate_suite_rs)

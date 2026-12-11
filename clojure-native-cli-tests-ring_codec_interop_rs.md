@@ -14,6 +14,10 @@ these tests cover where the native registry deliberately differs from the
 JVM: only UTF-8 is a supported charset, the Charset value prints without an
 identity hash, and byte arrays are the only native arrays.
 
+## At a glance
+
+- **Defines:** 1 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

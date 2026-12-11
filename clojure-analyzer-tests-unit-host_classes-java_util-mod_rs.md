@@ -8,6 +8,11 @@
 
 Runtime characterization of the const codec descriptor and registry contract.
 
+## At a glance
+
+- **Defines:** 1 test
+- **Depends on:** [java_util.rs](clojure-analyzer-src-host_classes-java_util_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ fn base64_encoder_descriptor_matches_the_registered_slotless_view()
 ```
 
 The encoder view has instance methods but no construction or inherited state.
+
+**Calls** (1): [`method_class`](clojure-analyzer-src-host_classes-java_util_rs)

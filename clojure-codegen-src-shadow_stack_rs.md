@@ -24,6 +24,12 @@ unchanged. Every caller of `FnGen::inline_argv` flushes `gc_sp` before the
 call that consumes `argv`. Frames above `crate::gc_frame::INLINE_FRAME_SLOTS`
 still call `cljn_gc_enter`.
 
+## At a glance
+
+- **Defines:** 4 method
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (5), [vector_literal.rs](clojure-codegen-src-vector_literal_rs) (1)
+- **Depends on:** [lib.rs](clojure-codegen-src-lib_rs) (7), [constants.rs](clojure-codegen-src-constants_rs) (2), [builder.rs](clojure-ir-src-builder_rs) (2), [gc_frame.rs](clojure-codegen-src-gc_frame_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -47,6 +53,9 @@ Enters a frame of `slots` cleared root slots and returns its base index.
 
 GC: the cached `gc_sp` must be initialized (entry block) before the call.
 
+**Used by** (1): `enter_planned_frame` in [lib.rs](clojure-codegen-src-lib_rs) ([L981](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L981))  
+**Calls** (8): [`GC_STACK_CAP`](clojure-codegen-src-constants_rs), [`inline_frame_entry`](clojure-codegen-src-gc_frame_rs), [`call1`](clojure-codegen-src-lib_rs), [`read_sp`](clojure-codegen-src-lib_rs), [`write_sp`](clojure-codegen-src-lib_rs), [`clear_slots`](clojure-codegen-src-shadow_stack_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)  
+
 ### `crate::FnGen::clear_slots`
 
 **method** · `pub(in ::shadow_stack)` · in `impl crate::FnGen` · [lines 59–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L59-L70)
@@ -56,6 +65,9 @@ fn clear_slots(&mut self, base: CValue, slots: usize)
 ```
 
 Stores `nil` into the `slots` shadow-stack slots starting at `base`.
+
+**Used by** (1): `inline_gc_enter` in [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L53))  
+**Calls** (2): [`NIL`](clojure-codegen-src-constants_rs), [`slot_addr`](clojure-codegen-src-lib_rs)  
 
 ### `crate::FnGen::inline_gc_leave`
 
@@ -67,6 +79,9 @@ pub(crate) fn inline_gc_leave(&mut self, base: CValue)
 
 Leaves the current frame by restoring the global `gc_sp` to `base`.
 
+**Used by** (1): `leave_frame` in [lib.rs](clojure-codegen-src-lib_rs) ([L993](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L993))  
+**Calls** (1): [`addr_gc_sp`](clojure-codegen-src-lib_rs)  
+
 ### `crate::FnGen::inline_argv`
 
 **method** · `pub(crate)` · in `impl crate::FnGen` · [lines 79–83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L79-L83)
@@ -76,3 +91,6 @@ pub(crate) fn inline_argv(&mut self, argc: CValue) -> CValue
 ```
 
 Returns the address of the top `argc` shadow-stack slots.
+
+**Used by** (4): `gen_call_value` in [lib.rs](clojure-codegen-src-lib_rs) ([L1867](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1867)), `gen_apply` in [lib.rs](clojure-codegen-src-lib_rs) ([L1900](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1900)), `gen_call` in [lib.rs](clojure-codegen-src-lib_rs) ([L2116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2116)), `gen_vec_of` in [vector_literal.rs](clojure-codegen-src-vector_literal_rs) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/vector_literal.rs#L37))  
+**Calls** (2): [`read_sp`](clojure-codegen-src-lib_rs), [`slot_addr`](clojure-codegen-src-lib_rs)

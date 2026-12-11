@@ -8,6 +8,13 @@
 
 Backward liveness and conservative fixed shadow-stack root planning.
 
+## At a glance
+
+- **Defines:** 2 fn, 1 struct
+- **Entry points** (public or exported): `compute_liveness`, `plan_roots`
+- **Used by:** [lib.rs](clojure-ir-src-lib_rs) (1), [passes.rs](clojure-ir-src-passes_rs) (1), [verify.rs](clojure-ir-src-verify_rs) (1)
+- **Depends on:** [model.rs](clojure-ir-src-model_rs) (7), [lib.rs](clojure-span-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -28,6 +35,9 @@ pub struct Liveness
 
 Block and instruction liveness sets for one verified function.
 
+**Used by** (3): `compute_liveness` in [analysis.rs](clojure-ir-src-analysis_rs) ([L18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/analysis.rs#L18)), `plan_roots` in [analysis.rs](clojure-ir-src-analysis_rs) ([L99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/analysis.rs#L99)), `(top level)` in [lib.rs](clojure-ir-src-lib_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/lib.rs#L15))  
+**Calls** (2): [`BlockId`](clojure-ir-src-model_rs), [`ValueId`](clojure-ir-src-model_rs)  
+
 | Member | Description |
 | --- | --- |
 | `live_in` | Values live on entry to each block. |
@@ -44,6 +54,9 @@ pub fn compute_liveness(function: &Function) -> Liveness
 
 Computes deterministic backward SSA liveness.
 
+**Used by** (2): `plan_roots` in [analysis.rs](clojure-ir-src-analysis_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/analysis.rs#L100)), `verify_roots` in [verify.rs](clojure-ir-src-verify_rs) ([L320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/verify.rs#L320))  
+**Calls** (5): [`Liveness`](clojure-ir-src-analysis_rs), [`BlockId`](clojure-ir-src-model_rs), [`ValueId`](clojure-ir-src-model_rs), [`successors`](clojure-ir-src-model_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `plan_roots`
 
 **fn** · `pub` · [lines 99–130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/analysis.rs#L99-L130)
@@ -57,3 +70,6 @@ Assigns deterministic root slots to heap-capable values crossing safepoints.
 GC: unknown tagged values are heap-capable. Slots are unique in this initial
 implementation; later interval coloring may reuse them without changing the
 public root-visibility invariant.
+
+**Used by** (1): `run_safe_pipeline` in [passes.rs](clojure-ir-src-passes_rs) ([L71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-ir/src/passes.rs#L71))  
+**Calls** (5): [`Liveness`](clojure-ir-src-analysis_rs), [`compute_liveness`](clojure-ir-src-analysis_rs), [`is_heap_capable`](clojure-ir-src-model_rs), [`may_safepoint`](clojure-ir-src-model_rs), [`map`](clojure-span-src-lib_rs)

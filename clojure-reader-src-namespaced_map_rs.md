@@ -27,6 +27,12 @@ when no `{` follows it, E0023 or E0024 for auto-resolution without a reader
 context or with an unknown alias, E0033 at end of file, and the ordinary map
 diagnostics (E0004, E0005, E0006, E0031).
 
+## At a glance
+
+- **Defines:** 3 fn, 6 method
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (10), [lib.rs](clojure-diagnostics-src-lib_rs) (9), [lib.rs](clojure-span-src-lib_rs) (9), [lib.rs](clojure-reader-src-lib_rs) (5), [context.rs](clojure-reader-src-context_rs) (2), [trivia.rs](clojure-reader-src-trivia_rs) (2), [prefix_form.rs](clojure-reader-src-prefix_form_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -53,6 +59,9 @@ pub(super) fn read_namespaced_map(&mut self, start: u32) -> Result<SForm, Diagno
 
 Reads a namespaced map whose `#` starts at `start`; `:` is next.
 
+**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L291](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L291))  
+**Calls** (9): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`map_from_items`](clojure-reader-src-lib_rs), [`read_coll`](clojure-reader-src-lib_rs), [`map_namespace`](clojure-reader-src-namespaced_map_rs), [`missing_map`](clojure-reader-src-namespaced_map_rs), [`qualify_keys`](clojure-reader-src-namespaced_map_rs), [`skip_separators`](clojure-reader-src-trivia_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `crate::Reader::map_namespace`
 
 **method** · `pub(in ::namespaced_map)` · in `impl crate::Reader` · [lines 49–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L49-L75)
@@ -66,6 +75,9 @@ Reads the namespace that follows `#:` or `#::`.
 With `auto`, whitespace or `{` selects the current namespace and a
 symbol names an alias; without it, whitespace or `{` is E0039.
 
+**Used by** (1): `read_namespaced_map` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L36))  
+**Calls** (10): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs), [`invalid_namespace`](clojure-reader-src-namespaced_map_rs), [`missing_namespace`](clojure-reader-src-namespaced_map_rs), [`resolve_map_namespace`](clojure-reader-src-namespaced_map_rs), [`read_required_form`](clojure-reader-src-prefix_form_rs), [`skip_separators`](clojure-reader-src-trivia_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `crate::Reader::resolve_map_namespace`
 
 **method** · `pub(in ::namespaced_map)` · in `impl crate::Reader` · [lines 78–84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L78-L84)
@@ -75,6 +87,9 @@ fn resolve_map_namespace(&self, alias: Option<&str>, span: Span) -> Result<Strin
 ```
 
 Resolves the current namespace (`None`) or a static alias for `#::`.
+
+**Used by** (1): `map_namespace` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L62))  
+**Calls** (6): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`ReaderContext`](clojure-reader-src-context_rs), [`resolve_namespace`](clojure-reader-src-context_rs), [`Span`](clojure-span-src-lib_rs), [`as_ref`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `crate::Reader::missing_namespace`
 
@@ -86,6 +101,9 @@ fn missing_namespace(&self, prefix: Span) -> Diagnostic
 
 Builds E0039 for a `#:` or `#::` prefix, spanning `prefix`, without a namespace.
 
+**Used by** (1): `map_namespace` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L56))  
+**Calls** (3): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `crate::Reader::invalid_namespace`
 
 **method** · `pub(in ::namespaced_map)` · in `impl crate::Reader` · [lines 93–100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L93-L100)
@@ -95,6 +113,9 @@ fn invalid_namespace(&self, namespace: &Form, span: Span) -> Diagnostic
 ```
 
 Builds E0039 for the form `namespace`, which is not a simple symbol.
+
+**Used by** (1): `map_namespace` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L69))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `crate::Reader::missing_map`
 
@@ -106,6 +127,9 @@ fn missing_map(&self, start: u32) -> Diagnostic
 
 Builds E0040 when no `{` follows the namespace of the literal at `start`.
 
+**Used by** (1): `read_namespaced_map` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L39))  
+**Calls** (3): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs)  
+
 ### `qualify_keys`
 
 **fn** · `pub(in ::namespaced_map)` · [lines 114–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L114-L126)
@@ -115,6 +139,9 @@ fn qualify_keys(items: Vec<SForm>, namespace: &str) -> Vec<SForm>
 ```
 
 Qualifies the keys, the forms at even positions, of a map's `items`.
+
+**Used by** (1): `read_namespaced_map` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L42))  
+**Calls** (3): [`qualify_key`](clojure-reader-src-namespaced_map_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `qualify_key`
 
@@ -126,6 +153,9 @@ fn qualify_key(key: SForm, namespace: &str) -> SForm
 
 Gives a simple keyword or symbol `key` the `namespace`, and strips `_/`.
 
+**Used by** (1): `qualify_keys` in [namespaced_map.rs](clojure-reader-src-namespaced_map_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L120))  
+**Calls** (5): [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `qualified`
 
 **fn** · `pub(in ::namespaced_map)` · [lines 142–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/namespaced_map.rs#L142-L148)
@@ -135,3 +165,5 @@ fn qualified(name: &Name, namespace: &str) -> Option<Name>
 ```
 
 The new name of a key named `name`, or `None` when it keeps its namespace.
+
+**Calls** (2): [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)

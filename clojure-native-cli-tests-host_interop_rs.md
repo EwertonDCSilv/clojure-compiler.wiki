@@ -12,6 +12,10 @@ The JVM-matched member results are covered by the conformance case
 `e.java_interop.string_members`; these tests cover the native-only contracts:
 E0140/E0141 build diagnostics and the catchable `:unsupported-host-call` error.
 
+## At a glance
+
+- **Defines:** 3 fn, 16 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

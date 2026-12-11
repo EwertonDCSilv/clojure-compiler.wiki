@@ -15,6 +15,10 @@ the JVM does for a resource outside the classpath. The JVM-equal absent case is
 the conformance case `c.clojure_java_io.resource`; these tests cover the
 native-only build contract.
 
+## At a glance
+
+- **Defines:** 7 fn, 3 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

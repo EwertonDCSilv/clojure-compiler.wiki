@@ -13,6 +13,11 @@ Build-time user macros run in this interpreter, so macros such as Pedestal's
 (`[path [path-term remaining-path] & body]`) need it. Expected values were
 produced by Clojure/JVM 1.12.5 from the same forms.
 
+## At a glance
+
+- **Defines:** 2 fn, 5 test
+- **Depends on:** [lib.rs](clojure-interp-src-lib_rs) (6), [lib.rs](clojure-value-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +42,8 @@ fn eval(source: &str) -> String
 
 *undocumented.*
 
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
+
 ### `eval_error`
 
 **fn** · `private` · [lines 16–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/destructuring.rs#L16-L22)
@@ -46,6 +53,9 @@ fn eval_error(source: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `malformed_patterns_and_odd_keyword_arguments_are_rejected` in [destructuring.rs](clojure-interp-tests-destructuring_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/destructuring.rs#L80))  
 
 ### `vector_parameters_bind_positions_rest_and_whole_value`
 
@@ -96,3 +106,5 @@ fn malformed_patterns_and_odd_keyword_arguments_are_rejected()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`eval_error`](clojure-interp-tests-destructuring_rs)

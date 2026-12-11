@@ -24,6 +24,13 @@ E0034 over the complete `#tag`, never a fragment of it. Tagged literals
 
 `#:` is never a tag: it starts a namespaced map (#20).
 
+## At a glance
+
+- **Defines:** 1 enum, 1 fn, 3 method
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-diagnostics-src-lib_rs) (5), [lib.rs](clojure-syntax-src-lib_rs) (4), [lib.rs](clojure-span-src-lib_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (1), [prefix_form.rs](clojure-reader-src-prefix_form_rs) (1), [record_literal.rs](clojure-reader-src-record_literal_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-tagged_literal-mod_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -47,6 +54,9 @@ pub(crate) enum TagKind
 What Clojure 1.12.5 does with a symbolic reader tag, decided from its
 spelling alone.
 
+**Used by** (3): `tag_kind` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L38)), `read_tagged` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L75)), `unsupported_tag` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L92))  
+**Exercised by tests** (1): `classifies_tags_by_their_name_component` in [mod.rs](clojure-reader-tests-unit-tagged_literal-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/tagged_literal/mod.rs#L15))  
+
 | Member | Description |
 | --- | --- |
 | `Record` | A dot in the name component: a record or type constructor. |
@@ -63,6 +73,10 @@ pub(crate) fn tag_kind(tag: &Name) -> TagKind
 
 Classifies `tag` as `CtorReader` does: only the name component is checked
 for a dot, so `#a.b/c` is a custom tag and `#a/b.c` a record.
+
+**Used by** (1): `read_tagged` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L74))  
+**Calls** (2): [`TagKind`](clojure-reader-src-tagged_literal_rs), [`Name`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `classifies_tags_by_their_name_component` in [mod.rs](clojure-reader-tests-unit-tagged_literal-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/tagged_literal/mod.rs#L15))  
 
 ### `crate::Reader::read_tagged`
 
@@ -85,6 +99,9 @@ the value, any error of the value itself, the errors of
 `Reader::record_literal` for a record constructor, and E0034 for any
 other tag.
 
+**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L292](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L292))  
+**Calls** (11): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs), [`read_required_form`](clojure-reader-src-prefix_form_rs), [`record_literal`](clojure-reader-src-record_literal_rs), [`TagKind`](clojure-reader-src-tagged_literal_rs), [`non_symbol_tag`](clojure-reader-src-tagged_literal_rs), [`tag_kind`](clojure-reader-src-tagged_literal_rs), [`unsupported_tag`](clojure-reader-src-tagged_literal_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `crate::Reader::non_symbol_tag`
 
 **method** · `pub(in ::tagged_literal)` · in `impl crate::Reader` · [lines 81–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L81-L88)
@@ -94,6 +111,9 @@ fn non_symbol_tag(&self, tag: &Form, span: Span) -> Diagnostic
 ```
 
 Builds E0014 for the non-symbolic tag `tag` of `#tag` at `span`.
+
+**Used by** (1): `read_tagged` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L64))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `crate::Reader::unsupported_tag`
 
@@ -105,3 +125,6 @@ fn unsupported_tag(&self, kind: TagKind, syntax: &str, tag_span: Span) -> Diagno
 
 Builds E0034 for a tag of `kind` without a reader function, quoted as
 `syntax`, whose complete `#tag` spans `tag_span`.
+
+**Used by** (1): `read_tagged` in [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/tagged_literal.rs#L76))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`TagKind`](clojure-reader-src-tagged_literal_rs), [`Span`](clojure-span-src-lib_rs)

@@ -12,6 +12,14 @@ ABI: callable entries receive `(self, argc, argv)` and return a tagged Value.
 Counts and indices passed to helpers are raw machine integers unless stated.
 GC: generated callers root heap-capable arguments before allocating helpers.
 
+## At a glance
+
+- **Defines:** 26 c function, 1 struct
+- **Entry points** (public or exported): `cljn_str_from`, `cljn_empty`, `cljn_cons`, `cljn_make_fn`, `cljn_fn_set_free`, `cljn_fn_free`, `cljn_fn_code`, `cljn_as_fn`, `cljn_argv`, `cljn_check_arity`, `cljn_check_arity_min`, `cljn_collect_rest`, `cljn_spread_args`, `cljn_sym`, `cljn_kw`
+- **Used by:** [130_io.c](clojure-codegen-runtime-130_io_c) (15), [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) (13), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (8), [95_strings.c](clojure-codegen-runtime-95_strings_c) (7), [150_http.c](clojure-codegen-runtime-150_http_c) (6), [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) (4), [140_reader.c](clojure-codegen-runtime-140_reader_c) (4), [85_writers.c](clojure-codegen-runtime-85_writers_c) (4), [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) (3), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (3), [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) (3), [10_gc.c](clojure-codegen-runtime-10_gc_c) (2) and 7 more files
+- **Depends on:** [10_gc.c](clojure-codegen-runtime-10_gc_c) (19), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (3), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (3), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (3), [30_vector.c](clojure-codegen-runtime-30_vector_c) (1), [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) (1), [95_strings.c](clojure-codegen-runtime-95_strings_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (42), [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) (32), [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) (3), [runtime_regex.c](clojure-codegen-tests-c-runtime_regex_c) (3), [runtime_errors.c](clojure-codegen-tests-c-runtime_errors_c) (2), [edn_read_fuzz.c](clojure-codegen-tests-fuzz-edn_read_fuzz_c) (1), [http_parse_fuzz.c](clojure-codegen-tests-fuzz-http_parse_fuzz_c) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -56,6 +64,10 @@ Value cljn_str_from(const char *p, long len)
 
 Allocate and copy `len` raw UTF-8 bytes into a runtime string. O(len).
 
+**Used by** (39): `jb_throw` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L127)), `jb_to_native` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L352](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L352)), `io_throw` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L45)), `cljn_slurp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L75)), `cljn_getenv` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L112)), `cljn_process_cwd` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L125)), `cljn_process_environment` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L137)), `cljn_list_dir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L210)), `cljn_bytes_to_string` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L299](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L299)), `cljn_read_block` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L448](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L448)), `cljn_file_name` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L534](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L534)), `cljn_parent` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L545](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L545)) and 27 more  
+**Calls** (2): [`str_obj_alloc`](clojure-codegen-runtime-10_gc_c), [`str_join_surrogates`](clojure-codegen-runtime-95_strings_c)  
+**Exercised by tests** (36): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L20)), `test_heap_values_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L158)), `test_mutable_references` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L428)), `test_keywords_and_substrings` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L479](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L479)), `test_strings_as_character_seqs` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L519](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L519)), `test_jvm_handle_tests_without_bridge` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L638](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L638)), `test_byte_values` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L668](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L668)), `parse_one` in [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) ([L20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_http.c#L20)), `main` in [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) ([L85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_http.c#L85)), `str_value` in [runtime_regex.c](clojure-codegen-tests-c-runtime_regex_c) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_regex.c#L113)), `test_prefixes_compile_or_fail_cleanly` in [runtime_regex.c](clojure-codegen-tests-c-runtime_regex_c) ([L237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_regex.c#L237)), `test_limits_are_errors` in [runtime_regex.c](clojure-codegen-tests-c-runtime_regex_c) ([L258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_regex.c#L258)) and 24 more  
+
 ### `cljn_empty`
 
 **c function** · `extern` · [lines 19–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L19)
@@ -66,6 +78,9 @@ Value cljn_empty(void)
 
 Return the immediate empty-list sentinel; does not allocate.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L341](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L341))  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L38)), `test_heap_values_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L194))  
+
 ### `cons_tail_needs_seq`
 
 **c function** · `static` · [lines 26–30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L26-L30)
@@ -75,6 +90,9 @@ static int cons_tail_needs_seq(Value t)
 ```
 
 Whether `t` is a seqable collection that `cons` must turn into a seq (#287).
+
+**Used by** (1): `cljn_cons` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L59))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
 
 ### `cons_seq_of`
 
@@ -90,6 +108,9 @@ The seq of a vector, set, sorted collection, string (#216) or map or record
 GC: `coll` must be rooted by the caller; the head is rooted while the rest is
 materialized. Allocates O(n) cells (#287).
 
+**Used by** (1): `cljn_cons` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L60))  
+**Calls** (6): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`cljn_cons`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_count`](clojure-codegen-runtime-80_core_operations_c), [`cljn_first`](clojure-codegen-runtime-80_core_operations_c), [`cljn_rest`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_cons`
 
 **c function** · `extern` · [lines 58–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L58-L69)
@@ -103,6 +124,10 @@ nil or empty tails; a vector, set or sorted-collection tail is first turned
 into its seq, as on the JVM, so traversal never stops at it (#287); so is a
 string (its characters, #216) and a map or record (its entries, #316).
 
+**Used by** (13): `rs_list` in [140_reader.c](clojure-codegen-runtime-140_reader_c) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/140_reader.c#L274)), `(top level)` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L23)), `cons_seq_of` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L47)), `cljn_collect_rest` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L190)), `hmap_cons_item` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L210)), `cljn_map_keys` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L490](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L490)), `cljn_map_vals` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L533](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L533)), `tn_walk_desc` in [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/50_sorted_collections.c#L142)), `cljn_conj` in [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) ([L183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/60_records_and_dispatch.c#L183)), `bytes_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L367)), `cljn_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L449](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L449)), `str_cons_char` in [95_strings.c](clojure-codegen-runtime-95_strings_c) ([L132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/95_strings.c#L132)) and 1 more  
+**Calls** (5): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`obj_alloc`](clojure-codegen-runtime-10_gc_c), [`cons_seq_of`](clojure-codegen-runtime-20_values_and_functions_c), [`cons_tail_needs_seq`](clojure-codegen-runtime-20_values_and_functions_c)  
+**Exercised by tests** (4): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L39)), `test_heap_values_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L197)), `test_cons_onto_collection_tail` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L458](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L458)), `test_gc_marks_cycles_and_reclaims_them` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L203](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L203))  
+
 ### `cljn_make_fn`
 
 **c function** · `extern` · [lines 72–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L72-L80)
@@ -112,6 +137,10 @@ Value cljn_make_fn(Value code, Value arity, Value nfree)
 ```
 
 Allocate a function object with raw code/arity/count and NIL capture slots.
+
+**Used by** (2): `cljn_as_fn` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L154)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L395](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L395))  
+**Calls** (1): [`obj_alloc`](clojure-codegen-runtime-10_gc_c)  
+**Exercised by tests** (4): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L74)), `test_functions_protocols_and_multimethods` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L378](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L378)), `test_exception_unwind_restores_runtime_state` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L416](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L416)), `test_throwing_catch_runs_finally` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1127))  
 
 ### `cljn_fn_set_free`
 
@@ -123,6 +152,9 @@ void cljn_fn_set_free(Value fn, Value i, Value v)
 
 Store captured Value `v` at raw index `i`; does not allocate.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L396](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L396))  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L75)), `test_functions_protocols_and_multimethods` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L380))  
+
 ### `cljn_fn_free`
 
 **c function** · `extern` · [lines 84–84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L84)
@@ -132,6 +164,9 @@ Value cljn_fn_free(Value fn, Value i)
 ```
 
 Return a captured Value from raw index `i`; does not allocate.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L397](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L397))  
+**Exercised by tests** (3): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L76)), `captured_adder` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L360)), `test_functions_protocols_and_multimethods` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L381](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L381))  
 
 ### `cljn_fn_code`
 
@@ -143,6 +178,9 @@ Value cljn_fn_code(Value fn)
 
 Return the raw native entry address carried by a function object.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L398))  
+**Exercised by tests** (3): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L77)), `test_functions_protocols_and_multimethods` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L382](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L382)), `call_entry` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L586](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L586))  
+
 ### `lookup_check_arity`
 
 **c function** · `static` · [lines 93–99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L93-L99)
@@ -153,6 +191,8 @@ static void lookup_check_arity(int64_t argc, int64_t max)
 
 Exit through the fatal path unless a key or collection call passes 1 to `max`
 arguments, as the JVM's IFn implementations accept.
+
+**Used by** (1): `lookup_invoke` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L112))  
 
 ### `lookup_invoke`
 
@@ -168,6 +208,8 @@ symbol looks itself up in its argument and a map looks its argument up, both
 with an optional not-found; a set returns the member or nil; a vector indexes
 with `nth`, whose bounds error is fatal. Does not allocate; wrong arity is fatal.
 
+**Calls** (5): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`lookup_check_arity`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_get`](clojure-codegen-runtime-60_records_and_dispatch_c), [`cljn_get_or`](clojure-codegen-runtime-60_records_and_dispatch_c), [`cljn_nth`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+
 ### `lookup_callable`
 
 **c function** · `static` · [lines 129–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L129-L136)
@@ -178,6 +220,9 @@ static int lookup_callable(Value f)
 
 Whether `f` is a keyword, symbol, map, set or vector, the non-function values
 the JVM can call (records are not callable there either). Pure.
+
+**Used by** (2): `cljn_multi_register` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L24)), `cljn_as_fn` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L151))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
 
 ### `cljn_as_fn`
 
@@ -194,6 +239,10 @@ GC: `f` must be rooted by the caller. The wrapper is not rooted: generated code
 calls it before any further allocation, and lookup_invoke does not allocate.
 ABI: counterpart `as_fn` in clojure-codegen/src/runtime_abi.rs; replaces the
 former void check `cljn_check_fn`. O(1); allocates only for non-functions.
+
+**Used by** (2): `cljn_multi_register` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L24)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L399](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L399))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_make_fn`](clojure-codegen-runtime-20_values_and_functions_c), [`lookup_callable`](clojure-codegen-runtime-20_values_and_functions_c)  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L34)), `test_callable_keys_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L599](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L599))  
 
 ### `cljn_argv`
 
@@ -214,6 +263,9 @@ void cljn_check_arity(Value argc, Value expected)
 ```
 
 Validate exact raw argument count; emits a Portuguese fatal diagnostic.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L400](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L400))  
+**Exercised by tests** (2): `(top level)` in [runtime_errors.c](clojure-codegen-tests-c-runtime_errors_c) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_errors.c#L15)), `main` in [runtime_errors.c](clojure-codegen-tests-c-runtime_errors_c) ([L33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_errors.c#L33))  
 
 ### `cljn_check_arity_min`
 
@@ -236,6 +288,9 @@ Value cljn_collect_rest(Value argc, Value argv, Value nfixed)
 Materialize argv[nfixed..argc) as a list for a rest parameter, or nil when
 there are no rest arguments, as on the JVM (#275). O(argc).
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L401](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L401))  
+**Calls** (3): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`cljn_cons`](clojure-codegen-runtime-20_values_and_functions_c)  
+
 ### `cljn_spread_args`
 
 **c function** · `extern` · [lines 200–222](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L200-L222)
@@ -245,6 +300,9 @@ Value cljn_spread_args(Value fixed_argc, Value coll)
 ```
 
 static int64_t tn_push_spread(Value node, int entries); /* fwd (spread sobre sorted)
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L402))  
+**Calls** (5): [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`pv_nth`](clojure-codegen-runtime-30_vector_c), [`hnode_push_keys`](clojure-codegen-runtime-40_hash_collections_c), [`tn_push_spread`](clojure-codegen-runtime-50_sorted_collections_c)  
 
 ### `sym_from_parts`
 
@@ -260,6 +318,9 @@ Inputs are raw byte ranges, not Values, so they need no rooting; the caller
 keeps their owners alive. May allocate; allocation failure is fatal.
 ABI: counterpart of cljn_sym for qualified construction. O(ns_len + name_len).
 
+**Used by** (2): `cljn_sym` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L272)), `cljn_symbol2` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L578](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L578))  
+**Calls** (1): [`str_obj_alloc`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_sym`
 
 **c function** · `extern` · [lines 272–272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L272)
@@ -273,6 +334,10 @@ Allocate a symbol from `len` raw UTF-8 bytes of its `ns/name` text. O(len).
 ABI: counterpart `sym` in clojure-codegen/src/runtime_abi.rs (ptr, len).
 GC: `p` points to static object data, so no Value input needs rooting.
 
+**Used by** (2): `cljn_symbol` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L564](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L564)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L404](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L404))  
+**Calls** (1): [`sym_from_parts`](clojure-codegen-runtime-20_values_and_functions_c)  
+**Exercised by tests** (6): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L24)), `test_heap_values_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L276](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L276)), `test_short_text_is_stored_inline` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1033](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1033)), `host_object_from` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1156)), `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1276](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1276)), `test_var_prints_its_qualified_name` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1401](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1401))  
+
 ### `KwTable`
 
 **struct** · [lines 285–290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L285-L290)
@@ -282,6 +347,8 @@ typedef struct
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L291](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L291))  
 
 ### `kw_intern_find`
 
@@ -294,6 +361,10 @@ static Value kw_intern_find(const char *p, size_t len)
 The live keyword whose text is `p[0..len)`, or 0 when none exists. Does not
 allocate, so it serves lookups that must not create keywords. O(len) expected.
 
+**Used by** (2): `http_get_named` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L235](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L235)), `cljn_kw` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L363](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L363))  
+**Calls** (1): [`hash_bytes`](clojure-codegen-runtime-40_hash_collections_c)  
+**Exercised by tests** (2): `test_keywords_are_interned_weakly` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L983](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L983)), `test_keyword_table_reuses_collected_slots` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1003](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1003))  
+
 ### `kw_table_place`
 
 **c function** · `static` · [lines 309–314](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L309-L314)
@@ -303,6 +374,8 @@ static void kw_table_place(Str **slots, size_t cap, Str *k)
 ```
 
 Put `k`, whose text is absent, in the first NULL or tombstone slot of its probe.
+
+**Used by** (1): `kw_table_rebuild` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L324](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L324))  
 
 ### `kw_table_rebuild`
 
@@ -315,6 +388,9 @@ static void kw_table_rebuild(void)
 Rebuild the table at a capacity sized for the live keywords plus room to grow,
 dropping tombstones. The capacity can shrink after keywords die. Fatal on OOM.
 
+**Used by** (1): `kw_intern_insert` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L333](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L333))  
+**Calls** (2): [`die`](clojure-codegen-runtime-10_gc_c), [`kw_table_place`](clojure-codegen-runtime-20_values_and_functions_c)  
+
 ### `kw_intern_insert`
 
 **c function** · `static` · [lines 332–340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L332-L340)
@@ -324,6 +400,9 @@ static void kw_intern_insert(Str *k)
 ```
 
 Add the new keyword `k`, whose text is absent from the table. Does not collect.
+
+**Used by** (1): `cljn_kw` in [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) ([L368](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/20_values_and_functions.c#L368))  
+**Calls** (1): [`kw_table_rebuild`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `kw_intern_sweep`
 
@@ -335,6 +414,8 @@ static void kw_intern_sweep(void)
 
 Tombstone the entries of keywords left unmarked by the current collection.
 GC: called by gc_collect after marking and before gc_sweep frees them. O(cap).
+
+**Used by** (2): `(top level)` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L59)), `gc_collect` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L403))  
 
 ### `cljn_kw`
 
@@ -351,3 +432,7 @@ ABI: counterpart `kw` in clojure-codegen/src/runtime_abi.rs (ptr, len).
 GC: may collect before copying, so `p` must be static data or text of a rooted
 object. Ownership: text up to STR_INLINE_MAX bytes lives in the keyword, longer
 text in a buffer that gc_sweep frees with it (#223, #479).
+
+**Used by** (16): `jb_throw` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L126)), `multi_ambiguous` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L47)), `multi_fallback` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L95)), `io_throw` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L40)), `cljn_out_check` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L157)), `rs_fail` in [140_reader.c](clojure-codegen-runtime-140_reader_c) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/140_reader.c#L27)), `rs_keyword` in [140_reader.c](clojure-codegen-runtime-140_reader_c) ([L185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/140_reader.c#L185)), `http_throw` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L28)), `cljn_parse_http_request` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L96)), `http_ser_throw` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L204)), `net_throw` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L90)), `cljn_keyword` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L598](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L598)) and 4 more  
+**Calls** (4): [`str_obj_alloc`](clojure-codegen-runtime-10_gc_c), [`kw_intern_find`](clojure-codegen-runtime-20_values_and_functions_c), [`kw_intern_insert`](clojure-codegen-runtime-20_values_and_functions_c), [`hash_bytes`](clojure-codegen-runtime-40_hash_collections_c)  
+**Exercised by tests** (18): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L23)), `test_heap_values_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L286)), `test_keywords_and_substrings` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L485](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L485)), `test_maps_and_records_as_entry_seqs` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L577](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L577)), `test_callable_keys_and_collections` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L593](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L593)), `test_protocol_fallbacks` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L708](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L708)), `main` in [runtime_http.c](clojure-codegen-tests-c-runtime_http_c) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_http.c#L84)), `http_test_response` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L90)), `test_http_response_render_has_exact_size` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L117)), `http_test_error_kind` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L798](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L798)), `http_test_header_throws` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L852](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L852)), `test_http_response_multi_value_headers` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L879](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L879)) and 6 more

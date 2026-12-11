@@ -8,6 +8,11 @@
 
 Offline contracts for the generated-code pattern counter (scripts/asm-patterns.py).
 
+## At a glance
+
+- **Defines:** 2 class, 4 py function
+- **Entry points** (public or exported): `test_compiled_symbols`, `test_counts_patterns_of_compiled_functions_only`, `test_exclude_prefix_and_total`, `test_function_listing`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

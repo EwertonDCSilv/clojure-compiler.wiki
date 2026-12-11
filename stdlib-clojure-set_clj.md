@@ -16,6 +16,12 @@ Difference from Clojure/JVM 1.12.5: the native subset has no `disj`, so
 `intersection` and `difference` rebuild their result with `conj`; a sorted
 input therefore yields an unsorted set with the same members.
 
+## At a glance
+
+- **Defines:** 6 defn, 1 defn-
+- **Entry points** (public or exported): `union`, `intersection`, `difference`, `subset?`, `superset?`, `map-invert`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -40,6 +46,8 @@ input therefore yields an unsorted set with the same members.
 
 Returns `[larger smaller]` of two sets by count, `s1` first on ties.
 
+**Used by** (2): `union` in [set.clj](stdlib-clojure-set_clj) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L24)), `intersection` in [set.clj](stdlib-clojure-set_clj) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L35))  
+
 ### `union`
 
 **defn** · `public` · [lines 17–26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L17-L26)
@@ -55,6 +63,8 @@ Returns the union of the input sets; with no sets, the empty set.
 
 Nil inputs act as empty sets, and the union of nils is nil, as on the JVM.
 
+**Calls** (2): [`empty`](clojure-native-cli-src-core_compiled_clj), [`bigger-first`](stdlib-clojure-set_clj)  
+
 ### `intersection`
 
 **defn** · `public` · [lines 28–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L28-L39)
@@ -69,6 +79,8 @@ Returns the members present in every input set.
 
 A nil input makes the result nil, as on the JVM. The result is rebuilt with
 `conj`, so it is unsorted even for sorted inputs.
+
+**Calls** (1): [`bigger-first`](stdlib-clojure-set_clj)  
 
 ### `difference`
 
@@ -95,6 +107,8 @@ is unsorted even for a sorted `s1`.
 
 Returns true when every member of `s1` is in `s2`.
 
+**Used by** (1): `superset?` in [set.clj](stdlib-clojure-set_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L63))  
+
 ### `superset?`
 
 **defn** · `public` · [lines 60–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/set.clj#L60-L63)
@@ -104,6 +118,8 @@ Returns true when every member of `s1` is in `s2`.
 ```
 
 Returns true when every member of `s2` is in `s1`.
+
+**Calls** (1): [`subset?`](stdlib-clojure-set_clj)  
 
 ### `map-invert`
 
@@ -116,3 +132,5 @@ Returns true when every member of `s2` is in `s1`.
 Returns a map from each value of `m` to its key; a repeated value keeps the last key.
 
 Eager; nil and empty maps give the empty map.
+
+**Calls** (2): [`key`](clojure-native-cli-src-core_compiled_clj), [`reduce-kv`](clojure-native-cli-src-core_compiled_clj)

@@ -26,6 +26,11 @@ rejected before reading, where the CLI loads a file with `read_to_string`,
 so byte-level fuzzing applies to the C runtime reader instead
 (`make fuzz-runtime-reader`).
 
+## At a glance
+
+- **Defines:** 4 fn, 2 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -49,6 +54,8 @@ fn setting(name: &str, default: u64) -> u64
 
 Reads a numeric environment setting, accepting decimal or `0x` hexadecimal.
 
+**Exercised by tests** (1): `generated_and_mutated_inputs_keep_the_reader_invariants` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L94))  
+
 ### `files`
 
 **fn** · `private` · [lines 49–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L49-L64)
@@ -58,6 +65,8 @@ fn files(dir: &Path, suffix: &str) -> Vec<PathBuf>
 ```
 
 Lists the files of `dir` whose names end with `suffix`, sorted, recursively.
+
+**Exercised by tests** (2): `regression_corpus_replays_cleanly` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L73)), `generated_and_mutated_inputs_keep_the_reader_invariants` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L85))  
 
 ### `crate_dir`
 
@@ -69,6 +78,8 @@ fn crate_dir() -> PathBuf
 
 Directory of the crate, the root of the corpus paths.
 
+**Exercised by tests** (2): `regression_corpus_replays_cleanly` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L73)), `generated_and_mutated_inputs_keep_the_reader_invariants` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L86))  
+
 ### `regression_corpus_replays_cleanly`
 
 **test** · `private` · [lines 72–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L72-L81)
@@ -78,6 +89,8 @@ fn regression_corpus_replays_cleanly()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`crate_dir`](clojure-reader-tests-fuzz_rs), [`files`](clojure-reader-tests-fuzz_rs)  
 
 ### `generated_and_mutated_inputs_keep_the_reader_invariants`
 
@@ -89,6 +102,8 @@ fn generated_and_mutated_inputs_keep_the_reader_invariants()
 
 *test; its name states the checked behavior.*
 
+**Calls** (6): [`assert_balanced`](clojure-reader-tests-fuzz_rs), [`crate_dir`](clojure-reader-tests-fuzz_rs), [`files`](clojure-reader-tests-fuzz_rs), [`setting`](clojure-reader-tests-fuzz_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `assert_balanced`
 
 **fn** · `private` · [lines 117–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L117-L126)
@@ -99,3 +114,5 @@ fn assert_balanced(read: u64, iterations: u64)
 
 Requires both accepted and rejected inputs once a run is large enough, so
 the fuzzer keeps exercising the reading and the diagnostic paths.
+
+**Exercised by tests** (1): `generated_and_mutated_inputs_keep_the_reader_invariants` in [fuzz.rs](clojure-reader-tests-fuzz_rs) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz.rs#L112))

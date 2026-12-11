@@ -8,6 +8,12 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 5 defn
+- **Entry points** (public or exported): `bytes`, `string->bytes`, `bytes->vector`, `byte-count`, `bytes->string`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +35,8 @@
 ```
 
 *undocumented.*
+
+**Calls** (1): [`byte-array`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `string->bytes`
 
@@ -59,6 +67,8 @@
 ```
 
 *undocumented.*
+
+**Calls** (1): [`alength`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `bytes->string`
 

@@ -8,6 +8,11 @@
 
 Unit tests for protocol_interop.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 6 test
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (3), [protocol_interop.rs](clojure-analyzer-src-protocol_interop_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (2), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -33,6 +38,9 @@ fn target(source: &str) -> SForm
 
 *undocumented.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (2): `hints_are_reduced_to_their_simple_class_name` in [mod.rs](clojure-analyzer-tests-unit-protocol_interop-mod_rs) ([L14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L14)), `targets_without_a_class_hint_have_no_hint_name` in [mod.rs](clojure-analyzer-tests-unit-protocol_interop-mod_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L23))  
+
 ### `hints_are_reduced_to_their_simple_class_name`
 
 **test** · `private` · [lines 12–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L12-L19)
@@ -42,6 +50,8 @@ fn hints_are_reduced_to_their_simple_class_name()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`hint_name`](clojure-analyzer-src-protocol_interop_rs), [`target`](clojure-analyzer-tests-unit-protocol_interop-mod_rs)  
 
 ### `targets_without_a_class_hint_have_no_hint_name`
 
@@ -53,6 +63,8 @@ fn targets_without_a_class_hint_have_no_hint_name()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`hint_name`](clojure-analyzer-src-protocol_interop_rs), [`target`](clojure-analyzer-tests-unit-protocol_interop-mod_rs)  
+
 ### `a_method_belongs_to_the_protocol_with_the_greatest_first_id_below_it`
 
 **test** · `private` · [lines 30–43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L30-L43)
@@ -62,6 +74,8 @@ fn a_method_belongs_to_the_protocol_with_the_greatest_first_id_below_it()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`declares_method`](clojure-analyzer-src-protocol_interop_rs)  
 
 ### `run_callee`
 
@@ -73,6 +87,9 @@ fn run_callee(body: &str) -> Result<String, String>
 
 The callee of `run`'s body call, as `Debug` text, or the first error code.
 
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (3): `a_protocol_hint_calls_the_protocol_method_not_a_same_named_defn` in [mod.rs](clojure-analyzer-tests-unit-protocol_interop-mod_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L67)), `a_class_hint_or_no_hint_keeps_the_host_registry_lowering` in [mod.rs](clojure-analyzer-tests-unit-protocol_interop-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L79)), `a_method_of_another_protocol_or_a_wrong_arity_is_rejected` in [mod.rs](clojure-analyzer-tests-unit-protocol_interop-mod_rs) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L87))  
+
 ### `a_protocol_hint_calls_the_protocol_method_not_a_same_named_defn`
 
 **test** · `private` · [lines 65–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L65-L74)
@@ -82,6 +99,8 @@ fn a_protocol_hint_calls_the_protocol_method_not_a_same_named_defn()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Callee`](clojure-analyzer-src-ast_rs), [`run_callee`](clojure-analyzer-tests-unit-protocol_interop-mod_rs)  
 
 ### `a_class_hint_or_no_hint_keeps_the_host_registry_lowering`
 
@@ -93,6 +112,8 @@ fn a_class_hint_or_no_hint_keeps_the_host_registry_lowering()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Callee`](clojure-analyzer-src-ast_rs), [`run_callee`](clojure-analyzer-tests-unit-protocol_interop-mod_rs)  
+
 ### `a_method_of_another_protocol_or_a_wrong_arity_is_rejected`
 
 **test** · `private` · [lines 86–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interop/mod.rs#L86-L89)
@@ -102,3 +123,5 @@ fn a_method_of_another_protocol_or_a_wrong_arity_is_rejected()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`run_callee`](clojure-analyzer-tests-unit-protocol_interop-mod_rs)

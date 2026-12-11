@@ -13,6 +13,10 @@ Stop signals for programs without an HTTP server (#647).
 normal path and runs its `finally`. Without the handler the signals keep
 their default action and terminate the process.
 
+## At a glance
+
+- **Defines:** 4 fn, 3 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -58,6 +62,8 @@ fn wait_bounded(child: &mut Child) -> ExitStatus
 Waits up to ten seconds for `child`, killing it on timeout so a broken
 handler fails the test instead of hanging it.
 
+**Exercised by tests** (1): `run_signalled` in [process_stop_signals.rs](clojure-native-cli-tests-process_stop_signals_rs) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L86))  
+
 ### `run_signalled`
 
 **fn** · `private` · [lines 72–91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L72-L91)
@@ -69,6 +75,9 @@ fn run_signalled(name: &str, install: &str, signal: &str) -> (ExitStatus, String
 Runs the worker with `install` as its first form, sends `signal` once it is
 ready, and returns its exit status and the output printed after "ready".
 
+**Calls** (1): [`wait_bounded`](clojure-native-cli-tests-process_stop_signals_rs)  
+**Exercised by tests** (3): `sigterm_leaves_the_loop_and_runs_finally` in [process_stop_signals.rs](clojure-native-cli-tests-process_stop_signals_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L95)), `sigint_leaves_the_loop_and_runs_finally` in [process_stop_signals.rs](clojure-native-cli-tests-process_stop_signals_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L102)), `without_the_handler_sigterm_keeps_its_default_action` in [process_stop_signals.rs](clojure-native-cli-tests-process_stop_signals_rs) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L109))  
+
 ### `sigterm_leaves_the_loop_and_runs_finally`
 
 **test** · `private` · [lines 94–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L94-L98)
@@ -78,6 +87,8 @@ fn sigterm_leaves_the_loop_and_runs_finally()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`run_signalled`](clojure-native-cli-tests-process_stop_signals_rs)  
 
 ### `sigint_leaves_the_loop_and_runs_finally`
 
@@ -89,6 +100,8 @@ fn sigint_leaves_the_loop_and_runs_finally()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`run_signalled`](clojure-native-cli-tests-process_stop_signals_rs)  
+
 ### `without_the_handler_sigterm_keeps_its_default_action`
 
 **test** · `private` · [lines 108–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/process_stop_signals.rs#L108-L112)
@@ -98,3 +111,5 @@ fn without_the_handler_sigterm_keeps_its_default_action()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`run_signalled`](clojure-native-cli-tests-process_stop_signals_rs)

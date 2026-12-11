@@ -27,6 +27,12 @@ A `java.io.File` (#431) is a host object over its normalized path; its
 members read the native file system and `instance? java.io.Closeable` is a
 predicate over every closeable native value (`clojure-analyzer/src/type_names.rs`). The compiled core implements every member (`__cljn-host-*`).
 
+## At a glance
+
+- **Defines:** 5 const, 1 fn, 1 static
+- **Depends on:** [host_classes.rs](clojure-analyzer-src-host_classes_rs) (4)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-host_classes-java_io-mod_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -56,6 +62,10 @@ const fn stream_class(
 
 A class whose only native constructors and members are the given ones.
 
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L74))  
+**Calls** (1): [`HostClass`](clojure-analyzer-src-host_classes_rs)  
+**Exercised by tests** (1): `pushback_stream_descriptor_matches_the_registered_native_view` in [mod.rs](clojure-analyzer-tests-unit-host_classes-java_io-mod_rs) ([L8](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/host_classes/java_io/mod.rs#L8))  
+
 ### `FILE`
 
 **const** · `pub(in ::host_classes::java_io)` · [lines 44–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L44-L65)
@@ -67,6 +77,9 @@ const FILE: HostClass
 `java.io.File` over a native path string (#431): the members Ring uses,
 over the file-system primitives behind `cljn.io`, and the separator fields.
 
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L107))  
+**Calls** (1): [`HostClass`](clojure-analyzer-src-host_classes_rs)  
+
 ### `INPUT_STREAM`
 
 **const** · `pub(in ::host_classes::java_io)` · [lines 67–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L67)
@@ -76,6 +89,9 @@ const INPUT_STREAM: &str
 ```
 
 *undocumented.*
+
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L74))  
+**Exercised by tests** (1): `pushback_stream_descriptor_matches_the_registered_native_view` in [mod.rs](clojure-analyzer-tests-unit-host_classes-java_io-mod_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/host_classes/java_io/mod.rs#L12))  
 
 ### `OUTPUT_STREAM`
 
@@ -87,6 +103,8 @@ const OUTPUT_STREAM: &str
 
 *undocumented.*
 
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L88))  
+
 ### `READER`
 
 **const** · `pub(in ::host_classes::java_io)` · [lines 69–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L69)
@@ -96,6 +114,8 @@ const READER: &str
 ```
 
 *undocumented.*
+
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L108))  
 
 ### `IO_EXCEPTION`
 
@@ -107,6 +127,8 @@ const IO_EXCEPTION: &str
 
 *undocumented.*
 
+**Used by** (1): `CLASSES` in [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L117))  
+
 ### `CLASSES`
 
 **static** · `pub(in ::host_classes)` · [lines 73–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_io.rs#L73-L121)
@@ -116,3 +138,5 @@ pub(super) static CLASSES: [HostClass; 15]
 ```
 
 The `java.io` classes of the registry, roots before subclasses.
+
+**Calls** (8): [`HostClass`](clojure-analyzer-src-host_classes_rs), [`throwable_class`](clojure-analyzer-src-host_classes_rs), [`FILE`](clojure-analyzer-src-host_classes-java_io_rs), [`INPUT_STREAM`](clojure-analyzer-src-host_classes-java_io_rs), [`IO_EXCEPTION`](clojure-analyzer-src-host_classes-java_io_rs), [`OUTPUT_STREAM`](clojure-analyzer-src-host_classes-java_io_rs), [`READER`](clojure-analyzer-src-host_classes-java_io_rs), [`stream_class`](clojure-analyzer-src-host_classes-java_io_rs)

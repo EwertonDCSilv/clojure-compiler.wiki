@@ -15,6 +15,12 @@ or a vector `[target & options]` with `:as`/`:as-alias` aliases and `:refer`
 lists and dynamic `require` calls are not recognized, so their macros are
 reachable only through the full namespace name.
 
+## At a glance
+
+- **Defines:** 6 method, 1 struct
+- **Used by:** [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) (7)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (9), [lib.rs](clojure-span-src-lib_rs) (5), [lib.rs](clojure-value-src-lib_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +45,8 @@ pub(super) struct Refs
 
 Aliases, referred names and required namespaces of one namespace.
 
+**Used by** (4): `(top level)` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L48)), `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L102)), `GroupExpander` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L143)), `(top level)` in [requires.rs](clojure-native-cli-src-macroexpand-requires_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/requires.rs#L23))  
+
 | Member | Description |
 | --- | --- |
 | `aliases` | — |
@@ -56,6 +64,9 @@ pub(super) fn from_forms(forms: &[SForm]) -> Self
 
 Reads the first `ns` declaration among `forms`; an absent one has no refs.
 
+**Used by** (1): `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L102))  
+**Calls** (6): [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `Refs::alias`
 
 **method** · `pub(in ::macroexpand)` · in `impl Refs` · [lines 54–56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/requires.rs#L54-L56)
@@ -65,6 +76,9 @@ pub(super) fn alias(&self, alias: &str) -> Option<&str>
 ```
 
 The namespace an alias names, if `alias` is one.
+
+**Used by** (1): `resolve` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L280))  
+**Calls** (1): [`map`](clojure-span-src-lib_rs)  
 
 ### `Refs::refer_targets`
 
@@ -76,6 +90,9 @@ pub(super) fn refer_targets<'r>(&'r self, name: &str) -> impl Iterator<Item = &'
 
 Namespaces that may provide `name` unqualified, most specific first.
 
+**Used by** (1): `resolve` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L288))  
+**Calls** (2): [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `Refs::required`
 
 **method** · `pub(in ::macroexpand)` · in `impl Refs` · [lines 68–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/requires.rs#L68-L70)
@@ -85,6 +102,9 @@ pub(super) fn required(&self) -> impl Iterator<Item = &str>
 ```
 
 Every namespace this declaration requires or uses.
+
+**Used by** (1): `expand_namespace` in [macroexpand.rs](clojure-native-cli-src-macroexpand_rs) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand.rs#L104))  
+**Calls** (2): [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `Refs::add_spec`
 
@@ -96,6 +116,8 @@ fn add_spec(&mut self, spec: &SForm, use_all: bool)
 
 Records one require spec; `use` specs refer every name.
 
+**Calls** (5): [`add_option`](clojure-native-cli-src-macroexpand-requires_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `Refs::add_option`
 
 **method** · `pub(in ::macroexpand::requires)` · in `impl Refs` · [lines 92–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/requires.rs#L92-L112)
@@ -105,3 +127,6 @@ fn add_option(&mut self, target: &str, key: &SForm, value: &SForm)
 ```
 
 Applies one `:as`, `:as-alias` or `:refer` option of a require spec.
+
+**Used by** (1): `add_spec` in [requires.rs](clojure-native-cli-src-macroexpand-requires_rs) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/macroexpand/requires.rs#L86))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

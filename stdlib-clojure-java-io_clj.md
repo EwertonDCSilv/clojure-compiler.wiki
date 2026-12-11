@@ -16,6 +16,12 @@ Invalid arguments throw :invalid-input. Writer options throw :unsupported; no
 option is ignored. `resource` searches only the build's embedded resource roots
 (#409), never a JVM classpath or class loader.
 
+## At a glance
+
+- **Defines:** 3 defn, 3 defn-
+- **Entry points** (public or exported): `as-file`, `writer`, `resource`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (3), [string.clj](stdlib-clojure-string_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +45,9 @@ option is ignored. `resource` searches only the build's embedded resource roots
 
 Throws a catchable invalid-input error for `operation`.
 
+**Used by** (3): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L45)), `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L62)), `resource` in [io.clj](stdlib-clojure-java-io_clj) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L77))  
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `unsupported`
 
 **defn-** · `private` · [lines 20–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L20-L24)
@@ -49,6 +58,9 @@ Throws a catchable invalid-input error for `operation`.
 
 Throws an explicit unsupported-operation error for `operation`.
 
+**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L53))  
+**Calls** (1): [`ex-info`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `native-path?`
 
 **defn-** · `private` · [lines 26–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L26-L32)
@@ -58,6 +70,8 @@ Throws an explicit unsupported-operation error for `operation`.
 ```
 
 Returns true for the string-bearing path shape produced by cljn.io/path.
+
+**Used by** (1): `as-file` in [io.clj](stdlib-clojure-java-io_clj) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L44))  
 
 ### `as-file`
 
@@ -72,6 +86,9 @@ Returns a path string for `value`, or nil for nil, without filesystem I/O.
 Accepts one string or native cljn.io/path value; other types throw :invalid-input.
 Unlike JVM java.io.File coercion, the result is a string and keeps spelling
 verbatim: no normalization, URL decoding or Java object support is provided.
+
+**Used by** (1): `writer` in [io.clj](stdlib-clojure-java-io_clj) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/java/io.clj#L59))  
+**Calls** (2): [`invalid-input`](stdlib-clojure-java-io_clj), [`native-path?`](stdlib-clojure-java-io_clj)  
 
 ### `writer`
 
@@ -88,6 +105,8 @@ no wrapper/extra buffering is introduced for an existing output handle. Accepts
 a string or native path; nil/NUL paths and bad types throw :invalid-input. Unlike
 JVM writer, every trailing option throws :unsupported before opening/truncation.
 Resource, URL, URI, socket and classloader coercions are not implemented.
+
+**Calls** (4): [`as-file`](stdlib-clojure-java-io_clj), [`invalid-input`](stdlib-clojure-java-io_clj), [`unsupported`](stdlib-clojure-java-io_clj), [`includes?`](stdlib-clojure-string_clj)  
 
 ### `resource`
 
@@ -106,3 +125,5 @@ absent, as on the JVM for a resource outside the classpath. The result is a
 `java.net.URL` host object that `slurp` reads; it has no other members. The
 optional loader argument is ignored, as native programs have one fixed resource
 set. A non-string `name` throws :invalid-input. Performs no run-time I/O.
+
+**Calls** (2): [`__cljn-resource`](clojure-native-cli-src-core_compiled_clj), [`invalid-input`](stdlib-clojure-java-io_clj)

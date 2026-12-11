@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 1 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +29,5 @@ run_guard()
 ```
 
 *undocumented.*
+
+**Exercised by tests** (1): `(top level)` in [check-agent-story-points.sh](tests-scripts-check-agent-story-points_sh) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/check-agent-story-points.sh#L40))

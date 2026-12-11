@@ -8,6 +8,11 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 1 defn
+- **Entry points** (public or exported): `-main`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

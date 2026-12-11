@@ -8,6 +8,11 @@
 
 Unit tests for protocol_interfaces.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+- **Depends on:** [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -30,6 +35,9 @@ fn expand_source(source: &str) -> Vec<String>
 
 *undocumented.*
 
+**Calls** (4): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`expand_interface_targets`](clojure-analyzer-src-protocol_interfaces_rs), [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (4): `an_interface_target_becomes_one_extension_per_inline_implementor` in [mod.rs](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L16)), `a_direct_implementation_keeps_precedence_per_protocol` in [mod.rs](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L30)), `records_builtins_and_unimplemented_interfaces_are_handled` in [mod.rs](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L41)), `a_record_implementing_only_through_extend_type_is_not_reached` in [mod.rs](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L57))  
+
 ### `an_interface_target_becomes_one_extension_per_inline_implementor`
 
 **test** · `private` · [lines 14–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L14-L25)
@@ -39,6 +47,8 @@ fn an_interface_target_becomes_one_extension_per_inline_implementor()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`expand_source`](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs)  
 
 ### `a_direct_implementation_keeps_precedence_per_protocol`
 
@@ -50,6 +60,8 @@ fn a_direct_implementation_keeps_precedence_per_protocol()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`expand_source`](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs)  
+
 ### `records_builtins_and_unimplemented_interfaces_are_handled`
 
 **test** · `private` · [lines 39–52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L39-L52)
@@ -60,6 +72,8 @@ fn records_builtins_and_unimplemented_interfaces_are_handled()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`expand_source`](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs)  
+
 ### `a_record_implementing_only_through_extend_type_is_not_reached`
 
 **test** · `private` · [lines 55–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/protocol_interfaces/mod.rs#L55-L62)
@@ -69,3 +83,5 @@ fn a_record_implementing_only_through_extend_type_is_not_reached()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`expand_source`](clojure-analyzer-tests-unit-protocol_interfaces-mod_rs)

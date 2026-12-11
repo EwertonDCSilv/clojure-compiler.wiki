@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 9 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (13), [lib.rs](clojure-syntax-src-lib_rs) (11)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,8 @@ fn display_roundtrip_ish()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs)  
+
 ### `kind_names_cover_every_form_variant`
 
 **test** · `private` · [lines 17–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/tests/unit/lib/mod.rs#L17-L46)
@@ -43,6 +50,8 @@ fn kind_names_cover_every_form_variant()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `strip_meta_descends_through_nested_metadata`
 
@@ -54,6 +63,8 @@ fn strip_meta_descends_through_nested_metadata()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `displays_collections_escapes_and_named_chars`
 
 **test** · `private` · [lines 67–86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/tests/unit/lib/mod.rs#L67-L86)
@@ -63,6 +74,8 @@ fn displays_collections_escapes_and_named_chars()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `non_finite_floats_print_as_symbolic_values`
 
@@ -74,6 +87,8 @@ fn non_finite_floats_print_as_symbolic_values()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `control_characters_print_with_clojure_names`
 
 **test** · `private` · [lines 99–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/tests/unit/lib/mod.rs#L99-L105)
@@ -83,6 +98,8 @@ fn control_characters_print_with_clojure_names()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `floats_print_like_java_double_to_string`
 
@@ -94,6 +111,8 @@ fn floats_print_like_java_double_to_string()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `strings_print_backspace_and_formfeed_escapes_like_clojure`
 
 **test** · `private` · [lines 132–135](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/tests/unit/lib/mod.rs#L132-L135)
@@ -104,6 +123,8 @@ fn strings_print_backspace_and_formfeed_escapes_like_clojure()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `metadata_maps_print_like_clojure_print_meta`
 
 **test** · `private` · [lines 138–167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-syntax/tests/unit/lib/mod.rs#L138-L167)
@@ -113,3 +134,5 @@ fn metadata_maps_print_like_clojure_print_meta()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)

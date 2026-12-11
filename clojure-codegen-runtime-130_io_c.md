@@ -16,6 +16,14 @@ through cljn_throw and are therefore catchable by native try/catch.
 Ownership: temporary C strings and I/O buffers are freed locally. FILE*
 ownership transfers to Reader/Writer objects until close or GC sweep.
 
+## At a glance
+
+- **Defines:** 57 c function
+- **Entry points** (public or exported): `cljn_slurp`, `cljn_spit`, `cljn_file_exists`, `cljn_getenv`, `cljn_process_cwd`, `cljn_process_environment`, `cljn_out_check`, `cljn_out_newline`, `cljn_mkdir`, `cljn_mkdirs`, `cljn_list_dir`, `cljn_delete_file`, `cljn_rename`, `cljn_directoryp`, `cljn_filep` and 38 more
+- **Used by:** [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) (53)
+- **Depends on:** [10_gc.c](clojure-codegen-runtime-10_gc_c) (128), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (15), [85_writers.c](clojure-codegen-runtime-85_writers_c) (12), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (10), [100_exceptions.c](clojure-codegen-runtime-100_exceptions_c) (8), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (6), [00_types.c](clojure-codegen-runtime-00_types_c) (4), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (3), [30_vector.c](clojure-codegen-runtime-30_vector_c) (2), [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (5), [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -90,6 +98,9 @@ static char *io_cstr(Value s)
 
 Copy a runtime string to a NUL-terminated buffer owned by the caller.
 
+**Used by** (23): `cljn_slurp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L59)), `cljn_spit` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L85)), `cljn_file_exists` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L100)), `cljn_getenv` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L109)), `cljn_mkdir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L172)), `cljn_mkdirs` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L182)), `cljn_list_dir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L201)), `cljn_delete_file` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L219](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L219)), `cljn_rename` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L229)), `cljn_directoryp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L240](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L240)), `cljn_filep` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L249)), `cljn_file_size` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L258)) and 11 more  
+**Calls** (1): [`xalloc`](clojure-codegen-runtime-10_gc_c)  
+
 ### `io_kind`
 
 **c function** · `static` · [lines 26–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L26-L33)
@@ -99,6 +110,8 @@ static const char *io_kind(int err)
 ```
 
 Map errno to the stable :kind category stored in I/O ex-data.
+
+**Used by** (17): `cljn_slurp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L62)), `cljn_spit` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L88)), `cljn_process_cwd` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L124)), `cljn_mkdir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L176)), `cljn_mkdirs` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L187)), `cljn_list_dir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L204)), `cljn_delete_file` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L223)), `cljn_rename` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L234)), `cljn_file_size` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L263)), `cljn_file_modified` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L274)), `cljn_slurp_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L473](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L473)), `cljn_spit_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L499](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L499)) and 5 more  
 
 ### `io_throw`
 
@@ -110,6 +123,9 @@ static void io_throw(const char *kind, const char *op, Value path, int err)
 
 Build {:kind :operation :path :os-code :message} and throw it.
 GC: path must be rooted by the caller. This function does not return.
+
+**Used by** (17): `cljn_slurp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L62)), `cljn_spit` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L88)), `cljn_process_cwd` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L124)), `cljn_mkdir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L176)), `cljn_mkdirs` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L187)), `cljn_list_dir` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L204)), `cljn_delete_file` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L223)), `cljn_rename` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L234)), `cljn_file_size` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L263)), `cljn_file_modified` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L274)), `cljn_slurp_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L473](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L473)), `cljn_spit_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L499](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L499)) and 5 more  
+**Calls** (6): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`maybe_gc`](clojure-codegen-runtime-10_gc_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c)  
 
 ### `cljn_slurp`
 
@@ -123,6 +139,10 @@ Read a complete file in blocks and return a newly allocated runtime string.
 An embedded resource (a java.net.URL host object, #409) returns its content
 string without I/O or allocation. Any other non-string argument is fatal.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L495](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L495))  
+**Calls** (11): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`xalloc`](clojure-codegen-runtime-10_gc_c), [`xrealloc`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`host_url_p`](clojure-codegen-runtime-98_host_objects_c)  
+**Exercised by tests** (1): `test_embedded_resource_slurps_its_content` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1307](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1307))  
+
 ### `cljn_spit`
 
 **c function** · `extern` · [lines 82–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L82-L95)
@@ -132,6 +152,9 @@ Value cljn_spit(Value path, Value content)
 ```
 
 Truncate/write string content to path and return NIL.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L496](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L496))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_file_exists`
 
@@ -143,6 +166,9 @@ Value cljn_file_exists(Value path)
 
 Return tagged boolean path existence; type errors are fatal.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L497](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L497))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_getenv`
 
 **c function** · `extern` · [lines 107–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L107-L113)
@@ -152,6 +178,9 @@ Value cljn_getenv(Value name)
 ```
 
 Copy an environment value into a runtime string, or return NIL when absent.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L498](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L498))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `cljn_process_cwd`
 
@@ -164,6 +193,9 @@ Value cljn_process_cwd(void)
 Return the process working directory as a runtime string; throws structured
 I/O ex-data when getcwd fails (for example an unreadable path).
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L562](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L562))  
+**Calls** (3): [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
+
 ### `cljn_process_environment`
 
 **c function** · `extern` · [lines 130–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L130-L148)
@@ -174,6 +206,9 @@ Value cljn_process_environment(void)
 
 Snapshot the process environment as an immutable map of name->value strings.
 GC: the accumulating map is rooted across each insertion.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L563](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L563))  
+**Calls** (5): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_assoc`](clojure-codegen-runtime-40_hash_collections_c)  
 
 ### `cljn_out_check`
 
@@ -186,6 +221,9 @@ void cljn_out_check(void)
 Throw {:kind :invalid-input} when the current *out* is a closed writer, so
 pr/prn/newline observe the same error contract as the cljn.io stream API.
 
+**Used by** (3): `cljn_out_newline` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L165)), `cljn_flush` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L602](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L602)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L382](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L382))  
+**Calls** (5): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c), [`dynvar_get`](clojure-codegen-runtime-85_writers_c)  
+
 ### `cljn_out_newline`
 
 **c function** · `extern` · [lines 164–167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L164-L167)
@@ -195,6 +233,9 @@ void cljn_out_newline(void)
 ```
 
 Write one newline to the current *out* after verifying it is open.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L383))  
+**Calls** (3): [`cljn_out_check`](clojure-codegen-runtime-130_io_c), [`dynvar_get`](clojure-codegen-runtime-85_writers_c), [`writer_write`](clojure-codegen-runtime-85_writers_c)  
 
 ### `cljn_mkdir`
 
@@ -206,6 +247,9 @@ Value cljn_mkdir(Value path)
 
 Create one directory, throwing structured I/O ex-data on failure.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L575](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L575))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_mkdirs`
 
 **c function** · `extern` · [lines 180–197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L180-L197)
@@ -215,6 +259,9 @@ Value cljn_mkdirs(Value path)
 ```
 
 Create every missing path component like `mkdir -p`; EEXIST is accepted.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L576](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L576))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_list_dir`
 
@@ -226,6 +273,9 @@ Value cljn_list_dir(Value path)
 
 Return a vector of directory entry names excluding "." and "..".
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L577](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L577))  
+**Calls** (8): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_vec_empty`](clojure-codegen-runtime-30_vector_c), [`cljn_conj`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+
 ### `cljn_delete_file`
 
 **c function** · `extern` · [lines 217–225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L217-L225)
@@ -235,6 +285,9 @@ Value cljn_delete_file(Value path)
 ```
 
 Remove a file or empty directory and return NIL.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L578](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L578))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_rename`
 
@@ -246,6 +299,9 @@ Value cljn_rename(Value from, Value to)
 
 Rename one filesystem entry and return NIL.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L579](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L579))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_directoryp`
 
 **c function** · `extern` · [lines 238–245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L238-L245)
@@ -255,6 +311,9 @@ Value cljn_directoryp(Value path)
 ```
 
 Return tagged boolean indicating whether path names a directory.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L580](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L580))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
 
 ### `cljn_filep`
 
@@ -266,6 +325,9 @@ Value cljn_filep(Value path)
 
 Return tagged boolean indicating whether path names a regular file.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L581](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L581))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_file_size`
 
 **c function** · `extern` · [lines 256–265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L256-L265)
@@ -275,6 +337,9 @@ Value cljn_file_size(Value path)
 ```
 
 Return the file size in bytes; throws structured I/O ex-data if stat fails.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L582](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L582))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_file_modified`
 
@@ -286,6 +351,9 @@ Value cljn_file_modified(Value path)
 
 Return the last-modified time in whole seconds since the epoch.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L583](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L583))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `bytes_alloc`
 
 **c function** · `static` · [lines 279–284](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L279-L284)
@@ -295,6 +363,10 @@ static Value bytes_alloc(int64_t n)
 ```
 
 Allocate a byte array and its owned external data buffer.
+
+**Used by** (5): `cljn_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L289)), `cljn_bytes_of_vec` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L309](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L309)), `cljn_read_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L406](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L406)), `cljn_output_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L425](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L425)), `cljn_slurp_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L486](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L486))  
+**Calls** (2): [`gc_owned_alloc`](clojure-codegen-runtime-10_gc_c), [`obj_alloc`](clojure-codegen-runtime-10_gc_c)  
+**Exercised by tests** (2): `test_http_response_render_has_exact_size` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L120)), `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1286))  
 
 ### `cljn_bytes`
 
@@ -306,6 +378,9 @@ Value cljn_bytes(Value s)
 
 Copy a runtime string's UTF-8 bytes into a byte array.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L531](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L531))  
+**Calls** (5): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`bytes_alloc`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_bytes_to_string`
 
 **c function** · `extern` · [lines 296–300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L296-L300)
@@ -315,6 +390,9 @@ Value cljn_bytes_to_string(Value b)
 ```
 
 Copy raw bytes to a runtime string without UTF-8 validation.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L532](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L532))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `cljn_bytes_of_vec`
 
@@ -329,6 +407,10 @@ Build a byte array from a vector of fixnums 0..255.
    compiled cljn.io/bytes wrapper validates first, so reaching those is an
    internal error. GC: roots the source vector across allocation.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L535](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L535))  
+**Calls** (7): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`bytes_alloc`](clojure-codegen-runtime-130_io_c), [`cljn_nth`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L114)), `test_byte_arrays` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L682](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L682))  
+
 ### `cljn_bytes_to_vec`
 
 **c function** · `extern` · [lines 322–334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L322-L334)
@@ -339,6 +421,9 @@ Value cljn_bytes_to_vec(Value b)
 
 Convert a byte array to a persistent vector of fixnums 0..255.
    GC: roots the source and disables collection while conjoining.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L536](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L536))  
+**Calls** (6): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_vec_empty`](clojure-codegen-runtime-30_vector_c), [`cljn_conj`](clojure-codegen-runtime-60_records_and_dispatch_c)  
 
 ### `cljn_valid_utf8`
 
@@ -351,6 +436,9 @@ Value cljn_valid_utf8(Value b)
 Return TRUE when the byte array holds well-formed UTF-8, else FALSE.
    Rejects overlong forms, surrogates, and out-of-range code points.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L537](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L537))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_bget`
 
 **c function** · `extern` · [lines 378–385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L378-L385)
@@ -360,6 +448,10 @@ Value cljn_bget(Value b, Value i)
 ```
 
 Return byte at tagged fixnum index as a fixnum from 0 through 255.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L533](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L533))  
+**Calls** (3): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L115)), `test_byte_arrays` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L691](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L691))  
 
 ### `cljn_byte_input_stream`
 
@@ -371,6 +463,10 @@ Value cljn_byte_input_stream(Value b)
 
 Byte input stream: a Reader cursor over a byte array.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L538](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L538))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`mk_reader`](clojure-codegen-runtime-85_writers_c)  
+**Exercised by tests** (1): `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1286](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1286))  
+
 ### `cljn_byte_output_stream`
 
 **c function** · `extern` · [lines 393–393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L393)
@@ -380,6 +476,10 @@ Value cljn_byte_output_stream(void)
 ```
 
 Byte output stream: a Writer accumulating bytes in its growable buffer.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L542](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L542))  
+**Calls** (1): [`mk_std_writer`](clojure-codegen-runtime-85_writers_c)  
+**Exercised by tests** (1): `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1289](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1289))  
 
 ### `cljn_read_bytes`
 
@@ -392,6 +492,9 @@ Value cljn_read_bytes(Value rv, Value nv)
 Read up to n bytes from a byte-input Reader into a new array, advancing the
    cursor. GC: roots the reader across allocation.
 
+**Used by** (2): `cljn_read_block` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L438](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L438)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L545](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L545))  
+**Calls** (6): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`bytes_alloc`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_write_bytes`
 
 **c function** · `extern` · [lines 413–419](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L413-L419)
@@ -402,6 +505,9 @@ Value cljn_write_bytes(Value wv, Value b)
 
 Append a byte array to a byte-output Writer.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L546](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L546))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`writer_write`](clojure-codegen-runtime-85_writers_c)  
+
 ### `cljn_output_bytes`
 
 **c function** · `extern` · [lines 421–429](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L421-L429)
@@ -411,6 +517,9 @@ Value cljn_output_bytes(Value wv)
 ```
 
 Return a copy of a byte-output Writer's accumulated bytes.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L547](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L547))  
+**Calls** (5): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`bytes_alloc`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_read_block`
 
@@ -423,6 +532,9 @@ Value cljn_read_block(Value rv, Value nv)
 Read up to n items from a Reader: characters for text sources returned as a
    string, or bytes for byte sources returned as a byte array.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L548](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L548))  
+**Calls** (7): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`xalloc`](clojure-codegen-runtime-10_gc_c), [`cljn_read_bytes`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`utf8_len`](clojure-codegen-runtime-85_writers_c)  
+
 ### `cljn_byte_input_p`
 
 **c function** · `extern` · [lines 459–461](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L459-L461)
@@ -432,6 +544,9 @@ Value cljn_byte_input_p(Value x)
 ```
 
 Predicate: value is a byte-input Reader.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L549](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L549))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
 
 ### `cljn_byte_output_p`
 
@@ -443,6 +558,9 @@ Value cljn_byte_output_p(Value x)
 
 Predicate: value is a byte-output Writer.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L550](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L550))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_slurp_bytes`
 
 **c function** · `extern` · [lines 467–491](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L467-L491)
@@ -453,6 +571,9 @@ Value cljn_slurp_bytes(Value path)
 
 Read a complete file in binary mode into a byte array.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L566](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L566))  
+**Calls** (10): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`xalloc`](clojure-codegen-runtime-10_gc_c), [`xrealloc`](clojure-codegen-runtime-10_gc_c), [`bytes_alloc`](clojure-codegen-runtime-130_io_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_spit_bytes`
 
 **c function** · `extern` · [lines 493–506](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L493-L506)
@@ -462,6 +583,9 @@ Value cljn_spit_bytes(Value path, Value b)
 ```
 
 Write a byte array to a truncated binary file and return NIL.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L567](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L567))  
+**Calls** (5): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_path_join`
 
@@ -475,6 +599,9 @@ Join two paths textually with POSIX separator semantics.
 
 An absolute second operand wins. The result does not normalize `.` or `..`.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L528](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L528))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`str_obj_alloc`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_file_name`
 
 **c function** · `extern` · [lines 529–535](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L529-L535)
@@ -484,6 +611,9 @@ Value cljn_file_name(Value p)
 ```
 
 Return the textual final path component as a newly allocated string.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L529](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L529))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `cljn_parent`
 
@@ -495,6 +625,9 @@ Value cljn_parent(Value p)
 
 Return the textual parent path, or NIL when no separator exists.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L530](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L530))  
+**Calls** (3): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
+
 ### `cljn_writer`
 
 **c function** · `extern` · [lines 549–565](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L549-L565)
@@ -505,6 +638,9 @@ Value cljn_writer(Value path)
 
 Open a truncated binary FILE* and transfer ownership to a Writer object.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L572](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L572))  
+**Calls** (8): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_alloc`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_reader`
 
 **c function** · `extern` · [lines 567–583](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L567-L583)
@@ -514,6 +650,9 @@ Value cljn_reader(Value path)
 ```
 
 Open a binary FILE* and transfer ownership to a Reader object.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L573](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L573))  
+**Calls** (8): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_alloc`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
 
 ### `cljn_close`
 
@@ -526,6 +665,9 @@ Value cljn_close(Value x)
 Idempotently close a Reader/Writer and mark it closed; closing releases any
    file descriptor and gates further stream I/O. Non-streams are a no-op.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L574](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L574))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_flush`
 
 **c function** · `extern` · [lines 601–608](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L601-L608)
@@ -536,6 +678,9 @@ Value cljn_flush(void)
 
 Flush current *out* when it wraps stdout, stderr, or FILE*. A closed writer
 raises :invalid-input, matching the pr/prn/newline stream contract.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L609](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L609))  
+**Calls** (2): [`cljn_out_check`](clojure-codegen-runtime-130_io_c), [`dynvar_get`](clojure-codegen-runtime-85_writers_c)  
 
 ### `cljn_seek_file`
 
@@ -548,6 +693,9 @@ Value cljn_seek_file(Value rv, Value nv)
 Seek a file reader to absolute byte offset n and sync the cursor. The compiled
    wrapper validates a non-negative offset and a file reader first.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L551](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L551))  
+**Calls** (2): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_truncate_file`
 
 **c function** · `extern` · [lines 627–637](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L627-L637)
@@ -557,6 +705,9 @@ Value cljn_truncate_file(Value wv, Value nv)
 ```
 
 Truncate a file writer to n bytes, flushing buffered output first.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L552](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L552))  
+**Calls** (2): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
 
 ### `cljn_position_file`
 
@@ -568,6 +719,9 @@ Value cljn_position_file(Value rv)
 
 Return the current byte position of a file reader.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L553](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L553))  
+**Calls** (2): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_file_reader_p`
 
 **c function** · `extern` · [lines 649–651](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L649-L651)
@@ -578,6 +732,9 @@ Value cljn_file_reader_p(Value x)
 
 Predicate: value is a file-backed Reader.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L554](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L554))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_file_writer_p`
 
 **c function** · `extern` · [lines 653–655](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L653-L655)
@@ -587,6 +744,9 @@ Value cljn_file_writer_p(Value x)
 ```
 
 Predicate: value is a file-backed Writer.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L555](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L555))  
+**Calls** (2): [`obj_type`](clojure-codegen-runtime-10_gc_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
 
 ### `cljn_create_symlink`
 
@@ -599,6 +759,9 @@ Value cljn_create_symlink(Value target, Value linkpath)
 Create a symbolic link `linkpath` pointing at `target`. Throws structured I/O
    ex-data on failure (for example when the link path already exists).
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L556](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L556))  
+**Calls** (7): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c)  
+
 ### `cljn_read_link`
 
 **c function** · `extern` · [lines 680–691](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L680-L691)
@@ -608,6 +771,9 @@ Value cljn_read_link(Value path)
 ```
 
 Read a symbolic link's target as a runtime string; throws when not a link.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L557](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L557))  
+**Calls** (8): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `cljn_native_symlink_p`
 
@@ -619,6 +785,9 @@ Value cljn_native_symlink_p(Value path)
 
 Predicate: path names a symbolic link (lstat + S_ISLNK).
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L558](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L558))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+
 ### `cljn_path_absolute`
 
 **c function** · `extern` · [lines 705–711](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L705-L711)
@@ -628,6 +797,9 @@ Value cljn_path_absolute(Value path)
 ```
 
 Predicate: path string is absolute (leading '/'). Pure lexical, no I/O.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L559](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L559))  
+**Calls** (4): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
 
 ### `cljn_path_normalize`
 
@@ -642,6 +814,9 @@ accumulated segments without touching the filesystem. Preserves a leading '/'
 and returns "." for an empty relative result. Returns a fresh runtime string.
 GC: input remains rooted; output allocated after native work completes.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L560](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L560))  
+**Calls** (6): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
+
 ### `cljn_real_path`
 
 **c function** · `extern` · [lines 770–781](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L770-L781)
@@ -653,6 +828,9 @@ Value cljn_real_path(Value path)
 Resolve a path to its canonical absolute form via realpath(3), following
 symlinks and requiring every component to exist. Throws structured I/O
 ex-data when the target is missing. GC: input rooted across the call.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L561](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L561))  
+**Calls** (8): [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`io_cstr`](clojure-codegen-runtime-130_io_c), [`io_kind`](clojure-codegen-runtime-130_io_c), [`io_throw`](clojure-codegen-runtime-130_io_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)  
 
 ### `cljn_with_out_str`
 
@@ -666,6 +844,9 @@ Invoke zero-arity thunk with *out* rebound to string capture.
 Restores *out* and rethrows on exception; returns captured text normally.
 GC: capture writer and prior *out* remain rooted across the thunk.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L499](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L499))  
+**Calls** (8): [`Handler`](clojure-codegen-runtime-100_exceptions_c), [`call_fn0`](clojure-codegen-runtime-100_exceptions_c), [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`cljn_string_writer`](clojure-codegen-runtime-85_writers_c), [`cljn_writer_to_string`](clojure-codegen-runtime-85_writers_c), [`dynvar_get`](clojure-codegen-runtime-85_writers_c)  
+
 ### `cljn_with_binding`
 
 **c function** · `extern` · [lines 816–841](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L816-L841)
@@ -677,3 +858,6 @@ Value cljn_with_binding(Value id, Value nv, Value thunk)
 Invoke thunk with dynamic Var `id` rebound to `nv`.
 Restores on normal and exceptional exit. `i` is volatile across longjmp.
 GC: the new and prior Values remain rooted during the body.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L501](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L501))  
+**Calls** (6): [`Handler`](clojure-codegen-runtime-100_exceptions_c), [`call_fn0`](clojure-codegen-runtime-100_exceptions_c), [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_gc_popn`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_push`](clojure-codegen-runtime-10_gc_c), [`dynvar_get`](clojure-codegen-runtime-85_writers_c)

@@ -12,6 +12,13 @@ Resolves a source file's `:require` clauses and any qualified reference to a
 compiler-owned built-in namespace (ADR-0013 §8) into a topologically ordered
 form list, with no Maven, JAR, Git, or network access.
 
+## At a glance
+
+- **Defines:** 1 const, 6 fn
+- **Used by:** [main.rs](clojure-native-cli-src-main_rs) (4)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (10), [lib.rs](clojure-value-src-lib_rs) (7), [lib.rs](clojure-span-src-lib_rs) (5), [context.rs](clojure-reader-src-context_rs) (2)
+- **Exercised by tests in:** [mod.rs](clojure-native-cli-tests-unit-main-mod_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +44,8 @@ pub(crate) const BUILTIN_MODULES: &[(&str, &str)]
 Compiler-owned built-in namespaces, embedded and resolved ahead of any local
 `--source-path` root (ADR-0013 §8). Offline and deterministic.
 
+**Used by** (1): `builtin_source` in [project.rs](clojure-native-cli-src-project_rs) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L94))  
+
 ### `exit_forms`
 
 **fn** · `pub(crate)` · [lines 80–90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L80-L90)
@@ -54,6 +63,9 @@ namespaces that must run work at program exit, with `span` as their span.
 `clojure.core.async` runs its dispatch queue to empty (ADR-0023), so callbacks
 and `go` blocks accepted before the last top-level form still run.
 
+**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L352](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L352))  
+**Calls** (5): [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs)  
+
 ### `builtin_source`
 
 **fn** · `pub(crate)` · [lines 93–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L93-L98)
@@ -63,6 +75,9 @@ pub(crate) fn builtin_source(ns: &str) -> Option<&'static str>
 ```
 
 Returns the embedded source of a built-in namespace, if any.
+
+**Used by** (2): `implicit_builtin_requires` in [project.rs](clojure-native-cli-src-project_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L163)), `load_deps` in [project.rs](clojure-native-cli-src-project_rs) ([L221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L221))  
+**Calls** (3): [`BUILTIN_MODULES`](clojure-native-cli-src-project_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `parse_requires`
 
@@ -78,6 +93,9 @@ clauses (`:use` loads its targets too, issue #244).
 Only literal `(ns name (:require spec...))` is inspected. Each spec is a bare
 namespace symbol or a vector whose head is the namespace symbol (ADR-0013).
 `:as-alias` declares only reader qualification and does not load a dependency.
+
+**Used by** (2): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L334](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L334)), `load_deps` in [project.rs](clojure-native-cli-src-project_rs) ([L241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L241))  
+**Calls** (6): [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `implicit_builtin_requires`
 
@@ -95,6 +113,10 @@ sugar (issue #103): using a qualified name is enough to pull in the built-in
 module. Only namespaces backed by `builtin_source` are auto-loaded, so a
 typo in a user namespace still fails as an unresolved reference.
 
+**Used by** (2): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L335](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L335)), `load_deps` in [project.rs](clojure-native-cli-src-project_rs) ([L242](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L242))  
+**Calls** (6): [`builtin_source`](clojure-native-cli-src-project_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (2): `implicit_builtin_requires_walk_nested_forms_once_in_source_order` in [mod.rs](clojure-native-cli-tests-unit-main-mod_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/main/mod.rs#L19)), `implicit_builtin_requires_ignores_unbundled_namespaces` in [mod.rs](clojure-native-cli-tests-unit-main-mod_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/main/mod.rs#L28))  
+
 ### `resolve_ns_path`
 
 **fn** · `pub(in ::project)` · [lines 193–196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L193-L196)
@@ -107,6 +129,9 @@ Resolves a namespace name to a source file within the given roots.
 
 Dots become directory separators and hyphens become underscores in each path
 segment, matching the Clojure file-naming convention.
+
+**Used by** (1): `load_deps` in [project.rs](clojure-native-cli-src-project_rs) ([L227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/project.rs#L227))  
+**Calls** (2): [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `load_deps`
 
@@ -127,3 +152,6 @@ Loads `requires` and their transitive dependencies into `out`, in dependency
 (post-order) order, before any dependent. Detects cycles and missing files.
 
 Resolution is offline and deterministic: no Maven, JAR, Git, or network access.
+
+**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L338))  
+**Calls** (8): [`builtin_source`](clojure-native-cli-src-project_rs), [`implicit_builtin_requires`](clojure-native-cli-src-project_rs), [`parse_requires`](clojure-native-cli-src-project_rs), [`resolve_ns_path`](clojure-native-cli-src-project_rs), [`Resolver`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs), [`SourceMap`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

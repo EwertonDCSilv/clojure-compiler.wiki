@@ -8,6 +8,11 @@
 
 Unit tests for top_level.rs.
 
+## At a glance
+
+- **Defines:** 3 fn, 6 test
+- **Depends on:** [top_level.rs](clojure-analyzer-src-top_level_rs) (5), [lib.rs](clojure-reader-src-lib_rs) (5), [lib.rs](clojure-span-src-lib_rs) (5), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,9 @@ fn params(source: &str) -> Option<(Vec<String>, Option<String>)>
 
 *undocumented.*
 
+**Calls** (2): [`parse_params`](clojure-analyzer-src-top_level_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (2): `parse_params_splits_fixed_and_rest_names` in [mod.rs](clojure-analyzer-tests-unit-top_level-mod_rs) ([L14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L14)), `parse_params_rejects_anything_but_one_name_after_the_rest_marker` in [mod.rs](clojure-analyzer-tests-unit-top_level-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L38))  
+
 ### `parse_params_splits_fixed_and_rest_names`
 
 **test** · `private` · [lines 13–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L13-L24)
@@ -43,6 +51,8 @@ fn parse_params_splits_fixed_and_rest_names()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`params`](clojure-analyzer-tests-unit-top_level-mod_rs)  
 
 ### `parse_params_rejects_anything_but_one_name_after_the_rest_marker`
 
@@ -54,6 +64,8 @@ fn parse_params_rejects_anything_but_one_name_after_the_rest_marker()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`params`](clojure-analyzer-tests-unit-top_level-mod_rs)  
+
 ### `defn_arities`
 
 **fn** · `private` · [lines 42–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L42-L47)
@@ -63,6 +75,9 @@ fn defn_arities(source: &str) -> Option<Vec<usize>>
 ```
 
 *undocumented.*
+
+**Calls** (5): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`match_defn`](clojure-analyzer-src-top_level_rs), [`read_all`](clojure-reader-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `match_defn_skips_docstring_and_attribute_maps` in [mod.rs](clojure-analyzer-tests-unit-top_level-mod_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L52))  
 
 ### `match_defn_skips_docstring_and_attribute_maps`
 
@@ -74,6 +89,8 @@ fn match_defn_skips_docstring_and_attribute_maps()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`defn_arities`](clojure-analyzer-tests-unit-top_level-mod_rs)  
+
 ### `protocol_methods_record_every_signature_arity`
 
 **test** · `private` · [lines 68–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L68-L77)
@@ -83,6 +100,8 @@ fn protocol_methods_record_every_signature_arity()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`match_defprotocol`](clojure-analyzer-src-top_level_rs), [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `extend_type_joins_arities_of_the_same_method`
 
@@ -94,6 +113,8 @@ fn extend_type_joins_arities_of_the_same_method()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`match_extend_type`](clojure-analyzer-src-top_level_rs), [`read_all`](clojure-reader-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `multi_dispatch`
 
 **fn** · `private` · [lines 97–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L97-L102)
@@ -104,6 +125,9 @@ fn multi_dispatch(source: &str) -> Option<String>
 
 *undocumented.*
 
+**Calls** (3): [`match_defmulti`](clojure-analyzer-src-top_level_rs), [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `match_defmulti_skips_docstring_and_attribute_map` in [mod.rs](clojure-analyzer-tests-unit-top_level-mod_rs) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L107))  
+
 ### `match_defmulti_skips_docstring_and_attribute_map`
 
 **test** · `private` · [lines 105–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/top_level/mod.rs#L105-L123)
@@ -113,3 +137,5 @@ fn match_defmulti_skips_docstring_and_attribute_map()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`multi_dispatch`](clojure-analyzer-tests-unit-top_level-mod_rs)

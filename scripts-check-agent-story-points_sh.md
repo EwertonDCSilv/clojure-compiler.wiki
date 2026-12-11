@@ -8,6 +8,10 @@
 
 Block feature implementation when its Roadmap issue is too large or unestimated.
 
+## At a glance
+
+- **Defines:** 1 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |

@@ -28,6 +28,14 @@ allocates. The collector is non-moving and non-generational, so a slot write
 needs no barrier. ABI: counterparts in clojure-codegen/src/runtime_abi.rs
 (`host_object_*` fields).
 
+## At a glance
+
+- **Defines:** 13 c function, 1 enum
+- **Entry points** (public or exported): `cljn_host_object_new`, `cljn_host_object_class`, `cljn_host_object_slot`, `cljn_host_object_set`, `cljn_jvm`
+- **Used by:** [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (13), [00_types.c](clojure-codegen-runtime-00_types_c) (5), [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) (5), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (2), [130_io.c](clojure-codegen-runtime-130_io_c) (1), [90_print.c](clojure-codegen-runtime-90_print_c) (1)
+- **Depends on:** [10_gc.c](clojure-codegen-runtime-10_gc_c) (12), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (4), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (3), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (3), [00_types.c](clojure-codegen-runtime-00_types_c) (2), [100_exceptions.c](clojure-codegen-runtime-100_exceptions_c) (2), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (2), [30_vector.c](clojure-codegen-runtime-30_vector_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (10), [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -59,6 +67,9 @@ static HostObject *host_object_require(Value v)
 
 Abort unless `v` is a host object; generated callers guarantee the type.
 
+**Used by** (2): `cljn_host_object_slot` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L73)), `cljn_host_object_set` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L84))  
+**Calls** (2): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+
 ### `cljn_host_object_new`
 
 **c function** · `extern` · [lines 42–62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L42-L62)
@@ -74,6 +85,10 @@ GC: roots `cls` and `fields` across the allocation; every slot is initialized
 before any later allocation. Fatal for a non-symbol class or a field vector
 that is not a vector of at most HOST_SLOTS items. O(HOST_SLOTS).
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L433](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L433))  
+**Calls** (7): [`die`](clojure-codegen-runtime-10_gc_c), [`obj_alloc`](clojure-codegen-runtime-10_gc_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_nth`](clojure-codegen-runtime-60_records_and_dispatch_c), [`cljn_count`](clojure-codegen-runtime-80_core_operations_c), [`cljn_truthy`](clojure-codegen-runtime-80_core_operations_c), [`cljn_vectorp`](clojure-codegen-runtime-80_core_operations_c)  
+**Exercised by tests** (1): `host_object_from` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1163))  
+
 ### `cljn_host_object_class`
 
 **c function** · `extern` · [lines 66–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L66-L68)
@@ -85,6 +100,10 @@ Value cljn_host_object_class(Value v)
 The class name symbol of host object `v`, or nil for any other value. Does not
 allocate.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L434](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L434))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+**Exercised by tests** (2): `test_host_objects_keep_slots_and_print` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1199)), `test_persistent_queue_conj_and_seq` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1388](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1388))  
+
 ### `cljn_host_object_slot`
 
 **c function** · `extern` · [lines 72–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L72-L78)
@@ -95,6 +114,10 @@ Value cljn_host_object_slot(Value v, Value index)
 
 Slot `index` (a fixnum in [0, HOST_SLOTS)) of host object `v`. Fatal for any
 other receiver or index. Does not allocate.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L435](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L435))  
+**Calls** (3): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`die`](clojure-codegen-runtime-10_gc_c), [`host_object_require`](clojure-codegen-runtime-98_host_objects_c)  
+**Exercised by tests** (3): `test_host_objects_keep_slots_and_print` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1195)), `test_embedded_resource_slurps_its_content` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1304](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1304)), `test_atomic_long_slot_writes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1318](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1318))  
 
 ### `cljn_host_object_set`
 
@@ -108,6 +131,10 @@ Store `value` in slot `index` (a fixnum in [0, HOST_SLOTS)) of host object `v`
 and return `value`; backs mutable classes such as AtomicLong. Fatal for any
 other receiver or index. Does not allocate.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L436](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L436))  
+**Calls** (3): [`IS_FIX`](clojure-codegen-runtime-00_types_c), [`die`](clojure-codegen-runtime-10_gc_c), [`host_object_require`](clojure-codegen-runtime-98_host_objects_c)  
+**Exercised by tests** (1): `test_atomic_long_slot_writes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1319](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1319))  
+
 ### `host_class_p`
 
 **c function** · `static` · [lines 100–108](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L100-L108)
@@ -119,6 +146,10 @@ static int host_class_p(Value v, const char *name)
 Whether `v` is a host object of class `name` (a NUL-terminated qualified class
 name). Does not allocate.
 
+**Used by** (3): `host_queue_p` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L112)), `host_repeat_p` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L122)), `host_url_p` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L142))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+**Exercised by tests** (1): `test_embedded_resource_slurps_its_content` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1305))  
+
 ### `host_queue_p`
 
 **c function** · `static` · [lines 111–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L111-L113)
@@ -128,6 +159,9 @@ static int host_queue_p(Value v)
 ```
 
 Whether `v` is a PersistentQueue host object. Does not allocate.
+
+**Used by** (6): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L138)), `cljn_conj` in [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) ([L185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/60_records_and_dispatch.c#L185)), `cljn_emptyp` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L335](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L335)), `cljn_first` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L387](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L387)), `cljn_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L427](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L427)), `cljn_count` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L475))  
+**Calls** (1): [`host_class_p`](clojure-codegen-runtime-98_host_objects_c)  
 
 ### `host_repeat_p`
 
@@ -141,6 +175,10 @@ Whether `v` is an infinite `(repeat x)` sequence (#415): a clojure.lang.Repeat
 host object whose slot 0 is `x`; its first item is `x` and its rest is
 itself. Does not allocate.
 
+**Used by** (5): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L144)), `cljn_seqp` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L292](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L292)), `cljn_first` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L384](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L384)), `cljn_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L424)), `cljn_count` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L472](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L472))  
+**Calls** (1): [`host_class_p`](clojure-codegen-runtime-98_host_objects_c)  
+**Exercised by tests** (1): `test_infinite_repeat_is_its_own_rest` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1243](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1243))  
+
 ### `host_repeat_infinite`
 
 **c function** · `static` · [lines 128–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L128-L136)
@@ -152,6 +190,9 @@ static void host_repeat_infinite(const char *operation)
 Throw `{:kind :infinite-sequence :operation <operation>}` for an operation
 that would never end on an infinite repeat (#415), where the JVM does not
 terminate. GC: allocates the map with collection disabled. Does not return.
+
+**Used by** (3): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L145)), `cljn_count` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L473](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L473)), `write_host_object` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L281](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L281))  
+**Calls** (5): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`maybe_gc`](clojure-codegen-runtime-10_gc_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c)  
 
 ### `host_url_p`
 
@@ -165,6 +206,10 @@ Whether `v` is an embedded resource: a java.net.URL host object whose slot 0
 is its resource name and slot 1 its UTF-8 content string (#409), built by the
 compiled core's `__cljn-resource`. Does not allocate.
 
+**Used by** (1): `cljn_slurp` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L54))  
+**Calls** (1): [`host_class_p`](clojure-codegen-runtime-98_host_objects_c)  
+**Exercised by tests** (1): `test_embedded_resource_slurps_its_content` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1303](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1303))  
+
 ### `host_queue_items`
 
 **c function** · `static` · [lines 146–148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L146-L148)
@@ -174,6 +219,8 @@ static Value host_queue_items(Value q)
 ```
 
 The item vector of PersistentQueue `q`. Does not allocate.
+
+**Used by** (6): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L139)), `cljn_emptyp` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L336](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L336)), `cljn_first` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L388](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L388)), `cljn_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L428](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L428)), `cljn_count` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L476](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L476)), `host_queue_conj` in [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) ([L158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/98_host_objects.c#L158))  
 
 ### `host_queue_conj`
 
@@ -186,6 +233,9 @@ static Value host_queue_conj(Value q, Value x)
 A new PersistentQueue holding the items of `q` followed by `x`; `q` is
 unchanged. GC: roots `q` and `x` across the vector append and the allocation.
 O(log32 n) for the append.
+
+**Used by** (2): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L140)), `cljn_conj` in [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) ([L186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/60_records_and_dispatch.c#L186))  
+**Calls** (3): [`obj_alloc`](clojure-codegen-runtime-10_gc_c), [`cljn_vec_conj`](clojure-codegen-runtime-30_vector_c), [`host_queue_items`](clojure-codegen-runtime-98_host_objects_c)  
 
 ### `(anonymous)`
 
@@ -215,3 +265,7 @@ the call throws `{:kind :jvm-interop-disabled}`.
 
 GC: `subject` and `payload` are rooted by the generated caller. Allocation and
 rooting of results belong to the bridge. ABI: runtime_abi.rs `jvm` (ternary).
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L437](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L437))  
+**Calls** (7): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_kw`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c), [`cljn_map_alloc`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_map_set`](clojure-codegen-runtime-40_hash_collections_c), [`cljn_nth`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+**Exercised by tests** (2): `(top level)` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L46)), `test_jvm_handle_tests_without_bridge` in [runtime_abi.c](clojure-codegen-tests-c-runtime_abi_c) ([L639](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_abi.c#L639))

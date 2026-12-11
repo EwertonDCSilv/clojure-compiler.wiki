@@ -12,6 +12,10 @@ HTTP listener bind address (#645).
 IPv4 argument: "0.0.0.0" binds every interface, as a container needs, while
 the default stays 127.0.0.1. An invalid host throws `:invalid-host`.
 
+## At a glance
+
+- **Defines:** 4 fn, 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -64,6 +68,8 @@ fn listening_addresses(port: u16) -> Vec<String>
 
 Local addresses (`ADDR:PORT`, hex) of the IPv4 sockets listening on `port`.
 
+**Exercised by tests** (1): `service_binds_the_requested_host_and_rejects_invalid_hosts` in [http_bind_host.rs](clojure-native-cli-tests-http_bind_host_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_bind_host.rs#L95))  
+
 ### `service_binds_the_requested_host_and_rejects_invalid_hosts`
 
 **test** · `private` · [lines 79–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_bind_host.rs#L79-L116)
@@ -73,3 +79,5 @@ fn service_binds_the_requested_host_and_rejects_invalid_hosts()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`listening_addresses`](clojure-native-cli-tests-http_bind_host_rs)

@@ -12,6 +12,11 @@ Expected outputs were produced by Clojure/JVM 1.12.5 from the same inputs. The
 data stays short enough to print on one line, where the JVM layout and the
 native single-line `pr` form agree.
 
+## At a glance
+
+- **Defines:** 2 fn
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +36,8 @@ pub(super) fn append_to(mut cases: Vec<Fixture>) -> Vec<Fixture>
 
 Appends the active `clojure.pprint` cases.
 
+**Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`pprint_case`](clojure-test-support-examples-generate_suite-clojure_pprint_rs)  
+
 ### `pprint_case`
 
 **fn** · `pub(in ::clojure_pprint)` · [lines 23–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_pprint.rs#L23-L42)
@@ -40,3 +47,6 @@ fn pprint_case(behavior: &'static str, input: &'static str, expected: &'static s
 ```
 
 One build-run case of `clojure.pprint/<behavior>` compared with the JVM.
+
+**Used by** (1): `append_to` in [clojure_pprint.rs](clojure-test-support-examples-generate_suite-clojure_pprint_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_pprint.rs#L12))  
+**Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)

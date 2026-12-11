@@ -8,6 +8,12 @@
 
 Offline integrity contracts for the Pedestal source/dependency inventory.
 
+## At a glance
+
+- **Defines:** 3 class, 38 py function
+- **Entry points** (public or exported): `setUp`, `digest`, `write`, `test_valid_lock_and_source`, `test_changed_source_is_rejected`, `test_unpinned_artifact_dependency_is_rejected`, `test_unsafe_source_path_is_rejected`, `test_duplicate_coordinates_are_rejected`, `test_unrecorded_namespace_edge_is_rejected`, `test_missing_source_is_rejected`, `test_cached_archive_and_its_source_are_verified`, `test_gap_diagnostic_is_preserved_and_path_normalized`, `test_crash_and_timeout_are_tool_failures`, `test_versioned_corpus_integrity_and_baseline`, `test_ring_artifacts_are_pinned_with_their_mit_licenses` and 23 more
+- **Depends on:** [pre-release-check.py](scripts-pre-release-check_py) (4), [pedestal-upstream-audit.py](scripts-pedestal-upstream-audit_py) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -186,6 +192,8 @@ def test_gap_diagnostic_is_preserved_and_path_normalized(self):
 
 *undocumented.*
 
+**Calls** (1): [`run`](scripts-pre-release-check_py)  
+
 ### `test_crash_and_timeout_are_tool_failures`
 
 **py function** · `public` · [lines 115–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L115-L124)
@@ -196,6 +204,8 @@ def test_crash_and_timeout_are_tool_failures(self):
 
 *undocumented.*
 
+**Calls** (1): [`run`](scripts-pre-release-check_py)  
+
 ### `test_versioned_corpus_integrity_and_baseline`
 
 **py function** · `public` · [lines 126–156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pedestal-upstream-audit.py#L126-L156)
@@ -205,6 +215,8 @@ def test_versioned_corpus_integrity_and_baseline(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`boundaries`](scripts-pedestal-upstream-audit_py)  
 
 ### `test_ring_artifacts_are_pinned_with_their_mit_licenses`
 
@@ -275,6 +287,8 @@ def test_build_uses_the_corpus_as_source_root(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`run`](scripts-pre-release-check_py)  
 
 ### `fake_run`
 
@@ -415,6 +429,8 @@ def test_measure_records_gaps_from_the_untruncated_diagnostic(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`run`](scripts-pre-release-check_py)  
 
 ### `LicensedPins`
 

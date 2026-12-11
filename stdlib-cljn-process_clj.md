@@ -12,6 +12,11 @@ Always-available sugar like `cljn.io`: a qualified reference to
 `cljn.process/getenv` auto-loads this module. Invalid input throws a
 `{:kind :invalid-input}` data map.
 
+## At a glance
+
+- **Defines:** 5 defn, 1 defn-
+- **Entry points** (public or exported): `getenv`, `cwd`, `environment`, `stop-handler!`, `stop-requested?`
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -45,6 +50,8 @@ Throws the stable invalid-input payload used by this native subset.
 
 Returns the value of environment variable `name`, or nil when unset.
 
+**Calls** (1): [`environment`](stdlib-cljn-process_clj)  
+
 ### `cwd`
 
 **defn** · `public` · [lines 18–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L18-L22)
@@ -67,6 +74,8 @@ with the path-algebra functions. Any argument is rejected with `:invalid-input`.
 Returns an immutable map of every environment variable name to its value. Any
 argument is rejected with `:invalid-input`.
 
+**Used by** (1): `getenv` in [process.clj](stdlib-cljn-process_clj) ([L14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L14))  
+
 ### `stop-handler!`
 
 **defn** · `public` · [lines 30–38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L30-L38)
@@ -82,6 +91,9 @@ reports, so a worker loop can leave through its normal path and run its
 shutdown-hook mechanism, and a signal that arrives during a blocking call is
 seen only when the call returns. Any argument is rejected with `:invalid-input`.
 
+**Used by** (1): `stop-requested?` in [process.clj](stdlib-cljn-process_clj) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L42))  
+**Calls** (1): [`stop-requested?`](stdlib-cljn-process_clj)  
+
 ### `stop-requested?`
 
 **defn** · `public` · [lines 40–46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L40-L46)
@@ -94,3 +106,6 @@ Returns true once SIGINT or SIGTERM arrived after the handler was installed by
 `stop-handler!` or by opening the native HTTP server, or after `http-server-stop`;
 false otherwise. Reads an atomic flag without allocating. Any argument is
 rejected with `:invalid-input`.
+
+**Used by** (1): `stop-handler!` in [process.clj](stdlib-cljn-process_clj) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/process.clj#L32))  
+**Calls** (1): [`stop-handler!`](stdlib-cljn-process_clj)

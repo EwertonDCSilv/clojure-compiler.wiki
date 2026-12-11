@@ -22,6 +22,12 @@ print with `pr` instead of being dispatched again;
 - `:length`, `:level` and the other `write` options are accepted and ignored.
 Errors come from the dispatch function or the writer and propagate unchanged.
 
+## At a glance
+
+- **Defines:** 3 defn, 2 defn-
+- **Entry points** (public or exported): `simple-dispatch`, `write`, `pprint`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -47,6 +53,8 @@ Prints `object` to `*out*` with `pr` on one line and returns nil.
 Accepts any value. Unlike the JVM, it needs no pretty-writer context, and
 collections are not laid out across lines.
 
+**Used by** (2): `write` in [pprint.clj](stdlib-clojure-pprint_clj) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L47)), `pprint` in [pprint.clj](stdlib-clojure-pprint_clj) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L63))  
+
 ### `write-options`
 
 **defn-** · `private` · [lines 26–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L26-L35)
@@ -56,6 +64,9 @@ collections are not laid out across lines.
 ```
 
 Returns the keyword options of `write` as a map, from alternating `pairs`.
+
+**Used by** (1): `write` in [pprint.clj](stdlib-clojure-pprint_clj) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L55))  
+**Calls** (2): [`seq`](clojure-native-cli-src-core_compiled_clj), [`write`](stdlib-clojure-pprint_clj)  
 
 ### `print-with`
 
@@ -67,6 +78,8 @@ Returns the keyword options of `write` as a map, from alternating `pairs`.
 
 Calls `dispatch` on `object` with `*out*` bound to `stream`, or to the current
 `*out*` when `stream` is true. Returns nil.
+
+**Used by** (1): `write` in [pprint.clj](stdlib-clojure-pprint_clj) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L60))  
 
 ### `write`
 
@@ -84,6 +97,9 @@ default (or `:stream true`) to `*out*`, returning nil. Eager. `:length`,
 `:level` and other options are ignored; the dispatch function is applied to
 the top-level object only and output stays on one line, unlike the JVM.
 
+**Used by** (1): `write-options` in [pprint.clj](stdlib-clojure-pprint_clj) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L27))  
+**Calls** (3): [`print-with`](stdlib-clojure-pprint_clj), [`simple-dispatch`](stdlib-clojure-pprint_clj), [`write-options`](stdlib-clojure-pprint_clj)  
+
 ### `pprint`
 
 **defn** · `public` · [lines 62–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/pprint.clj#L62-L71)
@@ -97,3 +113,5 @@ Prints `object` with `simple-dispatch` followed by a newline and returns nil.
 
 The optional `writer` receives the output instead of `*out*`. Output is the
 single-line `pr` form; the JVM pretty layout across lines is not provided.
+
+**Calls** (1): [`simple-dispatch`](stdlib-clojure-pprint_clj)

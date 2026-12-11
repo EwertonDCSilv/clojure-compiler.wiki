@@ -8,6 +8,11 @@
 
 Unit tests for loops.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -28,6 +33,8 @@ fn expanded(source: &str) -> Option<String>
 ```
 
 The expansion of macro call `source` as text, or `None` when unexpanded.
+
+**Calls** (4): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `dotimes_counts_from_zero_below_a_long_limit`
 

@@ -25,6 +25,13 @@ created, as a self-referring named `fn` does (`crate::named_fn`):
 Any other interface, method or arity stays unexpanded; the analyzer then
 reports the unsupported `reify` by its interface.
 
+## At a glance
+
+- **Defines:** 1 const, 4 fn
+- **Used by:** [analysis.rs](clojure-analyzer-src-analysis_rs) (1)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (11), [lib.rs](clojure-span-src-lib_rs) (3), [pattern.rs](clojure-analyzer-src-destructure-pattern_rs) (1), [named_fn.rs](clojure-analyzer-src-named_fn_rs) (1), [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-reify-mod_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -47,6 +54,8 @@ pub(crate) const REDUCE_INIT_CLASS: &str
 
 The class of reified `IReduceInit` objects, which `reduce` recognizes.
 
+**Used by** (2): `is_reduce_init` in [reify.rs](clojure-analyzer-src-reify_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L32)), `expand` in [reify.rs](clojure-analyzer-src-reify_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L105))  
+
 ### `is_reduce_init`
 
 **fn** · `pub(in ::reify)` · [lines 30–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L30-L35)
@@ -57,6 +66,9 @@ fn is_reduce_init(form: &SForm) -> bool
 
 Whether `form` names `clojure.lang.IReduceInit`, qualified or by its
 default-imported short name.
+
+**Used by** (1): `expand` in [reify.rs](clojure-analyzer-src-reify_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L79))  
+**Calls** (4): [`REDUCE_INIT_CLASS`](clojure-analyzer-src-reify_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `reduce_method`
 
@@ -69,6 +81,9 @@ fn reduce_method(form: &SForm) -> Option<(&SForm, Vec<SForm>, &[SForm])>
 The `this` parameter, the `[f init]` parameters and the body of
 `(reduce [this f init] body...)`, or `None`.
 
+**Used by** (1): `expand` in [reify.rs](clojure-analyzer-src-reify_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L82))  
+**Calls** (4): [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `unsupported_message`
 
 **fn** · `pub(crate)` · [lines 58–66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L58-L66)
@@ -79,6 +94,10 @@ pub(crate) fn unsupported_message(args: &[SForm]) -> String
 
 The diagnostic of a `reify` that `expand` does not support, naming its
 first interface.
+
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L310](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L310))  
+**Calls** (1): [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `the_unsupported_message_names_the_interface` in [mod.rs](clojure-analyzer-tests-unit-reify-mod_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reify/mod.rs#L53))  
 
 ### `expand`
 
@@ -95,3 +114,5 @@ pub(crate) fn expand(
 
 Rewrites `(reify clojure.lang.IReduceInit (reduce [this f init] body...))`,
 or returns `None` for another head, interface or shape.
+
+**Calls** (12): [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`mentions`](clojure-analyzer-src-named_fn_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`REDUCE_INIT_CLASS`](clojure-analyzer-src-reify_rs), [`is_reduce_init`](clojure-analyzer-src-reify_rs), [`reduce_method`](clojure-analyzer-src-reify_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

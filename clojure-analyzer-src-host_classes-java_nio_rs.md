@@ -20,6 +20,11 @@ implements every member (`__cljn-host-*`).
 host object whose slot 0 is the canonical name, and any other name throws
 `UnsupportedCharsetException`, where the JVM supports every installed charset.
 
+## At a glance
+
+- **Defines:** 4 const, 1 static
+- **Depends on:** [host_classes.rs](clojure-analyzer-src-host_classes_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -42,6 +47,8 @@ const BYTE_BUFFER: &str
 
 *undocumented.*
 
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L25))  
+
 ### `WRITABLE_CHANNEL`
 
 **const** · `pub(in ::host_classes::java_nio)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L18)
@@ -51,6 +58,8 @@ const WRITABLE_CHANNEL: &str
 ```
 
 *undocumented.*
+
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L45))  
 
 ### `READABLE_CHANNEL`
 
@@ -62,6 +71,8 @@ const READABLE_CHANNEL: &str
 
 *undocumented.*
 
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L54))  
+
 ### `CHARSET`
 
 **const** · `pub(in ::host_classes::java_nio)` · [lines 20–20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L20)
@@ -72,6 +83,8 @@ const CHARSET: &str
 
 *undocumented.*
 
+**Used by** (1): `CLASSES` in [java_nio.rs](clojure-analyzer-src-host_classes-java_nio_rs) ([L70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L70))  
+
 ### `CLASSES`
 
 **static** · `pub(in ::host_classes)` · [lines 23–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes/java_nio.rs#L23-L76)
@@ -81,3 +94,5 @@ pub(super) static CLASSES: [HostClass; 10]
 ```
 
 The `java.nio` classes of the registry, roots before subclasses.
+
+**Calls** (8): [`HostClass`](clojure-analyzer-src-host_classes_rs), [`marker_class`](clojure-analyzer-src-host_classes_rs), [`static_class`](clojure-analyzer-src-host_classes_rs), [`throwable_class`](clojure-analyzer-src-host_classes_rs), [`BYTE_BUFFER`](clojure-analyzer-src-host_classes-java_nio_rs), [`CHARSET`](clojure-analyzer-src-host_classes-java_nio_rs), [`READABLE_CHANNEL`](clojure-analyzer-src-host_classes-java_nio_rs), [`WRITABLE_CHANNEL`](clojure-analyzer-src-host_classes-java_nio_rs)

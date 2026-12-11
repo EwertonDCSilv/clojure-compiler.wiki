@@ -12,6 +12,12 @@ Módulo built-in de propriedade do compilador (ADR-0013). Uma requisição é um
 mapa imutável {:method keyword :path string :headers mapa :body nil|string}.
 A mesma forma é usada por test-request e pelo caminho de rede (ADR-0013 §10).
 
+## At a glance
+
+- **Defines:** 5 defn
+- **Entry points** (public or exported): `request`, `method`, `path`, `valid?`, `validate`
+- **Used by:** [route.clj](stdlib-cljn-pedestal-route_clj) (4), [connector.clj](stdlib-cljn-pedestal-connector_clj) (2), [service.clj](stdlib-cljn-pedestal-service_clj) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +43,9 @@ Constrói uma requisição com `method` (keyword, ex.: :get) e `path` (string),
 com `body` opcional (nil por padrão) e `:headers` vazio. Construção pura,
 não-preguiçosa; sem validação semântica ainda (Planned: ADR-0013 §10).
 
+**Used by** (5): `handler-interceptor` in [connector.clj](stdlib-cljn-pedestal-connector_clj) ([L20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L20)), `test-request` in [connector.clj](stdlib-cljn-pedestal-connector_clj) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L44)), `router` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L89)), `dispatch` in [service.clj](stdlib-cljn-pedestal-service_clj) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/service.clj#L16)), `serve-one!` in [service.clj](stdlib-cljn-pedestal-service_clj) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/service.clj#L30))  
+**Calls** (1): [`method`](stdlib-cljn-http-request_clj)  
+
 ### `method`
 
 **defn** · `public` · [lines 15–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/http/request.clj#L15-L18)
@@ -46,6 +55,8 @@ não-preguiçosa; sem validação semântica ainda (Planned: ADR-0013 §10).
 ```
 
 Método da requisição (keyword).
+
+**Used by** (5): `request` in [request.clj](stdlib-cljn-http-request_clj) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/http/request.clj#L9)), `valid?` in [request.clj](stdlib-cljn-http-request_clj) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/http/request.clj#L26)), `find-route` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L41)), `dup-from?` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L73)), `router` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L91))  
 
 ### `path`
 
@@ -67,6 +78,8 @@ Caminho da requisição (string).
 
 Verdadeiro se `x` é um mapa de requisição bem-formado: `:method` keyword,
 `:path` string, `:headers` mapa, `:body` nil/string/Bytes. Predicado puro.
+
+**Calls** (1): [`method`](stdlib-cljn-http-request_clj)  
 
 ### `validate`
 

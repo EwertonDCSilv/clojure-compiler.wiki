@@ -17,6 +17,13 @@ não). Casamento linear O(rotas × segmentos); uma trie fica para depois de o
 benchmark de rotas justificar (ADR-0013). Rotas duplicadas (mesmos segmentos e
 método) são rejeitadas na criação.
 
+## At a glance
+
+- **Defines:** 1 defn, 5 defn-
+- **Entry points** (public or exported): `router`
+- **Used by:** [connector.clj](stdlib-cljn-pedestal-connector_clj) (1)
+- **Depends on:** [request.clj](stdlib-cljn-http-request_clj) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -54,6 +61,8 @@ Casa os `route-segs` contra os `req-segs`, acumulando parâmetros capturados em
 keyword em `route-segs` captura o segmento correspondente; uma string casa
 literalmente.
 
+**Used by** (1): `find-route` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L48))  
+
 ### `find-route`
 
 **defn-** · `private` · [lines 40–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L40-L53)
@@ -66,6 +75,9 @@ Varredura linear das `routes` contra os `segs` e o `method` da requisição a
 partir do índice `i`. Devolve {:route r :params p} no casamento; senão {:status
 405} se algum path casou com método divergente, ou {:status 404}.
 
+**Used by** (1): `router` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L91](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L91))  
+**Calls** (2): [`method`](stdlib-cljn-http-request_clj), [`match-segs`](stdlib-cljn-pedestal-route_clj)  
+
 ### `dup?`
 
 **defn-** · `private` · [lines 55–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L55-L63)
@@ -75,6 +87,9 @@ partir do índice `i`. Devolve {:route r :params p} no casamento; senão {:statu
 ```
 
 Verdadeiro se `routes` contém duas rotas com mesmos :segments e :method.
+
+**Used by** (1): `router` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L83))  
+**Calls** (1): [`dup-from?`](stdlib-cljn-pedestal-route_clj)  
 
 ### `dup-from?`
 
@@ -86,6 +101,9 @@ Verdadeiro se `routes` contém duas rotas com mesmos :segments e :method.
 
 Verdadeiro se alguma rota de `routes` a partir de `j` casa segmentos+método com
 `ref`.
+
+**Used by** (1): `dup?` in [route.clj](stdlib-cljn-pedestal-route_clj) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/route.clj#L61))  
+**Calls** (1): [`method`](stdlib-cljn-http-request_clj)  
 
 ### `router`
 
@@ -99,3 +117,6 @@ Constrói o interceptor de roteamento para `routes` (vetor de rotas). Lança um
 mapa de erro categorizado se houver rotas ambíguas (mesmos segmentos e método).
 O :enter casa a requisição e produz a resposta do handler, ou 404/405. Construção
 pura; sem preguiça.
+
+**Used by** (1): `create-router-connector` in [connector.clj](stdlib-cljn-pedestal-connector_clj) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L39))  
+**Calls** (4): [`method`](stdlib-cljn-http-request_clj), [`request`](stdlib-cljn-http-request_clj), [`dup?`](stdlib-cljn-pedestal-route_clj), [`find-route`](stdlib-cljn-pedestal-route_clj)

@@ -8,6 +8,11 @@
 
 Unit tests for jvm_interop.rs (#459).
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+- **Depends on:** [jvm_interop.rs](clojure-analyzer-src-jvm_interop_rs) (4), [lib.rs](clojure-span-src-lib_rs) (2), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@ fn span() -> Span
 
 *undocumented.*
 
+**Calls** (1): [`Span`](clojure-span-src-lib_rs)  
+
 ### `java_name_defaults_unqualified_classes_to_java_lang`
 
 **test** · `private` · [lines 11–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/jvm_interop/mod.rs#L11-L17)
@@ -38,6 +45,8 @@ fn java_name_defaults_unqualified_classes_to_java_lang()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`java_name`](clojure-analyzer-src-jvm_interop_rs)  
 
 ### `bridge_call_carries_opcode_subject_and_payload_vector`
 
@@ -49,6 +58,8 @@ fn bridge_call_carries_opcode_subject_and_payload_vector()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`JvmOp`](clojure-analyzer-src-jvm_interop_rs), [`bridge_call`](clojure-analyzer-src-jvm_interop_rs)  
+
 ### `guarded_call_evaluates_receiver_and_arguments_once`
 
 **test** · `private` · [lines 34–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/jvm_interop/mod.rs#L34-L60)
@@ -58,3 +69,5 @@ fn guarded_call_evaluates_receiver_and_arguments_once()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`guarded_call`](clojure-analyzer-src-jvm_interop_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)

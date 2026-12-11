@@ -12,6 +12,12 @@ rather than only called directly by name. `facts` treats an escaped
 function's parameter representations as unknown, since indirect callers
 are not visible to the interprocedural fact-collection walk.
 
+## At a glance
+
+- **Defines:** 2 fn
+- **Used by:** [facts.rs](clojure-codegen-src-ir_adapter-facts_rs) (1)
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +37,9 @@ pub(crate) fn escaped_functions(program: &Program) -> HashSet<String>
 
 *undocumented.*
 
+**Used by** (1): `infer_parameter_facts` in [facts.rs](clojure-codegen-src-ir_adapter-facts_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/facts.rs#L26))  
+**Calls** (2): [`Program`](clojure-analyzer-src-ast_rs), [`collect_escaped_functions`](clojure-codegen-src-ir_adapter-escape_rs)  
+
 ### `collect_escaped_functions`
 
 **fn** · `pub(in ::ir_adapter::escape)` · [lines 23–100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/escape.rs#L23-L100)
@@ -40,3 +49,6 @@ fn collect_escaped_functions(ast: &Ast, escaped: &mut HashSet<String>)
 ```
 
 *undocumented.*
+
+**Used by** (1): `escaped_functions` in [escape.rs](clojure-codegen-src-ir_adapter-escape_rs) ([L14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/escape.rs#L14))  
+**Calls** (1): [`Ast`](clojure-analyzer-src-ast_rs)

@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 4 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -49,6 +53,8 @@ append_samples()
 
 *undocumented.*
 
+**Used by** (1): `run_profile` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L216))  
+
 ### `run_profile`
 
 **shell function** · [lines 198–217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L198-L217)
@@ -58,3 +64,6 @@ run_profile()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [compare-ir.sh](benchmarks-cormen-compare-ir_sh) ([L221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cormen/compare-ir.sh#L221))  
+**Calls** (1): [`append_samples`](benchmarks-cormen-compare-ir_sh)

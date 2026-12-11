@@ -20,6 +20,13 @@ where the argument reader registers `%` while the discarded form is read.
 
 `#_` with no form before the end of the source is E0033 over the `#_`.
 
+## At a glance
+
+- **Defines:** 1 method, 1 struct
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (4), [anon_fn_args.rs](clojure-reader-src-anon_fn_args_rs) (1)
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1), [prefix_form.rs](clojure-reader-src-prefix_form_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-discard-mod_rs) (5)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +46,9 @@ pub(crate) struct DiscardedArgs
 
 Placeholders used by the forms discarded inside the anonymous function
 being read.
+
+**Used by** (4): `(top level)` in [anon_fn_args.rs](clojure-reader-src-anon_fn_args_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/anon_fn_args.rs#L19)), `(top level)` in [lib.rs](clojure-reader-src-lib_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L24)), `Reader` in [lib.rs](clojure-reader-src-lib_rs) ([L141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L141)), `read_anon_fn` in [lib.rs](clojure-reader-src-lib_rs) ([L320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L320))  
+**Exercised by tests** (1): `discarded_placeholders_are_recorded_inside_an_anonymous_function` in [mod.rs](clojure-reader-tests-unit-discard-mod_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/discard/mod.rs#L9))  
 
 | Member | Description |
 | --- | --- |
@@ -62,3 +72,7 @@ is being read.
 
 E0033 over `#_` when only trivia or discarded forms follow it before
 the end of the source; otherwise any error of the discarded form.
+
+**Used by** (1): `skip_trivia` in [lib.rs](clojure-reader-src-lib_rs) ([L225](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L225))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`collect_pct`](clojure-reader-src-lib_rs), [`read_required_form`](clojure-reader-src-prefix_form_rs)  
+**Exercised by tests** (4): `discarded_placeholders_are_recorded_inside_an_anonymous_function` in [mod.rs](clojure-reader-tests-unit-discard-mod_rs) ([L10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/discard/mod.rs#L10)), `discarded_placeholders_are_ignored_outside_an_anonymous_function` in [mod.rs](clojure-reader-tests-unit-discard-mod_rs) ([L22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/discard/mod.rs#L22)), `a_discard_without_a_form_reports_e0033_over_the_prefix` in [mod.rs](clojure-reader-tests-unit-discard-mod_rs) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/discard/mod.rs#L30)), `a_malformed_discarded_form_keeps_its_own_error` in [mod.rs](clojure-reader-tests-unit-discard-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/discard/mod.rs#L38))

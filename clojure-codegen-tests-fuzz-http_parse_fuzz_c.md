@@ -17,6 +17,12 @@ GC sweep reclaims dead request maps, so the working set stays bounded.
 The deterministic seed corpus lives in `crates/clojure-codegen/tests/c/
 runtime_http.c`, which also runs under the ASan/UBSan gate.
 
+## At a glance
+
+- **Defines:** 1 c function
+- **Entry points** (public or exported): `LLVMFuzzerTestOneInput`
+- **Depends on:** [100_exceptions.c](clojure-codegen-runtime-100_exceptions_c) (1), [150_http.c](clojure-codegen-runtime-150_http_c) (1), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,3 +40,5 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 ```
 
 *undocumented.*
+
+**Calls** (3): [`Handler`](clojure-codegen-runtime-100_exceptions_c), [`cljn_parse_http_request`](clojure-codegen-runtime-150_http_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)

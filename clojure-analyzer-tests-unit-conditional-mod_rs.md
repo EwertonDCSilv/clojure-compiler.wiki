@@ -8,6 +8,11 @@
 
 Unit tests for conditional.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 8 test
+- **Depends on:** [conditional.rs](clojure-analyzer-src-conditional_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -33,6 +38,8 @@ fn expanded(source: &str) -> Option<String>
 ```
 
 *undocumented.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `binding_conditionals_bind_the_test_once_then_destructure`
 
@@ -74,6 +81,8 @@ fn declare_is_nil_and_malformed_calls_stay_unexpanded()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`nil`](clojure-analyzer-src-conditional_rs)  
+
 ### `assert_returns_nil_or_throws_the_jvm_message`
 
 **test** · `private` · [lines 84–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/conditional/mod.rs#L84-L95)
@@ -93,6 +102,8 @@ fn comment_discards_its_body()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`nil`](clojure-analyzer-src-conditional_rs)  
 
 ### `case_binds_once_and_compares_quoted_constants`
 

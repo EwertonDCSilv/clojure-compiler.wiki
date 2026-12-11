@@ -26,6 +26,14 @@ ABI: cljn_class_code and cljn_class_isa back the compiled-core primitives
 `__cljn-class-code` and `__cljn-class-isa?`; counterparts `class_code` and
 `class_isa` in clojure-codegen/src/runtime_abi.rs.
 
+## At a glance
+
+- **Defines:** 6 c function, 1 enum, 1 struct
+- **Entry points** (public or exported): `cljn_class_isa`, `cljn_class_code`
+- **Used by:** [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) (2), [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) (2)
+- **Depends on:** [10_gc.c](clojure-codegen-runtime-10_gc_c) (3), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (1), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -65,6 +73,9 @@ The class code of byte stream `v` (#413), or 0 for any other Value. Byte
 input streams are RD_BYTES readers and byte output streams WR_BYTES writers.
 Does not allocate.
 
+**Used by** (1): `cljn_class_code` in [105_class_hierarchy.c](clojure-codegen-runtime-105_class_hierarchy_c) ([L230](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L230))  
+**Calls** (1): [`obj_type`](clojure-codegen-runtime-10_gc_c)  
+
 ### `ClassParents`
 
 **struct** · [lines 50–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L50-L53)
@@ -74,6 +85,8 @@ typedef struct
 ```
 
 One class and its space-separated parent class names.
+
+**Used by** (1): `(top level)` in [105_class_hierarchy.c](clojure-codegen-runtime-105_class_hierarchy_c) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L55))  
 
 ### `class_parents_of`
 
@@ -85,6 +98,8 @@ static const char *class_parents_of(const char *name, size_t len)
 
 The parent list of the class named by the `len` bytes at `name`, or NULL for
 a class without listed parents. O(table size); does not allocate.
+
+**Used by** (1): `class_isa_text` in [105_class_hierarchy.c](clojure-codegen-runtime-105_class_hierarchy_c) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L187))  
 
 ### `class_isa_text`
 
@@ -99,6 +114,10 @@ Whether the class named `child` is the class named `ancestor` or descends from
 it through the parent table; every class descends from java.lang.Object.
 Recursion is bounded by the depth of the acyclic table. Does not allocate.
 
+**Used by** (1): `class_symbol_isa` in [105_class_hierarchy.c](clojure-codegen-runtime-105_class_hierarchy_c) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L207))  
+**Calls** (1): [`class_parents_of`](clojure-codegen-runtime-105_class_hierarchy_c)  
+**Exercised by tests** (1): `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1258))  
+
 ### `class_symbol_isa`
 
 **c function** · `static` · [lines 201–208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L201-L208)
@@ -109,6 +128,9 @@ static int class_symbol_isa(Value child, Value ancestor)
 
 Whether class name symbol `child` isa class name symbol `ancestor`; false when
 either is not a symbol. Does not allocate.
+
+**Used by** (3): `cljn_class_isa` in [105_class_hierarchy.c](clojure-codegen-runtime-105_class_hierarchy_c) ([L218](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L218)), `multi_class_entry_p` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L36)), `multi_class_method` in [110_multimethods.c](clojure-codegen-runtime-110_multimethods_c) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/110_multimethods.c#L67))  
+**Calls** (2): [`class_isa_text`](clojure-codegen-runtime-105_class_hierarchy_c), [`obj_type`](clojure-codegen-runtime-10_gc_c)  
 
 ### `cljn_class_isa`
 
@@ -124,6 +146,10 @@ Value cljn_class_isa(Value child, Value ancestor)
 false. Does not allocate or throw. O(table size * depth).
 ABI: counterpart `class_isa` in clojure-codegen/src/runtime_abi.rs.
 
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L626](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L626))  
+**Calls** (2): [`class_symbol_isa`](clojure-codegen-runtime-105_class_hierarchy_c), [`b2v`](clojure-codegen-runtime-80_core_operations_c)  
+**Exercised by tests** (1): `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1280](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1280))  
+
 ### `cljn_class_code`
 
 **c function** · `extern` · [lines 229–244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/105_class_hierarchy.c#L229-L244)
@@ -138,3 +164,7 @@ sorted map, a sorted set and a byte input or output stream get their
 CLASS_CODE_* code, while array maps and hash sets keep the 1006/1007 keys.
 Any Value is accepted; does not allocate or throw.
 ABI: counterpart `class_code` in clojure-codegen/src/runtime_abi.rs.
+
+**Used by** (1): `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L625))  
+**Calls** (3): [`class_code_of_stream`](clojure-codegen-runtime-105_class_hierarchy_c), [`obj_type`](clojure-codegen-runtime-10_gc_c), [`cljn_type_key`](clojure-codegen-runtime-60_records_and_dispatch_c)  
+**Exercised by tests** (1): `test_class_hierarchy_isa_and_codes` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L1268](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L1268))

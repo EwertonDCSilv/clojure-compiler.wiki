@@ -11,6 +11,10 @@ Compiles and executes the native runtime's C harnesses.
 Keeping these harnesses under `cargo test` makes the workspace gate validate
 the same amalgamated runtime linked into generated native executables.
 
+## At a glance
+
+- **Defines:** 7 fn, 5 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -50,6 +54,8 @@ fn manifest_dir() -> PathBuf
 
 *undocumented.*
 
+**Exercised by tests** (5): `runtime_internal_unit_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L115)), `runtime_http_parser_serializer_fuzz_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L133)), `runtime_regex_engine_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L150)), `runtime_public_abi_integration_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L165)), `runtime_error_contracts_are_observable_at_process_boundary` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L182))  
+
 ### `c_compiler`
 
 **fn** · `private` · [lines 29–31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L29-L31)
@@ -59,6 +65,8 @@ fn c_compiler() -> OsString
 ```
 
 *undocumented.*
+
+**Exercised by tests** (1): `compile` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L50))  
 
 ### `temporary_directory`
 
@@ -70,6 +78,8 @@ fn temporary_directory(suite: &str) -> PathBuf
 
 *undocumented.*
 
+**Exercised by tests** (1): `compile` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L42))  
+
 ### `compile`
 
 **fn** · `private` · [lines 41–83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L41-L83)
@@ -79,6 +89,8 @@ fn compile(suite: &str, sources: &[&Path]) -> TestBinary
 ```
 
 *undocumented.*
+
+**Calls** (2): [`c_compiler`](clojure-codegen-tests-runtime_c_rs), [`temporary_directory`](clojure-codegen-tests-runtime_c_rs)  
 
 ### `run`
 
@@ -100,6 +112,8 @@ fn assert_success(output: &Output, expected_stdout: &str)
 
 *undocumented.*
 
+**Exercised by tests** (4): `runtime_internal_unit_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L118)), `runtime_http_parser_serializer_fuzz_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L136)), `runtime_regex_engine_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L153)), `runtime_public_abi_integration_suite` in [runtime_c.rs](clojure-codegen-tests-runtime_c_rs) ([L170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L170))  
+
 ### `runtime_internal_unit_suite`
 
 **test** · `private` · [lines 114–126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L114-L126)
@@ -109,6 +123,8 @@ fn runtime_internal_unit_suite()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`assert_success`](clojure-codegen-tests-runtime_c_rs), [`manifest_dir`](clojure-codegen-tests-runtime_c_rs)  
 
 ### `runtime_http_parser_serializer_fuzz_suite`
 
@@ -120,6 +136,8 @@ fn runtime_http_parser_serializer_fuzz_suite()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`assert_success`](clojure-codegen-tests-runtime_c_rs), [`manifest_dir`](clojure-codegen-tests-runtime_c_rs)  
+
 ### `runtime_regex_engine_suite`
 
 **test** · `private` · [lines 147–161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L147-L161)
@@ -129,6 +147,8 @@ fn runtime_regex_engine_suite()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`assert_success`](clojure-codegen-tests-runtime_c_rs), [`manifest_dir`](clojure-codegen-tests-runtime_c_rs)  
 
 ### `runtime_public_abi_integration_suite`
 
@@ -140,6 +160,8 @@ fn runtime_public_abi_integration_suite()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`assert_success`](clojure-codegen-tests-runtime_c_rs), [`manifest_dir`](clojure-codegen-tests-runtime_c_rs)  
+
 ### `runtime_error_contracts_are_observable_at_process_boundary`
 
 **test** · `private` · [lines 181–211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/runtime_c.rs#L181-L211)
@@ -149,3 +171,5 @@ fn runtime_error_contracts_are_observable_at_process_boundary()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`manifest_dir`](clojure-codegen-tests-runtime_c_rs)

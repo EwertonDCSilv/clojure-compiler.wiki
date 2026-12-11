@@ -8,6 +8,12 @@
 
 Contracts for the pre-release check: judgment, reference loading and orchestration.
 
+## At a glance
+
+- **Defines:** 10 class, 62 py function
+- **Entry points** (public or exported): `suite_row`, `suite_csv`, `http_row`, `http_csv`, `exercism_row`, `exercism_tsv`, `kinds`, `test_equal_measurements_have_no_finding`, `test_case_slower_beyond_tolerance_is_a_regression`, `test_noise_within_tolerance_and_timer_resolution_is_accepted`, `test_zero_tolerance_factor_is_strict`, `test_faster_case_is_reported_as_improvement`, `test_checksum_change_fails_unless_the_source_changed`, `test_missing_failed_and_new_cases`, `test_jvm_drift_is_an_environment_warning_not_a_regression` and 47 more
+- **Depends on:** [pre-release-check.py](scripts-pre-release-check_py) (8)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -98,6 +104,8 @@ jvm_wall=2.0, status="OK"):
 
 One comparison CSV row with the columns the judgment reads.
 
+**Exercised by tests** (11): `test_equal_measurements_have_no_finding` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L76)), `test_case_slower_beyond_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L80)), `test_noise_within_tolerance_and_timer_resolution_is_accepted` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L87)), `test_zero_tolerance_factor_is_strict` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L94)), `test_faster_case_is_reported_as_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L100)), `test_checksum_change_fails_unless_the_source_changed` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L107)), `test_missing_failed_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L115)), `test_jvm_drift_is_an_environment_warning_not_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L124)), `test_median_of_rounds_per_case` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L277)), `test_rounds_with_different_cases_are_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L282](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L282)), `setUp` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L424))  
+
 ### `suite_csv`
 
 **py function** · `public` · [lines 38–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L38-L39)
@@ -107,6 +115,8 @@ def suite_csv(*rows):
 ```
 
 *undocumented.*
+
+**Exercised by tests** (11): `test_equal_measurements_have_no_finding` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L76)), `test_case_slower_beyond_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L80)), `test_noise_within_tolerance_and_timer_resolution_is_accepted` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L87)), `test_zero_tolerance_factor_is_strict` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L94)), `test_faster_case_is_reported_as_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L100)), `test_checksum_change_fails_unless_the_source_changed` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L107)), `test_missing_failed_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L115)), `test_jvm_drift_is_an_environment_warning_not_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L124)), `test_median_of_rounds_per_case` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L277)), `test_rounds_with_different_cases_are_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L282](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L282)), `setUp` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L424](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L424))  
 
 ### `http_row`
 
@@ -118,6 +128,8 @@ def http_row(config, concurrency, round_number, goodput, p99=1.0, cpu=20.0, anon
 
 *undocumented.*
 
+**Exercised by tests** (5): `reference` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L133)), `test_lower_throughput_at_32_connections_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L139)), `test_higher_p99_in_the_sweep_beyond_its_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L147)), `test_rounds_with_a_connection_mode_judge_only_keep_alive` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L156)), `test_missing_concurrency_is_a_failure` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L164))  
+
 ### `http_csv`
 
 **py function** · `public` · [lines 51–52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L51-L52)
@@ -127,6 +139,8 @@ def http_csv(*rows):
 ```
 
 *undocumented.*
+
+**Exercised by tests** (4): `reference` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L132)), `test_lower_throughput_at_32_connections_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L138)), `test_higher_p99_in_the_sweep_beyond_its_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L146)), `test_missing_concurrency_is_a_failure` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L164))  
 
 ### `exercism_row`
 
@@ -138,6 +152,8 @@ def exercism_row(case, status="PASS", category="", error="", upstream="u1"):
 
 One compile-all.sh report row with the columns the judgment reads.
 
+**Exercised by tests** (7): `test_pass_to_fail_is_a_regression_and_fail_to_pass_an_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L172)), `test_equal_reports_have_no_finding` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L183)), `test_missing_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L187)), `test_another_upstream_checkout_is_a_warning_without_case_judgment` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L193)), `test_summary_table_counts_and_compares_passes` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L203](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L203)), `test_blockers_are_counted_per_category` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L212)), `setUp` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L418))  
+
 ### `exercism_tsv`
 
 **py function** · `public` · [lines 66–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L66-L67)
@@ -148,6 +164,8 @@ def exercism_tsv(*rows):
 
 *undocumented.*
 
+**Exercised by tests** (7): `test_pass_to_fail_is_a_regression_and_fail_to_pass_an_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L171](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L171)), `test_equal_reports_have_no_finding` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L183](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L183)), `test_missing_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L187)), `test_another_upstream_checkout_is_a_warning_without_case_judgment` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L193)), `test_summary_table_counts_and_compares_passes` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L203](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L203)), `test_blockers_are_counted_per_category` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L211)), `setUp` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L418))  
+
 ### `kinds`
 
 **py function** · `public` · [lines 70–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L70-L71)
@@ -157,6 +175,8 @@ def kinds(findings):
 ```
 
 *undocumented.*
+
+**Exercised by tests** (13): `test_case_slower_beyond_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L83)), `test_zero_tolerance_factor_is_strict` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L97)), `test_faster_case_is_reported_as_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L103)), `test_checksum_change_fails_unless_the_source_changed` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L110)), `test_missing_failed_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L118](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L118)), `test_jvm_drift_is_an_environment_warning_not_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L126)), `test_lower_throughput_at_32_connections_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L142)), `test_higher_p99_in_the_sweep_beyond_its_tolerance_is_a_regression` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L150)), `test_rounds_with_a_connection_mode_judge_only_keep_alive` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L161)), `test_missing_concurrency_is_a_failure` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L165)), `test_pass_to_fail_is_a_regression_and_fail_to_pass_an_improvement` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L176)), `test_missing_and_new_cases` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L189)) and 1 more  
 
 ### `SuiteJudgment`
 
@@ -178,6 +198,8 @@ def test_equal_measurements_have_no_finding(self):
 
 *undocumented.*
 
+**Calls** (2): [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_case_slower_beyond_tolerance_is_a_regression`
 
 **py function** · `public` · [lines 79–84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L79-L84)
@@ -187,6 +209,8 @@ def test_case_slower_beyond_tolerance_is_a_regression(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `test_noise_within_tolerance_and_timer_resolution_is_accepted`
 
@@ -198,6 +222,8 @@ def test_noise_within_tolerance_and_timer_resolution_is_accepted(self):
 
 *undocumented.*
 
+**Calls** (2): [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_zero_tolerance_factor_is_strict`
 
 **py function** · `public` · [lines 93–97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L93-L97)
@@ -207,6 +233,8 @@ def test_zero_tolerance_factor_is_strict(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `test_faster_case_is_reported_as_improvement`
 
@@ -218,6 +246,8 @@ def test_faster_case_is_reported_as_improvement(self):
 
 *undocumented.*
 
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_checksum_change_fails_unless_the_source_changed`
 
 **py function** · `public` · [lines 106–112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L106-L112)
@@ -227,6 +257,8 @@ def test_checksum_change_fails_unless_the_source_changed(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `test_missing_failed_and_new_cases`
 
@@ -238,6 +270,8 @@ def test_missing_failed_and_new_cases(self):
 
 *undocumented.*
 
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_jvm_drift_is_an_environment_warning_not_a_regression`
 
 **py function** · `public` · [lines 123–127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L123-L127)
@@ -247,6 +281,8 @@ def test_jvm_drift_is_an_environment_warning_not_a_regression(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`kinds`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `HttpJudgment`
 
@@ -268,6 +304,9 @@ def reference(self):
 
 *undocumented.*
 
+**Calls** (2): [`http_csv`](tests-scripts-pre-release-check_py), [`http_row`](tests-scripts-pre-release-check_py)  
+**Exercised by tests** (1): `setUp` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L425](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L425))  
+
 ### `test_lower_throughput_at_32_connections_is_a_regression`
 
 **py function** · `public` · [lines 137–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L137-L143)
@@ -277,6 +316,8 @@ def test_lower_throughput_at_32_connections_is_a_regression(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`http_csv`](tests-scripts-pre-release-check_py), [`http_row`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
 
 ### `test_higher_p99_in_the_sweep_beyond_its_tolerance_is_a_regression`
 
@@ -288,6 +329,8 @@ def test_higher_p99_in_the_sweep_beyond_its_tolerance_is_a_regression(self):
 
 *undocumented.*
 
+**Calls** (3): [`http_csv`](tests-scripts-pre-release-check_py), [`http_row`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
+
 ### `test_rounds_with_a_connection_mode_judge_only_keep_alive`
 
 **py function** · `public` · [lines 153–161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L153-L161)
@@ -298,6 +341,8 @@ def test_rounds_with_a_connection_mode_judge_only_keep_alive(self):
 
 *undocumented.*
 
+**Calls** (2): [`http_row`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
+
 ### `test_missing_concurrency_is_a_failure`
 
 **py function** · `public` · [lines 163–166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L163-L166)
@@ -307,6 +352,8 @@ def test_missing_concurrency_is_a_failure(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`http_csv`](tests-scripts-pre-release-check_py), [`http_row`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
 
 ### `ExercismJudgment`
 
@@ -328,6 +375,8 @@ def test_pass_to_fail_is_a_regression_and_fail_to_pass_an_improvement(self):
 
 *undocumented.*
 
+**Calls** (3): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
+
 ### `test_equal_reports_have_no_finding`
 
 **py function** · `public` · [lines 182–184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L182-L184)
@@ -337,6 +386,8 @@ def test_equal_reports_have_no_finding(self):
 ```
 
 *undocumented.*
+
+**Calls** (2): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py)  
 
 ### `test_missing_and_new_cases`
 
@@ -348,6 +399,8 @@ def test_missing_and_new_cases(self):
 
 *undocumented.*
 
+**Calls** (3): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
+
 ### `test_another_upstream_checkout_is_a_warning_without_case_judgment`
 
 **py function** · `public` · [lines 192–196](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L192-L196)
@@ -357,6 +410,8 @@ def test_another_upstream_checkout_is_a_warning_without_case_judgment(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py), [`kinds`](tests-scripts-pre-release-check_py)  
 
 ### `test_unexpected_schema_is_rejected`
 
@@ -368,6 +423,8 @@ def test_unexpected_schema_is_rejected(self):
 
 *undocumented.*
 
+**Calls** (1): [`CheckError`](scripts-pre-release-check_py)  
+
 ### `test_summary_table_counts_and_compares_passes`
 
 **py function** · `public` · [lines 202–208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L202-L208)
@@ -378,6 +435,8 @@ def test_summary_table_counts_and_compares_passes(self):
 
 *undocumented.*
 
+**Calls** (2): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py)  
+
 ### `test_blockers_are_counted_per_category`
 
 **py function** · `public` · [lines 210–215](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L210-L215)
@@ -387,6 +446,8 @@ def test_blockers_are_counted_per_category(self):
 ```
 
 *undocumented.*
+
+**Calls** (2): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py)  
 
 ### `ConsoleOutput`
 
@@ -408,6 +469,8 @@ def test_every_line_starts_with_a_timestamp(self):
 
 *undocumented.*
 
+**Calls** (1): [`Console`](scripts-pre-release-check_py)  
+
 ### `test_status_colors_only_when_enabled`
 
 **py function** · `public` · [lines 225–228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L225-L228)
@@ -417,6 +480,8 @@ def test_status_colors_only_when_enabled(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`Console`](scripts-pre-release-check_py)  
 
 ### `test_color_mode_honors_flags_terminal_and_environment`
 
@@ -457,6 +522,8 @@ def finding(self, kind):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`Finding`](scripts-pre-release-check_py)  
 
 ### `test_precedence`
 
@@ -528,6 +595,8 @@ def test_median_of_rounds_per_case(self):
 
 *undocumented.*
 
+**Calls** (2): [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_rounds_with_different_cases_are_rejected`
 
 **py function** · `public` · [lines 281–285](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L281-L285)
@@ -537,6 +606,8 @@ def test_rounds_with_different_cases_are_rejected(self):
 ```
 
 *undocumented.*
+
+**Calls** (3): [`CheckError`](scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `TotalsTables`
 
@@ -588,6 +659,8 @@ retention="retained", compiler="c" * 64):
 ```
 
 One measured-executable manifest row with every column of the runner.
+
+**Exercised by tests** (5): `test_complete_manifest_summarizes_the_retained_bytes` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L343)), `test_a_measured_case_without_a_row_is_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L352](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L352)), `test_a_missing_or_corrupt_executable_is_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L357)), `test_mismatched_metadata_is_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L366](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L366)), `test_budget_omissions_are_counted_not_rejected` in [pre-release-check.py](tests-scripts-pre-release-check_py) ([L383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L383))  
 
 ### `MeasuredExecutables`
 
@@ -649,6 +722,8 @@ def test_complete_manifest_summarizes_the_retained_bytes(self):
 
 *undocumented.*
 
+**Calls** (1): [`artifact_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_a_measured_case_without_a_row_is_rejected`
 
 **py function** · `public` · [lines 351–354](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L351-L354)
@@ -658,6 +733,8 @@ def test_a_measured_case_without_a_row_is_rejected(self):
 ```
 
 *undocumented.*
+
+**Calls** (2): [`CheckError`](scripts-pre-release-check_py), [`artifact_row`](tests-scripts-pre-release-check_py)  
 
 ### `test_a_missing_or_corrupt_executable_is_rejected`
 
@@ -669,6 +746,8 @@ def test_a_missing_or_corrupt_executable_is_rejected(self):
 
 *undocumented.*
 
+**Calls** (2): [`CheckError`](scripts-pre-release-check_py), [`artifact_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_mismatched_metadata_is_rejected`
 
 **py function** · `public` · [lines 365–380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L365-L380)
@@ -679,6 +758,8 @@ def test_mismatched_metadata_is_rejected(self):
 
 *undocumented.*
 
+**Calls** (2): [`CheckError`](scripts-pre-release-check_py), [`artifact_row`](tests-scripts-pre-release-check_py)  
+
 ### `test_budget_omissions_are_counted_not_rejected`
 
 **py function** · `public` · [lines 382–385](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/pre-release-check.py#L382-L385)
@@ -688,6 +769,8 @@ def test_budget_omissions_are_counted_not_rejected(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`artifact_row`](tests-scripts-pre-release-check_py)  
 
 ### `Orchestration`
 
@@ -708,6 +791,8 @@ def setUp(self):
 ```
 
 *undocumented.*
+
+**Calls** (5): [`exercism_row`](tests-scripts-pre-release-check_py), [`exercism_tsv`](tests-scripts-pre-release-check_py), [`reference`](tests-scripts-pre-release-check_py), [`suite_csv`](tests-scripts-pre-release-check_py), [`suite_row`](tests-scripts-pre-release-check_py)  
 
 ### `tearDown`
 

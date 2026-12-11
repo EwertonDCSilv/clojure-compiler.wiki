@@ -8,6 +8,11 @@
 
 Syntax-quote expansion contracts at the public reader boundary.
 
+## At a glance
+
+- **Defines:** 3 fn, 10 test
+- **Depends on:** [context.rs](clojure-reader-src-context_rs) (17), [lib.rs](clojure-span-src-lib_rs) (10), [lib.rs](clojure-syntax-src-lib_rs) (10), [lib.rs](clojure-reader-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +42,8 @@ fn dump(source: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (2): [`Resolver`](clojure-reader-src-context_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `syntax_quote_list_vector_and_unquote_expansion`
 
@@ -78,6 +85,8 @@ fn source_resolution_tracks_static_bindings_without_leaking_namespaces()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Resolver`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs)  
+
 ### `source_resolution_honors_core_exclusions_and_renamed_refers`
 
 **test** · `private` · [lines 76–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L76-L89)
@@ -87,6 +96,8 @@ fn source_resolution_honors_core_exclusions_and_renamed_refers()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Resolver`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs)  
 
 ### `canonicalize`
 
@@ -101,6 +112,9 @@ fn canonicalize(
 
 *undocumented.*
 
+**Calls** (3): [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `expansion_matches_pinned_jvm_fixture_with_bijective_gensym_renaming` in [syntax_quote.rs](clojure-reader-tests-syntax_quote_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L147))  
+
 ### `expansion_matches_pinned_jvm_fixture_with_bijective_gensym_renaming`
 
 **test** · `private` · [lines 132–157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L132-L157)
@@ -110,6 +124,8 @@ fn expansion_matches_pinned_jvm_fixture_with_bijective_gensym_renaming()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (11): [`ReaderContext`](clojure-reader-src-context_rs), [`Resolver`](clojure-reader-src-context_rs), [`with_alias`](clojure-reader-src-context_rs), [`with_class`](clojure-reader-src-context_rs), [`with_var`](clojure-reader-src-context_rs), [`read_all_with_context`](clojure-reader-src-lib_rs), [`canonicalize`](clojure-reader-tests-syntax_quote_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
 
 ### `invalid_templates_have_stable_diagnostics_and_in_bounds_utf8_spans`
 
@@ -121,6 +137,8 @@ fn invalid_templates_have_stable_diagnostics_and_in_bounds_utf8_spans()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Resolver`](clojure-reader-src-context_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `generated_spans_and_gensyms_are_deterministic_and_source_local`
 
 **test** · `private` · [lines 188–227](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L188-L227)
@@ -130,6 +148,8 @@ fn generated_spans_and_gensyms_are_deterministic_and_source_local()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Resolver`](clojure-reader-src-context_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `check`
 
@@ -141,6 +161,8 @@ fn check(form: &SForm, source: &str, unquoted: &mut bool)
 
 *undocumented.*
 
+**Calls** (3): [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `explicit_core_profile_preserves_caller_overrides_and_plain_resolver_is_empty`
 
 **test** · `private` · [lines 230–244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L230-L244)
@@ -151,6 +173,8 @@ fn explicit_core_profile_preserves_caller_overrides_and_plain_resolver_is_empty(
 
 *test; its name states the checked behavior.*
 
+**Calls** (7): [`Resolver`](clojure-reader-src-context_rs), [`resolve_var`](clojure-reader-src-context_rs), [`with_clojure_core`](clojure-reader-src-context_rs), [`with_var`](clojure-reader-src-context_rs), [`map`](clojure-span-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
+
 ### `invalid_metadata_cannot_hide_inside_unquote_or_precede_missing_operands`
 
 **test** · `private` · [lines 247–255](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/syntax_quote.rs#L247-L255)
@@ -160,3 +184,5 @@ fn invalid_metadata_cannot_hide_inside_unquote_or_precede_missing_operands()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Resolver`](clojure-reader-src-context_rs)

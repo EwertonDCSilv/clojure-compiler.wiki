@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 5 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -40,6 +44,8 @@ download_jar()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L140))  
+
 ### `cleanup`
 
 **shell function** · [lines 164–168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L164-L168)
@@ -69,3 +75,5 @@ ratio()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [compare-clojure.sh](benchmarks-cracking-compare-clojure_sh) ([L301](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/cracking/compare-clojure.sh#L301))

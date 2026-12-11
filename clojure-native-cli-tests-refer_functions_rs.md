@@ -12,6 +12,10 @@ Referred names resolve after the namespace's own definitions and before
 `clojure.core`, as on the JVM. The expected output was produced by
 Clojure/JVM 1.12.5 with the fixture directory on the classpath.
 
+## At a glance
+
+- **Defines:** 2 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

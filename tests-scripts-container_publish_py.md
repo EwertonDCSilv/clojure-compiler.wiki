@@ -8,6 +8,12 @@
 
 Publication policy and tag preservation with a fake registry and Docker CLI.
 
+## At a glance
+
+- **Defines:** 1 class, 15 py function
+- **Entry points** (public or exported): `setUp`, `run_publish`, `test_untrusted_events_never_touch_docker`, `test_trusted_events_verify_before_promoting_edge`, `test_identical_sha_is_idempotent`, `test_collision_and_registry_failure_do_not_push`, `test_wrong_revision_never_authenticates`, `test_wrong_pulled_image_cannot_promote_edge`, `test_failed_registry_smoke_cannot_promote_edge`, `tag_revision`, `test_pushed_git_tag_publishes_matching_image_without_moving_edge`, `test_git_hook_environment_cannot_redirect_fixture_or_publisher`, `test_unmerged_tag_cannot_authenticate`, `test_reserved_and_incompatible_git_tags_cannot_authenticate`, `test_git_tag_collision_never_replaces_an_image`
+- **Depends on:** [pre-release-check.py](scripts-pre-release-check_py) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -41,6 +47,8 @@ class ContainerPublication(unittest.TestCase):
 
 Untrusted runs cannot authenticate; SHA collisions cannot change releases.
 
+**Exercised by tests** (1): `test_git_hook_environment_cannot_redirect_fixture_or_publisher` in [container_publish.py](tests-scripts-container_publish_py) ([L166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/container_publish.py#L166))  
+
 ### `setUp`
 
 **py function** · `public` · [lines 47–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/container_publish.py#L47-L69)
@@ -50,6 +58,8 @@ def setUp(self):
 ```
 
 *undocumented.*
+
+**Calls** (1): [`git`](scripts-pre-release-check_py)  
 
 ### `run_publish`
 
@@ -141,6 +151,8 @@ def tag_revision(self, merged=True):
 
 Create an isolated commit graph with an origin/master reference.
 
+**Calls** (1): [`git`](scripts-pre-release-check_py)  
+
 ### `test_pushed_git_tag_publishes_matching_image_without_moving_edge`
 
 **py function** · `public` · [lines 146–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/container_publish.py#L146-L155)
@@ -160,6 +172,8 @@ def test_git_hook_environment_cannot_redirect_fixture_or_publisher(self):
 ```
 
 Hook-local Git variables cannot redirect commits or ancestry checks.
+
+**Calls** (2): [`git`](scripts-pre-release-check_py), [`ContainerPublication`](tests-scripts-container_publish_py)  
 
 ### `test_unmerged_tag_cannot_authenticate`
 

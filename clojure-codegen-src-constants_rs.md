@@ -10,6 +10,13 @@ ABI tag constants shared with the C runtime, and collection of the
 literal string/keyword constants a program references (materialized as
 local object data by `compile_object_with_options_and_stats`).
 
+## At a glance
+
+- **Defines:** 20 const, 1 enum, 6 fn, 3 method, 2 struct
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (47), [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) (8), [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) (6), [symbols.rs](clojure-codegen-src-symbols_rs) (5), [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) (4), [function_constants.rs](clojure-codegen-src-function_constants_rs) (1)
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (5)
+- **Exercised by tests in:** [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) (24), [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -59,6 +66,8 @@ pub(crate) const NIL: i64
 
 *undocumented.*
 
+**Used by** (11): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `build_entry` in [lib.rs](clojure-codegen-src-lib_rs) ([L1066](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1066)), `gen_dispatch` in [lib.rs](clojure-codegen-src-lib_rs) ([L1142](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1142)), `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1357)), `if_condition` in [lib.rs](clojure-codegen-src-lib_rs) ([L1942](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1942)), `gen_call` in [lib.rs](clojure-codegen-src-lib_rs) ([L2117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2117)), `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2776](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2776)), `gen_print` in [lib.rs](clojure-codegen-src-lib_rs) ([L3015](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L3015)), `gen_str` in [lib.rs](clojure-codegen-src-lib_rs) ([L3020](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L3020)), `(top level)` in [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L19)), `clear_slots` in [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L64))  
+
 ### `FALSEV`
 
 **const** · `pub(crate)` · [lines 11–11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L11)
@@ -68,6 +77,8 @@ pub(crate) const FALSEV: i64
 ```
 
 *undocumented.*
+
+**Used by** (10): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1359](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1359)), `if_condition` in [lib.rs](clojure-codegen-src-lib_rs) ([L1938](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1938)), `gen_fix_cmp` in [lib.rs](clojure-codegen-src-lib_rs) ([L2349](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2349)), `gen_proven_fixnum_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2660](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2660)), `gen_tagged_proven_fixnum_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2759](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2759)), `(top level)` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L15)), `equal_to_fixnum_literal` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L56)), `(top level)` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L19)), `gen_type_test` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L38))  
 
 ### `TRUEV`
 
@@ -79,6 +90,8 @@ pub(crate) const TRUEV: i64
 
 *undocumented.*
 
+**Used by** (9): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1359](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1359)), `gen_fix_cmp` in [lib.rs](clojure-codegen-src-lib_rs) ([L2348](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2348)), `gen_proven_fixnum_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2659](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2659)), `gen_tagged_proven_fixnum_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2758](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2758)), `(top level)` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L15)), `equal_to_fixnum_literal` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L55)), `(top level)` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L19)), `gen_type_test` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L37))  
+
 ### `T_VEC`
 
 **const** · `pub(crate)` · [lines 13–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L13)
@@ -88,6 +101,9 @@ pub(crate) const T_VEC: i64
 ```
 
 *undocumented.*
+
+**Used by** (3): `type_test_tags` in [constants.rs](clojure-codegen-src-constants_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L25)), `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1664](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1664))  
+**Exercised by tests** (1): `type_test_tags_cover_exactly_the_inline_type_tests` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L51))  
 
 ### `MAP_TYPES`
 
@@ -100,6 +116,9 @@ pub(crate) const MAP_TYPES: [i64; 3]
 ABI: map type tags `T_MAP`, `T_HMAP` and `T_SMAP` in runtime/00_types.c, the
 types `cljn_mapp` accepts.
 
+**Used by** (1): `type_test_tags` in [constants.rs](clojure-codegen-src-constants_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L27))  
+**Exercised by tests** (1): `type_test_tags_cover_exactly_the_inline_type_tests` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L53))  
+
 ### `T_HOST`
 
 **const** · `pub(crate)` · [lines 18–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L18)
@@ -109,6 +128,9 @@ pub(crate) const T_HOST: i64
 ```
 
 ABI: host-object type tag `T_HOST` in runtime/00_types.c.
+
+**Used by** (1): `type_test_tags` in [constants.rs](clojure-codegen-src-constants_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L26))  
+**Exercised by tests** (1): `type_test_tags_cover_exactly_the_inline_type_tests` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L56))  
 
 ### `type_test_tags`
 
@@ -122,6 +144,10 @@ The object type tags an inline type-test primitive accepts, or `None` for a
 primitive that is not one (#484). ABI: `map?` accepts the types of
 `cljn_mapp`; see `runtime_calls/type_tests.rs`.
 
+**Used by** (2): `gen_type_test` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L35)), `type_test_condition` in [type_tests.rs](clojure-codegen-src-runtime_calls-type_tests_rs) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/type_tests.rs#L56))  
+**Calls** (6): [`HostObjectOp`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`QueryOp`](clojure-analyzer-src-ast_rs), [`MAP_TYPES`](clojure-codegen-src-constants_rs), [`T_HOST`](clojure-codegen-src-constants_rs), [`T_VEC`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (1): `type_test_tags_cover_exactly_the_inline_type_tests` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L50))  
+
 ### `GC_STACK_CAP`
 
 **const** · `pub(crate)` · [lines 32–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L32)
@@ -131,6 +157,8 @@ pub(crate) const GC_STACK_CAP: i64
 ```
 
 ABI: shadow-stack capacity in slots; matches `GC_STACK_CAP` in runtime/10_gc.c.
+
+**Used by** (2): `(top level)` in [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L19)), `inline_gc_enter` in [shadow_stack.rs](clojure-codegen-src-shadow_stack_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/shadow_stack.rs#L39))  
 
 ### `CONST_CACHE_MAX`
 
@@ -142,6 +170,9 @@ pub(crate) const CONST_CACHE_MAX: usize
 
 *undocumented.*
 
+**Used by** (1): `fresh` in [constants.rs](clojure-codegen-src-constants_rs) ([L151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L151))  
+**Exercised by tests** (1): `a_full_cache_reserves_no_slot` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L21))  
+
 ### `PV_COUNT`
 
 **const** · `pub(crate)` · [lines 35–35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L35)
@@ -151,6 +182,8 @@ pub(crate) const PV_COUNT: i32
 ```
 
 *undocumented.*
+
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1674](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1674))  
 
 ### `PV_SHIFT`
 
@@ -162,6 +195,8 @@ pub(crate) const PV_SHIFT: i32
 
 *undocumented.*
 
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1723](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1723))  
+
 ### `PV_ROOT`
 
 **const** · `pub(crate)` · [lines 37–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L37)
@@ -171,6 +206,8 @@ pub(crate) const PV_ROOT: i32
 ```
 
 *undocumented.*
+
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1719](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1719))  
 
 ### `PV_TAIL`
 
@@ -182,6 +219,8 @@ pub(crate) const PV_TAIL: i32
 
 *undocumented.*
 
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1703](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1703))  
+
 ### `PV_TAILLEN`
 
 **const** · `pub(crate)` · [lines 39–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L39)
@@ -191,6 +230,8 @@ pub(crate) const PV_TAILLEN: i32
 ```
 
 *undocumented.*
+
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1689))  
 
 ### `VNODE_SLOTS`
 
@@ -202,6 +243,8 @@ pub(crate) const VNODE_SLOTS: i32
 
 *undocumented.*
 
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L50)), `gen_nth_fast` in [lib.rs](clojure-codegen-src-lib_rs) ([L1710](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1710))  
+
 ### `FIX_MIN`
 
 **const** · `pub(crate)` · [lines 42–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L42)
@@ -211,6 +254,9 @@ pub(crate) const FIX_MIN: i64
 ```
 
 *undocumented.*
+
+**Used by** (3): `fixnum_literal_equals` in [constants.rs](clojure-codegen-src-constants_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L90)), `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `fix_in_range` in [lib.rs](clojure-codegen-src-lib_rs) ([L2149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2149))  
+**Exercised by tests** (1): `integer_outside_the_fixnum_range_is_not_a_literal` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L137))  
 
 ### `FIX_MAX`
 
@@ -222,6 +268,9 @@ pub(crate) const FIX_MAX: i64
 
 *undocumented.*
 
+**Used by** (3): `fixnum_literal_equals` in [constants.rs](clojure-codegen-src-constants_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L90)), `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `fix_in_range` in [lib.rs](clojure-codegen-src-lib_rs) ([L2153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2153))  
+**Exercised by tests** (2): `fixnum_literal_outside_the_byte_range_has_no_byte` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L129)), `integer_outside_the_fixnum_range_is_not_a_literal` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L136))  
+
 ### `MAX_CODE_POINT`
 
 **const** · `pub(in ::constants)` · [lines 45–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L45)
@@ -231,6 +280,8 @@ const MAX_CODE_POINT: i64
 ```
 
 Largest Unicode code point; character literals never exceed it.
+
+**Used by** (1): `char_immediate` in [constants.rs](clojure-codegen-src-constants_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L52))  
 
 ### `char_immediate`
 
@@ -245,6 +296,10 @@ outside `0..=0x10FFFF` (#481).
 
 ABI: matches `MK_CHAR(cp)` in runtime/00_types.c, `(cp << 3) | 4`.
 
+**Used by** (1): `char_literal` in [constants.rs](clojure-codegen-src-constants_rs) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L60))  
+**Calls** (1): [`MAX_CODE_POINT`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (1): `char_immediate_matches_the_runtime_tagging` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L31))  
+
 ### `char_literal`
 
 **fn** · `pub(crate)` · [lines 58–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L58-L63)
@@ -257,6 +312,10 @@ The immediate of `(char n)` when its single argument is a literal code point,
 which is how the analyzer lowers a `\c` literal; `None` sends the call to the
 runtime's `cljn_char` (#481).
 
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2893](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2893))  
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`char_immediate`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (1): `char_literal_folds_only_a_single_literal_code_point` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L40))  
+
 ### `BYTE_TAG`
 
 **const** · `pub(in ::constants)` · [lines 67–67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L67)
@@ -268,6 +327,8 @@ const BYTE_TAG: i64
 ABI: `BYTE_TAG` in runtime/00_types.c; `MK_BYTE(n)` is
 `((uint8_t)n << BYTE_PAYLOAD_SHIFT) | BYTE_TAG`.
 
+**Used by** (1): `fixnum_literal_equals` in [constants.rs](clojure-codegen-src-constants_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L95))  
+
 ### `BYTE_PAYLOAD_SHIFT`
 
 **const** · `pub(in ::constants)` · [lines 69–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L69)
@@ -277,6 +338,8 @@ const BYTE_PAYLOAD_SHIFT: i64
 ```
 
 ABI: payload shift of `MK_BYTE` in runtime/00_types.c.
+
+**Used by** (1): `fixnum_literal_equals` in [constants.rs](clojure-codegen-src-constants_rs) ([L95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L95))  
 
 ### `FixnumLiteralEquals`
 
@@ -289,6 +352,9 @@ pub(crate) struct FixnumLiteralEquals
 The tagged immediates that Clojure `=` treats as equal to a fixnum literal
 (#652): the fixnum itself and, inside `-128..=127`, the Byte of the same
 value.
+
+**Used by** (4): `fixnum_literal_equals` in [constants.rs](clojure-codegen-src-constants_rs) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L89)), `(top level)` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L15)), `equal_to_fixnum_literal` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L44)), `literal_equals` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L64))  
+**Exercised by tests** (1): `fixnum_literal_equals_its_fixnum_and_its_byte` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L101))  
 
 | Member | Description |
 | --- | --- |
@@ -311,6 +377,10 @@ when they are identical or the other is the Byte of the same value: floats,
 characters, other immediates and every heap object are unequal to a fixnum.
 ABI: matches `MK_FIX`, `MK_BYTE` and `cljn_equal_raw` in the C runtime.
 
+**Used by** (1): `literal_equals` in [equality.rs](clojure-codegen-src-runtime_calls-equality_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_calls/equality.rs#L66))  
+**Calls** (5): [`BYTE_PAYLOAD_SHIFT`](clojure-codegen-src-constants_rs), [`BYTE_TAG`](clojure-codegen-src-constants_rs), [`FIX_MAX`](clojure-codegen-src-constants_rs), [`FIX_MIN`](clojure-codegen-src-constants_rs), [`FixnumLiteralEquals`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (3): `fixnum_literal_equals_its_fixnum_and_its_byte` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L100)), `fixnum_literal_outside_the_byte_range_has_no_byte` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L126)), `integer_outside_the_fixnum_range_is_not_a_literal` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L136))  
+
 ### `CALLBACK_ONLY_CORE_FNS`
 
 **const** · `pub(in ::constants)` · [lines 109–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L109-L116)
@@ -327,6 +397,8 @@ passed to one of them can be a shared constant without making its identity
 observable. Limit: `reduce` hands its function to a user `IReduceInit`
 object's own `reduce` method, which could retain it.
 
+**Used by** (1): `hides_function_argument` in [constants.rs](clojure-codegen-src-constants_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L120))  
+
 ### `hides_function_argument`
 
 **fn** · `pub(crate)` · [lines 119–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L119-L121)
@@ -337,6 +409,10 @@ pub(crate) fn hides_function_argument(name: &str) -> bool
 
 Whether the direct callee `name` never exposes its function argument (#480).
 
+**Used by** (1): `spill_call_arg` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L43))  
+**Calls** (1): [`CALLBACK_ONLY_CORE_FNS`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (1): `only_callback_only_core_functions_hide_their_function_argument` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L73))  
+
 ### `NamedKind`
 
 **enum** · `pub(crate)` · [lines 125–130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L125-L130)
@@ -346,6 +422,9 @@ pub(crate) enum NamedKind
 ```
 
 The kind of a named literal that shares a constant-cache slot (#472).
+
+**Used by** (9): `ConstSites` in [constants.rs](clojure-codegen-src-constants_rs) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L143)), `named` in [constants.rs](clojure-codegen-src-constants_rs) ([L160](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L160)), `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1475)), `make_kw_value` in [lib.rs](clojure-codegen-src-lib_rs) ([L1810](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1810)), `(top level)` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L11)), `gen_named_constant` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L23)), `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L34)), `build_named` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L77))  
+**Exercised by tests** (3): `named_literals_share_one_slot_per_kind_and_text` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L9)), `a_full_cache_reserves_no_slot` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L25)), `function_values_share_one_slot_per_function` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L93))  
 
 | Member | Description |
 | --- | --- |
@@ -369,6 +448,10 @@ interned JVM keyword. A capture-free function value gets one slot per
 generated function (#480). Allocation stops at `CONST_CACHE_MAX`; callers
 then build the value at each evaluation instead.
 
+**Used by** (5): `(top level)` in [constants.rs](clojure-codegen-src-constants_rs) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L147)), `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L49)), `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L269)), `FnGen` in [lib.rs](clojure-codegen-src-lib_rs) ([L434](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L434)), `new` in [lib.rs](clojure-codegen-src-lib_rs) ([L452](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L452))  
+**Calls** (1): [`NamedKind`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (3): `named_literals_share_one_slot_per_kind_and_text` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L7)), `a_full_cache_reserves_no_slot` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L20)), `function_values_share_one_slot_per_function` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L88))  
+
 | Member | Description |
 | --- | --- |
 | `next` | — |
@@ -385,6 +468,8 @@ pub(crate) fn fresh(&self) -> Option<u32>
 
 Reserves a fresh slot, or returns `None` when the cache is full.
 
+**Calls** (1): [`CONST_CACHE_MAX`](clojure-codegen-src-constants_rs)  
+
 ### `ConstSites::named`
 
 **method** · `pub(crate)` · in `impl ConstSites` · [lines 160–168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/constants.rs#L160-L168)
@@ -395,6 +480,10 @@ pub(crate) fn named(&self, kind: NamedKind, name: &str) -> Option<u32>
 
 Returns the slot shared by every literal of `kind` spelled `name`,
 reserving it on first use; `None` when the cache is full.
+
+**Used by** (1): `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L35))  
+**Calls** (1): [`NamedKind`](clojure-codegen-src-constants_rs)  
+**Exercised by tests** (3): `named_literals_share_one_slot_per_kind_and_text` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L9)), `a_full_cache_reserves_no_slot` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L25)), `function_values_share_one_slot_per_function` in [mod.rs](clojure-codegen-tests-unit-constants-mod_rs) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/constants/mod.rs#L93))  
 
 ### `ConstSites::function`
 
@@ -416,3 +505,7 @@ pub(crate) fn collect_strings(ast: &Ast, out: &mut Vec<String>)
 ```
 
 *undocumented.*
+
+**Used by** (1): `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L190))  
+**Calls** (1): [`Ast`](clojure-analyzer-src-ast_rs)  
+**Exercised by tests** (1): `collects_strings_from_every_nested_ast_container` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L69))

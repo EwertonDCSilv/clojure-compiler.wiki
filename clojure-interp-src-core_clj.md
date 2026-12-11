@@ -11,6 +11,11 @@ Ver specs/STANDARD_LIBRARY_SCOPE.md (categoria C) e ADR-0005.
 Estas definições usam apenas primitivas em Rust + formas especiais.
 Versões eager/recursivas (lazy-seq é [FUTURO], Fase 6+).
 
+## At a glance
+
+- **Defines:** 20 defn
+- **Entry points** (public or exported): `identity`, `reduce`, `reverse`, `map`, `mapv`, `filter`, `remove`, `take`, `drop`, `nth-count`, `last`, `second`, `every?`, `some`, `constantly` and 5 more
+
 ## Contents
 
 | Line | Kind | Name | Summary |

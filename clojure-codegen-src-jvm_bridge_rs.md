@@ -14,6 +14,11 @@ recorded classpath, and adds the JDK headers to the link. Other builds never
 include either source. ABI: the fragment installs the `jvm_hooks` of
 `runtime/00_types.c` and serves `cljn_jvm` opcodes 0–4 and 6.
 
+## At a glance
+
+- **Defines:** 2 const
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (2), [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -33,6 +38,8 @@ pub const JVM_BRIDGE_C: &str
 
 The C bridge fragment: `dlopen` of libjvm, conversions and exceptions.
 
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L44)), `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L81))  
+
 ### `JVM_BRIDGE_JAVA`
 
 **const** · `pub` · [lines 13–13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/jvm_bridge.rs#L13)
@@ -42,3 +49,5 @@ pub const JVM_BRIDGE_JAVA: &str
 ```
 
 The Java source of `cljn.bridge.Invoke`, the JDK-only overload selector.
+
+**Used by** (2): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L44)), `compile_invoke` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L111))

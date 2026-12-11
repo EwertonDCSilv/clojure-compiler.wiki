@@ -8,6 +8,10 @@
 
 Check maintained text files without rewriting staged content.
 
+## At a glance
+
+- **Defines:** 3 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -28,6 +32,8 @@ is_exact_fixture_or_external()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [check-file-hygiene.sh](scripts-check-file-hygiene_sh) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-file-hygiene.sh#L75))  
+
 ### `is_maintained_text`
 
 **shell function** · [lines 38–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-file-hygiene.sh#L38-L50)
@@ -38,6 +44,8 @@ is_maintained_text()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [check-file-hygiene.sh](scripts-check-file-hygiene_sh) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-file-hygiene.sh#L75))  
+
 ### `report_matching_lines`
 
 **shell function** · [lines 52–56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-file-hygiene.sh#L52-L56)
@@ -47,3 +55,5 @@ report_matching_lines()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [check-file-hygiene.sh](scripts-check-file-hygiene_sh) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/check-file-hygiene.sh#L68))

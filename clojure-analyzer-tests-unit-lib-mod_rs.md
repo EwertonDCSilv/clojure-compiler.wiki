@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 3 fn, 18 test
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (28), [lib.rs](clojure-span-src-lib_rs) (9), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +51,9 @@ fn prog(src: &str) -> Program
 
 *undocumented.*
 
+**Calls** (2): [`Program`](clojure-analyzer-src-ast_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (14): `satisfies_lowers_the_protocol_method_id_and_value` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L16)), `analyzes_fn_and_main` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L49)), `closure_captures` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L57)), `higher_order_call_value` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L81)), `fn_as_value_is_fnref` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L88)), `macros_expand` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L99)), `extend_protocol_distinguishes_literal_nil_from_a_record_named_nil` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L111)), `extend_type_accepts_literal_nil_with_the_existing_dispatch_key` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L131)), `a_record_name_as_a_value_is_its_dispatch_key_unless_shadowed` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L153)), `binary_max_and_min_calls_lower_to_primitives` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L180)), `a_local_max_or_a_user_max_is_not_the_primitive` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L193)), `comparison_calls_keep_the_primitive_and_reject_no_arguments` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L214](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L214)) and 2 more  
+
 ### `err`
 
 **fn** · `private` · [lines 9–12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L9-L12)
@@ -56,6 +64,8 @@ fn err(src: &str) -> Diagnostics
 
 *undocumented.*
 
+**Calls** (2): [`Diagnostics`](clojure-diagnostics-src-lib_rs), [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `satisfies_lowers_the_protocol_method_id_and_value`
 
 **test** · `private` · [lines 15–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L15-L25)
@@ -65,6 +75,8 @@ fn satisfies_lowers_the_protocol_method_id_and_value()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`QueryOp`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
 
 ### `satisfies_rejects_invalid_protocols_and_propagates_value_errors`
 
@@ -86,6 +98,8 @@ fn analyzes_fn_and_main()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `closure_captures`
 
 **test** · `private` · [lines 55–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L55-L77)
@@ -95,6 +109,8 @@ fn closure_captures()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `higher_order_call_value`
 
@@ -106,6 +122,8 @@ fn higher_order_call_value()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
+
 ### `fn_as_value_is_fnref`
 
 **test** · `private` · [lines 87–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L87-L95)
@@ -116,6 +134,8 @@ fn fn_as_value_is_fnref()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
+
 ### `macros_expand`
 
 **test** · `private` · [lines 98–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L98-L102)
@@ -125,6 +145,8 @@ fn macros_expand()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
 
 ### `unresolved_is_error`
 
@@ -146,6 +168,8 @@ fn extend_protocol_distinguishes_literal_nil_from_a_record_named_nil()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`as_ref`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `extend_type_accepts_literal_nil_with_the_existing_dispatch_key`
 
 **test** · `private` · [lines 130–136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L130-L136)
@@ -155,6 +179,8 @@ fn extend_type_accepts_literal_nil_with_the_existing_dispatch_key()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`as_ref`](clojure-span-src-lib_rs)  
 
 ### `extend_protocol_unknown_target_retains_the_source_diagnostic`
 
@@ -166,6 +192,8 @@ fn extend_protocol_unknown_target_retains_the_source_diagnostic()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+
 ### `a_record_name_as_a_value_is_its_dispatch_key_unless_shadowed`
 
 **test** · `private` · [lines 152–164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L152-L164)
@@ -175,6 +203,8 @@ fn a_record_name_as_a_value_is_its_dispatch_key_unless_shadowed()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`as_ref`](clojure-span-src-lib_rs)  
 
 ### `an_unknown_capitalized_name_is_still_unresolved`
 
@@ -196,6 +226,9 @@ fn body_of<'p>(program: &'p Program, name: &str) -> &'p Ast
 
 Body of the single method of top-level function `name`.
 
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs)  
+**Exercised by tests** (2): `binary_max_and_min_calls_lower_to_primitives` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L182)), `a_local_max_or_a_user_max_is_not_the_primitive` in [mod.rs](clojure-analyzer-tests-unit-lib-mod_rs) ([L194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L194))  
+
 ### `binary_max_and_min_calls_lower_to_primitives`
 
 **test** · `private` · [lines 179–189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L179-L189)
@@ -206,6 +239,8 @@ fn binary_max_and_min_calls_lower_to_primitives()
 
 *test; its name states the checked behavior.*
 
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`body_of`](clojure-analyzer-tests-unit-lib-mod_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `a_local_max_or_a_user_max_is_not_the_primitive`
 
 **test** · `private` · [lines 192–199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L192-L199)
@@ -215,6 +250,8 @@ fn a_local_max_or_a_user_max_is_not_the_primitive()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`body_of`](clojure-analyzer-tests-unit-lib-mod_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
 
 ### `comparison_calls_keep_the_primitive_and_reject_no_arguments`
 
@@ -229,6 +266,8 @@ diagnostic with none (#644); the one and three-or-more argument calls are
 covered by the `variadic-comparison-calls` conformance case, because they
 need the compiled core.
 
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)  
+
 ### `http_server_open_accepts_an_optional_host`
 
 **test** · `private` · [lines 228–245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L228-L245)
@@ -239,6 +278,8 @@ fn http_server_open_accepts_an_optional_host()
 
 `http-server-open` takes a port and an optional IPv4 host (#645).
 
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `process_stop_primitives_take_no_arguments`
 
 **test** · `private` · [lines 248–264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/lib/mod.rs#L248-L264)
@@ -248,3 +289,5 @@ fn process_stop_primitives_take_no_arguments()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`prog`](clojure-analyzer-tests-unit-lib-mod_rs)

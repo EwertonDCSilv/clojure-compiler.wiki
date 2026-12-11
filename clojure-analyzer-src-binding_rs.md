@@ -17,6 +17,12 @@ first, as the JVM does, then stores each global with `__cljn-set-global!` and
 restores it in a `finally`. Natively a global is not thread-bound (the runtime is
 single-threaded) and any `def`, `^:dynamic` or not, can be bound.
 
+## At a glance
+
+- **Defines:** 4 method
+- **Used by:** [analysis.rs](clojure-analyzer-src-analysis_rs) (2)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (12), [ast.rs](clojure-analyzer-src-ast_rs) (5), [lib.rs](clojure-span-src-lib_rs) (5), [lib.rs](clojure-diagnostics-src-lib_rs) (4), [analysis.rs](clojure-analyzer-src-analysis_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +52,9 @@ The runtime restores each dynamic Var even on exception. Binding values
 evaluate in order after the preceding rebind; this differs from the JVM
 only when a later value reads a Var already rebound by the same form.
 
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L320))  
+**Calls** (10): [`analyze_body`](clojure-analyzer-src-analysis_rs), [`Ast`](clojure-analyzer-src-ast_rs), [`dyn_var_id`](clojure-analyzer-src-ast_rs), [`analyze_user_binding`](clojure-analyzer-src-binding_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `crate::analysis::Analyzer::analyze_user_binding`
 
 **method** · `pub(in ::binding)` · in `impl crate::analysis::Analyzer` · [lines 78–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L78-L143)
@@ -65,6 +74,9 @@ Lowers a `binding` form whose targets include user-defined globals.
 
 Returns E0100 when a target is neither a runtime Var nor a global `def`.
 
+**Used by** (1): `analyze_binding` in [binding.rs](clojure-analyzer-src-binding_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L50))  
+**Calls** (10): [`Ast`](clojure-analyzer-src-ast_rs), [`dyn_var_id`](clojure-analyzer-src-ast_rs), [`global_index`](clojure-analyzer-src-binding_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `crate::analysis::Analyzer::global_index`
 
 **method** · `pub(in ::binding)` · in `impl crate::analysis::Analyzer` · [lines 146–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L146-L155)
@@ -74,6 +86,9 @@ fn global_index(&self, name: &Name, span: Span) -> Result<u32, Diagnostic>
 ```
 
 The permanent-root index of the global `def` named by `name`.
+
+**Used by** (2): `analyze_user_binding` in [binding.rs](clojure-analyzer-src-binding_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L117)), `analyze_set_global` in [binding.rs](clojure-analyzer-src-binding_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/binding.rs#L180))  
+**Calls** (4): [`resolve_top`](clojure-analyzer-src-analysis_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs)  
 
 ### `crate::analysis::Analyzer::analyze_set_global`
 
@@ -93,3 +108,6 @@ global `def` and yield nil.
 #### Errors
 
 Returns E0100 for a malformed call or a target that is not a global `def`.
+
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L367))  
+**Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`global_index`](clojure-analyzer-src-binding_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

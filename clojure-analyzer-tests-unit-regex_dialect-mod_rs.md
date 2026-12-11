@@ -12,6 +12,11 @@ Every case of the table shared with the runtime's C parser
 (`tests/regex/dialect_table.inc`) must classify and describe its pattern as
 the table states.
 
+## At a glance
+
+- **Defines:** 3 fn, 6 test
+- **Depends on:** [regex_dialect.rs](clojure-analyzer-src-regex_dialect_rs) (7), [lib.rs](clojure-span-src-lib_rs) (5), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +44,8 @@ fn c_string(text: &str) -> (String, &str)
 Reads a C string literal at the start of `text`, returning its value and the
 rest; only the `\\`, `\"` and `\n` escapes are supported.
 
+**Exercised by tests** (1): `cases` in [mod.rs](clojure-analyzer-tests-unit-regex_dialect-mod_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L44))  
+
 ### `cases`
 
 **fn** · `private` · [lines 38–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L38-L53)
@@ -48,6 +55,9 @@ fn cases() -> Vec<Case>
 ```
 
 *undocumented.*
+
+**Calls** (3): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`c_string`](clojure-analyzer-tests-unit-regex_dialect-mod_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `every_shared_table_case_is_classified_as_the_runtime_parser_does` in [mod.rs](clojure-analyzer-tests-unit-regex_dialect-mod_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L74))  
 
 ### `expected`
 
@@ -59,6 +69,9 @@ fn expected(case: &Case) -> Result<(), RegexError>
 
 The table's expected outcome for `case`, in `check`'s terms.
 
+**Calls** (2): [`RegexError`](clojure-analyzer-src-regex_dialect_rs), [`RegexErrorKind`](clojure-analyzer-src-regex_dialect_rs)  
+**Exercised by tests** (1): `every_shared_table_case_is_classified_as_the_runtime_parser_does` in [mod.rs](clojure-analyzer-tests-unit-regex_dialect-mod_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L77))  
+
 ### `every_shared_table_case_is_classified_as_the_runtime_parser_does`
 
 **test** · `private` · [lines 73–79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L73-L79)
@@ -68,6 +81,8 @@ fn every_shared_table_case_is_classified_as_the_runtime_parser_does()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`cases`](clojure-analyzer-tests-unit-regex_dialect-mod_rs), [`expected`](clojure-analyzer-tests-unit-regex_dialect-mod_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `a_source_above_the_limit_is_invalid`
 
@@ -79,6 +94,8 @@ fn a_source_above_the_limit_is_invalid()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`MAX_SOURCE`](clojure-analyzer-src-regex_dialect_rs), [`RegexErrorKind`](clojure-analyzer-src-regex_dialect_rs)  
+
 ### `shapes_mirror_the_runtime_generator`
 
 **test** · `private` · [lines 93–101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L93-L101)
@@ -88,6 +105,8 @@ fn shapes_mirror_the_runtime_generator()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Shape`](clojure-analyzer-src-regex_dialect_rs)  
 
 ### `diagnostics_carry_the_code_of_their_class`
 
@@ -99,6 +118,8 @@ fn diagnostics_carry_the_code_of_their_class()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Span`](clojure-span-src-lib_rs)  
+
 ### `a_valid_literal_lowers_to_a_call_keyed_by_its_site`
 
 **test** · `private` · [lines 116–124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L116-L124)
@@ -109,6 +130,8 @@ fn a_valid_literal_lowers_to_a_call_keyed_by_its_site()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`literal_form`](clojure-analyzer-src-regex_dialect_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `a_rejected_literal_reports_at_its_span`
 
 **test** · `private` · [lines 127–132](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/regex_dialect/mod.rs#L127-L132)
@@ -118,3 +141,5 @@ fn a_rejected_literal_reports_at_its_span()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`literal_form`](clojure-analyzer-src-regex_dialect_rs), [`Span`](clojure-span-src-lib_rs)

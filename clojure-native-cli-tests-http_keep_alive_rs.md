@@ -13,6 +13,11 @@ test checks one persistence rule from the client side: reuse, fairness,
 closing requests, rejections, the per-connection request limit and descriptor
 bounds, with and without `CLJN_GC_STRESS`.
 
+## At a glance
+
+- **Defines:** 10 fn, 5 test
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -44,6 +49,9 @@ fn start(name: &str, env: &[(&str, &str)]) -> Self
 ```
 
 Builds `SERVICE` into a private directory and starts it with `env`.
+
+**Calls** (1): [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (6): `(top level)` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L24)), `serves_many_requests_on_one_connection` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L155)), `idle_and_partial_clients_do_not_block_ready_ones` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L173)), `closing_requests_end_the_connection` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L185)), `connection_closes_after_its_request_limit` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L203](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L203)), `dropped_connections_release_their_descriptors` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L217))  
 
 ### `connect`
 
@@ -100,6 +108,8 @@ body bytes.
 
 Panics when the connection ends or times out first.
 
+**Exercised by tests** (2): `exchange` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L139)), `idle_and_partial_clients_do_not_block_ready_ones` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L180))  
+
 ### `exchange`
 
 **fn** · `private` · [lines 137–140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L137-L140)
@@ -110,6 +120,9 @@ fn exchange(stream: &mut TcpStream, request: &str) -> Response
 
 Sends `request` on `stream` and reads its response.
 
+**Calls** (1): [`read_response`](clojure-native-cli-tests-http_keep_alive_rs)  
+**Exercised by tests** (5): `serves_many_requests_on_one_connection` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L158)), `idle_and_partial_clients_do_not_block_ready_ones` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L178](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L178)), `closing_requests_end_the_connection` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L187)), `connection_closes_after_its_request_limit` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L207)), `dropped_connections_release_their_descriptors` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L221](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L221))  
+
 ### `closed_by_server`
 
 **fn** · `private` · [lines 143–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L143-L146)
@@ -119,6 +132,8 @@ fn closed_by_server(stream: &mut TcpStream) -> bool
 ```
 
 Whether the server has closed `stream`: the next read reports end of file.
+
+**Exercised by tests** (2): `closing_requests_end_the_connection` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L189)), `connection_closes_after_its_request_limit` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L212))  
 
 ### `get`
 
@@ -140,6 +155,9 @@ fn serves_many_requests_on_one_connection(name: &str, env: &[(&str, &str)])
 
 Serves several requests on one connection, with and without GC stress.
 
+**Calls** (2): [`exchange`](clojure-native-cli-tests-http_keep_alive_rs), [`start`](clojure-native-cli-tests-http_keep_alive_rs)  
+**Exercised by tests** (1): `one_connection_serves_many_requests` in [http_keep_alive.rs](clojure-native-cli-tests-http_keep_alive_rs) ([L167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L167))  
+
 ### `one_connection_serves_many_requests`
 
 **test** · `private` · [lines 166–169](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L166-L169)
@@ -149,6 +167,8 @@ fn one_connection_serves_many_requests()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`serves_many_requests_on_one_connection`](clojure-native-cli-tests-http_keep_alive_rs)  
 
 ### `idle_and_partial_clients_do_not_block_ready_ones`
 
@@ -160,6 +180,8 @@ fn idle_and_partial_clients_do_not_block_ready_ones()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`exchange`](clojure-native-cli-tests-http_keep_alive_rs), [`read_response`](clojure-native-cli-tests-http_keep_alive_rs), [`start`](clojure-native-cli-tests-http_keep_alive_rs)  
+
 ### `closing_requests_end_the_connection`
 
 **test** · `private` · [lines 184–199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L184-L199)
@@ -169,6 +191,8 @@ fn closing_requests_end_the_connection()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`closed_by_server`](clojure-native-cli-tests-http_keep_alive_rs), [`exchange`](clojure-native-cli-tests-http_keep_alive_rs), [`start`](clojure-native-cli-tests-http_keep_alive_rs)  
 
 ### `connection_closes_after_its_request_limit`
 
@@ -180,6 +204,8 @@ fn connection_closes_after_its_request_limit()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`closed_by_server`](clojure-native-cli-tests-http_keep_alive_rs), [`exchange`](clojure-native-cli-tests-http_keep_alive_rs), [`start`](clojure-native-cli-tests-http_keep_alive_rs)  
+
 ### `dropped_connections_release_their_descriptors`
 
 **test** · `private` · [lines 216–229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/http_keep_alive.rs#L216-L229)
@@ -189,3 +215,5 @@ fn dropped_connections_release_their_descriptors()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`exchange`](clojure-native-cli-tests-http_keep_alive_rs), [`start`](clojure-native-cli-tests-http_keep_alive_rs), [`iter`](clojure-value-src-lib_rs)

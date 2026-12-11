@@ -8,6 +8,11 @@
 
 Behavioral tests for bootstrap evaluation, macro expansion, and primitives.
 
+## At a glance
+
+- **Defines:** 3 fn, 18 test
+- **Depends on:** [lib.rs](clojure-interp-src-lib_rs) (17), [lib.rs](clojure-value-src-lib_rs) (16)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +51,8 @@ fn eval_str(src: &str) -> Value
 
 *undocumented.*
 
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `eval_out`
 
 **fn** · `private` · [lines 10–14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L10-L14)
@@ -55,6 +62,8 @@ fn eval_out(src: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`take_output`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
 
 ### `eval_err`
 
@@ -66,6 +75,8 @@ fn eval_err(src: &str) -> EvalError
 
 *undocumented.*
 
+**Calls** (4): [`EvalError`](clojure-interp-src-lib_rs), [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
+
 ### `literals_and_arith`
 
 **test** · `private` · [lines 22–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L22-L28)
@@ -75,6 +86,8 @@ fn literals_and_arith()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `overflow_is_error`
 
@@ -86,6 +99,8 @@ fn overflow_is_error()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
+
 ### `if_let_fn_closures`
 
 **test** · `private` · [lines 40–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L40-L51)
@@ -95,6 +110,8 @@ fn if_let_fn_closures()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `defn_and_recursion`
 
@@ -106,6 +123,8 @@ fn defn_and_recursion()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `loop_recur`
 
 **test** · `private` · [lines 60–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L60-L63)
@@ -115,6 +134,8 @@ fn loop_recur()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `recur_tail_no_overflow`
 
@@ -126,6 +147,8 @@ fn recur_tail_no_overflow()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `core_higher_order`
 
 **test** · `private` · [lines 73–81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L73-L81)
@@ -135,6 +158,8 @@ fn core_higher_order()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `macros_cond_and_or_thread`
 
@@ -146,6 +171,8 @@ fn macros_cond_and_or_thread()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `collections`
 
 **test** · `private` · [lines 98–105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L98-L105)
@@ -155,6 +182,8 @@ fn collections()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `hello_world_prints`
 
@@ -176,6 +205,8 @@ fn errors_have_span()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
+
 ### `quote_yields_data`
 
 **test** · `private` · [lines 124–127](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L124-L127)
@@ -185,6 +216,8 @@ fn quote_yields_data()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `arithmetic_comparisons_and_numeric_errors`
 
@@ -196,6 +229,8 @@ fn arithmetic_comparisons_and_numeric_errors()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `predicates_cover_scalars_collections_and_functions`
 
 **test** · `private` · [lines 150–161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L150-L161)
@@ -206,6 +241,8 @@ fn predicates_cover_scalars_collections_and_functions()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `collection_constructors_and_accessors`
 
 **test** · `private` · [lines 164–181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L164-L181)
@@ -215,6 +252,8 @@ fn collection_constructors_and_accessors()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `assoc_supports_maps_vectors_and_reports_bounds`
 
@@ -236,6 +275,8 @@ fn names_ranges_and_sequence_errors()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `print_variants_and_core_sequence_functions`
 
 **test** · `private` · [lines 208–220](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/tests/mod.rs#L208-L220)
@@ -245,3 +286,5 @@ fn print_variants_and_core_sequence_functions()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)

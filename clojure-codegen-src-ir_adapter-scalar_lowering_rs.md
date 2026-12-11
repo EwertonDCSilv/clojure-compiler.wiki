@@ -13,6 +13,13 @@ local optimization profile, and reads back a proven constant when the
 whole expression folded to one. Any expression `lower_scalar` cannot
 represent is left untouched by the caller.
 
+## At a glance
+
+- **Defines:** 5 fn
+- **Used by:** [ir_adapter.rs](clojure-codegen-src-ir_adapter_rs) (1)
+- **Depends on:** [model.rs](clojure-ir-src-model_rs) (15), [ast.rs](clojure-analyzer-src-ast_rs) (8), [builder.rs](clojure-ir-src-builder_rs) (6), [lib.rs](clojure-diagnostics-src-lib_rs) (4), [passes.rs](clojure-ir-src-passes_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -35,6 +42,10 @@ pub(crate) fn optimize_ast(ast: Ast) -> Result<Ast, Diagnostic>
 
 *undocumented.*
 
+**Used by** (1): `optimize_program` in [ir_adapter.rs](clojure-codegen-src-ir_adapter_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter.rs#L43))  
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`optimize_many`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`optimize_scalar`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
+**Exercised by tests** (3): `folds_a_nested_checked_scalar_island` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L20](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L20)), `preserves_the_runtime_slow_path_when_fixnum_folding_would_overflow` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L27)), `simplifies_only_a_proven_constant_branch` in [mod.rs](clojure-codegen-tests-unit-ir_adapter-mod_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/ir_adapter/mod.rs#L39))  
+
 ### `optimize_many`
 
 **fn** · `pub(in ::ir_adapter::scalar_lowering)` · [lines 105–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L105-L107)
@@ -44,6 +55,9 @@ fn optimize_many(expressions: Vec<Ast>) -> Result<Vec<Ast>, Diagnostic>
 ```
 
 *undocumented.*
+
+**Used by** (1): `optimize_ast` in [scalar_lowering.rs](clojure-codegen-src-ir_adapter-scalar_lowering_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L17))  
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
 
 ### `optimize_scalar`
 
@@ -55,6 +69,9 @@ fn optimize_scalar(ast: Ast) -> Result<Ast, Diagnostic>
 
 *undocumented.*
 
+**Used by** (1): `optimize_ast` in [scalar_lowering.rs](clojure-codegen-src-ir_adapter-scalar_lowering_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L102))  
+**Calls** (10): [`Ast`](clojure-analyzer-src-ast_rs), [`lower_scalar`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`error`](clojure-diagnostics-src-lib_rs), [`FunctionBuilder`](clojure-ir-src-builder_rs), [`terminate`](clojure-ir-src-builder_rs), [`Constant`](clojure-ir-src-model_rs), [`InstructionKind`](clojure-ir-src-model_rs), [`Terminator`](clojure-ir-src-model_rs), [`run_safe_pipeline`](clojure-ir-src-passes_rs)  
+
 ### `lower_scalar`
 
 **fn** · `pub(in ::ir_adapter::scalar_lowering)` · [lines 141–167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L141-L167)
@@ -64,6 +81,9 @@ fn lower_scalar(ast: &Ast, builder: &mut FunctionBuilder) -> Option<ValueId>
 ```
 
 *undocumented.*
+
+**Used by** (2): `optimize_scalar` in [scalar_lowering.rs](clojure-codegen-src-ir_adapter-scalar_lowering_rs) ([L111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L111)), `lower_primitive` in [scalar_lowering.rs](clojure-codegen-src-ir_adapter-scalar_lowering_rs) ([L184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L184))  
+**Calls** (12): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`lower_primitive`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`FunctionBuilder`](clojure-ir-src-builder_rs), [`append`](clojure-ir-src-builder_rs), [`Constant`](clojure-ir-src-model_rs), [`Effects`](clojure-ir-src-model_rs), [`InstructionKind`](clojure-ir-src-model_rs), [`Representation`](clojure-ir-src-model_rs), [`ValueId`](clojure-ir-src-model_rs), [`none`](clojure-ir-src-model_rs)  
 
 ### `lower_primitive`
 
@@ -78,3 +98,6 @@ fn lower_primitive(
 ```
 
 *undocumented.*
+
+**Used by** (1): `lower_scalar` in [scalar_lowering.rs](clojure-codegen-src-ir_adapter-scalar_lowering_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/ir_adapter/scalar_lowering.rs#L164))  
+**Calls** (11): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`lower_scalar`](clojure-codegen-src-ir_adapter-scalar_lowering_rs), [`FunctionBuilder`](clojure-ir-src-builder_rs), [`append`](clojure-ir-src-builder_rs), [`BinaryOp`](clojure-ir-src-model_rs), [`Effects`](clojure-ir-src-model_rs), [`InstructionKind`](clojure-ir-src-model_rs), [`Representation`](clojure-ir-src-model_rs), [`UnaryOp`](clojure-ir-src-model_rs), [`ValueId`](clojure-ir-src-model_rs)

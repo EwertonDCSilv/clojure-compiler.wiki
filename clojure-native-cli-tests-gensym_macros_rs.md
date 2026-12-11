@@ -14,6 +14,10 @@ names drawn from per-interpreter counters would collide and make the inner
 binding capture the outer one. The expected output was produced by
 Clojure/JVM 1.12.5 with the fixture directory on the classpath.
 
+## At a glance
+
+- **Defines:** 2 fn, 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

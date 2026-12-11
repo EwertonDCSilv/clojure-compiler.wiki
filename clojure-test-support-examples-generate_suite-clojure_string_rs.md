@@ -11,6 +11,11 @@ Active cases of the native, regex-free `clojure.string` namespace (issue #230).
 Expected outputs were produced by Clojure/JVM 1.12.5 from the same inputs.
 `split` stays pending in the main inventory until a native regex engine exists.
 
+## At a glance
+
+- **Defines:** 2 fn
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -30,6 +35,8 @@ pub(super) fn append_to(mut cases: Vec<Fixture>) -> Vec<Fixture>
 
 Appends the active `clojure.string` cases.
 
+**Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`string_case`](clojure-test-support-examples-generate_suite-clojure_string_rs)  
+
 ### `string_case`
 
 **fn** · `pub(in ::clojure_string)` · [lines 28–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_string.rs#L28-L47)
@@ -39,3 +46,6 @@ fn string_case(function: &'static str, input: &'static str, expected: &'static s
 ```
 
 One build-run case of `clojure.string/<function>` compared with the JVM.
+
+**Used by** (1): `append_to` in [clojure_string.rs](clojure-test-support-examples-generate_suite-clojure_string_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_string.rs#L11))  
+**Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)

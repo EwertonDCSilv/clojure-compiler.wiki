@@ -14,6 +14,13 @@ INVARIANT: each failure is raised at the same byte position, with the same
 class and message, as its C counterpart; error positions become the UTF-16
 index of the message, so a moved `pos` is a visible divergence.
 
+## At a glance
+
+- **Defines:** 3 enum, 3 fn, 30 method
+- **Used by:** [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) (2), [analysis.rs](clojure-analyzer-src-analysis_rs) (1), [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) (1), [conditional.rs](clojure-analyzer-src-conditional_rs) (1), [expand.rs](clojure-analyzer-src-expand_rs) (1), [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) (1), [host_classes.rs](clojure-analyzer-src-host_classes_rs) (1), [interop.rs](clojure-analyzer-src-interop_rs) (1), [reify.rs](clojure-analyzer-src-reify_rs) (1), [type_names.rs](clojure-analyzer-src-type_names_rs) (1), [var_objects.rs](clojure-analyzer-src-var_objects_rs) (1)
+- **Depends on:** [regex_dialect.rs](clojure-analyzer-src-regex_dialect_rs) (37), [lib.rs](clojure-span-src-lib_rs) (2)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-host_classes-mod_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -67,6 +74,8 @@ enum Escape
 
 A parsed escape (`RxEscape`).
 
+**Used by** (5): `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L161)), `letter_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L176)), `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L193)), `class_endpoint` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L217](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L217)), `escape_atom` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L281](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L281))  
+
 | Member | Description |
 | --- | --- |
 | `Char` | — |
@@ -83,6 +92,8 @@ enum Prefix
 ```
 
 What follows `(?` (`rxp_group_prefix`).
+
+**Used by** (2): `group_prefix` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L306)), `group` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L326))  
 
 | Member | Description |
 | --- | --- |
@@ -115,6 +126,8 @@ fn line_terminator(c: char) -> bool
 
 Whether `c` is one of Java's line terminators.
 
+**Used by** (1): `skip_comment_line` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L93))  
+
 ### `control_escape`
 
 **fn** · `pub(in ::regex_dialect::grammar)` · [lines 39–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L39-L49)
@@ -124,6 +137,8 @@ fn control_escape(c: char) -> Option<u32>
 ```
 
 The code point of a control escape letter (`rx_control_escape`).
+
+**Used by** (1): `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L197))  
 
 ### `super::Recognizer::fail`
 
@@ -135,6 +150,9 @@ fn fail<T>(&self, kind: RegexErrorKind, message: &'static str) -> Parse<T>
 
 Fails at the current position.
 
+**Used by** (13): `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L170)), `letter_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L182)), `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L195](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L195)), `class_item` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L234)), `class` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L250](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L250)), `flags` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L298)), `group_prefix` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L313](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L313)), `group` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L333](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L333)), `atom` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L344](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L344)), `bounds` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L393](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L393)), `quantifier_suffix` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L426](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L426)), `repeat` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L447](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L447)) and 1 more  
+**Calls** (3): [`Failure`](clojure-analyzer-src-regex_dialect_rs), [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`RegexErrorKind`](clojure-analyzer-src-regex_dialect_rs)  
+
 ### `super::Recognizer::byte_at`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 61–63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L61-L63)
@@ -144,6 +162,8 @@ fn byte_at(&self, at: usize) -> Option<u8>
 ```
 
 *undocumented.*
+
+**Used by** (15): `skip_comments` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L81)), `peek` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L103)), `hex` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L110)), `hex_braced` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L124)), `octal` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L145)), `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L163)), `class_endpoint` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L212)), `class_item` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L228)), `class` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L244)), `flags` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L290)), `group_prefix` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L307](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L307)), `group` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L324](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L324)) and 3 more  
 
 ### `super::Recognizer::at_end`
 
@@ -155,6 +175,8 @@ fn at_end(&self) -> bool
 
 *undocumented.*
 
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+
 ### `super::Recognizer::bump_char`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 70–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L70-L74)
@@ -164,6 +186,8 @@ fn bump_char(&mut self) -> Option<char>
 ```
 
 Consumes and returns the code point at `pos`.
+
+**Used by** (4): `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L194)), `class_endpoint` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L213)), `quote` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L272)), `atom` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L356](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L356))  
 
 ### `super::Recognizer::skip_comments`
 
@@ -175,6 +199,9 @@ fn skip_comments(&mut self)
 
 In comments mode, skips whitespace and `#` comments (`rxp_skip_comments`).
 
+**Used by** (2): `peek` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L102)), `class_item` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L232](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L232))  
+**Calls** (3): [`COMMENTS`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`skip_comment_line`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::skip_comment_line`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 91–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L91-L98)
@@ -184,6 +211,9 @@ fn skip_comment_line(&mut self)
 ```
 
 Skips a `#` comment up to, not including, the next line terminator.
+
+**Used by** (1): `skip_comments` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L83))  
+**Calls** (1): [`line_terminator`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::peek`
 
@@ -195,6 +225,8 @@ fn peek(&mut self) -> Option<u8>
 
 The next significant byte, skipping comments (`rxp_peek`).
 
+**Calls** (2): [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`skip_comments`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::hex`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 107–115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L107-L115)
@@ -204,6 +236,9 @@ fn hex(&mut self, digits: usize) -> Option<u32>
 ```
 
 `digits` hexadecimal digits (`rxp_hex`).
+
+**Used by** (1): `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L164))  
+**Calls** (1): [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::hex_braced`
 
@@ -215,6 +250,9 @@ fn hex_braced(&mut self) -> Option<u32>
 
 `\x{h...}` after `x` (`rxp_hex_braced`).
 
+**Used by** (1): `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L163))  
+**Calls** (1): [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::octal`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 140–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L140-L158)
@@ -225,6 +263,9 @@ fn octal(&mut self) -> Option<u32>
 
 `\0ooo` after `0`: up to three octal digits, at most 0377 (`rxp_octal`).
 
+**Used by** (1): `numeric_escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L166))  
+**Calls** (1): [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::numeric_escape`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 161–172](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L161-L172)
@@ -234,6 +275,9 @@ fn numeric_escape(&mut self, c: char) -> Parse<Escape>
 ```
 
 A numeric escape after `x`, `u` or `0` (`rxp_numeric_escape`).
+
+**Used by** (1): `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L201))  
+**Calls** (7): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`hex`](clojure-analyzer-src-regex_dialect-grammar_rs), [`hex_braced`](clojure-analyzer-src-regex_dialect-grammar_rs), [`octal`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::letter_escape`
 
@@ -246,6 +290,9 @@ fn letter_escape(&self, c: char, in_class: bool) -> Parse<Escape>
 An ASCII letter escape that is not control, numeric or shorthand
 (`rxp_letter_escape`).
 
+**Used by** (1): `escape` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L204))  
+**Calls** (3): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::escape`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 193–207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L193-L207)
@@ -255,6 +302,8 @@ fn escape(&mut self, in_class: bool) -> Parse<Escape>
 ```
 
 The escape after a backslash (`rxp_escape`).
+
+**Calls** (7): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`bump_char`](clojure-analyzer-src-regex_dialect-grammar_rs), [`control_escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`letter_escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`numeric_escape`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::class_endpoint`
 
@@ -267,6 +316,9 @@ fn class_endpoint(&mut self) -> Parse<Option<u32>>
 One class endpoint: a code point, or None for a shorthand
 (`rxp_class_endpoint`).
 
+**Used by** (1): `class_item` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L224](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L224))  
+**Calls** (5): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`bump_char`](clojure-analyzer-src-regex_dialect-grammar_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `super::Recognizer::class_item`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 223–240](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L223-L240)
@@ -276,6 +328,8 @@ fn class_item(&mut self) -> Parse<()>
 ```
 
 One class item: an endpoint, a shorthand or a range (`rxp_class_item`).
+
+**Calls** (5): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`class_endpoint`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`skip_comments`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::class`
 
@@ -287,6 +341,8 @@ fn class(&mut self) -> Parse<Shape>
 
 A class after ``; a leading `` is literal (`rxp_class`).
 
+**Calls** (4): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::quote`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 265–276](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L265-L276)
@@ -296,6 +352,10 @@ fn quote(&mut self) -> Atom
 ```
 
 `\Q...\E` after `Q`: the count of quoted code points (`rxp_quote`).
+
+**Used by** (13): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L361](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L361)), `dispatch` in [catch_clauses.rs](clojure-analyzer-src-catch_clauses_rs) ([L233](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/catch_clauses.rs#L233)), `case_test` in [conditional.rs](clojure-analyzer-src-conditional_rs) ([L230](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/conditional.rs#L230)), `expand` in [expand.rs](clojure-analyzer-src-expand_rs) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L125)), `walk` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L187)), `contains_go` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L211)), `needs` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L65)), `PATTERN` in [host_classes.rs](clojure-analyzer-src-host_classes_rs) ([L410](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/host_classes.rs#L410)), `quoted_class` in [interop.rs](clojure-analyzer-src-interop_rs) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/interop.rs#L211)), `escape_atom` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L281](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L281)), `expand` in [reify.rs](clojure-analyzer-src-reify_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/reify.rs#L105)), `test_form` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L274)) and 1 more  
+**Calls** (2): [`Atom`](clojure-analyzer-src-regex_dialect_rs), [`bump_char`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+**Exercised by tests** (1): `pattern_registers_the_adr_0022_members_and_its_exception` in [mod.rs](clojure-analyzer-tests-unit-host_classes-mod_rs) ([L213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/host_classes/mod.rs#L213))  
 
 ### `super::Recognizer::escape_atom`
 
@@ -307,6 +367,9 @@ fn escape_atom(&mut self) -> Parse<Atom>
 
 An escape outside a class (`rxp_escape_atom`).
 
+**Used by** (1): `atom` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L353](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L353))  
+**Calls** (5): [`Atom`](clojure-analyzer-src-regex_dialect_rs), [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`Escape`](clojure-analyzer-src-regex_dialect-grammar_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::flags`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 288–303](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L288-L303)
@@ -316,6 +379,9 @@ fn flags(&mut self) -> Parse<bool>
 ```
 
 Inline flags after `(?` up to `)` (true) or `:` (false) (`rxp_flags`).
+
+**Used by** (1): `group_prefix` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L315](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L315))  
+**Calls** (4): [`COMMENTS`](clojure-analyzer-src-regex_dialect_rs), [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::group_prefix`
 
@@ -327,6 +393,9 @@ fn group_prefix(&mut self) -> Parse<Prefix>
 
 What follows `(?` (`rxp_group_prefix`).
 
+**Used by** (1): `group` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L326))  
+**Calls** (5): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Prefix`](clojure-analyzer-src-regex_dialect-grammar_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`flags`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::group`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 321–338](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L321-L338)
@@ -336,6 +405,8 @@ fn group(&mut self) -> Parse<Shape>
 ```
 
 A group after `(`; flags set inside it end with it (`rxp_group`).
+
+**Calls** (6): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`Prefix`](clojure-analyzer-src-regex_dialect-grammar_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`group_prefix`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::atom`
 
@@ -347,6 +418,8 @@ fn atom(&mut self) -> Parse<Atom>
 
 One atom (`rxp_atom`).
 
+**Calls** (6): [`Atom`](clojure-analyzer-src-regex_dialect_rs), [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`bump_char`](clojure-analyzer-src-regex_dialect-grammar_rs), [`escape_atom`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::bound`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 365–379](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L365-L379)
@@ -356,6 +429,9 @@ fn bound(&mut self) -> Bound
 ```
 
 A decimal bound (`rxp_bound`).
+
+**Used by** (1): `bounds` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L383](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L383))  
+**Calls** (2): [`MAX_REPEAT`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::bounds`
 
@@ -367,6 +443,9 @@ fn bounds(&mut self) -> Parse<(u64, Option<u64>)>
 
 `{n}`, `{n,}` or `{n,m}` after `{` (`rxp_bounds`); None is unbounded.
 
+**Used by** (1): `quantifier` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L414](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L414))  
+**Calls** (4): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`bound`](clojure-analyzer-src-regex_dialect-grammar_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::quantifier`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 407–419](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L407-L419)
@@ -376,6 +455,9 @@ fn quantifier(&mut self) -> Parse<Option<(u64, Option<u64>)>>
 ```
 
 The quantifier after an atom, if any (`rxp_quantifier`).
+
+**Used by** (1): `repeat` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L438](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L438))  
+**Calls** (2): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`bounds`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::quantifier_suffix`
 
@@ -388,6 +470,9 @@ fn quantifier_suffix(&mut self) -> Parse<()>
 The lazy or possessive suffix and the double-quantifier check after a
 quantifier (the tail of `rxp_repeat`).
 
+**Used by** (1): `repeat` in [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) ([L444](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L444))  
+**Calls** (3): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`byte_at`](clojure-analyzer-src-regex_dialect-grammar_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `super::Recognizer::repeat`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 436–450](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L436-L450)
@@ -397,6 +482,8 @@ fn repeat(&mut self) -> Parse<Shape>
 ```
 
 An atom with an optional quantifier (`rxp_repeat`).
+
+**Calls** (6): [`Atom`](clojure-analyzer-src-regex_dialect_rs), [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs), [`quantifier`](clojure-analyzer-src-regex_dialect-grammar_rs), [`quantifier_suffix`](clojure-analyzer-src-regex_dialect-grammar_rs)  
 
 ### `super::Recognizer::cat`
 
@@ -408,6 +495,8 @@ fn cat(&mut self) -> Parse<Shape>
 
 A concatenation up to `|`, `)` or the end (`rxp_cat`).
 
+**Calls** (2): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs)  
+
 ### `super::Recognizer::alt`
 
 **method** · `pub(in ::regex_dialect::grammar)` · in `impl super::Recognizer` · [lines 462–469](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L462-L469)
@@ -417,6 +506,8 @@ fn alt(&mut self) -> Parse<Shape>
 ```
 
 Alternatives separated by `|` (`rxp_alt`).
+
+**Calls** (2): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs)  
 
 ### `super::Recognizer::parse`
 
@@ -428,6 +519,8 @@ pub(super) fn parse(&mut self) -> Parse<Shape>
 
 The whole pattern (`rxp_parse`).
 
+**Calls** (3): [`Parse`](clojure-analyzer-src-regex_dialect_rs), [`Shape`](clojure-analyzer-src-regex_dialect_rs), [`fail`](clojure-analyzer-src-regex_dialect-grammar_rs)  
+
 ### `quoted`
 
 **fn** · `pub(in ::regex_dialect::grammar)` · [lines 482–488](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/regex_dialect/grammar.rs#L482-L488)
@@ -437,3 +530,5 @@ fn quoted(count: u64) -> Shape
 ```
 
 The shape of `count` quoted code points.
+
+**Calls** (1): [`Shape`](clojure-analyzer-src-regex_dialect_rs)

@@ -32,6 +32,13 @@ analyzer then calls `binding_error`, `fn_form_error`, or
 offending element. Positional patterns over a string bind its UTF-16 units
 (issues #216, #322).
 
+## At a glance
+
+- **Defines:** 12 fn
+- **Used by:** [analysis.rs](clojure-analyzer-src-analysis_rs) (4), [expand.rs](clojure-analyzer-src-expand_rs) (3), [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) (1)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (23), [pattern.rs](clojure-analyzer-src-destructure-pattern_rs) (19), [lib.rs](clojure-span-src-lib_rs) (13), [lib.rs](clojure-diagnostics-src-lib_rs) (10), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) (13)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -72,6 +79,10 @@ vector is malformed (the analyzer reports E0104).
 
 Returns the E0110/E0100 diagnostic of the first invalid pattern.
 
+**Used by** (1): `try_expand` in [expand.rs](clojure-analyzer-src-expand_rs) ([L206](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L206))  
+**Calls** (7): [`pattern_bindings`](clojure-analyzer-src-destructure_rs), [`Emitter`](clojure-analyzer-src-destructure-pattern_rs), [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`into_let`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (5): `expansions_without_patterns_or_with_malformed_bindings_return_none` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L181)), `expansions_propagate_the_first_pattern_error` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L204)), `rest_after_skipped_items_uses_a_bound_sequence_local` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L229)), `generated_bindings_keep_the_spans_of_their_source_elements` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L244](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L244)), `map_patterns_read_with_get_and_attach_or_defaults_to_symbol_targets` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L271](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L271))  
+
 ### `expand_loop`
 
 **fn** · `pub(crate)` · [lines 74–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L74-L107)
@@ -94,6 +105,10 @@ pattern, and an inner `let` destructures them again on every iteration. The
 #### Errors
 
 Returns the E0110/E0100 diagnostic of the first invalid pattern.
+
+**Used by** (1): `try_expand` in [expand.rs](clojure-analyzer-src-expand_rs) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L207))  
+**Calls** (10): [`pattern_bindings`](clojure-analyzer-src-destructure_rs), [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`is_symbol`](clojure-analyzer-src-destructure-pattern_rs), [`validate`](clojure-analyzer-src-destructure-pattern_rs), [`with_body`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (2): `expansions_without_patterns_or_with_malformed_bindings_return_none` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L185](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L185)), `expansions_propagate_the_first_pattern_error` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L209](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L209))  
 
 ### `expand_fn`
 
@@ -119,6 +134,10 @@ Metadata on a rewritten parameter vector is dropped; the analyzer ignores it.
 
 Returns the E0110/E0100 diagnostic of the first invalid parameter.
 
+**Used by** (1): `try_expand` in [expand.rs](clojure-analyzer-src-expand_rs) ([L208](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/expand.rs#L208))  
+**Calls** (5): [`prefix_len`](clojure-analyzer-src-destructure_rs), [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (3): `expansions_without_patterns_or_with_malformed_bindings_return_none` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L192)), `expansions_propagate_the_first_pattern_error` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L214](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L214)), `keyword_arguments_after_rest_are_accepted_and_coerced` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L303](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L303))  
+
 ### `binding_error`
 
 **fn** · `pub(crate)` · [lines 139–147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L139-L147)
@@ -132,6 +151,10 @@ Diagnoses a non-symbol `let`/`loop` binding that expansion did not rewrite.
 Invalid patterns report their grammar error. A valid vector pattern can only
 reach the analyzer under `let*` or `loop*`, which do not destructure.
 
+**Used by** (2): `analyze_let` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L548](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L548)), `analyze_loop` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L587))  
+**Calls** (4): [`malformed`](clojure-analyzer-src-destructure-pattern_rs), [`validate`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `binding_error_distinguishes_invalid_patterns_from_let_star` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L122))  
+
 ### `fn_form_error`
 
 **fn** · `pub(crate)` · [lines 150–157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L150-L157)
@@ -141,6 +164,10 @@ pub(crate) fn fn_form_error(methods: &[SForm], span: Span) -> Diagnostic
 ```
 
 Diagnoses an `fn` whose method list could not be parsed.
+
+**Used by** (1): `analyze_fn` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L813](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L813))  
+**Calls** (4): [`first_parameter_error`](clojure-analyzer-src-destructure_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `definition_and_fn_errors_prefer_parameter_diagnostics` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L157))  
 
 ### `definition_error`
 
@@ -155,6 +182,10 @@ Diagnoses a `def`/`defn` that top-level recognition did not accept.
 An invalid parameter pattern is reported first; otherwise the definition is
 misplaced, because a well-formed top-level `defn` never reaches the analyzer.
 
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L372](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L372))  
+**Calls** (5): [`first_parameter_error`](clojure-analyzer-src-destructure_rs), [`prefix_len`](clojure-analyzer-src-destructure_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `definition_and_fn_errors_prefer_parameter_diagnostics` in [mod.rs](clojure-analyzer-tests-unit-destructure-mod_rs) ([L141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/destructure/mod.rs#L141))  
+
 ### `rewrite_methods`
 
 **fn** · `pub(in ::destructure)` · [lines 170–198](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L170-L198)
@@ -168,6 +199,8 @@ fn rewrite_methods(
 ```
 
 Rewrites each method's parameters; `None` when no parameter is a pattern.
+
+**Calls** (9): [`rewrite_method`](clojure-analyzer-src-destructure_rs), [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `rewrite_method`
 
@@ -186,6 +219,9 @@ Rewrites one parameter vector and body; `None` when nothing destructures.
 
 Parameters follow `[binding* (& binding)?]`; `:as` is not allowed here.
 
+**Used by** (2): `rewrite_methods` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L176)), `first_parameter_error` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L265](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L265))  
+**Calls** (12): [`check_parameter_grammar`](clojure-analyzer-src-destructure_rs), [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`is_symbol`](clojure-analyzer-src-destructure-pattern_rs), [`validate`](clojure-analyzer-src-destructure-pattern_rs), [`with_body`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `check_parameter_grammar`
 
 **fn** · `pub(in ::destructure)` · [lines 236–248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L236-L248)
@@ -195,6 +231,9 @@ fn check_parameter_grammar(items: &[SForm]) -> Result<(), Diagnostic>
 ```
 
 Rejects `:as` and malformed `&` placement in a parameter vector.
+
+**Used by** (1): `rewrite_method` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L212](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L212))  
+**Calls** (5): [`is_keyword`](clojure-analyzer-src-destructure-pattern_rs), [`malformed`](clojure-analyzer-src-destructure-pattern_rs), [`rest_operand`](clojure-analyzer-src-destructure-pattern_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `first_parameter_error`
 
@@ -206,6 +245,9 @@ fn first_parameter_error(methods: &[SForm]) -> Option<Diagnostic>
 
 Returns the first parameter-pattern diagnostic among `fn`/`defn` methods.
 
+**Used by** (2): `fn_form_error` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L151)), `definition_error` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L165](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L165))  
+**Calls** (6): [`rewrite_method`](clojure-analyzer-src-destructure_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `pattern_bindings`
 
 **fn** · `pub(in ::destructure)` · [lines 269–278](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L269-L278)
@@ -216,6 +258,9 @@ fn pattern_bindings(args: &[SForm]) -> Option<&[SForm]>
 
 Returns the binding vector when it is well formed and contains a pattern.
 
+**Used by** (2): `expand_let` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L54)), `expand_loop` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L79))  
+**Calls** (5): [`is_symbol`](clojure-analyzer-src-destructure-pattern_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `prefix_len`
 
 **fn** · `pub(crate)` · [lines 281–290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L281-L290)
@@ -225,3 +270,6 @@ pub(crate) fn prefix_len(args: &[SForm]) -> usize
 ```
 
 Counts the leading name, docstring, and attribute-map forms before methods.
+
+**Used by** (3): `expand_fn` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L125)), `definition_error` in [destructure.rs](clojure-analyzer-src-destructure_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/destructure.rs#L164)), `expand` in [fn_conditions.rs](clojure-analyzer-src-fn_conditions_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/fn_conditions.rs#L34))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

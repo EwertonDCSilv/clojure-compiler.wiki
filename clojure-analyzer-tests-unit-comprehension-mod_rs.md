@@ -8,6 +8,11 @@
 
 Unit tests for comprehension.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@ fn expanded(source: &str) -> Option<String>
 ```
 
 *undocumented.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `for_folds_each_level_and_reverses_the_list`
 

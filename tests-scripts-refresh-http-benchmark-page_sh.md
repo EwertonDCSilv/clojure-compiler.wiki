@@ -10,6 +10,10 @@ Tests scripts/refresh-http-benchmark-page.sh with fake make, compiler, gate,
 round and collector: step order, paired alternation, sweep, publication, and
 that an invalid run publishes nothing.
 
+## At a glance
+
+- **Defines:** 2 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +33,8 @@ fake()
 
 Write an executable fake named $1 whose body is the remaining arguments.
 
+**Exercised by tests** (2): `(top level)` in [refresh-http-benchmark-page.sh](tests-scripts-refresh-http-benchmark-page_sh) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/refresh-http-benchmark-page.sh#L19)), `refresh` in [refresh-http-benchmark-page.sh](tests-scripts-refresh-http-benchmark-page_sh) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/refresh-http-benchmark-page.sh#L29))  
+
 ### `refresh`
 
 **shell function** · [lines 26–33](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/refresh-http-benchmark-page.sh#L26-L33)
@@ -38,3 +44,6 @@ refresh()
 ```
 
 Run the refresh with the fakes into results directory $1.
+
+**Calls** (1): [`fake`](tests-scripts-refresh-http-benchmark-page_sh)  
+**Exercised by tests** (1): `(top level)` in [refresh-http-benchmark-page.sh](tests-scripts-refresh-http-benchmark-page_sh) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/tests/scripts/refresh-http-benchmark-page.sh#L35))

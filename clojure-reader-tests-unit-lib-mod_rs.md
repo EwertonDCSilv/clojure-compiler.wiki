@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 3 fn, 46 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (32), [lib.rs](clojure-reader-src-lib_rs) (30), [lib.rs](clojure-syntax-src-lib_rs) (17), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -74,6 +79,9 @@ fn read1(text: &str) -> SForm
 
 *undocumented.*
 
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (14): `atoms` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L22)), `strings_and_chars` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L35)), `macro_boundaries_preserve_symbol_and_keyword_tokens` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L65)), `macro_boundaries_matrix_consumes_each_token_once` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L116)), `string_escapes_follow_the_clojure_string_reader` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L230](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L230)), `supplementary_and_surrogate_characters_are_not_clojure_chars` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L281](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L281)), `radix_integers_read_as_i64_values` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L340](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L340)), `shebang_commas_unicode_and_nested_discard_are_trivia_safe` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L416](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L416)), `whitespace_follows_the_java_character_is_whitespace_domain` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L442](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L442)), `named_and_unicode_characters` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L455](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L455)), `octal_characters_read_one_to_three_digits_up_to_377` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L476](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L476)), `legacy_metadata_reads_like_caret_metadata` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L522](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L522)) and 2 more  
+
 ### `dump`
 
 **fn** · `private` · [lines 11–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L11-L18)
@@ -83,6 +91,8 @@ fn dump(text: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `atoms`
 
@@ -94,6 +104,8 @@ fn atoms()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs)  
+
 ### `strings_and_chars`
 
 **test** · `private` · [lines 34–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L34-L40)
@@ -103,6 +115,8 @@ fn strings_and_chars()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `collections`
 
@@ -134,6 +148,8 @@ fn macro_boundaries_preserve_symbol_and_keyword_tokens()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `macro_boundaries_numbers_stop_at_nonterminating_symbol_macros`
 
 **test** · `private` · [lines 75–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L75-L87)
@@ -154,6 +170,8 @@ fn macro_boundaries_matrix_consumes_each_token_once()
 
 *test; its name states the checked behavior.*
 
+**Calls** (7): [`Reader`](clojure-reader-src-lib_rs), [`read_all`](clojure-reader-src-lib_rs), [`read_form`](clojure-reader-src-lib_rs), [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `macro_boundaries_preserve_utf8_spans_and_eof_errors`
 
 **test** · `private` · [lines 125–139](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L125-L139)
@@ -163,6 +181,8 @@ fn macro_boundaries_preserve_utf8_spans_and_eof_errors()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `discard_and_comments`
 
@@ -184,6 +204,8 @@ fn metadata_quote_unquote_and_symbolic_prefixes_at_end_of_file_report_e0033()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `arbitrary_precision_suffixes_follow_the_clojure_number_grammar`
 
 **test** · `private` · [lines 177–201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L177-L201)
@@ -193,6 +215,8 @@ fn arbitrary_precision_suffixes_follow_the_clojure_number_grammar()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `string_source`
 
@@ -205,6 +229,8 @@ fn string_source(body: &str) -> String
 Builds a string literal source, writing each `|` as a backslash so the
 escapes stay readable.
 
+**Exercised by tests** (2): `string_escapes_follow_the_clojure_string_reader` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L229](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L229)), `invalid_string_escapes_report_the_escape_span` in [mod.rs](clojure-reader-tests-unit-lib-mod_rs) ([L252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L252))  
+
 ### `string_escapes_follow_the_clojure_string_reader`
 
 **test** · `private` · [lines 210–232](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L210-L232)
@@ -214,6 +240,8 @@ fn string_escapes_follow_the_clojure_string_reader()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`string_source`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `invalid_string_escapes_report_the_escape_span`
 
@@ -225,6 +253,8 @@ fn invalid_string_escapes_report_the_escape_span()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`string_source`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `character_literals_consume_the_whole_token`
 
 **test** · `private` · [lines 260–277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L260-L277)
@@ -234,6 +264,8 @@ fn character_literals_consume_the_whole_token()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
 
 ### `supplementary_and_surrogate_characters_are_not_clojure_chars`
 
@@ -245,6 +277,8 @@ fn supplementary_and_surrogate_characters_are_not_clojure_chars()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`read_all`](clojure-reader-src-lib_rs), [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `discard_at_end_of_file_reports_e0033_at_the_discard`
 
 **test** · `private` · [lines 295–305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L295-L305)
@@ -254,6 +288,8 @@ fn discard_at_end_of_file_reports_e0033_at_the_discard()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `discarded_placeholders_still_set_the_anonymous_function_arity`
 
@@ -285,6 +321,8 @@ fn errors_have_spans()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`has_errors`](clojure-diagnostics-src-lib_rs), [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `radix_integers_read_as_i64_values`
 
 **test** · `private` · [lines 335–344](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L335-L344)
@@ -295,6 +333,8 @@ fn radix_integers_read_as_i64_values()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `invalid_radix_integers_report_over_the_whole_token`
 
 **test** · `private` · [lines 347–363](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L347-L363)
@@ -304,6 +344,8 @@ fn invalid_radix_integers_report_over_the_whole_token()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `prefix_reader_macros_wrap_exactly_one_form`
 
@@ -325,6 +367,8 @@ fn prefix_reader_macros_at_end_of_file_report_e0033_at_the_prefix()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `unsupported_are_diagnosed`
 
 **test** · `private` · [lines 407–411](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L407-L411)
@@ -335,6 +379,8 @@ fn unsupported_are_diagnosed()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `shebang_commas_unicode_and_nested_discard_are_trivia_safe`
 
 **test** · `private` · [lines 414–417](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L414-L417)
@@ -344,6 +390,8 @@ fn shebang_commas_unicode_and_nested_discard_are_trivia_safe()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `line_comments_end_at_cr_lf_crlf_or_eof_in_every_collection`
 
@@ -365,6 +413,8 @@ fn whitespace_follows_the_java_character_is_whitespace_domain()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `trivia_keeps_the_spans_of_adjacent_forms`
 
 **test** · `private` · [lines 447–451](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L447-L451)
@@ -374,6 +424,8 @@ fn trivia_keeps_the_spans_of_adjacent_forms()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `named_and_unicode_characters`
 
@@ -385,6 +437,8 @@ fn named_and_unicode_characters()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
+
 ### `octal_characters_read_one_to_three_digits_up_to_377`
 
 **test** · `private` · [lines 464–480](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L464-L480)
@@ -394,6 +448,8 @@ fn octal_characters_read_one_to_three_digits_up_to_377()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `invalid_octal_characters_report_e0016_over_the_whole_token`
 
@@ -405,6 +461,8 @@ fn invalid_octal_characters_report_e0016_over_the_whole_token()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `legacy_metadata_reads_like_caret_metadata`
 
 **test** · `private` · [lines 505–523](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L505-L523)
@@ -414,6 +472,8 @@ fn legacy_metadata_reads_like_caret_metadata()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `legacy_metadata_errors_match_caret_metadata`
 
@@ -425,6 +485,8 @@ fn legacy_metadata_errors_match_caret_metadata()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `symbolic_values_read_as_floats`
 
 **test** · `private` · [lines 552–562](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L552-L562)
@@ -434,6 +496,8 @@ fn symbolic_values_read_as_floats()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `unknown_symbolic_values_report_e0030`
 
@@ -445,6 +509,8 @@ fn unknown_symbolic_values_report_e0030()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `duplicate_map_keys_and_set_elements_report_e0031`
 
 **test** · `private` · [lines 592–665](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L592-L665)
@@ -454,6 +520,8 @@ fn duplicate_map_keys_and_set_elements_report_e0031()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `duplicates_are_found_in_large_and_nested_literals`
 
@@ -465,6 +533,8 @@ fn duplicates_are_found_in_large_and_nested_literals()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `distinct_literal_entries_are_accepted`
 
 **test** · `private` · [lines 679–694](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L679-L694)
@@ -474,6 +544,8 @@ fn distinct_literal_entries_are_accepted()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `reader_eval_is_rejected_before_its_form_is_read`
 
@@ -485,6 +557,8 @@ fn reader_eval_is_rejected_before_its_form_is_read()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `structural_errors_have_stable_codes`
 
 **test** · `private` · [lines 720–748](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L720-L748)
@@ -494,6 +568,8 @@ fn structural_errors_have_stable_codes()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `unreadable_form_is_rejected_at_its_prefix`
 
@@ -505,6 +581,8 @@ fn unreadable_form_is_rejected_at_its_prefix()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `unreadable_form_is_not_hidden_by_discard`
 
 **test** · `private` · [lines 778–783](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L778-L783)
@@ -514,6 +592,8 @@ fn unreadable_form_is_not_hidden_by_discard()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `anonymous_function_tracks_positional_and_rest_arguments`
 
@@ -535,6 +615,8 @@ fn qualified_keywords_and_numeric_forms()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`read_all`](clojure-reader-src-lib_rs), [`read1`](clojure-reader-tests-unit-lib-mod_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs)  
+
 ### `collection_diagnostics_name_the_complete_opener`
 
 **test** · `private` · [lines 806–833](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L806-L833)
@@ -545,6 +627,8 @@ fn collection_diagnostics_name_the_complete_opener()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `a_collection_reads_nothing_past_its_closing_delimiter`
 
 **test** · `private` · [lines 836–843](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/lib/mod.rs#L836-L843)
@@ -554,3 +638,5 @@ fn a_collection_reads_nothing_past_its_closing_delimiter()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)

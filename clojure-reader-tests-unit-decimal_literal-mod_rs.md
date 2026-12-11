@@ -8,6 +8,11 @@
 
 Unit tests for decimal_literal.rs.
 
+## At a glance
+
+- **Defines:** 3 test
+- **Depends on:** [decimal_literal.rs](clojure-reader-src-decimal_literal_rs) (3), [lib.rs](clojure-span-src-lib_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -28,6 +33,8 @@ fn float_literals_follow_the_lisp_reader_float_pattern()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`is_float_literal`](clojure-reader-src-decimal_literal_rs)  
+
 ### `decimal_integers_allow_one_sign_and_digits_only`
 
 **test** · `private` · [lines 20–27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/decimal_literal/mod.rs#L20-L27)
@@ -38,6 +45,8 @@ fn decimal_integers_allow_one_sign_and_digits_only()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`is_decimal_integer`](clojure-reader-src-decimal_literal_rs)  
+
 ### `suffix_classification_reports_e0021_or_e0022_over_the_token`
 
 **test** · `private` · [lines 30–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/decimal_literal/mod.rs#L30-L44)
@@ -47,3 +56,5 @@ fn suffix_classification_reports_e0021_or_e0022_over_the_token()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`arbitrary_precision_suffix`](clojure-reader-src-decimal_literal_rs), [`Reader`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)

@@ -11,6 +11,10 @@ Macros defined in one namespace and used from another (#213, ADR-0004).
 The expected output was produced by Clojure/JVM 1.12.5 with the fixture
 directory on the classpath.
 
+## At a glance
+
+- **Defines:** 2 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

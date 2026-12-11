@@ -8,6 +8,11 @@
 
 Unit tests for tagged_literal.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 8 test
+- **Depends on:** [lib.rs](clojure-reader-src-lib_rs) (4), [tagged_literal.rs](clojure-reader-src-tagged_literal_rs) (2), [lib.rs](clojure-syntax-src-lib_rs) (2), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,8 @@ fn first_error(source: &str) -> (String, u32, u32)
 
 Reads `source` and returns the first diagnostic's code and byte range.
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `classifies_tags_by_their_name_component`
 
 **test** · `private` · [lines 14–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/tagged_literal/mod.rs#L14-L23)
@@ -43,6 +50,8 @@ fn classifies_tags_by_their_name_component()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`TagKind`](clojure-reader-src-tagged_literal_rs), [`tag_kind`](clojure-reader-src-tagged_literal_rs), [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
 
 ### `unknown_tag_is_reported_over_the_complete_tag`
 
@@ -74,6 +83,8 @@ fn dotted_tag_is_a_record_constructor()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `non_symbol_tag_is_rejected_before_its_value`
 
 **test** · `private` · [lines 63–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/tagged_literal/mod.rs#L63-L78)
@@ -94,6 +105,8 @@ fn missing_value_reports_the_tag_at_end_of_file()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `value_errors_come_before_the_tag_error`
 
 **test** · `private` · [lines 90–95](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/tagged_literal/mod.rs#L90-L95)
@@ -113,3 +126,5 @@ fn messages_name_the_tag_and_its_category()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)

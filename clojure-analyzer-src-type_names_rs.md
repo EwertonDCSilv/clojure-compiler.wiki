@@ -22,6 +22,13 @@ the runtime can observe instead:
 `java.lang` names resolve by short name, as on the JVM; `clojure.lang` names
 need their full name or an `:import`, which the caller resolves first.
 
+## At a glance
+
+- **Defines:** 3 const, 1 enum, 8 fn, 3 method
+- **Used by:** [top_level.rs](clojure-analyzer-src-top_level_rs) (3), [analysis.rs](clojure-analyzer-src-analysis_rs) (2), [interop.rs](clojure-analyzer-src-interop_rs) (1)
+- **Depends on:** [interop.rs](clojure-analyzer-src-interop_rs) (8), [lib.rs](clojure-span-src-lib_rs) (8), [lib.rs](clojure-syntax-src-lib_rs) (8), [ast.rs](clojure-analyzer-src-ast_rs) (2), [jvm_interop.rs](clojure-analyzer-src-jvm_interop_rs) (2), [conditional.rs](clojure-analyzer-src-conditional_rs) (1), [host_classes.rs](clojure-analyzer-src-host_classes_rs) (1), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1), [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) (1), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) (10)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -54,6 +61,8 @@ const NATIVE_PACKAGES: [&str; 2]
 
 Package prefixes whose classes have built-in native counterparts.
 
+**Used by** (1): `dispatch_code` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L45))  
+
 ### `dispatch_code`
 
 **fn** · `pub(crate)` · [lines 41–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L41-L68)
@@ -74,6 +83,10 @@ shares the map key and `Object` has the default key 1020; the protocol
 lookup (`cljn_lookup_protocol`) falls back from a record to the map key and
 from any non-nil value to the `Object` key (#462).
 
+**Used by** (1): `key_for` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L692](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L692))  
+**Calls** (2): [`nil`](clojure-analyzer-src-conditional_rs), [`NATIVE_PACKAGES`](clojure-analyzer-src-type_names_rs)  
+**Exercised by tests** (1): `dispatch_codes_accept_short_and_native_package_names` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L25))  
+
 ### `HOST_OBJECT_CLASSES`
 
 **const** · `pub(in ::type_names)` · [lines 73–83](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L73-L83)
@@ -85,6 +98,8 @@ const HOST_OBJECT_CLASSES: [&str; 9]
 Registered classes whose instances are always host objects of exactly that
 class (no registered subclass), so their class name symbol is a sound
 `extend-type` dispatch key.
+
+**Used by** (1): `host_object_key` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L92))  
 
 ### `host_object_key`
 
@@ -101,6 +116,10 @@ or by the short name, as `dispatch_code` accepts `clojure.lang` names.
 ABI: `cljn_type_key` in `runtime/60_records_and_dispatch.c` returns the class
 name symbol of a `T_HOST` object.
 
+**Used by** (1): `key_for` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L695](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L695))  
+**Calls** (1): [`HOST_OBJECT_CLASSES`](clojure-analyzer-src-type_names_rs)  
+**Exercised by tests** (1): `host_object_keys_name_leaf_host_object_classes_only` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L211))  
+
 ### `record_name`
 
 **fn** · `pub(crate)` · [lines 100–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L100-L103)
@@ -112,6 +131,10 @@ pub(crate) fn record_name<'r>(typename: &str, records: &'r HashSet<String>) -> O
 The record `typename` names, as written or by the last segment of a fully
 qualified class name (`io.pedestal.http.route.types.RoutingTable`).
 
+**Used by** (3): `key_for` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L689](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L689)), `instance_test` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L253)), `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L322](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L322))  
+**Calls** (1): [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `records_resolve_by_short_or_qualified_name` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L50))  
+
 ### `InstanceTest`
 
 **enum** · `pub(crate)` · [lines 107–115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L107-L115)
@@ -121,6 +144,9 @@ pub(crate) enum InstanceTest
 ```
 
 How `(instance? Class x)` tests `x` for a literal class.
+
+**Used by** (2): `instance_test` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L252)), `test_form` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L263](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L263))  
+**Exercised by tests** (2): `instance_tests_prefer_records_then_types_then_host_classes` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L64)), `test_forms_call_predicates_or_compare_types` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L107))  
 
 | Member | Description |
 | --- | --- |
@@ -138,6 +164,9 @@ fn type_predicate(full: &str) -> Option<&'static str>
 
 The compiled-core predicate for the JVM type `full` (fully qualified, or a
 short `java.lang` name), when native values of that type have one.
+
+**Used by** (2): `class_value` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L237)), `instance_test` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L256](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L256))  
+**Exercised by tests** (1): `closeable_is_a_predicate_over_native_closeable_values` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L239](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L239))  
 
 ### `HIERARCHY_CLASSES`
 
@@ -157,6 +186,8 @@ ABI: the same names as the parent table `class_parents` in
 `runtime/105_class_hierarchy.c` (which omits parentless classes), generated
 from Clojure 1.12.5 on JDK 21.
 
+**Used by** (2): `class_value` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L237](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L237)), `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L330](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L330))  
+
 ### `qualified_class`
 
 **fn** · `pub(in ::type_names)` · [lines 222–228](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L222-L228)
@@ -166,6 +197,8 @@ fn qualified_class(full: &str) -> String
 ```
 
 `full` qualified as a `java.lang` class when written by its short name.
+
+**Used by** (2): `class_value` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L236](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L236)), `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L329](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L329))  
 
 ### `class_value`
 
@@ -180,6 +213,10 @@ resolution) evaluates to as a value (#358): the fully qualified name of a
 built-in `java.lang`/`clojure.lang` type, of a class in the hierarchy of
 native values (#417) or of a registered host class, the value `class` returns
 for its instances. `None` for other names.
+
+**Used by** (1): `analyze_class_value` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L297))  
+**Calls** (5): [`ClassResolver`](clojure-analyzer-src-interop_rs), [`HIERARCHY_CLASSES`](clojure-analyzer-src-type_names_rs), [`qualified_class`](clojure-analyzer-src-type_names_rs), [`type_predicate`](clojure-analyzer-src-type_names_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (2): `class_names_as_values_are_their_fully_qualified_symbols` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L150](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L150)), `hierarchy_classes_are_values_and_run_time_instance_tests` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L182))  
 
 ### `instance_test`
 
@@ -199,6 +236,10 @@ resolution: a record first, then a built-in type, then a registered host
 class (by `resolve`, which applies the same imports). `None` for a class the
 native subset does not know.
 
+**Used by** (1): `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L326](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L326))  
+**Calls** (6): [`subclasses_of`](clojure-analyzer-src-host_classes_rs), [`ClassResolver`](clojure-analyzer-src-interop_rs), [`InstanceTest`](clojure-analyzer-src-type_names_rs), [`record_name`](clojure-analyzer-src-type_names_rs), [`type_predicate`](clojure-analyzer-src-type_names_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `instance_tests_prefer_records_then_types_then_host_classes` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L61))  
+
 ### `test_form`
 
 **fn** · `pub(in ::type_names)` · [lines 263–277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L263-L277)
@@ -208,6 +249,10 @@ fn test_form(test: InstanceTest, x: &SForm, span: Span) -> SForm
 ```
 
 The form that applies `test` to the value form `x`.
+
+**Used by** (1): `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L345](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L345))  
+**Calls** (10): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`InstanceTest`](clojure-analyzer-src-type_names_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `test_forms_call_predicates_or_compare_types` in [mod.rs](clojure-analyzer-tests-unit-type_names-mod_rs) ([L105](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/type_names/mod.rs#L105))  
 
 ### `crate::analysis::Analyzer::imported_name`
 
@@ -220,6 +265,8 @@ pub(crate) fn imported_name(&self, name: &str) -> String
 The class name `name` stands for in the current namespace through its
 `:import`, or `name` itself.
 
+**Used by** (3): `java_class_name` in [interop.rs](clojure-analyzer-src-interop_rs) ([L305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/interop.rs#L305)), `analyze_class_value` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L296](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L296)), `analyze_instance` in [type_names.rs](clojure-analyzer-src-type_names_rs) ([L321](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L321))  
+
 ### `crate::analysis::Analyzer::analyze_class_value`
 
 **method** · `pub(crate)` · in `impl crate::analysis::Analyzer` · [lines 292–298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/type_names.rs#L292-L298)
@@ -230,6 +277,9 @@ pub(crate) fn analyze_class_value(&self, name: &str) -> Option<Ast>
 
 The value of unqualified symbol `name` when it names a class: its class
 name symbol (see `class_value`), or `None`.
+
+**Used by** (1): `analyze_symbol_value` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L239](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L239))  
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`host_class`](clojure-analyzer-src-interop_rs), [`looks_like_class`](clojure-analyzer-src-interop_rs), [`class_value`](clojure-analyzer-src-type_names_rs), [`imported_name`](clojure-analyzer-src-type_names_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `crate::analysis::Analyzer::analyze_instance`
 
@@ -253,3 +303,6 @@ class of the native value hierarchy (#417), which the compiled-core
 
 E0100 for a wrong argument count, E0140 for a class name the native subset
 does not know, and analysis errors of `x`.
+
+**Used by** (1): `analyze_list` in [analysis.rs](clojure-analyzer-src-analysis_rs) ([L363](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/analysis.rs#L363))  
+**Calls** (19): [`Ast`](clojure-analyzer-src-ast_rs), [`host_class`](clojure-analyzer-src-interop_rs), [`java_class_name`](clojure-analyzer-src-interop_rs), [`looks_like_class`](clojure-analyzer-src-interop_rs), [`unsupported_class`](clojure-analyzer-src-interop_rs), [`JvmOp`](clojure-analyzer-src-jvm_interop_rs), [`bridge_call`](clojure-analyzer-src-jvm_interop_rs), [`HIERARCHY_CLASSES`](clojure-analyzer-src-type_names_rs), [`imported_name`](clojure-analyzer-src-type_names_rs), [`instance_test`](clojure-analyzer-src-type_names_rs), [`qualified_class`](clojure-analyzer-src-type_names_rs), [`record_name`](clojure-analyzer-src-type_names_rs), [`test_form`](clojure-analyzer-src-type_names_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

@@ -20,6 +20,11 @@ the Clojure 1.12.5 macros and return nil:
 A malformed call returns `None` and stays unexpanded, so the analyzer reports
 it as an unresolved call.
 
+## At a glance
+
+- **Defines:** 7 fn
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (14), [lib.rs](clojure-span-src-lib_rs) (12), [pattern.rs](clojure-analyzer-src-destructure-pattern_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -50,6 +55,8 @@ pub(crate) fn expand(
 Expands `dotimes` or `while`, or returns `None` for any other name or a
 malformed call.
 
+**Calls** (5): [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`dotimes`](clojure-analyzer-src-loops_rs), [`while_loop`](clojure-analyzer-src-loops_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `list`
 
 **fn** · `pub(in ::loops)` · [lines 35–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L35-L37)
@@ -59,6 +66,8 @@ fn list(items: Vec<SForm>, span: Span) -> SForm
 ```
 
 A list form at `span`.
+
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `symbol`
 
@@ -70,6 +79,8 @@ fn symbol(name: &str, span: Span) -> SForm
 
 A symbol form at `span`.
 
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `core`
 
 **fn** · `pub(in ::loops)` · [lines 45–47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L45-L47)
@@ -80,6 +91,8 @@ fn core(name: &str, span: Span) -> SForm
 
 A `clojure.core` function symbol at `span`, immune to local shadowing.
 
+**Calls** (5): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `repeat_while`
 
 **fn** · `pub(in ::loops)` · [lines 50–55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L50-L55)
@@ -89,6 +102,9 @@ fn repeat_while(test: SForm, body: &[SForm], step: SForm, span: Span) -> SForm
 ```
 
 `(if test (do body... step))`: run `body` then `step` while `test` holds.
+
+**Used by** (2): `dotimes` in [loops.rs](clojure-analyzer-src-loops_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L80)), `while_loop` in [loops.rs](clojure-analyzer-src-loops_rs) ([L96](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L96))  
+**Calls** (2): [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `dotimes`
 
@@ -101,6 +117,9 @@ fn dotimes(args: &[SForm], span: Span, gensym: &mut Gensym<'_>) -> Option<SForm>
 Expands `(dotimes [i n] body...)`; `None` unless the bindings are a vector of
 one simple symbol and one expression.
 
+**Used by** (1): `expand` in [loops.rs](clojure-analyzer-src-loops_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L28))  
+**Calls** (7): [`Gensym`](clojure-analyzer-src-destructure-pattern_rs), [`repeat_while`](clojure-analyzer-src-loops_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `while_loop`
 
 **fn** · `pub(in ::loops)` · [lines 89–100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L89-L100)
@@ -110,3 +129,6 @@ fn while_loop(args: &[SForm], span: Span) -> Option<SForm>
 ```
 
 Expands `(while test body...)`; `None` without a test.
+
+**Used by** (1): `expand` in [loops.rs](clojure-analyzer-src-loops_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/loops.rs#L29))  
+**Calls** (5): [`repeat_while`](clojure-analyzer-src-loops_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

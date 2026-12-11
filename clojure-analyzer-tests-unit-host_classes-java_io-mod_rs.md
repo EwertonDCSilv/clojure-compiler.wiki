@@ -8,6 +8,11 @@
 
 Runtime characterization of the const stream descriptor and registry contract.
 
+## At a glance
+
+- **Defines:** 1 test
+- **Depends on:** [java_io.rs](clojure-analyzer-src-host_classes-java_io_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ fn pushback_stream_descriptor_matches_the_registered_native_view()
 ```
 
 Runtime construction preserves the registered stream's arity and inheritance.
+
+**Calls** (2): [`INPUT_STREAM`](clojure-analyzer-src-host_classes-java_io_rs), [`stream_class`](clojure-analyzer-src-host_classes-java_io_rs)

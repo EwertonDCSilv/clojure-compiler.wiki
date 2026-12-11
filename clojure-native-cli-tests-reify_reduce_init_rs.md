@@ -13,6 +13,10 @@ The JVM-matched results are covered by the conformance case
 diagnostic for an unsupported interface and the catchable error of reducing
 a reified `IReduceInit` without an init value.
 
+## At a glance
+
+- **Defines:** 1 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

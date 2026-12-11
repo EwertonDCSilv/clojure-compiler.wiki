@@ -27,6 +27,10 @@ curl and protoc. Runs on demand, not in CI.
 
 Usage: examples/protobuffer/equivalence-gate.sh [--native-bin PATH] [--out DIR]
 
+## At a glance
+
+- **Defines:** 9 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -63,6 +67,8 @@ port_in_use()
 
 *undocumented.*
 
+**Used by** (1): `start_servers` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L81))  
+
 ### `build_native`
 
 **shell function** · [lines 58–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L58-L65)
@@ -73,6 +79,8 @@ build_native()
 
 Build the native server. The CLI writes its temporary object next to the
 output name, so build inside the output directory with a bare name (#339).
+
+**Used by** (1): `(top level)` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L147](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L147))  
 
 ### `wait_ready`
 
@@ -94,6 +102,9 @@ start_servers()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L148))  
+**Calls** (1): [`port_in_use`](examples-protobuffer-equivalence-gate_sh)  
+
 ### `fetch`
 
 **shell function** · [lines 94–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L94-L98)
@@ -103,6 +114,8 @@ fetch()
 ```
 
 Fetch $3 with method $2 from port $1 into <out>/<port>-<name>.{h,bin}.
+
+**Used by** (1): `compare_route` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L112))  
 
 ### `normalized_headers`
 
@@ -115,6 +128,8 @@ normalized_headers()
 Print the status line and the compared headers in a case-insensitive,
 order-independent form.
 
+**Used by** (1): `compare_route` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L115))  
+
 ### `compare_route`
 
 **shell function** · [lines 110–133](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L110-L133)
@@ -125,6 +140,9 @@ compare_route()
 
 Compare one route between both runtimes; fail on any difference.
 
+**Used by** (1): `(top level)` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L149))  
+**Calls** (2): [`fetch`](examples-protobuffer-equivalence-gate_sh), [`normalized_headers`](examples-protobuffer-equivalence-gate_sh)  
+
 ### `decode_screens`
 
 **shell function** · [lines 136–145](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L136-L145)
@@ -134,3 +152,5 @@ decode_screens()
 ```
 
 Both runtimes must emit a payload that decodes with the published schema.
+
+**Used by** (1): `(top level)` in [equivalence-gate.sh](examples-protobuffer-equivalence-gate_sh) ([L152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/equivalence-gate.sh#L152))

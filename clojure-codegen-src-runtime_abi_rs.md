@@ -11,6 +11,12 @@ field per `cljn_*` entry point, declared once per compiled object by
 `declare_runtime`. Signatures here must match the corresponding
 `runtime/*.c` definitions exactly; nothing in this module changes them.
 
+## At a glance
+
+- **Defines:** 1 fn, 1 struct
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (4)
+- **Depends on:** [130_io.c](clojure-codegen-runtime-130_io_c) (53), [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (48), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (17), [85_writers.c](clojure-codegen-runtime-85_writers_c) (16), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (13), [160_server.c](clojure-codegen-runtime-160_server_c) (9), [90_print.c](clojure-codegen-runtime-90_print_c) (9), [95_strings.c](clojure-codegen-runtime-95_strings_c) (9), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (7), [97_string_builder.c](clojure-codegen-runtime-97_string_builder_c) (6), [70_transients.c](clojure-codegen-runtime-70_transients_c) (5), [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) (5) and 10 more files
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +35,8 @@ pub(crate) struct Runtime
 ```
 
 Cranelift imports for the C runtime ABI.
+
+**Used by** (4): `(top level)` in [lib.rs](clojure-codegen-src-lib_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L53)), `FnGen` in [lib.rs](clojure-codegen-src-lib_rs) ([L412](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L412)), `new` in [lib.rs](clojure-codegen-src-lib_rs) ([L448](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L448)), `declare_runtime` in [runtime_abi.rs](clojure-codegen-src-runtime_abi_rs) ([L262](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/runtime_abi.rs#L262))  
 
 | Member | Description |
 | --- | --- |
@@ -269,3 +277,6 @@ pub(crate) fn declare_runtime(m: &mut ObjectModule, ptr: types::Type) -> Runtime
 ```
 
 *undocumented.*
+
+**Used by** (1): `compile_object_with_options_and_stats` in [lib.rs](clojure-codegen-src-lib_rs) ([L182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L182))  
+**Calls** (225): [`cljn_throw`](clojure-codegen-runtime-100_exceptions_c), [`cljn_try`](clojure-codegen-runtime-100_exceptions_c), [`cljn_class_code`](clojure-codegen-runtime-105_class_hierarchy_c), [`cljn_class_isa`](clojure-codegen-runtime-105_class_hierarchy_c), [`cljn_const_register`](clojure-codegen-runtime-10_gc_c), [`cljn_gc_enter`](clojure-codegen-runtime-10_gc_c), [`cljn_global_get`](clojure-codegen-runtime-10_gc_c), [`cljn_global_set`](clojure-codegen-runtime-10_gc_c), [`cljn_multi_call`](clojure-codegen-runtime-110_multimethods_c), [`cljn_multi_register`](clojure-codegen-runtime-110_multimethods_c), [`cljn_bget`](clojure-codegen-runtime-130_io_c), [`cljn_byte_input_p`](clojure-codegen-runtime-130_io_c), [`cljn_byte_input_stream`](clojure-codegen-runtime-130_io_c), [`cljn_byte_output_p`](clojure-codegen-runtime-130_io_c), [`cljn_byte_output_stream`](clojure-codegen-runtime-130_io_c), [`cljn_bytes`](clojure-codegen-runtime-130_io_c), [`cljn_bytes_of_vec`](clojure-codegen-runtime-130_io_c), [`cljn_bytes_to_string`](clojure-codegen-runtime-130_io_c), [`cljn_bytes_to_vec`](clojure-codegen-runtime-130_io_c), [`cljn_close`](clojure-codegen-runtime-130_io_c) and 205 more

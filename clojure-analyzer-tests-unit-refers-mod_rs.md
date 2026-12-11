@@ -8,6 +8,11 @@
 
 Unit tests for `:refer`/`:use` collection.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (5), [refers.rs](clojure-analyzer-src-refers_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -30,6 +35,9 @@ fn refers_of(source: &str) -> NamespaceRefers
 
 *undocumented.*
 
+**Calls** (3): [`NamespaceRefers`](clojure-analyzer-src-refers_rs), [`form_refers`](clojure-analyzer-src-refers_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (4): `require_refer_lists_names_and_refer_all_whole_namespaces` in [mod.rs](clojure-analyzer-tests-unit-refers-mod_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L13)), `use_refers_everything_unless_only_lists_names` in [mod.rs](clojure-analyzer-tests-unit-refers-mod_rs) ([L22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L22)), `other_forms_and_clauses_refer_nothing` in [mod.rs](clojure-analyzer-tests-unit-refers-mod_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L29)), `import_specs_map_short_class_names_to_full_names` in [mod.rs](clojure-analyzer-tests-unit-refers-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L36))  
+
 ### `require_refer_lists_names_and_refer_all_whole_namespaces`
 
 **test** · `private` · [lines 11–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L11-L18)
@@ -39,6 +47,8 @@ fn require_refer_lists_names_and_refer_all_whole_namespaces()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`refers_of`](clojure-analyzer-tests-unit-refers-mod_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `use_refers_everything_unless_only_lists_names`
 
@@ -50,6 +60,8 @@ fn use_refers_everything_unless_only_lists_names()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`refers_of`](clojure-analyzer-tests-unit-refers-mod_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `other_forms_and_clauses_refer_nothing`
 
 **test** · `private` · [lines 28–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L28-L32)
@@ -60,6 +72,8 @@ fn other_forms_and_clauses_refer_nothing()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`NamespaceRefers`](clojure-analyzer-src-refers_rs), [`refers_of`](clojure-analyzer-tests-unit-refers-mod_rs)  
+
 ### `import_specs_map_short_class_names_to_full_names`
 
 **test** · `private` · [lines 35–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/refers/mod.rs#L35-L51)
@@ -69,3 +83,5 @@ fn import_specs_map_short_class_names_to_full_names()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`refers_of`](clojure-analyzer-tests-unit-refers-mod_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)

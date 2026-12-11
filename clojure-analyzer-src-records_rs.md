@@ -21,6 +21,13 @@ being `nil`, then associates every entry of `m`, so extra keys are kept as on
 the JVM. Unreferenced factories are not generated, so programs that do not use
 them compile exactly as before.
 
+## At a glance
+
+- **Defines:** 7 fn
+- **Used by:** [top_level.rs](clojure-analyzer-src-top_level_rs) (2)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (19), [lib.rs](clojure-span-src-lib_rs) (14), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (1), [top_level.rs](clojure-analyzer-src-top_level_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-records-mod_rs) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -45,6 +52,10 @@ pub(crate) fn split_inline_impls(forms: &[SForm]) -> Vec<SForm>
 
 `forms` with every `defrecord` carrying inline implementations split in two.
 
+**Used by** (1): `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L59))  
+**Calls** (2): [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (2): `split_source` in [mod.rs](clojure-analyzer-tests-unit-records-mod_rs) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L7)), `factories` in [mod.rs](clojure-analyzer-tests-unit-records-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L34))  
+
 ### `with_map_factories`
 
 **fn** · `pub(crate)` · [lines 36–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L36-L50)
@@ -58,6 +69,10 @@ whose factory some form mentions, qualified or not.
 
 Must run after `split_inline_impls`, which leaves only plain records.
 
+**Used by** (1): `analyze_expanded` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L59))  
+**Calls** (6): [`collect_factory_names`](clojure-analyzer-src-records_rs), [`map_factory`](clojure-analyzer-src-records_rs), [`match_defrecord`](clojure-analyzer-src-top_level_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `factories` in [mod.rs](clojure-analyzer-tests-unit-records-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/records/mod.rs#L34))  
+
 ### `collect_factory_names`
 
 **fn** · `pub(in ::records)` · [lines 53–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L53-L69)
@@ -67,6 +82,9 @@ fn collect_factory_names(form: &SForm, used: &mut HashSet<String>)
 ```
 
 Adds to `used` the name of every `map->...` symbol in `form`, ignoring its namespace.
+
+**Used by** (1): `with_map_factories` in [records.rs](clojure-analyzer-src-records_rs) ([L40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L40))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `map_factory`
 
@@ -78,6 +96,9 @@ fn map_factory(name: &str, fields: &[String], span: Span) -> SForm
 
 `(defn map->Name `m` (reduce-kv (fn [r k v] (assoc r k v)) (->Name (get m :f) ...) m))`.
 
+**Used by** (1): `with_map_factories` in [records.rs](clojure-analyzer-src-records_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L45))  
+**Calls** (7): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
+
 ### `split`
 
 **fn** · `pub(in ::records)` · [lines 99–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L99-L123)
@@ -87,6 +108,8 @@ fn split(form: &SForm) -> Option<(SForm, SForm)>
 ```
 
 The plain record and its `extend-type`, or `None` for other forms.
+
+**Calls** (6): [`method_with_fields`](clojure-analyzer-src-records_rs), [`Spanned`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `sym`
 
@@ -98,6 +121,8 @@ fn sym(text: &str, span: Span) -> SForm
 
 *undocumented.*
 
+**Calls** (4): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `method_with_fields`
 
 **fn** · `pub(in ::records)` · [lines 130–163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L130-L163)
@@ -107,3 +132,6 @@ fn method_with_fields(method: &[SForm], fields: &[SForm], span: Span) -> Option<
 ```
 
 `(m [this args] body)` → `(m [p0 p1] (let [field (get p0 :field) ... this p0 args p1] body))`.
+
+**Used by** (1): `split` in [records.rs](clojure-analyzer-src-records_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/records.rs#L117))  
+**Calls** (10): [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)

@@ -15,6 +15,12 @@ existing source at character boundaries. Nesting is bounded by
 
 fuzzing target.
 
+## At a glance
+
+- **Defines:** 11 fn
+- **Entry points** (public or exported): `new`, `next`, `below`, `chance`, `pick`, `generate`, `mutate`
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (4), [reader_conditional.rs](clojure-reader-src-reader_conditional_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -84,6 +90,8 @@ pub fn pick<'a, T>(&mut self, items: &'a [T]) -> &'a T
 
 Returns one element of `items`, which must not be empty.
 
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+
 ### `generate`
 
 **fn** · `pub` · [lines 213–223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L213-L223)
@@ -93,6 +101,8 @@ pub fn generate(rng: &mut Rng) -> String
 ```
 
 Generates one source text of up to a few hundred characters.
+
+**Calls** (2): [`push_form`](clojure-reader-tests-fuzz-generator_rs), [`truncate_at_char`](clojure-reader-tests-fuzz-generator_rs)  
 
 ### `push_form`
 
@@ -104,6 +114,9 @@ fn push_form(rng: &mut Rng, depth: usize, out: &mut String)
 
 Appends one generated form, nested at most `MAX_DEPTH` levels below `depth`.
 
+**Calls** (2): [`push_collection`](clojure-reader-tests-fuzz-generator_rs), [`random_scalar`](clojure-reader-tests-fuzz-generator_rs)  
+**Exercised by tests** (3): `generate` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L216)), `push_collection` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L248](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L248)), `mutate` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L277](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L277))  
+
 ### `push_collection`
 
 **fn** · `private` · [lines 241–253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L241-L253)
@@ -113,6 +126,9 @@ fn push_collection(rng: &mut Rng, depth: usize, out: &mut String)
 ```
 
 Appends a collection with zero to four generated children.
+
+**Calls** (1): [`push_form`](clojure-reader-tests-fuzz-generator_rs)  
+**Exercised by tests** (1): `push_form` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L234))  
 
 ### `random_scalar`
 
@@ -124,6 +140,8 @@ fn random_scalar(rng: &mut Rng) -> char
 
 Returns a random Unicode scalar value from any plane.
 
+**Exercised by tests** (1): `push_form` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L236](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L236))  
+
 ### `truncate_at_char`
 
 **fn** · `private` · [lines 262–267](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L262-L267)
@@ -134,6 +152,9 @@ fn truncate_at_char(rng: &mut Rng, text: &mut String)
 
 Cuts `text` at a random character boundary, like a fragment of a stream.
 
+**Calls** (2): [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `generate` in [generator.rs](clojure-reader-tests-fuzz-generator_rs) ([L220](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L220))  
+
 ### `mutate`
 
 **fn** · `pub` · [lines 270–293](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/fuzz/generator.rs#L270-L293)
@@ -143,3 +164,5 @@ pub fn mutate(rng: &mut Rng, source: &str) -> String
 ```
 
 Applies one to three random edits to `source` at character boundaries.
+
+**Calls** (3): [`splice`](clojure-reader-src-reader_conditional_rs), [`push_form`](clojure-reader-tests-fuzz-generator_rs), [`len`](clojure-span-src-lib_rs)

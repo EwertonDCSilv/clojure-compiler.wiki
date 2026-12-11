@@ -8,6 +8,10 @@
 
 Native CLI syntax-quote reading and scalar execution contracts.
 
+## At a glance
+
+- **Defines:** 1 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

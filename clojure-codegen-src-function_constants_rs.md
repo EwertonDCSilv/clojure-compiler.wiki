@@ -17,6 +17,12 @@ keeps one identity, as on the JVM, where `(identical? f f)` is true. A `fn`
 literal anywhere else, or one with captures, still builds a new object at
 each evaluation. GC: a cached value is a permanent root of the cache.
 
+## At a glance
+
+- **Defines:** 4 method
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (2)
+- **Depends on:** [lib.rs](clojure-codegen-src-lib_rs) (5), [ast.rs](clojure-analyzer-src-ast_rs) (1), [constants.rs](clojure-codegen-src-constants_rs) (1), [symbols.rs](clojure-codegen-src-symbols_rs) (1), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +45,9 @@ pub(crate) fn gen_fn_ref(&mut self, name: &str) -> CValue
 Loads the cached value of top-level function `name` used as a value and
 pushes it as a temporary root, like every value-producing form.
 
+**Used by** (1): `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1469](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1469))  
+**Calls** (2): [`function_constant`](clojure-codegen-src-function_constants_rs), [`gc_push_val`](clojure-codegen-src-lib_rs)  
+
 ### `crate::FnGen::spill_call_arg`
 
 **method** · `pub(crate)` · in `impl crate::FnGen` · [lines 37–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L37-L50)
@@ -55,6 +64,9 @@ exposes its function argument.
 
 Propagates operand lowering failures.
 
+**Used by** (1): `gen_call` in [lib.rs](clojure-codegen-src-lib_rs) ([L2113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2113))  
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`hides_function_argument`](clojure-codegen-src-constants_rs), [`function_constant`](clojure-codegen-src-function_constants_rs), [`gc_push_val`](clojure-codegen-src-lib_rs), [`spill_arg`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)  
+
 ### `crate::FnGen::function_constant`
 
 **method** · `pub(in ::function_constants)` · in `impl crate::FnGen` · [lines 55–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L55-L60)
@@ -67,6 +79,9 @@ Loads, or builds and caches, the capture-free value of generated
 function `function` with callable `arity`. Builds a fresh value at each
 evaluation once the cache is full. Does not push the result.
 
+**Used by** (2): `gen_fn_ref` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L25)), `spill_call_arg` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L44))  
+**Calls** (2): [`build_function`](clojure-codegen-src-function_constants_rs), [`cached_constant`](clojure-codegen-src-symbols_rs)  
+
 ### `crate::FnGen::build_function`
 
 **method** · `pub(in ::function_constants)` · in `impl crate::FnGen` · [lines 63–71](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L63-L71)
@@ -76,3 +91,6 @@ fn build_function(&mut self, function: &str, arity: usize) -> CValue
 ```
 
 Builds a new zero-capture `Fn` object for `function`.
+
+**Used by** (1): `function_constant` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L57))  
+**Calls** (2): [`call3`](clojure-codegen-src-lib_rs), [`func_addr`](clojure-codegen-src-lib_rs)

@@ -10,6 +10,10 @@ Conditional, threading and `condp` macros, `declare` and variadic `comp` (#226).
 
 The expected output was produced by Clojure/JVM 1.12.5 from the same fixture.
 
+## At a glance
+
+- **Defines:** 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

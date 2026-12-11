@@ -8,6 +8,12 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 3 defn
+- **Entry points** (public or exported): `create-router-connector`, `path-segments`, `dispatch`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (2), [string.clj](stdlib-clojure-string_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -38,6 +44,8 @@
 
 *undocumented.*
 
+**Calls** (2): [`vec`](clojure-native-cli-src-core_compiled_clj), [`split`](stdlib-clojure-string_clj)  
+
 ### `dispatch`
 
 **defn** · `public` · [lines 13–42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/connector.clj#L13-L42)
@@ -47,3 +55,5 @@
 ```
 
 *undocumented.*
+
+**Calls** (1): [`seq`](clojure-native-cli-src-core_compiled_clj)

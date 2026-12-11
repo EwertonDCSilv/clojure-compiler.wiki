@@ -9,6 +9,10 @@
 Diagnostics locate lines ended by LF, CR, or CRLF, as Clojure's
 `LineNumberingPushbackReader` does.
 
+## At a glance
+
+- **Defines:** 2 fn, 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +43,8 @@ fn read_failure(path: &PathBuf) -> String
 
 Reads `path` and returns the diagnostic output of the failed read.
 
+**Exercised by tests** (1): `diagnostics_in_cr_only_and_crlf_sources_point_at_the_right_line` in [diagnostic_lines.rs](clojure-native-cli-tests-diagnostic_lines_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/diagnostic_lines.rs#L36))  
+
 ### `diagnostics_in_cr_only_and_crlf_sources_point_at_the_right_line`
 
 **test** · `private` · [lines 32–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/diagnostic_lines.rs#L32-L44)
@@ -48,3 +54,5 @@ fn diagnostics_in_cr_only_and_crlf_sources_point_at_the_right_line()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`read_failure`](clojure-native-cli-tests-diagnostic_lines_rs)

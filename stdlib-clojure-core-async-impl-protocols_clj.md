@@ -15,6 +15,11 @@ are host-class registry entries (ADR-0021) that every channel is an instance
 of; the JVM protocols themselves (`take!`, `put!`, `close!` on ports, handlers
 and buffers) are not defined, so `satisfies?` on them does not resolve.
 
+## At a glance
+
+- **Defines:** 1 def
+- **Used by:** [async.clj](stdlib-clojure-core-async_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -32,3 +37,5 @@ and buffers) are not defined, so `satisfies?` on them does not resolve.
 ```
 
 The most pending puts, or pending takes, one channel accepts, as on the JVM.
+
+**Used by** (1): `check-pending` in [async.clj](stdlib-clojure-core-async_clj) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/clojure/core/async.clj#L117))

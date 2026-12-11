@@ -8,6 +8,10 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 1 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |

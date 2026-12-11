@@ -12,6 +12,10 @@ The `noisy` macro reads a JVM property and an environment variable while the
 build expands, as `io.pedestal.internal/*suppress?*` does. The expected output was produced by Clojure/JVM 1.12.5
 with the variable unset.
 
+## At a glance
+
+- **Defines:** 3 fn, 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

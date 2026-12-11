@@ -8,6 +8,11 @@
 
 Unit tests for reflection.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+- **Depends on:** [reflection.rs](clojure-analyzer-src-reflection_rs) (4), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,9 @@ fn forms(source: &str) -> Vec<SForm>
 
 *undocumented.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (3): `programs_without_reflection_get_no_table` in [mod.rs](clojure-analyzer-tests-unit-reflection-mod_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reflection/mod.rs#L11)), `the_table_lists_every_namespace_and_top_level_definition` in [mod.rs](clojure-analyzer-tests-unit-reflection-mod_rs) ([L16](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reflection/mod.rs#L16)), `substitute_replaces_only_the_placeholder` in [mod.rs](clojure-analyzer-tests-unit-reflection-mod_rs) ([L31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reflection/mod.rs#L31))  
+
 ### `programs_without_reflection_get_no_table`
 
 **test** · `private` · [lines 10–12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reflection/mod.rs#L10-L12)
@@ -38,6 +46,8 @@ fn programs_without_reflection_get_no_table()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`table_forms`](clojure-analyzer-src-reflection_rs), [`forms`](clojure-analyzer-tests-unit-reflection-mod_rs)  
 
 ### `the_table_lists_every_namespace_and_top_level_definition`
 
@@ -49,6 +59,8 @@ fn the_table_lists_every_namespace_and_top_level_definition()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`table_forms`](clojure-analyzer-src-reflection_rs), [`table_source`](clojure-analyzer-src-reflection_rs), [`forms`](clojure-analyzer-tests-unit-reflection-mod_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `substitute_replaces_only_the_placeholder`
 
 **test** · `private` · [lines 30–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/reflection/mod.rs#L30-L37)
@@ -58,3 +70,5 @@ fn substitute_replaces_only_the_placeholder()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`substitute`](clojure-analyzer-src-reflection_rs), [`forms`](clojure-analyzer-tests-unit-reflection-mod_rs)

@@ -8,6 +8,11 @@
 
 Unit tests for prim_values.rs.
 
+## At a glance
+
+- **Defines:** 4 test
+- **Depends on:** [prim_values.rs](clojure-analyzer-src-prim_values_rs) (5), [lib.rs](clojure-span-src-lib_rs) (4), [ast.rs](clojure-analyzer-src-ast_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (3), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@ fn every_variadic_source_reads_as_one_fn_form()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`Prim`](clojure-analyzer-src-ast_rs), [`variadic_value_source`](clojure-analyzer-src-prim_values_rs), [`read_all`](clojure-reader-src-lib_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `respan_moves_every_node_to_the_use_site`
 
 **test** · `private` · [lines 34–45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/prim_values/mod.rs#L34-L45)
@@ -38,6 +45,8 @@ fn respan_moves_every_node_to_the_use_site()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`respan`](clojure-analyzer-src-prim_values_rs), [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `conj_outside_arity_two_rewrites_to_binary_calls`
 
@@ -49,6 +58,8 @@ fn conj_outside_arity_two_rewrites_to_binary_calls()
 
 *test; its name states the checked behavior.*
 
+**Calls** (6): [`Prim`](clojure-analyzer-src-ast_rs), [`conj_call_form`](clojure-analyzer-src-prim_values_rs), [`variadic_value_source`](clojure-analyzer-src-prim_values_rs), [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs)  
+
 ### `only_chained_comparisons_outside_arity_two_call_the_variadic_function`
 
 **test** · `private` · [lines 63–74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/prim_values/mod.rs#L63-L74)
@@ -58,3 +69,5 @@ fn only_chained_comparisons_outside_arity_two_call_the_variadic_function()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Prim`](clojure-analyzer-src-ast_rs), [`calls_variadic_comparison`](clojure-analyzer-src-prim_values_rs)

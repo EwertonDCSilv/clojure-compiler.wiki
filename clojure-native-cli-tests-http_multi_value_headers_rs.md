@@ -13,6 +13,11 @@ A response header whose value is a vector of strings, such as several
 order and at the name's lexical position. An empty vector, a non-string
 element or an element with CR, LF or NUL throws `:invalid-header`.
 
+## At a glance
+
+- **Defines:** 1 fn, 2 test
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -33,6 +38,8 @@ fn run(name: &str, source: &str, env: &[(&str, &str)]) -> String
 
 Builds `source` in an isolated directory, runs it with `env` and returns its
 stdout; the build and the run must both succeed.
+
+**Calls** (1): [`iter`](clojure-value-src-lib_rs)  
 
 ### `vector_header_values_emit_one_line_per_element`
 

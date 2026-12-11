@@ -8,6 +8,12 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 3 defn
+- **Entry points** (public or exported): `factorial`, `fib`, `-main`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -28,6 +34,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [demo.clj](examples-demo_clj) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L13))  
+
 ### `fib`
 
 **defn** · `public` · [lines 9–10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/demo.clj#L9-L10)
@@ -47,3 +55,5 @@
 ```
 
 *undocumented.*
+
+**Calls** (3): [`factorial`](examples-demo_clj), [`even?`](clojure-native-cli-src-core_compiled_clj), [`range`](clojure-native-cli-src-core_compiled_clj)

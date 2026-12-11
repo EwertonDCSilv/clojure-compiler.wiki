@@ -22,6 +22,12 @@ Semantics follow Clojure/JVM 1.12.5: `str` conversion of the subject, Java
 `Pattern.split` for `split`. Case mapping is Unicode's default mapping, as
 Java's `toLowerCase`/`toUpperCase` in the root locale.
 
+## At a glance
+
+- **Defines:** 2 const, 24 fn, 1 type
+- **Used by:** [primitives.rs](clojure-interp-src-primitives_rs) (2), [gensym.rs](clojure-interp-src-gensym_rs) (1), [host.rs](clojure-interp-src-host_rs) (1), [lib.rs](clojure-interp-src-lib_rs) (1), [to_form.rs](clojure-interp-src-to_form_rs) (1)
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (39), [lib.rs](clojure-span-src-lib_rs) (8), [pattern.rs](clojure-interp-src-pattern_rs) (5), [lib.rs](clojure-interp-src-lib_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -66,6 +72,8 @@ pub const STRINGS_CLJ: &str
 
 Bootstrap source of `clojure.string/replace`.
 
+**Used by** (1): `load_bootstrap` in [strings.rs](clojure-interp-src-strings_rs) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L60))  
+
 ### `Native`
 
 **type** · `pub(in ::strings)` · [lines 25–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L25)
@@ -75,6 +83,9 @@ type Native = fn(&[Value]) -> Result<Value, String>;
 ```
 
 *undocumented.*
+
+**Used by** (7): `install` in [host.rs](clojure-interp-src-host_rs) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L26)), `invoke` in [lib.rs](clojure-interp-src-lib_rs) ([L557](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L557)), `install_fn` in [primitives.rs](clojure-interp-src-primitives_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/primitives.rs#L46)), `install` in [primitives.rs](clojure-interp-src-primitives_rs) ([L186](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/primitives.rs#L186)), `QUALIFIED` in [strings.rs](clojure-interp-src-strings_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L28)), `install` in [strings.rs](clojure-interp-src-strings_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L44)), `value_to_form` in [to_form.rs](clojure-interp-src-to_form_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/to_form.rs#L42))  
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `QUALIFIED`
 
@@ -86,6 +97,9 @@ const QUALIFIED: [(&str, Native); 10]
 
 The natives installed under qualified names.
 
+**Used by** (1): `install` in [strings.rs](clojure-interp-src-strings_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L43))  
+**Calls** (1): [`Native`](clojure-interp-src-strings_rs)  
+
 ### `install`
 
 **fn** · `pub(crate)` · [lines 42–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L42-L51)
@@ -95,6 +109,8 @@ pub(crate) fn install(it: &mut Interp)
 ```
 
 Installs the `clojure.string` natives and the internal helpers of `replace`.
+
+**Calls** (6): [`Interp`](clojure-interp-src-lib_rs), [`Native`](clojure-interp-src-strings_rs), [`QUALIFIED`](clojure-interp-src-strings_rs), [`NativeFn`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `load_bootstrap`
 
@@ -110,6 +126,9 @@ Evaluates `STRINGS_CLJ` and stores it as `clojure.string/replace`.
 
 Returns the evaluation message of the embedded source.
 
+**Used by** (1): `with_core_and_gensym` in [gensym.rs](clojure-interp-src-gensym_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/gensym.rs#L46))  
+**Calls** (3): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`STRINGS_CLJ`](clojure-interp-src-strings_rs)  
+
 ### `str_of`
 
 **fn** · `pub(in ::strings)` · [lines 67–73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L67-L73)
@@ -119,6 +138,9 @@ fn str_of(value: &Value) -> String
 ```
 
 `str` conversion: nil is empty, a regex is its source.
+
+**Used by** (4): `lower_case` in [strings.rs](clojure-interp-src-strings_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L92)), `upper_case` in [strings.rs](clojure-interp-src-strings_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L97)), `join` in [strings.rs](clojure-interp-src-strings_rs) ([L136](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L136)), `regex_expand` in [strings.rs](clojure-interp-src-strings_rs) ([L275](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L275))  
+**Calls** (2): [`Value`](clojure-value-src-lib_rs), [`print_str`](clojure-value-src-lib_rs)  
 
 ### `arity`
 
@@ -130,6 +152,8 @@ fn arity<'a, const N: usize>(name: &str, args: &'a [Value]) -> Result<&'a [Value
 
 *undocumented.*
 
+**Calls** (2): [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `string`
 
 **fn** · `pub(in ::strings)` · [lines 80–88](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L80-L88)
@@ -139,6 +163,8 @@ fn string<'a>(name: &str, value: &'a Value) -> Result<&'a str, String>
 ```
 
 *undocumented.*
+
+**Calls** (2): [`Value`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
 
 ### `lower_case`
 
@@ -150,6 +176,8 @@ fn lower_case(args: &[Value]) -> Result<Value, String>
 
 *undocumented.*
 
+**Calls** (3): [`str_of`](clojure-interp-src-strings_rs), [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `upper_case`
 
 **fn** · `pub(in ::strings)` · [lines 95–98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L95-L98)
@@ -159,6 +187,8 @@ fn upper_case(args: &[Value]) -> Result<Value, String>
 ```
 
 *undocumented.*
+
+**Calls** (3): [`str_of`](clojure-interp-src-strings_rs), [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
 
 ### `trim`
 
@@ -170,6 +200,8 @@ fn trim(args: &[Value]) -> Result<Value, String>
 
 `trim` removes Unicode whitespace at both ends, as `clojure.string/trim`.
 
+**Calls** (2): [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `blank`
 
 **fn** · `pub(in ::strings)` · [lines 106–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L106-L113)
@@ -179,6 +211,8 @@ fn blank(args: &[Value]) -> Result<Value, String>
 ```
 
 *undocumented.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `affix`
 
@@ -190,6 +224,9 @@ fn affix(name: &str, args: &[Value], test: fn(&str, &str) -> bool) -> Result<Val
 
 *undocumented.*
 
+**Used by** (3): `starts_with` in [strings.rs](clojure-interp-src-strings_rs) ([L121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L121)), `ends_with` in [strings.rs](clojure-interp-src-strings_rs) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L125)), `includes` in [strings.rs](clojure-interp-src-strings_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L129))  
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `starts_with`
 
 **fn** · `pub(in ::strings)` · [lines 120–122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L120-L122)
@@ -199,6 +236,8 @@ fn starts_with(args: &[Value]) -> Result<Value, String>
 ```
 
 *undocumented.*
+
+**Calls** (2): [`affix`](clojure-interp-src-strings_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `ends_with`
 
@@ -210,6 +249,8 @@ fn ends_with(args: &[Value]) -> Result<Value, String>
 
 *undocumented.*
 
+**Calls** (2): [`affix`](clojure-interp-src-strings_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `includes`
 
 **fn** · `pub(in ::strings)` · [lines 128–130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L128-L130)
@@ -219,6 +260,8 @@ fn includes(args: &[Value]) -> Result<Value, String>
 ```
 
 *undocumented.*
+
+**Calls** (2): [`affix`](clojure-interp-src-strings_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `join`
 
@@ -230,6 +273,8 @@ fn join(args: &[Value]) -> Result<Value, String>
 
 `(join coll)` and `(join separator coll)`; each element is `str`-converted.
 
+**Calls** (8): [`seq_items`](clojure-interp-src-lib_rs), [`str_of`](clojure-interp-src-strings_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
+
 ### `compiled`
 
 **fn** · `pub(in ::strings)` · [lines 150–158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L150-L158)
@@ -240,6 +285,9 @@ fn compiled(name: &str, value: &Value) -> Result<Pattern, String>
 
 *undocumented.*
 
+**Used by** (2): `split` in [strings.rs](clojure-interp-src-strings_rs) ([L179](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L179)), `regex_segments` in [strings.rs](clojure-interp-src-strings_rs) ([L233](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L233))  
+**Calls** (3): [`Pattern`](clojure-interp-src-pattern_rs), [`Value`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
+
 ### `slice`
 
 **fn** · `pub(in ::strings)` · [lines 160–162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L160-L162)
@@ -249,6 +297,9 @@ fn slice(text: &[char], start: usize, end: usize) -> Value
 ```
 
 *undocumented.*
+
+**Used by** (3): `split_pieces` in [strings.rs](clojure-interp-src-strings_rs) ([L197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L197)), `regex_segments` in [strings.rs](clojure-interp-src-strings_rs) ([L241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L241)), `groups_value` in [strings.rs](clojure-interp-src-strings_rs) ([L252](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L252))  
+**Calls** (3): [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
 
 ### `split`
 
@@ -262,6 +313,8 @@ fn split(args: &[Value]) -> Result<Value, String>
 semantics: no leading empty piece for a zero-width match at the start, at
 most `limit` pieces when positive, trailing empties removed when zero.
 
+**Calls** (4): [`compiled`](clojure-interp-src-strings_rs), [`split_pieces`](clojure-interp-src-strings_rs), [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `split_pieces`
 
 **fn** · `pub(in ::strings)` · [lines 183–210](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L183-L210)
@@ -271,6 +324,9 @@ fn split_pieces(pattern: &Pattern, text: &[char], limit: i64) -> Vec<Value>
 ```
 
 *undocumented.*
+
+**Used by** (1): `split` in [strings.rs](clojure-interp-src-strings_rs) ([L179](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L179))  
+**Calls** (5): [`Pattern`](clojure-interp-src-pattern_rs), [`find_all`](clojure-interp-src-pattern_rs), [`slice`](clojure-interp-src-strings_rs), [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
 
 ### `replace_all`
 
@@ -283,6 +339,8 @@ fn replace_all(args: &[Value]) -> Result<Value, String>
 Literal replacement of every occurrence (`String.replace` of a
 `CharSequence` or `char` pattern).
 
+**Calls** (2): [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `is_regex`
 
 **fn** · `pub(in ::strings)` · [lines 224–226](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L224-L226)
@@ -292,6 +350,8 @@ fn is_regex(args: &[Value]) -> Result<Value, String>
 ```
 
 *undocumented.*
+
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
 
 ### `regex_segments`
 
@@ -305,6 +365,8 @@ fn regex_segments(args: &[Value]) -> Result<Value, String>
 match as a vector of the whole match and its groups (nil when a group did
 not participate), in order.
 
+**Calls** (6): [`find_all`](clojure-interp-src-pattern_rs), [`compiled`](clojure-interp-src-strings_rs), [`groups_value`](clojure-interp-src-strings_rs), [`slice`](clojure-interp-src-strings_rs), [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `groups_value`
 
 **fn** · `pub(in ::strings)` · [lines 249–255](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L249-L255)
@@ -314,6 +376,9 @@ fn groups_value(text: &[char], found: &Match) -> Value
 ```
 
 *undocumented.*
+
+**Used by** (1): `regex_segments` in [strings.rs](clojure-interp-src-strings_rs) ([L242](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L242))  
+**Calls** (5): [`Match`](clojure-interp-src-pattern_rs), [`slice`](clojure-interp-src-strings_rs), [`map`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `regex_expand`
 
@@ -327,6 +392,8 @@ fn regex_expand(args: &[Value]) -> Result<Value, String>
 `$n` inserts group `n` (more digits while the group exists) and `\c`
 inserts `c` literally.
 
+**Calls** (5): [`group_reference`](clojure-interp-src-strings_rs), [`str_of`](clojure-interp-src-strings_rs), [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `group_reference`
 
 **fn** · `pub(in ::strings)` · [lines 284–305](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L284-L305)
@@ -339,3 +406,5 @@ fn group_reference(
 ```
 
 Reads the group number after `$`, extending it while the group exists.
+
+**Used by** (1): `regex_expand` in [strings.rs](clojure-interp-src-strings_rs) ([L274](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/strings.rs#L274))

@@ -20,6 +20,13 @@ and `0` keep the decimal path of the reader.
 Values are `i64`. Clojure reads a larger value as a BigInt; this reader
 rejects it instead of approximating it (`literal.bigint`, #14).
 
+## At a glance
+
+- **Defines:** 1 const, 2 enum, 5 fn, 5 method, 1 struct
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (6), [lib.rs](clojure-diagnostics-src-lib_rs) (3)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) (11)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -51,6 +58,8 @@ const RADIXES: RangeInclusive<u32>
 
 The radixes an explicit `NrDIGITS` literal may name.
 
+**Used by** (1): `value` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L81))  
+
 ### `RadixError`
 
 **enum** · `pub(in ::integer_literal)` · [lines 25–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L25-L36)
@@ -60,6 +69,9 @@ enum RadixError
 ```
 
 Why a token written in a radix form has no `i64` value.
+
+**Used by** (5): `value` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L80)), `radix_error` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L125)), `parse_radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L161)), `match_radix_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L168)), `match_octal` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L180))  
+**Exercised by tests** (4): `n_is_a_digit_in_an_explicit_radix_and_a_suffix_otherwise` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L38)), `values_beyond_i64_are_out_of_range` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L79)), `an_invalid_digit_is_reported_before_an_overflow` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L90](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L90)), `malformed_radix_literals_are_rejected` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L97))  
 
 | Member | Description |
 | --- | --- |
@@ -78,6 +90,8 @@ enum Sign
 ```
 
 The sign written before an integer literal.
+
+**Used by** (3): `(top level)` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L45)), `value` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L80)), `parse_radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L162](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L162))  
 
 | Member | Description |
 | --- | --- |
@@ -114,6 +128,8 @@ struct RadixDigits<'a>
 
 The digits of a radix literal, before validation and range checks.
 
+**Used by** (5): `(top level)` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L74](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L74)), `match_radix_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L168](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L168)), `match_octal` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L180)), `match_suffixed_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L188](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L188)), `match_explicit_radix` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L207))  
+
 | Member | Description |
 | --- | --- |
 | `radix` | 16, 8, or the radix written before `r`, which may be out of range. |
@@ -134,6 +150,9 @@ BigInt.
 Every digit is checked before the value is computed, so an invalid
 digit is reported before an overflow, as `java.math.BigInteger` does.
 
+**Used by** (1): `parse_radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L164))  
+**Calls** (4): [`RADIXES`](clojure-reader-src-integer_literal_rs), [`RadixError`](clojure-reader-src-integer_literal_rs), [`Sign`](clojure-reader-src-integer_literal_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `crate::Reader::radix_integer`
 
 **method** · `pub(crate)` · in `impl crate::Reader` · [lines 119–122](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L119-L122)
@@ -153,6 +172,9 @@ The inner result is E0022 over `span` for a leading zero before a
 non-octal digit, a radix outside 2 through 36, or a digit outside the
 radix, and E0021 for a value outside `i64` or a BigInt suffix.
 
+**Used by** (1): `parse_number` in [lib.rs](clojure-reader-src-lib_rs) ([L540](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L540))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`parse_radix_integer`](clojure-reader-src-integer_literal_rs), [`radix_error`](clojure-reader-src-integer_literal_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `crate::Reader::radix_error`
 
 **method** · `pub(in ::integer_literal)` · in `impl crate::Reader` · [lines 125–155](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L125-L155)
@@ -162,6 +184,9 @@ fn radix_error(&self, tok: &str, error: RadixError, span: Span) -> Diagnostic
 ```
 
 Builds the diagnostic for a radix literal without an `i64` value.
+
+**Used by** (1): `radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L121))  
+**Calls** (4): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`with_help`](clojure-diagnostics-src-lib_rs), [`RadixError`](clojure-reader-src-integer_literal_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `parse_radix_integer`
 
@@ -175,6 +200,10 @@ Parses `tok` when it is written in a radix form of `intPat`.
 
 Returns `None` for every other token, including decimal integers and `0`.
 
+**Used by** (1): `radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L120))  
+**Calls** (4): [`RadixError`](clojure-reader-src-integer_literal_rs), [`Sign`](clojure-reader-src-integer_literal_rs), [`match_radix_digits`](clojure-reader-src-integer_literal_rs), [`value`](clojure-reader-src-integer_literal_rs)  
+**Exercised by tests** (7): `reads_hexadecimal_octal_and_explicit_radix_values` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L28)), `n_is_a_digit_in_an_explicit_radix_and_a_suffix_otherwise` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L34)), `values_reach_both_i64_limits` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L61)), `values_beyond_i64_are_out_of_range` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L78)), `an_invalid_digit_is_reported_before_an_overflow` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L89)), `malformed_radix_literals_are_rejected` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L107)), `other_tokens_are_left_to_the_decimal_path` in [mod.rs](clojure-reader-tests-unit-integer_literal-mod_rs) ([L117](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/integer_literal/mod.rs#L117))  
+
 ### `match_radix_digits`
 
 **fn** · `pub(in ::integer_literal)` · [lines 168–176](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L168-L176)
@@ -184,6 +213,9 @@ fn match_radix_digits(body: &str) -> Option<Result<RadixDigits<'_>, RadixError>>
 ```
 
 Matches an unsigned token body against the radix alternatives of `intPat`.
+
+**Used by** (1): `parse_radix_integer` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L163))  
+**Calls** (6): [`RadixDigits`](clojure-reader-src-integer_literal_rs), [`RadixError`](clojure-reader-src-integer_literal_rs), [`match_explicit_radix`](clojure-reader-src-integer_literal_rs), [`match_octal`](clojure-reader-src-integer_literal_rs), [`match_suffixed_digits`](clojure-reader-src-integer_literal_rs), [`map`](clojure-span-src-lib_rs)  
 
 ### `match_octal`
 
@@ -196,6 +228,9 @@ fn match_octal(after_zero: &str) -> Option<Result<RadixDigits<'_>, RadixError>>
 Matches the octal digits after a leading zero, or reports the decimal
 digit that makes the leading zero invalid.
 
+**Used by** (1): `match_radix_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L173))  
+**Calls** (4): [`RadixDigits`](clojure-reader-src-integer_literal_rs), [`RadixError`](clojure-reader-src-integer_literal_rs), [`match_suffixed_digits`](clojure-reader-src-integer_literal_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `match_suffixed_digits`
 
 **fn** · `pub(in ::integer_literal)` · [lines 188–199](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L188-L199)
@@ -205,6 +240,9 @@ fn match_suffixed_digits(text: &str, radix: u32) -> Option<RadixDigits<'_>>
 ```
 
 Matches one or more digits of `radix` with an optional BigInt suffix `N`.
+
+**Used by** (2): `match_radix_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L170](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L170)), `match_octal` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L181))  
+**Calls** (1): [`RadixDigits`](clojure-reader-src-integer_literal_rs)  
 
 ### `match_explicit_radix`
 
@@ -220,3 +258,6 @@ Matches `NrDIGITS`: a radix of one or two digits without a leading zero,
 `N` stays a digit: the digit group of `intPat` is greedy, so `36rZN` is
 1283 and `2r101N` has an invalid digit. The radix is not range-checked
 here, so `37r1` is matched and later rejected.
+
+**Used by** (1): `match_radix_digits` in [integer_literal.rs](clojure-reader-src-integer_literal_rs) ([L175](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/integer_literal.rs#L175))  
+**Calls** (2): [`RadixDigits`](clojure-reader-src-integer_literal_rs), [`len`](clojure-span-src-lib_rs)

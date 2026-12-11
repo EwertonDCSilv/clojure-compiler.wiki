@@ -13,6 +13,11 @@ execute the resulting host binaries, and compare observable output. They
 require the C compiler driver selected by `CC`, as specified by
 `specs/TESTING_STRATEGY.md`.
 
+## At a glance
+
+- **Defines:** 8 fn, 63 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-value-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -111,6 +116,8 @@ fn have_cc() -> bool
 
 *undocumented.*
 
+**Calls** (1): [`map`](clojure-span-src-lib_rs)  
+
 ### `build_and_run`
 
 **fn** · `private` · [lines 23–25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L23-L25)
@@ -120,6 +127,8 @@ fn build_and_run(name: &str, src: &str) -> String
 ```
 
 Builds `src`, runs the resulting native program, and returns its stdout.
+
+**Calls** (1): [`build_and_run_with_options`](clojure-native-cli-tests-e2e_rs)  
 
 ### `build_and_run_env`
 
@@ -131,6 +140,9 @@ fn build_and_run_env(name: &str, src: &str, env: &[(&str, &str)]) -> String
 
 Builds and runs `src` with additional runtime environment variables.
 
+**Calls** (1): [`build_and_run_with_options`](clojure-native-cli-tests-e2e_rs)  
+**Exercised by tests** (36): `http_server_open_close_cycles_do_not_leak` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L343](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L343)), `http_request_parser_valid_and_malformed` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L599](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L599)), `http_response_serializer_bytes_and_validation` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L625](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L625)), `top_level_def_globals_are_rooted` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L960](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L960)), `rooting_elision_preserves_gc_safety` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1064](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1064)), `fixnum_fast_paths_correct` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1085](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1085)), `compiles_protocols` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1111](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1111)), `compiles_large_hash_map` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1134)), `compiles_large_hash_set` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1161)), `compiles_associative_indexed_dispatch` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1197)), `compiles_transients` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1223)), `native_io_slurp_spit_getenv` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1246](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1246)) and 24 more  
+
 ### `build_and_run_argv`
 
 **fn** · `private` · [lines 33–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L33-L53)
@@ -140,6 +152,8 @@ fn build_and_run_argv(name: &str, src: &str, argv: &[&str]) -> String
 ```
 
 Builds and runs `src` with native command-line arguments.
+
+**Exercised by tests** (1): `command_line_args_and_file_metadata` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L1502](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1502))  
 
 ### `build_and_run_project`
 
@@ -152,6 +166,8 @@ fn build_and_run_project(name: &str, files: &[(&str, &str)], entry: &str) -> Str
 Builds a multi-file project: writes `(rel_path, content)` files under a fresh
 temp root, then builds `entry` (relative to the root) with `--source-path root`
 and runs the resulting binary (ADR-0013 Gate 1 static module loader).
+
+**Exercised by tests** (9): `linear_router_params_404_405_and_via_chain` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L249](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L249)), `router_connector_full_p1_lifecycle` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L654](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L654)), `interceptor_chain_enter_leave_terminate_recover` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L693](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L693)), `per_namespace_symbols_allow_same_simple_name` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L716](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L716)), `static_module_loader_two_namespace_project` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L745](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L745)), `builtin_stdlib_bundle_resolves_cljn_namespaces` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L770](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L770)), `native_connector_test_request_shared_dispatch` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L818](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L818)), `native_connector_validates_request_and_response` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L847](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L847)), `native_connector_bodies_and_gc_stress` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L880](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L880))  
 
 ### `build_and_run_project_env`
 
@@ -169,6 +185,8 @@ fn build_and_run_project_env(
 Like `build_and_run_project`, but runs the resulting binary with extra
 environment variables (e.g. `CLJN_GC_STRESS`).
 
+**Exercised by tests** (4): `linear_router_params_404_405_and_via_chain` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L251)), `router_connector_full_p1_lifecycle` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L658](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L658)), `interceptor_chain_enter_leave_terminate_recover` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L695](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L695)), `native_connector_bodies_and_gc_stress` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L884](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L884))  
+
 ### `build_and_run_with_options`
 
 **fn** · `private` · [lines 129–159](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L129-L159)
@@ -184,6 +202,8 @@ fn build_and_run_with_options(
 
 *undocumented.*
 
+**Exercised by tests** (4): `build_and_run` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L24)), `build_and_run_env` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L29)), `supports_every_cranelift_optimization_level` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L173](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L173)), `optional_ir_mode_is_explicit_and_matches_the_default_pipeline` in [e2e.rs](clojure-native-cli-tests-e2e_rs) ([L200](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L200))  
+
 ### `supports_every_cranelift_optimization_level`
 
 **test** · `private` · [lines 162–182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L162-L182)
@@ -193,6 +213,8 @@ fn supports_every_cranelift_optimization_level()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_with_options`](clojure-native-cli-tests-e2e_rs)  
 
 ### `rejects_invalid_cranelift_optimization_level`
 
@@ -214,6 +236,8 @@ fn optional_ir_mode_is_explicit_and_matches_the_default_pipeline()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_with_options`](clojure-native-cli-tests-e2e_rs)  
+
 ### `rejects_invalid_ir_optimization_mode`
 
 **test** · `private` · [lines 209–216](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L209-L216)
@@ -234,6 +258,8 @@ fn linear_router_params_404_405_and_via_chain()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs), [`build_and_run_project_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `http_server_subprocess_start_serve_stop_cycles`
 
 **test** · `private` · [lines 257–321](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L257-L321)
@@ -253,6 +279,8 @@ fn http_server_open_close_cycles_do_not_leak()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `http_server_does_not_leak_descriptors_across_requests`
 
@@ -294,6 +322,8 @@ fn http_request_parser_valid_and_malformed()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `http_response_serializer_bytes_and_validation`
 
 **test** · `private` · [lines 605–628](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L605-L628)
@@ -303,6 +333,8 @@ fn http_response_serializer_bytes_and_validation()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `router_connector_full_p1_lifecycle`
 
@@ -314,6 +346,8 @@ fn router_connector_full_p1_lifecycle()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs), [`build_and_run_project_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `interceptor_chain_enter_leave_terminate_recover`
 
 **test** · `private` · [lines 669–698](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L669-L698)
@@ -323,6 +357,8 @@ fn interceptor_chain_enter_leave_terminate_recover()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs), [`build_and_run_project_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `per_namespace_symbols_allow_same_simple_name`
 
@@ -334,6 +370,8 @@ fn per_namespace_symbols_allow_same_simple_name()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs)  
+
 ### `static_module_loader_two_namespace_project`
 
 **test** · `private` · [lines 726–752](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L726-L752)
@@ -344,6 +382,8 @@ fn static_module_loader_two_namespace_project()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs)  
+
 ### `builtin_stdlib_bundle_resolves_cljn_namespaces`
 
 **test** · `private` · [lines 755–773](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L755-L773)
@@ -353,6 +393,8 @@ fn builtin_stdlib_bundle_resolves_cljn_namespaces()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs)  
 
 ### `namespaced_keywords_and_type_predicates`
 
@@ -374,6 +416,8 @@ fn native_connector_test_request_shared_dispatch()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs)  
+
 ### `native_connector_validates_request_and_response`
 
 **test** · `private` · [lines 824–850](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L824-L850)
@@ -384,6 +428,8 @@ fn native_connector_validates_request_and_response()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs)  
+
 ### `native_connector_bodies_and_gc_stress`
 
 **test** · `private` · [lines 853–892](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L853-L892)
@@ -393,6 +439,8 @@ fn native_connector_bodies_and_gc_stress()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`build_and_run_project`](clojure-native-cli-tests-e2e_rs), [`build_and_run_project_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `static_module_loader_rejects_dependency_cycle`
 
@@ -413,6 +461,8 @@ fn top_level_def_globals_are_rooted()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_and_runs_hello`
 
@@ -464,6 +514,8 @@ fn rooting_elision_preserves_gc_safety()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `fixnum_fast_paths_correct`
 
 **test** · `private` · [lines 1070–1088](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1070-L1088)
@@ -473,6 +525,8 @@ fn fixnum_fast_paths_correct()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_protocols`
 
@@ -484,6 +538,8 @@ fn compiles_protocols()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs), [`List`](clojure-value-src-lib_rs)  
+
 ### `compiles_large_hash_map`
 
 **test** · `private` · [lines 1117–1137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1117-L1137)
@@ -493,6 +549,8 @@ fn compiles_large_hash_map()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_large_hash_set`
 
@@ -504,6 +562,8 @@ fn compiles_large_hash_set()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `compiles_associative_indexed_dispatch`
 
 **test** · `private` · [lines 1167–1200](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1167-L1200)
@@ -513,6 +573,8 @@ fn compiles_associative_indexed_dispatch()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_transients`
 
@@ -524,6 +586,8 @@ fn compiles_transients()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `native_io_slurp_spit_getenv`
 
 **test** · `private` · [lines 1229–1257](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1229-L1257)
@@ -533,6 +597,8 @@ fn native_io_slurp_spit_getenv()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `with_out_str_captures_and_restores_out`
 
@@ -544,6 +610,8 @@ fn with_out_str_captures_and_restores_out()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `binding_rebinds_and_restores_dynamic_vars`
 
 **test** · `private` · [lines 1285–1306](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1285-L1306)
@@ -553,6 +621,8 @@ fn binding_rebinds_and_restores_dynamic_vars()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `read_line_from_with_in_str`
 
@@ -564,6 +634,8 @@ fn read_line_from_with_in_str()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `char_type_literals_conversion_and_read_char`
 
 **test** · `private` · [lines 1334–1357](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1334-L1357)
@@ -573,6 +645,8 @@ fn char_type_literals_conversion_and_read_char()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `path_helpers_join_name_parent`
 
@@ -584,6 +658,8 @@ fn path_helpers_join_name_parent()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `bytes_type_and_binary_io`
 
 **test** · `private` · [lines 1381–1402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1381-L1402)
@@ -593,6 +669,8 @@ fn bytes_type_and_binary_io()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `read_string_edn_reader`
 
@@ -604,6 +682,8 @@ fn read_string_edn_reader()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `file_streams_and_with_open`
 
 **test** · `private` · [lines 1430–1458](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1430-L1458)
@@ -613,6 +693,8 @@ fn file_streams_and_with_open()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `float_type_arithmetic_and_predicates`
 
@@ -624,6 +706,8 @@ fn float_type_arithmetic_and_predicates()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `command_line_args_and_file_metadata`
 
 **test** · `private` · [lines 1488–1509](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1488-L1509)
@@ -633,6 +717,8 @@ fn command_line_args_and_file_metadata()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_argv`](clojure-native-cli-tests-e2e_rs)  
 
 ### `filesystem_operations`
 
@@ -644,6 +730,8 @@ fn filesystem_operations()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `constant_vector_literals_are_hoisted`
 
 **test** · `private` · [lines 1545–1567](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1545-L1567)
@@ -653,6 +741,8 @@ fn constant_vector_literals_are_hoisted()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `interprocedural_uniqueness_preserves_semantics`
 
@@ -664,6 +754,8 @@ fn interprocedural_uniqueness_preserves_semantics()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `core_vector_builders_use_transients`
 
 **test** · `private` · [lines 1599–1619](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1599-L1619)
@@ -673,6 +765,8 @@ fn core_vector_builders_use_transients()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `auto_transient_loop_accumulators`
 
@@ -684,6 +778,8 @@ fn auto_transient_loop_accumulators()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `structural_transients_preserve_persistence`
 
 **test** · `private` · [lines 1649–1678](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1649-L1678)
@@ -693,6 +789,8 @@ fn structural_transients_preserve_persistence()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_multimethods`
 
@@ -704,6 +802,8 @@ fn compiles_multimethods()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `compiles_try_catch_finally`
 
 **test** · `private` · [lines 1713–1737](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1713-L1737)
@@ -713,6 +813,8 @@ fn compiles_try_catch_finally()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_sorted_collections`
 
@@ -724,6 +826,8 @@ fn compiles_sorted_collections()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `compiles_records`
 
 **test** · `private` · [lines 1776–1795](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1776-L1795)
@@ -733,6 +837,8 @@ fn compiles_records()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_variadic_multiarity_apply`
 
@@ -744,6 +850,8 @@ fn compiles_variadic_multiarity_apply()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `compiled_stdlib_available`
 
 **test** · `private` · [lines 1825–1845](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1825-L1845)
@@ -753,6 +861,8 @@ fn compiled_stdlib_available()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_collections`
 
@@ -764,6 +874,8 @@ fn compiles_collections()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
+
 ### `compiles_closures_and_hof`
 
 **test** · `private` · [lines 1873–1894](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/e2e.rs#L1873-L1894)
@@ -773,6 +885,8 @@ fn compiles_closures_and_hof()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `compiles_core_macros`
 
@@ -793,6 +907,8 @@ fn gc_correctness_under_stress()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_and_run_env`](clojure-native-cli-tests-e2e_rs)  
 
 ### `gc_reclaims_loop_garbage`
 

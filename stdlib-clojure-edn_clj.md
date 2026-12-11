@@ -13,6 +13,11 @@ Always-available sugar like `cljn.io`: a qualified reference to
 same EDN grammar as `clojure.core/read-string` (no reader eval, no custom tag
 dispatch yet); malformed or unsupported input throws `{:kind :invalid-input}`.
 
+## At a glance
+
+- **Defines:** 2 defn, 1 defn-
+- **Entry points** (public or exported): `read-string`, `read`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

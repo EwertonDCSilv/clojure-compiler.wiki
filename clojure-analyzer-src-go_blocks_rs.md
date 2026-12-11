@@ -38,6 +38,13 @@ The names `go`, `<!` and `>!` are recognized by the current namespace's
 `:require` of `clojure.core.async` (alias, `:refer` or `:refer :all`) or by
 full qualification; a local that shadows them is not distinguished.
 
+## At a glance
+
+- **Defines:** 2 const, 4 fn, 8 method, 2 struct
+- **Used by:** [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) (9), [top_level.rs](clojure-analyzer-src-top_level_rs) (1)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (20), [lib.rs](clojure-span-src-lib_rs) (5), [protocol_interfaces.rs](clojure-analyzer-src-protocol_interfaces_rs) (3), [lib.rs](clojure-diagnostics-src-lib_rs) (3), [grammar.rs](clojure-analyzer-src-regex_dialect-grammar_rs) (2), [top_level.rs](clojure-analyzer-src-top_level_rs) (2), [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) (1), [refers.rs](clojure-analyzer-src-refers_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -71,6 +78,8 @@ const ASYNC_NS: &str
 
 The namespace whose `go`, `<!` and `>!` this pass rewrites.
 
+**Used by** (4): `of_ns_form` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L84](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L84)), `names` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L103)), `(top level)` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L11)), `async_sym` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L28))  
+
 ### `OPAQUE_FORMS`
 
 **const** · `pub(in ::go_blocks)` · [lines 47–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L47-L64)
@@ -82,6 +91,8 @@ const OPAQUE_FORMS: &[&str]
 Special forms whose operands are not all evaluated expressions in order; a
 park inside them is rejected.
 
+**Used by** (2): `(top level)` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L11)), `cps_list` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L141))  
+
 ### `AsyncNames`
 
 **struct** · `pub(in ::go_blocks)` · [lines 68–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L68-L75)
@@ -91,6 +102,9 @@ struct AsyncNames
 ```
 
 How the current namespace names `clojure.core.async`.
+
+**Used by** (3): `(top level)` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L77)), `rewrite_program` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L115)), `Rewriter` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L161](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L161))  
+**Exercised by tests** (1): `names_follow_the_namespace_alias_refer_and_full_name` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L17))  
 
 | Member | Description |
 | --- | --- |
@@ -108,6 +122,10 @@ fn of_ns_form(form: &SForm) -> Self
 
 The names the `ns` form `form` gives to `clojure.core.async`.
 
+**Used by** (1): `rewrite_program` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L120](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L120))  
+**Calls** (6): [`ASYNC_NS`](clojure-analyzer-src-go_blocks_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`form_refers`](clojure-analyzer-src-refers_rs), [`form_aliases`](clojure-analyzer-src-top_level_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `names_follow_the_namespace_alias_refer_and_full_name` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L17))  
+
 ### `AsyncNames::names`
 
 **method** · `pub(in ::go_blocks)` · in `impl AsyncNames` · [lines 98–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L98-L106)
@@ -117,6 +135,10 @@ fn names(&self, sym: &Name, name: &str) -> bool
 ```
 
 Whether `sym` names `clojure.core.async/<name>` here.
+
+**Used by** (3): `is_go` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L174)), `is_park` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L180](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L180)), `cps_list` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L129))  
+**Calls** (2): [`ASYNC_NS`](clojure-analyzer-src-go_blocks_rs), [`Name`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `names_follow_the_namespace_alias_refer_and_full_name` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L25))  
 
 ### `rewrite_program`
 
@@ -132,6 +154,10 @@ Rewrites every `go` block of the expanded top-level `forms`.
 
 E0100 for `<!`/`>!` in a position the rewrite does not support.
 
+**Used by** (1): `analyze_with` in [top_level.rs](clojure-analyzer-src-top_level_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/top_level.rs#L44))  
+**Calls** (9): [`AsyncNames`](clojure-analyzer-src-go_blocks_rs), [`Rewriter`](clojure-analyzer-src-go_blocks_rs), [`contains_go`](clojure-analyzer-src-go_blocks_rs), [`of_ns_form`](clojure-analyzer-src-go_blocks_rs), [`walk`](clojure-analyzer-src-go_blocks_rs), [`form_ns`](clojure-analyzer-src-top_level_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `rewritten` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L10](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L10))  
+
 ### `list_items`
 
 **fn** · `pub(in ::go_blocks)` · [lines 139–144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L139-L144)
@@ -141,6 +167,9 @@ fn list_items(form: &SForm) -> Option<&[SForm]>
 ```
 
 The list items of `form`, through metadata.
+
+**Used by** (2): `head_symbol` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L148](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L148)), `values_from` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L207](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L207))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `head_symbol`
 
@@ -152,6 +181,9 @@ fn head_symbol(form: &SForm) -> Option<&Name>
 
 The head symbol of list `form`.
 
+**Used by** (4): `head_is` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L156](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L156)), `is_go` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L174)), `is_park` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L179](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L179)), `cps_list` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L126](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L126))  
+**Calls** (5): [`list_items`](clojure-analyzer-src-go_blocks_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `head_is`
 
 **fn** · `pub(in ::go_blocks)` · [lines 155–157](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L155-L157)
@@ -162,6 +194,8 @@ fn head_is(form: &SForm, name: &str) -> bool
 
 Whether the unqualified head of `form` is `name`.
 
+**Calls** (2): [`head_symbol`](clojure-analyzer-src-go_blocks_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `Rewriter`
 
 **struct** · `pub(in ::go_blocks)` · [lines 160–164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L160-L164)
@@ -171,6 +205,9 @@ struct Rewriter<'a>
 ```
 
 Rewriting state for one top-level form.
+
+**Used by** (3): `rewrite_program` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L124)), `(top level)` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L166](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L166)), `(top level)` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L11))  
+**Calls** (1): [`AsyncNames`](clojure-analyzer-src-go_blocks_rs)  
 
 | Member | Description |
 | --- | --- |
@@ -197,6 +234,9 @@ fn is_go(&self, form: &SForm) -> bool
 
 Whether `form` is a `go` call.
 
+**Used by** (2): `walk` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L190](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L190)), `contains_go` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L213](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L213))  
+**Calls** (3): [`head_symbol`](clojure-analyzer-src-go_blocks_rs), [`names`](clojure-analyzer-src-go_blocks_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `Rewriter::is_park`
 
 **method** · `pub(in ::go_blocks)` · in `impl Rewriter` · [lines 178–181](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L178-L181)
@@ -206,6 +246,9 @@ fn is_park(&self, form: &SForm) -> bool
 ```
 
 Whether `form` is a `<!` or `>!` call.
+
+**Used by** (1): `needs` in [cps.rs](clojure-analyzer-src-go_blocks-cps_rs) ([L67](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks/cps.rs#L67))  
+**Calls** (3): [`head_symbol`](clojure-analyzer-src-go_blocks_rs), [`names`](clojure-analyzer-src-go_blocks_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 ### `Rewriter::walk`
 
@@ -217,6 +260,9 @@ fn walk(&mut self, form: &SForm) -> Result<SForm, Diagnostic>
 
 Copies `form`, rewriting each `go` block bottom-up.
 
+**Used by** (2): `rewrite_program` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L130)), `walk_all` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L223](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L223))  
+**Calls** (11): [`is_go`](clojure-analyzer-src-go_blocks_rs), [`walk_all`](clojure-analyzer-src-go_blocks_rs), [`rewrite_go`](clojure-analyzer-src-go_blocks-cps_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `Rewriter::contains_go`
 
 **method** · `pub(in ::go_blocks)` · in `impl Rewriter` · [lines 209–220](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L209-L220)
@@ -227,6 +273,9 @@ fn contains_go(&self, form: &SForm) -> bool
 
 Whether `form` contains a `go` block outside quoted data.
 
+**Used by** (1): `rewrite_program` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L129](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L129))  
+**Calls** (5): [`is_go`](clojure-analyzer-src-go_blocks_rs), [`quote`](clojure-analyzer-src-regex_dialect-grammar_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `Rewriter::walk_all`
 
 **method** · `pub(in ::go_blocks)` · in `impl Rewriter` · [lines 222–224](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L222-L224)
@@ -236,3 +285,6 @@ fn walk_all(&mut self, items: &[SForm]) -> Result<Vec<SForm>, Diagnostic>
 ```
 
 *undocumented.*
+
+**Used by** (1): `walk` in [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/src/go_blocks.rs#L189))  
+**Calls** (5): [`walk`](clojure-analyzer-src-go_blocks_rs), [`collect`](clojure-analyzer-src-protocol_interfaces_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)

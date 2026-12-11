@@ -8,6 +8,11 @@
 
 Integrity contract for the pinned upstream Pedestal protocol source.
 
+## At a glance
+
+- **Defines:** 1 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ fn original_protocol_source_is_byte_exact_and_drives_both_execution_cases()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`map`](clojure-span-src-lib_rs)

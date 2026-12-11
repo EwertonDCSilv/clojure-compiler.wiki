@@ -20,6 +20,13 @@ GC: heap objects begin with Obj and never move. Generated code owns the
 precise shadow stack. CLJN_GC_STRESS=1 collects at every allocation to test
 rooting contracts.
 
+## At a glance
+
+- **Defines:** 1 c function, 3 enum, 10 macro, 27 struct
+- **Used by:** [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) (37), [10_gc.c](clojure-codegen-runtime-10_gc_c) (8), [90_print.c](clojure-codegen-runtime-90_print_c) (8), [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) (6), [130_io.c](clojure-codegen-runtime-130_io_c) (4), [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) (3), [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) (3), [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) (3), [95_strings.c](clojure-codegen-runtime-95_strings_c) (3), [85_writers.c](clojure-codegen-runtime-85_writers_c) (2), [98_host_objects.c](clojure-codegen-runtime-98_host_objects_c) (2), [99_regex_match.c](clojure-codegen-runtime-99_regex_match_c) (2) and 6 more files
+- **Depends on:** [155_http_connections.c](clojure-codegen-runtime-155_http_connections_c) (1)
+- **Exercised by tests in:** [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -78,6 +85,9 @@ rooting contracts.
 
 *undocumented.*
 
+**Used by** (43): `jb_to_java` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L297](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L297)), `cljn_bytes_of_vec` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L312](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L312)), `cljn_bget` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L380](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L380)), `cljn_read_bytes` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L398](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L398)), `cljn_read_block` in [130_io.c](clojure-codegen-runtime-130_io_c) ([L434](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/130_io.c#L434)), `http_resp_read` in [150_http.c](clojure-codegen-runtime-150_http_c) ([L323](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/150_http.c#L323)), `http_port_of` in [160_server.c](clojure-codegen-runtime-160_server_c) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/160_server.c#L124)), `cljn_vec_assoc` in [30_vector.c](clojure-codegen-runtime-30_vector_c) ([L184](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/30_vector.c#L184)), `cljn_hash` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L100)), `compare_class` in [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) ([L17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/50_sorted_collections.c#L17)), `compare_raw` in [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/50_sorted_collections.c#L50)), `cljn_type_key` in [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/60_records_and_dispatch.c#L34)) and 31 more  
+**Exercised by tests** (1): `test_tagged_values_and_truthiness` in [runtime_unit.c](clojure-codegen-tests-c-runtime_unit_c) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/c/runtime_unit.c#L26))  
+
 ### `MK_FIX`
 
 **macro** · [lines 32–32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L32)
@@ -108,6 +118,8 @@ Shift through unsigned arithmetic to avoid signed-negative shift UB.
 
 *undocumented.*
 
+**Used by** (3): `obj_type` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L87)), `gc_mark` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L192](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L192)), `print_hooked` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L394](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L394))  
+
 ### `IS_CHAR`
 
 **macro** · [lines 37–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L37)
@@ -117,6 +129,8 @@ Shift through unsigned arithmetic to avoid signed-negative shift UB.
 ```
 
 Characters are immediate Unicode scalar values and are invisible to GC.
+
+**Used by** (7): `jb_to_java` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L300)), `cljn_char` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L242](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L242)), `cljn_int` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L251)), `cljn_charp` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L258](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L258)), `cljn_unread_char_to` in [85_writers.c](clojure-codegen-runtime-85_writers_c) ([L329](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/85_writers.c#L329)), `write_native` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L439](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L439)), `cljn_str_split` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L592](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L592))  
 
 ### `MK_CHAR`
 
@@ -138,6 +152,8 @@ Characters are immediate Unicode scalar values and are invisible to GC.
 
 *undocumented.*
 
+**Used by** (5): `jb_to_java` in [jvm_bridge.c](clojure-codegen-jvm_bridge-jvm_bridge_c) ([L300](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/jvm_bridge/jvm_bridge.c#L300)), `cljn_int` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L251](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L251)), `cljn_read_line_from` in [85_writers.c](clojure-codegen-runtime-85_writers_c) ([L290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/85_writers.c#L290)), `write_native` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L439](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L439)), `cljn_str_split` in [90_print.c](clojure-codegen-runtime-90_print_c) ([L593](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/90_print.c#L593))  
+
 ### `IS_BYTE`
 
 **macro** · [lines 49–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L49)
@@ -147,6 +163,8 @@ Characters are immediate Unicode scalar values and are invisible to GC.
 ```
 
 *undocumented.*
+
+**Used by** (5): `num_unbyte` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L54)), `cljn_type_key` in [60_records_and_dispatch.c](clojure-codegen-runtime-60_records_and_dispatch_c) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/60_records_and_dispatch.c#L35)), `num_to_double` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L36)), `cljn_equal_raw` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L167)), `cljn_intp` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L269](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L269))  
 
 ### `MK_BYTE`
 
@@ -158,6 +176,8 @@ Characters are immediate Unicode scalar values and are invisible to GC.
 
 *undocumented.*
 
+**Used by** (3): `cljn_unchecked_byte` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L282](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L282)), `bytes_first` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L355](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L355)), `bytes_rest` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L367))  
+
 ### `BYTE_VAL`
 
 **macro** · [lines 51–51](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L51)
@@ -167,6 +187,8 @@ Characters are immediate Unicode scalar values and are invisible to GC.
 ```
 
 *undocumented.*
+
+**Used by** (2): `num_unbyte` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L54)), `num_to_double` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L36))  
 
 ### `num_unbyte`
 
@@ -178,6 +200,9 @@ static inline Value num_unbyte(Value v)
 
 `v` with a Byte replaced by the fixnum of the same value, as Clojure widens a
 Byte operand to long; every other Value is returned unchanged. Pure.
+
+**Used by** (13): `cljn_hash` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L99](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L99)), `compare_raw` in [50_sorted_collections.c](clojure-codegen-runtime-50_sorted_collections_c) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/50_sorted_collections.c#L48)), `need_fix` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L11](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L11)), `cljn_add` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L42)), `cljn_sub` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L49)), `cljn_mul` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L56](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L56)), `cljn_div` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L63](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L63)), `cljn_inc` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L86](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L86)), `cljn_dec` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L92)), `cljn_equal_raw` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L167](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L167)), `cljn_char` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L241](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L241)), `cljn_int` in [80_core_operations.c](clojure-codegen-runtime-80_core_operations_c) ([L250](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/80_core_operations.c#L250)) and 1 more  
+**Calls** (2): [`BYTE_VAL`](clojure-codegen-runtime-00_types_c), [`IS_BYTE`](clojure-codegen-runtime-00_types_c)  
 
 ### `(anonymous)`
 
@@ -199,6 +224,8 @@ typedef struct Obj
 
 *undocumented.*
 
+**Used by** (9): `(anonymous)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L77)), `(top level)` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L44)), `obj_type` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L87)), `obj_alloc` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L138](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L138)), `gc_mark` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L193)), `gc_finalize` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L283](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L283)), `gc_sweep` in [10_gc.c](clojure-codegen-runtime-10_gc_c) ([L317](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/10_gc.c#L317)), `cljn_gc_live_objects` in [120_test_introspection.c](clojure-codegen-runtime-120_test_introspection_c) ([L9](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/120_test_introspection.c#L9)), `cljn_hash` in [40_hash_collections.c](clojure-codegen-runtime-40_hash_collections_c) ([L112](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/40_hash_collections.c#L112))  
+
 ### `(anonymous)`
 
 **struct** · [lines 77–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L77)
@@ -210,6 +237,8 @@ typedef struct { Obj h; size_t len; char *data; } Str;
 Text object for T_STR, T_SYM and T_KW. `data` points just past the header
 when the text is at most STR_INLINE_MAX bytes (#479); otherwise it is an owned
 buffer that the sweep frees. INVARIANT: `data` never changes after creation.
+
+**Calls** (1): [`Obj`](clojure-codegen-runtime-00_types_c)  
 
 ### `(anonymous)`
 
@@ -431,6 +460,8 @@ Bridge entry points installed by jvm_bridge.c before main; all NULL in a
 program without interop, which then never loads libjvm. `write` renders a
 handle into a print buffer (an `SB *`) in print mode `mode`.
 
+**Used by** (1): `(top level)` in [00_types.c](clojure-codegen-runtime-00_types_c) ([L134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L134))  
+
 ### `(anonymous)`
 
 **struct** · [lines 154–154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/runtime/00_types.c#L154)
@@ -440,6 +471,8 @@ typedef struct { Obj h; int listen_fd; int conn_fd; HttpConns *conns; } HttpServ
 ```
 
 *undocumented.*
+
+**Calls** (1): [`HttpConns`](clojure-codegen-runtime-155_http_connections_c)  
 
 ### `(anonymous)`
 

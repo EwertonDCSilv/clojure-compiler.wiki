@@ -16,6 +16,10 @@ allocates. The 1 MiB budget absorbs page-granular noise while failing any
 per-iteration allocation: 200,000 iterations of even one 16-byte object
 exceed it.
 
+## At a glance
+
+- **Defines:** 1 fn, 5 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -44,6 +48,8 @@ in KiB of `(spin ITERATIONS)` with the collector off.
 
 Panics when the build or the run fails, or the output is malformed.
 
+**Exercised by tests** (5): `binary_max_and_min_do_not_allocate` in [allocation_budget.rs](clojure-native-cli-tests-allocation_budget_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L69)), `keyword_and_symbol_literals_do_not_allocate` in [allocation_budget.rs](clojure-native-cli-tests-allocation_budget_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L80)), `str_of_a_string_does_not_allocate` in [allocation_budget.rs](clojure-native-cli-tests-allocation_budget_rs) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L97)), `reduce_over_a_vector_does_not_allocate_per_item` in [allocation_budget.rs](clojure-native-cli-tests-allocation_budget_rs) ([L110](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L110)), `capture_free_functions_passed_to_reduce_do_not_allocate` in [allocation_budget.rs](clojure-native-cli-tests-allocation_budget_rs) ([L130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L130))  
+
 ### `binary_max_and_min_do_not_allocate`
 
 **test** · `private` · [lines 68–76](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L68-L76)
@@ -53,6 +59,8 @@ fn binary_max_and_min_do_not_allocate()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`growth_kib`](clojure-native-cli-tests-allocation_budget_rs)  
 
 ### `keyword_and_symbol_literals_do_not_allocate`
 
@@ -64,6 +72,8 @@ fn keyword_and_symbol_literals_do_not_allocate()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`growth_kib`](clojure-native-cli-tests-allocation_budget_rs)  
+
 ### `str_of_a_string_does_not_allocate`
 
 **test** · `private` · [lines 95–104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L95-L104)
@@ -73,6 +83,8 @@ fn str_of_a_string_does_not_allocate()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`growth_kib`](clojure-native-cli-tests-allocation_budget_rs)  
 
 ### `reduce_over_a_vector_does_not_allocate_per_item`
 
@@ -84,6 +96,8 @@ fn reduce_over_a_vector_does_not_allocate_per_item()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`growth_kib`](clojure-native-cli-tests-allocation_budget_rs)  
+
 ### `capture_free_functions_passed_to_reduce_do_not_allocate`
 
 **test** · `private` · [lines 126–144](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/allocation_budget.rs#L126-L144)
@@ -93,3 +107,5 @@ fn capture_free_functions_passed_to_reduce_do_not_allocate()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`growth_kib`](clojure-native-cli-tests-allocation_budget_rs)

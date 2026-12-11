@@ -8,6 +8,10 @@
 
 Native clojure.java.io loading, writer ownership and explicit compatibility limits.
 
+## At a glance
+
+- **Defines:** 4 fn, 3 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

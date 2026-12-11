@@ -12,6 +12,12 @@ Each `StringOp` is a direct call into `runtime/95_strings.c`; arities were
 validated by the analyzer. ABI: see the `str_*` fields of
 `crate::runtime_abi::Runtime`.
 
+## At a glance
+
+- **Defines:** 1 method
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-codegen-src-lib_rs) (3), [ast.rs](clojure-analyzer-src-ast_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,3 +43,6 @@ Lowers one internal string operation to its runtime entry.
 #### Errors
 
 Propagates operand lowering failures.
+
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2957](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2957))  
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`StringOp`](clojure-analyzer-src-ast_rs), [`bin`](clojure-codegen-src-lib_rs), [`tern`](clojure-codegen-src-lib_rs), [`una`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)

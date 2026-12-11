@@ -8,6 +8,11 @@
 
 Process-level contracts for the offline conformance CLI and its reports.
 
+## At a glance
+
+- **Defines:** 1 fn, 6 test
+- **Depends on:** [execution.rs](clojure-test-support-src-execution_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -91,3 +96,5 @@ fn verify_reports_an_empty_selection_without_compiler_work()
 ```
 
 An empty filtered selection writes reports without invoking the compiler.
+
+**Calls** (1): [`verify`](clojure-test-support-src-execution_rs)

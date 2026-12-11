@@ -8,6 +8,11 @@
 
 Unit tests of the build-time regex parser (#429), declared by `pattern.rs`.
 
+## At a glance
+
+- **Defines:** 1 fn, 5 test
+- **Depends on:** [parse.rs](clojure-interp-src-pattern-parse_rs) (7), [matcher.rs](clojure-interp-src-pattern-matcher_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +36,8 @@ fn parse(source: &str) -> Result<Node, String>
 
 *undocumented.*
 
+**Calls** (2): [`Node`](clojure-interp-src-pattern-parse_rs), [`Parser`](clojure-interp-src-pattern-parse_rs)  
+
 ### `groups_are_numbered_in_source_order_and_non_capturing_groups_are_not`
 
 **test** · `private` · [lines 10–14](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/pattern/mod.rs#L10-L14)
@@ -40,6 +47,8 @@ fn groups_are_numbered_in_source_order_and_non_capturing_groups_are_not()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Parser`](clojure-interp-src-pattern-parse_rs)  
 
 ### `quantifiers_record_bounds_and_laziness`
 
@@ -51,6 +60,8 @@ fn quantifiers_record_bounds_and_laziness()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Repeat`](clojure-interp-src-pattern-matcher_rs), [`Node`](clojure-interp-src-pattern-parse_rs)  
+
 ### `classes_keep_ranges_perl_items_and_a_trailing_dash`
 
 **test** · `private` · [lines 33–48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/pattern/mod.rs#L33-L48)
@@ -60,6 +71,8 @@ fn classes_keep_ranges_perl_items_and_a_trailing_dash()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`ClassItem`](clojure-interp-src-pattern-parse_rs), [`Node`](clojure-interp-src-pattern-parse_rs), [`Perl`](clojure-interp-src-pattern-parse_rs)  
 
 ### `constructs_outside_the_subset_name_what_is_unsupported`
 

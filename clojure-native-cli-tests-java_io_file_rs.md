@@ -13,6 +13,10 @@ The JVM-matched results are covered by the conformance case
 over a real directory: `listFiles` order, second-precision `lastModified`,
 the lexical canonical path of a missing file and `delete` results.
 
+## At a glance
+
+- **Defines:** 2 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

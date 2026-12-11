@@ -8,6 +8,10 @@
 
 End-to-end contracts for generated shadow-stack frame restoration.
 
+## At a glance
+
+- **Defines:** 4 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -52,6 +56,8 @@ fn build_native(name: &str, source: &str) -> (PathBuf, PathBuf)
 Compiles `source` into a fresh temporary directory and returns that
 directory together with the native executable path.
 
+**Exercised by tests** (2): `build_and_run` in [gc_frames.rs](clojure-native-cli-tests-gc_frames_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/gc_frames.rs#L42)), `inline_frame_entry_still_reports_shadow_stack_overflow` in [gc_frames.rs](clojure-native-cli-tests-gc_frames_rs) ([L85](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/gc_frames.rs#L85))  
+
 ### `build_and_run`
 
 **fn** · `private` · [lines 41–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/gc_frames.rs#L41-L49)
@@ -61,6 +67,8 @@ fn build_and_run(name: &str, source: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (1): [`build_native`](clojure-native-cli-tests-gc_frames_rs)  
 
 ### `rootless_allocating_function_releases_its_gc_frame`
 
@@ -81,3 +89,5 @@ fn inline_frame_entry_still_reports_shadow_stack_overflow()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`build_native`](clojure-native-cli-tests-gc_frames_rs)

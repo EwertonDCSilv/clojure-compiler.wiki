@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 11 test
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (43), [lib.rs](clojure-syntax-src-lib_rs) (6), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -36,6 +41,8 @@ fn readable_escapes_and_debug_formatting_cover_character_boundaries()
 
 Reader names and escaped strings remain round-trippable in readable output.
 
+**Calls** (4): [`Value`](clojure-value-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs), [`print_str`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `sequential_equality_is_symmetric_and_characters_compare_by_value`
 
 **test** · `private` · [lines 24–31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L24-L31)
@@ -45,6 +52,8 @@ fn sequential_equality_is_symmetric_and_characters_compare_by_value()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`from_vec`](clojure-value-src-lib_rs)  
 
 ### `truthiness`
 
@@ -56,6 +65,8 @@ fn truthiness()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Value`](clojure-value-src-lib_rs), [`is_truthy`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `equality`
 
 **test** · `private` · [lines 43–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L43-L50)
@@ -65,6 +76,8 @@ fn equality()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`from_vec`](clojure-value-src-lib_rs)  
 
 ### `printing`
 
@@ -76,6 +89,8 @@ fn printing()
 
 *test; its name states the checked behavior.*
 
+**Calls** (6): [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`from_vec`](clojure-value-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs), [`print_str`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
+
 ### `persistent_list_keeps_count_and_order`
 
 **test** · `private` · [lines 62–73](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L62-L73)
@@ -85,6 +100,8 @@ fn persistent_list_keeps_count_and_order()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`empty`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
 
 ### `function_methods_prefer_fixed_arity_then_variadic`
 
@@ -96,6 +113,8 @@ fn function_methods_prefer_fixed_arity_then_variadic()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Closure`](clojure-value-src-lib_rs), [`method_for`](clojure-value-src-lib_rs)  
+
 ### `scope_lookup_prefers_latest_local_then_parent`
 
 **test** · `private` · [lines 98–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L98-L113)
@@ -105,6 +124,8 @@ fn scope_lookup_prefers_latest_local_then_parent()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (3): [`Scope`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`child`](clojure-value-src-lib_rs)  
 
 ### `type_names_and_callability_cover_runtime_values`
 
@@ -116,6 +137,8 @@ fn type_names_and_callability_cover_runtime_values()
 
 *test; its name states the checked behavior.*
 
+**Calls** (11): [`map`](clojure-span-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`Closure`](clojure-value-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`NativeFn`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`empty`](clojure-value-src-lib_rs), [`is_callable`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
+
 ### `maps_and_sets_compare_without_insertion_order`
 
 **test** · `private` · [lines 149–163](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L149-L163)
@@ -126,6 +149,8 @@ fn maps_and_sets_compare_without_insertion_order()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `printing_covers_collections_functions_and_escapes`
 
 **test** · `private` · [lines 166–200](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-value/tests/unit/lib/mod.rs#L166-L200)
@@ -135,3 +160,5 @@ fn printing_covers_collections_functions_and_escapes()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (8): [`Name`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`Closure`](clojure-value-src-lib_rs), [`NativeFn`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs), [`print_str`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)

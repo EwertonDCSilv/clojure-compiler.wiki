@@ -8,6 +8,11 @@
 
 Unit tests for generated-name numbering.
 
+## At a glance
+
+- **Defines:** 2 test
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (3), [gensym.rs](clojure-interp-src-gensym_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -27,6 +32,8 @@ fn clones_share_one_increasing_sequence()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`GensymCounter`](clojure-interp-src-gensym_rs)  
+
 ### `gensym_names_follow_the_jvm_shapes`
 
 **test** · `private` · [lines 16–23](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/gensym/mod.rs#L16-L23)
@@ -36,3 +43,5 @@ fn gensym_names_follow_the_jvm_shapes()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`GensymCounter`](clojure-interp-src-gensym_rs), [`Value`](clojure-value-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)

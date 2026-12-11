@@ -8,6 +8,11 @@
 
 Documentation discovery errors must stop checks before Cargo is invoked.
 
+## At a glance
+
+- **Defines:** 1 class, 6 py function
+- **Entry points** (public or exported): `setUp`, `run_check`, `test_missing_ripgrep_cannot_skip_documentation_checks`, `test_failed_rust_discovery_stops_before_cargo`, `test_failed_c_discovery_stops_before_cargo`, `test_successful_contract_checks_reach_rustdoc_and_doctests`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

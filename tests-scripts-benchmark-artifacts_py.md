@@ -12,6 +12,11 @@ Contracts for retaining measured native executables in the benchmark runner (#65
 shell scripts with per-build content, so the retained bytes can be compared with
 the bytes that actually ran after the runner deleted its temporary directory.
 
+## At a glance
+
+- **Defines:** 1 class, 11 py function
+- **Entry points** (public or exported): `sha256`, `setUp`, `tearDown`, `run_suite`, `manifest`, `test_measured_bytes_survive_the_temporary_cleanup`, `test_a_row_records_the_build_inputs_and_profiles`, `test_identical_bytes_are_stored_once_across_rounds`, `test_an_exhausted_budget_is_recorded_instead_of_retained`, `test_a_corrupt_retained_copy_fails_the_case`, `test_without_an_artifact_directory_nothing_is_retained`
+
 ## Contents
 
 | Line | Kind | Name | Summary |

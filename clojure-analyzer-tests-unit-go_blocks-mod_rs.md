@@ -8,6 +8,11 @@
 
 Unit tests for go_blocks.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 10 test
+- **Depends on:** [go_blocks.rs](clojure-analyzer-src-go_blocks_rs) (4), [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-span-src-lib_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -36,6 +41,9 @@ fn rewritten(source: &str) -> Result<String, Diagnostic>
 
 Rewrites the forms of `source` after `NS`, rendering the last one.
 
+**Calls** (3): [`rewrite_program`](clojure-analyzer-src-go_blocks_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (9): `a_pure_go_body_calls_its_continuation_once` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L36)), `a_take_continues_with_the_rest_of_the_call` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L44)), `an_operand_before_a_park_is_bound_first_to_keep_its_order` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L53)), `a_parking_loop_recurs_through_bounce` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L61)), `a_loop_without_parks_is_kept` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L68)), `nested_blocks_are_rewritten_first_and_quoted_data_is_kept` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L75)), `unreferred_names_and_other_namespaces_are_not_rewritten` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L82](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L82)), `a_park_in_an_opaque_form_is_rejected_at_that_form` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L89)), `a_park_in_function_position_or_destructuring_is_rejected` in [mod.rs](clojure-analyzer-tests-unit-go_blocks-mod_rs) ([L98](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L98))  
+
 ### `names_follow_the_namespace_alias_refer_and_full_name`
 
 **test** · `private` · [lines 15–31](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L15-L31)
@@ -45,6 +53,8 @@ fn names_follow_the_namespace_alias_refer_and_full_name()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`AsyncNames`](clojure-analyzer-src-go_blocks_rs), [`names`](clojure-analyzer-src-go_blocks_rs), [`of_ns_form`](clojure-analyzer-src-go_blocks_rs), [`read_all`](clojure-reader-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `a_pure_go_body_calls_its_continuation_once`
 
@@ -56,6 +66,8 @@ fn a_pure_go_body_calls_its_continuation_once()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
+
 ### `a_take_continues_with_the_rest_of_the_call`
 
 **test** · `private` · [lines 42–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L42-L49)
@@ -65,6 +77,8 @@ fn a_take_continues_with_the_rest_of_the_call()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
 
 ### `an_operand_before_a_park_is_bound_first_to_keep_its_order`
 
@@ -76,6 +90,8 @@ fn an_operand_before_a_park_is_bound_first_to_keep_its_order()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
+
 ### `a_parking_loop_recurs_through_bounce`
 
 **test** · `private` · [lines 60–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L60-L64)
@@ -85,6 +101,8 @@ fn a_parking_loop_recurs_through_bounce()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
 
 ### `a_loop_without_parks_is_kept`
 
@@ -96,6 +114,8 @@ fn a_loop_without_parks_is_kept()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
+
 ### `nested_blocks_are_rewritten_first_and_quoted_data_is_kept`
 
 **test** · `private` · [lines 74–78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L74-L78)
@@ -105,6 +125,8 @@ fn nested_blocks_are_rewritten_first_and_quoted_data_is_kept()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
 
 ### `unreferred_names_and_other_namespaces_are_not_rewritten`
 
@@ -116,6 +138,8 @@ fn unreferred_names_and_other_namespaces_are_not_rewritten()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)  
+
 ### `a_park_in_an_opaque_form_is_rejected_at_that_form`
 
 **test** · `private` · [lines 87–94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L87-L94)
@@ -126,6 +150,8 @@ fn a_park_in_an_opaque_form_is_rejected_at_that_form()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `a_park_in_function_position_or_destructuring_is_rejected`
 
 **test** · `private` · [lines 97–102](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/go_blocks/mod.rs#L97-L102)
@@ -135,3 +161,5 @@ fn a_park_in_function_position_or_destructuring_is_rejected()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`rewritten`](clojure-analyzer-tests-unit-go_blocks-mod_rs)

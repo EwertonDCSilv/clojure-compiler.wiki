@@ -8,6 +8,11 @@
 
 Unit tests for record_literal.rs.
 
+## At a glance
+
+- **Defines:** 2 fn, 9 test
+- **Depends on:** [record_literal.rs](clojure-reader-src-record_literal_rs) (4), [lib.rs](clojure-reader-src-lib_rs) (3), [lib.rs](clojure-syntax-src-lib_rs) (2), [string_literal.rs](clojure-reader-src-string_literal_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -36,6 +41,8 @@ fn printed(source: &str) -> String
 
 Reads `source` and prints its forms as `clojure-native read` does.
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `first_error`
 
 **fn** · `private` · [lines 17–21](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/record_literal/mod.rs#L17-L21)
@@ -45,6 +52,8 @@ fn first_error(source: &str) -> (&'static str, u32, u32)
 ```
 
 Reads `source` and returns the first diagnostic's code and byte range.
+
+**Calls** (1): [`read_all`](clojure-reader-src-lib_rs)  
 
 ### `class_name_maps_to_the_factory_of_its_demunged_namespace`
 
@@ -56,6 +65,8 @@ fn class_name_maps_to_the_factory_of_its_demunged_namespace()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Body`](clojure-reader-src-record_literal_rs), [`factory_name`](clojure-reader-src-record_literal_rs), [`Name`](clojure-syntax-src-lib_rs)  
+
 ### `class_name_needs_a_package_and_a_simple_name`
 
 **test** · `private` · [lines 32–36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/record_literal/mod.rs#L32-L36)
@@ -66,6 +77,8 @@ fn class_name_needs_a_package_and_a_simple_name()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`Body`](clojure-reader-src-record_literal_rs), [`factory_name`](clojure-reader-src-record_literal_rs)  
+
 ### `vector_body_calls_the_positional_factory_with_quoted_arguments`
 
 **test** · `private` · [lines 39–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/record_literal/mod.rs#L39-L49)
@@ -75,6 +88,8 @@ fn vector_body_calls_the_positional_factory_with_quoted_arguments()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Unit`](clojure-reader-src-string_literal_rs)  
 
 ### `map_body_calls_the_map_factory_with_the_quoted_map`
 
@@ -95,6 +110,8 @@ fn literal_spans_the_whole_constructor()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs)  
 
 ### `other_bodies_are_rejected_over_the_tag`
 

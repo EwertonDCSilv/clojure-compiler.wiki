@@ -12,6 +12,10 @@ As on the JVM, `*ns*` names the namespace being compiled while a macro expands,
 not the namespace that defines the macro. The expected output was produced by
 Clojure/JVM 1.12.5 with the fixture directory on the classpath.
 
+## At a glance
+
+- **Defines:** 2 fn, 1 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

@@ -15,6 +15,10 @@ point that can never complete throws instead of hanging, queued work runs at
 program exit, an exception escaping queued work is reported and the queue
 continues, and a park in an unsupported `go` position is a build error.
 
+## At a glance
+
+- **Defines:** 2 fn, 6 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

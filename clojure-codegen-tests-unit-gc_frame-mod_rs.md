@@ -8,6 +8,11 @@
 
 Unit tests for gc_frame.rs.
 
+## At a glance
+
+- **Defines:** 2 test
+- **Depends on:** [gc_frame.rs](clojure-codegen-src-gc_frame_rs) (3)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -27,6 +32,8 @@ fn requires_a_frame_only_for_fixed_slots_or_a_rooted_result()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`needs_gc_frame`](clojure-codegen-src-gc_frame_rs)  
+
 ### `only_bounded_frames_are_entered_inline`
 
 **test** · `private` · [lines 14–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/gc_frame/mod.rs#L14-L19)
@@ -36,3 +43,5 @@ fn only_bounded_frames_are_entered_inline()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`INLINE_FRAME_SLOTS`](clojure-codegen-src-gc_frame_rs), [`inline_frame_entry`](clojure-codegen-src-gc_frame_rs)

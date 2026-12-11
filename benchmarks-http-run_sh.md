@@ -21,6 +21,10 @@ demand and not in CI. Results are committed under results/.
 
 Usage: benchmarks/http/run.sh [--reps N] [--requests N] [--warmup N] [--out DIR]
 
+## At a glance
+
+- **Defines:** 3 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -41,6 +45,8 @@ free_port()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L109))  
+
 ### `wait_ready`
 
 **shell function** · [lines 62–69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L62-L69)
@@ -60,3 +66,5 @@ run_client()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [run.sh](benchmarks-http-run_sh) ([L100](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/run.sh#L100))

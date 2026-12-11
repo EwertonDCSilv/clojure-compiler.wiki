@@ -8,6 +8,11 @@
 
 Bootstrap support required to evaluate syntax-quote output in user macros.
 
+## At a glance
+
+- **Defines:** 1 fn, 12 test
+- **Depends on:** [lib.rs](clojure-interp-src-lib_rs) (21), [lib.rs](clojure-value-src-lib_rs) (5), [gensym.rs](clojure-interp-src-gensym_rs) (2), [to_form.rs](clojure-interp-src-to_form_rs) (2), [lib.rs](clojure-span-src-lib_rs) (2), [namespace.rs](clojure-interp-src-namespace_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -37,6 +42,8 @@ fn eval(source: &str) -> String
 ```
 
 *undocumented.*
+
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
 
 ### `seq_and_variadic_concat_follow_clojure_order_and_nil_rules`
 
@@ -68,6 +75,8 @@ fn value_to_form_reifies_data_with_the_given_span()
 
 *test; its name states the checked behavior.*
 
+**Calls** (8): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`value_to_form`](clojure-interp-src-to_form_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `value_to_form_rejects_functions`
 
 **test** · `private` · [lines 61–68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L61-L68)
@@ -77,6 +86,8 @@ fn value_to_form_rejects_functions()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`value_to_form`](clojure-interp-src-to_form_rs), [`Span`](clojure-span-src-lib_rs)  
 
 ### `type_hints_in_syntax_quote_evaluate_through_with_meta`
 
@@ -98,6 +109,8 @@ fn array_map_builds_maps_from_alternating_keys_and_values()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
+
 ### `gensym_returns_fresh_symbols_with_the_jvm_name_shapes`
 
 **test** · `private` · [lines 95–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L95-L107)
@@ -108,6 +121,8 @@ fn gensym_returns_fresh_symbols_with_the_jvm_name_shapes()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs)  
+
 ### `interpreters_sharing_a_gensym_counter_never_repeat_a_name`
 
 **test** · `private` · [lines 110–123](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/macro_support.rs#L110-L123)
@@ -117,6 +132,8 @@ fn interpreters_sharing_a_gensym_counter_never_repeat_a_name()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (6): [`GensymCounter`](clojure-interp-src-gensym_rs), [`with_core_and_gensym`](clojure-interp-src-gensym_rs), [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
 
 ### `dissoc_removes_keys_from_maps_and_keeps_nil`
 
@@ -137,6 +154,8 @@ fn star_ns_names_the_current_or_assigned_namespace()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`set_namespace`](clojure-interp-src-namespace_rs), [`pr_str`](clojure-value-src-lib_rs)  
 
 ### `build_time_host_configuration_reads_the_environment_only`
 

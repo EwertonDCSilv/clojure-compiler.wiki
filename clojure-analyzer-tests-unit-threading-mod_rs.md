@@ -8,6 +8,11 @@
 
 Unit tests for threading.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (3), [threading.rs](clojure-analyzer-src-threading_rs) (2), [lib.rs](clojure-reader-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,9 @@ fn threaded(name: &str, source: &str, counter: &mut u64) -> Option<String>
 
 Threads `(name source...)` once, rendering the result.
 
+**Calls** (5): [`expand_threading`](clojure-analyzer-src-threading_rs), [`read_all`](clojure-reader-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs)  
+**Exercised by tests** (3): `thread_first_and_last_insert_without_generated_locals` in [mod.rs](clojure-analyzer-tests-unit-threading-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/threading/mod.rs#L15)), `some_and_cond_threading_use_stage_specific_locals` in [mod.rs](clojure-analyzer-tests-unit-threading-mod_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/threading/mod.rs#L29)), `other_names_and_malformed_calls_are_left_alone` in [mod.rs](clojure-analyzer-tests-unit-threading-mod_rs) ([L41](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/threading/mod.rs#L41))  
+
 ### `thread_first_and_last_insert_without_generated_locals`
 
 **test** · `private` · [lines 12–24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/threading/mod.rs#L12-L24)
@@ -38,6 +46,8 @@ fn thread_first_and_last_insert_without_generated_locals()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`threaded`](clojure-analyzer-tests-unit-threading-mod_rs)  
 
 ### `some_and_cond_threading_use_stage_specific_locals`
 
@@ -49,6 +59,8 @@ fn some_and_cond_threading_use_stage_specific_locals()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`threaded`](clojure-analyzer-tests-unit-threading-mod_rs)  
+
 ### `other_names_and_malformed_calls_are_left_alone`
 
 **test** · `private` · [lines 39–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/threading/mod.rs#L39-L44)
@@ -58,3 +70,5 @@ fn other_names_and_malformed_calls_are_left_alone()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`THREADING_MACROS`](clojure-analyzer-src-threading_rs), [`threaded`](clojure-analyzer-tests-unit-threading-mod_rs)

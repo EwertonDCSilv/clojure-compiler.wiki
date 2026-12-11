@@ -9,6 +9,10 @@
 Reader-eval `#=` is a security boundary: building or reading a source that
 contains it fails with E0032, and the embedded form never runs.
 
+## At a glance
+
+- **Defines:** 2 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -42,6 +46,8 @@ fn assert_rejected(output: &Output, path: &Path, marker: &Path)
 
 Asserts the E0032 diagnostic at `#=` (line 2, column 8) and no side effect.
 
+**Exercised by tests** (2): `building_reader_eval_fails_without_running_the_form` in [reader_eval.rs](clojure-native-cli-tests-reader_eval_rs) ([L47](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/reader_eval.rs#L47)), `reading_reader_eval_fails_without_running_the_form` in [reader_eval.rs](clojure-native-cli-tests-reader_eval_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/reader_eval.rs#L59))  
+
 ### `building_reader_eval_fails_without_running_the_form`
 
 **test** · `private` · [lines 37–49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/reader_eval.rs#L37-L49)
@@ -52,6 +58,8 @@ fn building_reader_eval_fails_without_running_the_form()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`assert_rejected`](clojure-native-cli-tests-reader_eval_rs)  
+
 ### `reading_reader_eval_fails_without_running_the_form`
 
 **test** · `private` · [lines 52–60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/reader_eval.rs#L52-L60)
@@ -61,3 +69,5 @@ fn reading_reader_eval_fails_without_running_the_form()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`assert_rejected`](clojure-native-cli-tests-reader_eval_rs)

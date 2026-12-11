@@ -10,6 +10,11 @@ Build-time `clojure.string` and regex matching in the bootstrap interpreter (#42
 
 Expected values are those of Clojure/JVM 1.12.5 for the same expressions.
 
+## At a glance
+
+- **Defines:** 2 fn, 6 test
+- **Depends on:** [lib.rs](clojure-interp-src-lib_rs) (3), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-value-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,8 @@ fn eval(body: &str) -> Result<String, String>
 ```
 
 Evaluates `body` after an `ns` form that aliases `clojure.string` as `str`.
+
+**Calls** (5): [`Interp`](clojure-interp-src-lib_rs), [`eval_source`](clojure-interp-src-lib_rs), [`with_core`](clojure-interp-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
 
 ### `check`
 

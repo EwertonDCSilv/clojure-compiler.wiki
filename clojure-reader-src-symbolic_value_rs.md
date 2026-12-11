@@ -14,6 +14,13 @@ unqualified symbol naming one of the three values is accepted; any other
 symbol or form is E0030 over the whole `##...` range. The values become
 ordinary `Form::Float` literals, so later stages see no new form kind.
 
+## At a glance
+
+- **Defines:** 1 fn, 1 method
+- **Used by:** [lib.rs](clojure-reader-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-span-src-lib_rs) (2), [lib.rs](clojure-diagnostics-src-lib_rs) (1), [prefix_form.rs](clojure-reader-src-prefix_form_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-reader-tests-unit-symbolic_value-mod_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +46,9 @@ E0033 over `##` when the source ends before a form; otherwise
 propagates the error of the following form, and reports E0030 for a
 non-symbol or an unknown name.
 
+**Used by** (1): `read_dispatch` in [lib.rs](clojure-reader-src-lib_rs) ([L288](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/lib.rs#L288))  
+**Calls** (10): [`Diagnostic`](clojure-diagnostics-src-lib_rs), [`bump`](clojure-reader-src-lib_rs), [`span_from`](clojure-reader-src-lib_rs), [`read_required_form`](clojure-reader-src-prefix_form_rs), [`symbolic_value`](clojure-reader-src-symbolic_value_rs), [`Spanned`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `symbolic_value`
 
 **fn** · `pub(in ::symbolic_value)` · [lines 47–54](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/symbolic_value.rs#L47-L54)
@@ -50,3 +60,6 @@ fn symbolic_value(name: &str) -> Option<f64>
 Maps a documented symbolic name to its IEEE-754 value.
 
 Names are case-sensitive and unqualified: `inf` or `foo/Inf` are unknown.
+
+**Used by** (1): `read_symbolic_value` in [symbolic_value.rs](clojure-reader-src-symbolic_value_rs) ([L32](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/src/symbolic_value.rs#L32))  
+**Exercised by tests** (2): `maps_the_three_documented_names` in [mod.rs](clojure-reader-tests-unit-symbolic_value-mod_rs) ([L7](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/symbolic_value/mod.rs#L7)), `rejects_other_spellings` in [mod.rs](clojure-reader-tests-unit-symbolic_value-mod_rs) ([L15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/symbolic_value/mod.rs#L15))

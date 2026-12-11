@@ -11,6 +11,11 @@ Analyze paired native benchmark samples for ADR-0014.
 The tool intentionally uses only the Rust standard library so the benchmark
 gate can be reproduced with the repository's existing Rust toolchain.
 
+## At a glance
+
+- **Defines:** 21 fn, 4 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (14), [lib.rs](clojure-value-src-lib_rs) (6), [builder.rs](clojure-ir-src-builder_rs) (2), [model.rs](clojure-ir-src-model_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -53,6 +58,8 @@ fn wall_ratio(self) -> f64
 
 *undocumented.*
 
+**Calls** (1): [`ratio`](benchmarks-analyze-ir-ab_rs)  
+
 ### `cpu_ratio`
 
 **fn** · `private` · [lines 38–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L38-L40)
@@ -62,6 +69,8 @@ fn cpu_ratio(self) -> f64
 ```
 
 *undocumented.*
+
+**Calls** (1): [`ratio`](benchmarks-analyze-ir-ab_rs)  
 
 ### `main`
 
@@ -83,6 +92,8 @@ fn run() -> Result<(), String>
 
 *undocumented.*
 
+**Calls** (8): [`evaluate_gate`](benchmarks-analyze-ir-ab_rs), [`pair_samples`](benchmarks-analyze-ir-ab_rs), [`parse_samples`](benchmarks-analyze-ir-ab_rs), [`parse_string`](benchmarks-analyze-ir-ab_rs), [`parse_usize`](benchmarks-analyze-ir-ab_rs), [`render_report`](benchmarks-analyze-ir-ab_rs), [`none`](clojure-ir-src-model_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `parse_string`
 
 **fn** · `private` · [lines 141–146](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L141-L146)
@@ -92,6 +103,8 @@ fn parse_string(value: Option<&String>, option: &str) -> Result<String, String>
 ```
 
 *undocumented.*
+
+**Used by** (1): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L93](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L93))  
 
 ### `parse_usize`
 
@@ -103,6 +116,8 @@ fn parse_usize(value: Option<&String>, option: &str) -> Result<usize, String>
 
 *undocumented.*
 
+**Used by** (1): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L81](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L81))  
+
 ### `parse_samples`
 
 **fn** · `private` · [lines 155–187](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L155-L187)
@@ -113,6 +128,9 @@ fn parse_samples(path: &str) -> Result<Vec<Sample>, String>
 
 *undocumented.*
 
+**Used by** (1): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L113))  
+**Calls** (2): [`parse_f64`](benchmarks-analyze-ir-ab_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `parse_f64`
 
 **fn** · `private` · [lines 189–201](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L189-L201)
@@ -122,6 +140,8 @@ fn parse_f64(value: &str, path: &str, zero_based_line: usize) -> Result<f64, Str
 ```
 
 *undocumented.*
+
+**Used by** (1): `parse_samples` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L174))  
 
 ### `pair_samples`
 
@@ -138,6 +158,10 @@ fn pair_samples(
 
 *undocumented.*
 
+**Used by** (1): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L114](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L114))  
+**Calls** (2): [`entry`](clojure-ir-src-builder_rs), [`len`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `pairs_require_matching_checksums` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L598](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L598))  
+
 ### `ratio`
 
 **fn** · `private` · [lines 262–272](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L262-L272)
@@ -147,6 +171,8 @@ fn ratio(candidate: f64, control: f64) -> f64
 ```
 
 *undocumented.*
+
+**Used by** (2): `wall_ratio` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L35](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L35)), `cpu_ratio` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L39))  
 
 ### `estimate`
 
@@ -158,6 +184,10 @@ fn estimate(values: &[f64], seed: u64) -> Estimate
 
 *undocumented.*
 
+**Used by** (2): `evaluate_gate` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L332](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L332)), `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L444](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L444))  
+**Calls** (4): [`percentile`](benchmarks-analyze-ir-ab_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `median_and_mad_are_deterministic` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L566](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L566))  
+
 ### `median`
 
 **fn** · `private` · [lines 303–311](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L303-L311)
@@ -167,6 +197,8 @@ fn median(values: &[f64]) -> f64
 ```
 
 *undocumented.*
+
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
 
 ### `percentile`
 
@@ -178,6 +210,9 @@ fn percentile(sorted: &[f64], quantile: f64) -> f64
 
 *undocumented.*
 
+**Used by** (1): `estimate` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L298](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L298))  
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+
 ### `confirmed_regression`
 
 **fn** · `private` · [lines 318–320](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L318-L320)
@@ -187,6 +222,8 @@ fn confirmed_regression(estimate: Estimate) -> bool
 ```
 
 *undocumented.*
+
+**Used by** (1): `evaluate_gate` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L360))  
 
 ### `evaluate_gate`
 
@@ -203,6 +240,10 @@ fn evaluate_gate(
 
 *undocumented.*
 
+**Used by** (2): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L130](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L130)), `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L458](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L458))  
+**Calls** (7): [`aggregate_pairs`](benchmarks-analyze-ir-ab_rs), [`chapter_pairs`](benchmarks-analyze-ir-ab_rs), [`confirmed_regression`](benchmarks-analyze-ir-ab_rs), [`estimate`](benchmarks-analyze-ir-ab_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `partial_runs_never_promote_the_profile` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L618](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L618))  
+
 ### `aggregate_pairs`
 
 **fn** · `private` · [lines 388–403](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L388-L403)
@@ -213,6 +254,9 @@ fn aggregate_pairs(pairs: &BTreeMap<String, Vec<Pair>>) -> Vec<Pair>
 
 *undocumented.*
 
+**Used by** (2): `evaluate_gate` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L331](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L331)), `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L443](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L443))  
+**Calls** (2): [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `chapter_pairs`
 
 **fn** · `private` · [lines 405–431](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L405-L431)
@@ -222,6 +266,10 @@ fn chapter_pairs(pairs: &BTreeMap<String, Vec<Pair>>) -> BTreeMap<String, Vec<Pa
 ```
 
 *undocumented.*
+
+**Used by** (2): `evaluate_gate` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L366](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L366)), `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L442](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L442))  
+**Calls** (3): [`entry`](clojure-ir-src-builder_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `chapter_names_are_collected_stably` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L628](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L628))  
 
 ### `render_report`
 
@@ -240,6 +288,9 @@ fn render_report(
 
 *undocumented.*
 
+**Used by** (1): `run` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L115))  
+**Calls** (11): [`aggregate_pairs`](benchmarks-analyze-ir-ab_rs), [`chapter_pairs`](benchmarks-analyze-ir-ab_rs), [`estimate`](benchmarks-analyze-ir-ab_rs), [`evaluate_gate`](benchmarks-analyze-ir-ab_rs), [`median_u64`](benchmarks-analyze-ir-ab_rs), [`push_estimate_row`](benchmarks-analyze-ir-ab_rs), [`stable_seed`](benchmarks-analyze-ir-ab_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Scope`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+
 ### `push_estimate_row`
 
 **fn** · `private` · [lines 539–544](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L539-L544)
@@ -249,6 +300,8 @@ fn push_estimate_row(output: &mut String, scope: &str, wall: Estimate, cpu: Esti
 ```
 
 *undocumented.*
+
+**Used by** (1): `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L483](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L483))  
 
 ### `median_u64`
 
@@ -260,6 +313,9 @@ fn median_u64(values: impl Iterator<Item = u64>) -> u64
 
 *undocumented.*
 
+**Used by** (1): `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L532](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L532))  
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+
 ### `stable_seed`
 
 **fn** · `private` · [lines 552–557](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L552-L557)
@@ -269,6 +325,8 @@ fn stable_seed(text: &str, salt: u64) -> u64
 ```
 
 *undocumented.*
+
+**Used by** (1): `render_report` in [analyze-ir-ab.rs](benchmarks-analyze-ir-ab_rs) ([L493](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L493))  
 
 ### `median_and_mad_are_deterministic`
 
@@ -280,6 +338,8 @@ fn median_and_mad_are_deterministic()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`estimate`](benchmarks-analyze-ir-ab_rs)  
+
 ### `pairs_require_matching_checksums`
 
 **test** · `private` · [lines 574–600](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L574-L600)
@@ -289,6 +349,8 @@ fn pairs_require_matching_checksums()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`pair_samples`](benchmarks-analyze-ir-ab_rs)  
 
 ### `partial_runs_never_promote_the_profile`
 
@@ -300,6 +362,8 @@ fn partial_runs_never_promote_the_profile()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`evaluate_gate`](benchmarks-analyze-ir-ab_rs)  
+
 ### `chapter_names_are_collected_stably`
 
 **test** · `private` · [lines 622–634](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/analyze-ir-ab.rs#L622-L634)
@@ -309,3 +373,5 @@ fn chapter_names_are_collected_stably()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`chapter_pairs`](benchmarks-analyze-ir-ab_rs)

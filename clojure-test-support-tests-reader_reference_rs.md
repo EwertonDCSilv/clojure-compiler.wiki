@@ -8,6 +8,11 @@
 
 Offline integrity of the opt-in reader identity profile exported from Clojure.
 
+## At a glance
+
+- **Defines:** 1 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ fn pinned_resolution_profile_has_exact_version_counts_and_hashes()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)

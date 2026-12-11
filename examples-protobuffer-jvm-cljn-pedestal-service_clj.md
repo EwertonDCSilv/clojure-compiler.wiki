@@ -8,6 +8,12 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 6 defn
+- **Entry points** (public or exported): `request-map`, `response-bytes`, `write-response!`, `create-handler`, `start!`, `serve!`
+- **Depends on:** [core_compiled.clj](clojure-native-cli-src-core_compiled_clj) (4), [string.clj](stdlib-clojure-string_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +37,9 @@
 
 *undocumented.*
 
+**Used by** (1): `create-handler` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L97))  
+**Calls** (2): [`into`](clojure-native-cli-src-core_compiled_clj), [`lower-case`](stdlib-clojure-string_clj)  
+
 ### `response-bytes`
 
 **defn** · `public` · [lines 46–55](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L46-L55)
@@ -40,6 +49,9 @@
 ```
 
 *undocumented.*
+
+**Used by** (1): `write-response!` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L62](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L62))  
+**Calls** (1): [`byte-array`](clojure-native-cli-src-core_compiled_clj)  
 
 ### `write-response!`
 
@@ -51,6 +63,9 @@
 
 *undocumented.*
 
+**Used by** (1): `create-handler` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L104](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L104))  
+**Calls** (3): [`response-bytes`](examples-protobuffer-jvm-cljn-pedestal-service_clj), [`alength`](clojure-native-cli-src-core_compiled_clj), [`zero?`](clojure-native-cli-src-core_compiled_clj)  
+
 ### `create-handler`
 
 **defn** · `public` · [lines 92–121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L92-L121)
@@ -61,6 +76,9 @@
 
 *undocumented.*
 
+**Used by** (1): `start!` in [service.clj](examples-protobuffer-jvm-cljn-pedestal-service_clj) ([L154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L154))  
+**Calls** (2): [`request-map`](examples-protobuffer-jvm-cljn-pedestal-service_clj), [`write-response!`](examples-protobuffer-jvm-cljn-pedestal-service_clj)  
+
 ### `start!`
 
 **defn** · `public` · [lines 127–174](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/protobuffer/jvm/cljn/pedestal/service.clj#L127-L174)
@@ -70,6 +88,8 @@
 ```
 
 *undocumented.*
+
+**Calls** (1): [`create-handler`](examples-protobuffer-jvm-cljn-pedestal-service_clj)  
 
 ### `serve!`
 

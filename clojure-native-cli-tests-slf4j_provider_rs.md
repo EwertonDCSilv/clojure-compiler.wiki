@@ -14,6 +14,10 @@ cover the native-only contracts: the `CLJN_LOG_LEVEL` threshold, a Throwable
 printed without frames, the unsupported slf4j format arguments, and the
 reflection and array stubs that `maybe-init-java-util-log` compiles against.
 
+## At a glance
+
+- **Defines:** 2 fn, 4 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

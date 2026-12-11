@@ -8,6 +8,11 @@
 
 Unit tests for quote.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 3 test
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (5), [conditional.rs](clojure-analyzer-src-conditional_rs) (1), [quote.rs](clojure-analyzer-src-quote_rs) (1), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@ fn read(source: &str) -> SForm
 
 *undocumented.*
 
+**Calls** (2): [`read_all`](clojure-reader-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `scalars_keywords_and_symbols_become_literal_nodes`
 
 **test** · `private` · [lines 12–18](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/quote/mod.rs#L12-L18)
@@ -38,6 +45,8 @@ fn scalars_keywords_and_symbols_become_literal_nodes()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`nil`](clojure-analyzer-src-conditional_rs)  
 
 ### `collections_are_built_without_evaluating_their_elements`
 
@@ -49,6 +58,8 @@ fn collections_are_built_without_evaluating_their_elements()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`len`](clojure-span-src-lib_rs)  
+
 ### `quote_operands_follow_jvm_arity_and_reject_regex`
 
 **test** · `private` · [lines 45–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-analyzer/tests/unit/quote/mod.rs#L45-L57)
@@ -58,3 +69,5 @@ fn quote_operands_follow_jvm_arity_and_reject_regex()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`quote_operands`](clojure-analyzer-src-quote_rs)

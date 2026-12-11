@@ -21,6 +21,13 @@ Without roots, or with roots holding no file, no form is generated and every
 lookup returns nil. Symbolic links to files are followed; symbolic links to
 directories are skipped, which rules out traversal cycles.
 
+## At a glance
+
+- **Defines:** 7 fn, 1 type
+- **Used by:** [main.rs](clojure-native-cli-src-main_rs) (1)
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (5), [lib.rs](clojure-value-src-lib_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-syntax-src-lib_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) (7)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -47,6 +54,9 @@ type Resources = BTreeMap<String, String>;
 Embedded resource names mapped to their UTF-8 contents, ordered by name so
 the generated form is deterministic.
 
+**Used by** (2): `resource_forms` in [resources.rs](clojure-native-cli-src-resources_rs) ([L37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L37)), `init_source` in [resources.rs](clojure-native-cli-src-resources_rs) ([L116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L116))  
+**Exercised by tests** (1): `generated_form_reads_back_as_the_resource_map` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L45](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L45))  
+
 ### `resource_forms`
 
 **fn** · `pub(crate)` · [lines 33–50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L33-L50)
@@ -67,6 +77,10 @@ so reader diagnostics can be rendered.
 A Portuguese message for a root that is not a directory, an unreadable file
 or directory, a non-UTF-8 file name or content, or an internal reader error.
 
+**Used by** (1): `core_forms` in [main.rs](clojure-native-cli-src-main_rs) ([L189](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L189))  
+**Calls** (6): [`Resources`](clojure-native-cli-src-resources_rs), [`init_source`](clojure-native-cli-src-resources_rs), [`read_root`](clojure-native-cli-src-resources_rs), [`read_all`](clojure-reader-src-lib_rs), [`SourceMap`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `the_first_root_wins_and_empty_roots_generate_no_form` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L79))  
+
 ### `read_root`
 
 **fn** · `pub(in ::resources)` · [lines 53–70](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L53-L70)
@@ -76,6 +90,10 @@ fn read_root(root: &Path) -> Result<Vec<(String, String)>, String>
 ```
 
 The resources below `root`, named relative to it.
+
+**Used by** (1): `resource_forms` in [resources.rs](clojure-native-cli-src-resources_rs) ([L39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L39))  
+**Calls** (5): [`collect_files`](clojure-native-cli-src-resources_rs), [`read_text`](clojure-native-cli-src-resources_rs), [`resource_name`](clojure-native-cli-src-resources_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (2): `missing_roots_and_binary_files_are_rejected` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L92](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L92)), `symlinks_to_files_are_followed_and_to_directories_skipped` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L109))  
 
 ### `collect_files`
 
@@ -87,6 +105,8 @@ fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) -> Result<(), String>
 
 Appends the regular files below `dir` to `files`, recursively. Symbolic
 links are kept only when they point to a regular file.
+
+**Used by** (1): `read_root` in [resources.rs](clojure-native-cli-src-resources_rs) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L61))  
 
 ### `resource_name`
 
@@ -103,6 +123,10 @@ separators.
 
 When a path component is not valid UTF-8 or `file` is not below `root`.
 
+**Used by** (1): `read_root` in [resources.rs](clojure-native-cli-src-resources_rs) ([L65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L65))  
+**Calls** (2): [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `names_are_relative_slash_separated_paths` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L66))  
+
 ### `read_text`
 
 **fn** · `pub(in ::resources)` · [lines 109–113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L109-L113)
@@ -112,6 +136,8 @@ fn read_text(file: &Path, name: &str) -> Result<String, String>
 ```
 
 The content of resource `name` stored at `file`, which must be UTF-8.
+
+**Used by** (1): `read_root` in [resources.rs](clojure-native-cli-src-resources_rs) ([L66](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L66))  
 
 ### `init_source`
 
@@ -123,6 +149,10 @@ fn init_source(resources: &Resources) -> String
 
 The Clojure source of the form that installs `resources` in the core.
 
+**Used by** (1): `resource_forms` in [resources.rs](clojure-native-cli-src-resources_rs) ([L46](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L46))  
+**Calls** (4): [`Resources`](clojure-native-cli-src-resources_rs), [`string_literal`](clojure-native-cli-src-resources_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `generated_form_reads_back_as_the_resource_map` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L52](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L52))  
+
 ### `string_literal`
 
 **fn** · `pub(in ::resources)` · [lines 129–140](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L129-L140)
@@ -133,3 +163,7 @@ fn string_literal(text: &str) -> String
 
 `text` as a Clojure string literal. Only `\` and `"` need escapes: the reader
 keeps every other character of a string literal, line breaks included.
+
+**Used by** (1): `init_source` in [resources.rs](clojure-native-cli-src-resources_rs) ([L119](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/resources.rs#L119))  
+**Calls** (1): [`len`](clojure-span-src-lib_rs)  
+**Exercised by tests** (1): `string_literals_escape_only_backslash_and_quote` in [mod.rs](clojure-native-cli-tests-unit-resources-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/resources/mod.rs#L38))

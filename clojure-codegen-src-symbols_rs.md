@@ -16,6 +16,12 @@ full the literal is built at each evaluation. `symbol?`, `symbol`, `name` and
 `namespace` are direct runtime calls; `symbol` selects the one- or two-argument
 runtime entry by arity. ABI: see the symbol fields of `crate::runtime_abi::Runtime`.
 
+## At a glance
+
+- **Defines:** 5 method
+- **Used by:** [lib.rs](clojure-codegen-src-lib_rs) (3), [function_constants.rs](clojure-codegen-src-function_constants_rs) (1)
+- **Depends on:** [lib.rs](clojure-codegen-src-lib_rs) (5), [constants.rs](clojure-codegen-src-constants_rs) (4), [ast.rs](clojure-analyzer-src-ast_rs) (2), [builder.rs](clojure-ir-src-builder_rs) (2), [diagnostics.rs](clojure-codegen-src-diagnostics_rs) (1), [lib.rs](clojure-diagnostics-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -39,6 +45,9 @@ pub(crate) fn gen_named_constant(&mut self, name: &str, kind: NamedKind) -> CVal
 Loads the keyword or symbol literal `name`, pushing it as a temporary root
 to keep the stack accounting of every other value-producing form.
 
+**Used by** (1): `expr` in [lib.rs](clojure-codegen-src-lib_rs) ([L1475](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1475))  
+**Calls** (3): [`NamedKind`](clojure-codegen-src-constants_rs), [`gc_push_val`](clojure-codegen-src-lib_rs), [`named_value`](clojure-codegen-src-symbols_rs)  
+
 ### `crate::FnGen::named_value`
 
 **method** · `pub(crate)` · in `impl crate::FnGen` · [lines 34–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L34-L39)
@@ -52,6 +61,9 @@ the first evaluation (#472). Does not push the result.
 
 GC: a registered value is a permanent root of `cljn_const_cache`; only
 the first evaluation allocates.
+
+**Used by** (2): `make_kw_value` in [lib.rs](clojure-codegen-src-lib_rs) ([L1810](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L1810)), `gen_named_constant` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L24](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L24))  
+**Calls** (4): [`NamedKind`](clojure-codegen-src-constants_rs), [`named`](clojure-codegen-src-constants_rs), [`build_named`](clojure-codegen-src-symbols_rs), [`cached_constant`](clojure-codegen-src-symbols_rs)  
 
 ### `crate::FnGen::cached_constant`
 
@@ -72,6 +84,9 @@ Does not push the result.
 GC: `cljn_const_register` makes the built value a permanent root, so it
 needs no temporary root after the merge.
 
+**Used by** (2): `function_constant` in [function_constants.rs](clojure-codegen-src-function_constants_rs) ([L59](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/function_constants.rs#L59)), `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L38))  
+**Calls** (3): [`call_void`](clojure-codegen-src-lib_rs), [`create_block`](clojure-ir-src-builder_rs), [`switch_to_block`](clojure-ir-src-builder_rs)  
+
 ### `crate::FnGen::build_named`
 
 **method** · `pub(in ::symbols)` · in `impl crate::FnGen` · [lines 77–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L77-L87)
@@ -81,6 +96,9 @@ fn build_named(&mut self, name: &str, kind: NamedKind) -> CValue
 ```
 
 Builds a new keyword or symbol from the static bytes registered for `name`.
+
+**Used by** (1): `named_value` in [symbols.rs](clojure-codegen-src-symbols_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/symbols.rs#L36))  
+**Calls** (2): [`NamedKind`](clojure-codegen-src-constants_rs), [`call2`](clojure-codegen-src-lib_rs)  
 
 ### `crate::FnGen::gen_symbol_prim`
 
@@ -101,3 +119,6 @@ entries.
 
 Propagates operand lowering failures. Arity was validated by the analyzer;
 a non-symbol primitive is an internal error (E0120).
+
+**Used by** (1): `gen_prim` in [lib.rs](clojure-codegen-src-lib_rs) ([L2959](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/src/lib.rs#L2959))  
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`single_d`](clojure-codegen-src-diagnostics_rs), [`bin`](clojure-codegen-src-lib_rs), [`una`](clojure-codegen-src-lib_rs), [`Diagnostic`](clojure-diagnostics-src-lib_rs)

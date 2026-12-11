@@ -26,6 +26,10 @@ request carries `Connection: close`, ADR-0025 §7, #679)
 Exit status: 0 after a measured round (validity is decided by the collector),
 2 for usage errors, 3 when the port is busy, 4 when the server never answers.
 
+## At a glance
+
+- **Defines:** 3 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +50,8 @@ stop_server()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L68))  
+
 ### `snapshot`
 
 **shell function** · [lines 97–107](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L97-L107)
@@ -56,6 +62,8 @@ snapshot()
 
 Memory and process snapshot `$1` of the scope.
 
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L109](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L109))  
+
 ### `sha_ok`
 
 **shell function** · [lines 134–134](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L134)
@@ -65,3 +73,5 @@ sha_ok() { [[ "$(sha256sum <"$1" | cut -d' ' -f1)" == "${reference_sha}" ]] && e
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [round.sh](benchmarks-http-protobuf-ui-round_sh) ([L143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/benchmarks/http/protobuf-ui/round.sh#L143))

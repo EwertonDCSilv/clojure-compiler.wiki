@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 5 fn, 18 test
+- **Depends on:** [ast.rs](clojure-analyzer-src-ast_rs) (54), [options.rs](clojure-codegen-src-options_rs) (20), [lib.rs](clojure-codegen-src-lib_rs) (9), [constants.rs](clojure-codegen-src-constants_rs) (1), [diagnostics.rs](clojure-codegen-src-diagnostics_rs) (1), [stats.rs](clojure-codegen-src-stats_rs) (1), [model.rs](clojure-ir-src-model_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -48,6 +53,8 @@ fn embedded_runtime_is_the_ordered_concatenation_of_unique_modules()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`RUNTIME_C`](clojure-codegen-src-lib_rs)  
+
 ### `collects_strings_from_every_nested_ast_container`
 
 **test** · `private` · [lines 18–77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L18-L77)
@@ -57,6 +64,8 @@ fn collects_strings_from_every_nested_ast_container()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`collect_strings`](clojure-codegen-src-constants_rs)  
 
 ### `compiles_minimal_program_to_nonempty_object`
 
@@ -68,6 +77,8 @@ fn compiles_minimal_program_to_nonempty_object()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object`](clojure-codegen-src-lib_rs)  
+
 ### `compiles_with_every_supported_optimization_level`
 
 **test** · `private` · [lines 93–116](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L93-L116)
@@ -77,6 +88,8 @@ fn compiles_with_every_supported_optimization_level()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs), [`OptimizationLevel`](clojure-codegen-src-options_rs)  
 
 ### `parses_public_optimization_level_names`
 
@@ -88,6 +101,8 @@ fn parses_public_optimization_level_names()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`IrExperiment`](clojure-codegen-src-options_rs), [`OptimizationLevel`](clojure-codegen-src-options_rs), [`none`](clojure-ir-src-model_rs)  
+
 ### `adr15_reports_a_specialized_call_without_generic_argv_spills`
 
 **test** · `private` · [lines 138–182](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L138-L182)
@@ -97,6 +112,8 @@ fn adr15_reports_a_specialized_call_without_generic_argv_spills()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (10): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs), [`IrExperiment`](clojure-codegen-src-options_rs), [`IrOptimizationMode`](clojure-codegen-src-options_rs), [`to_json`](clojure-codegen-src-stats_rs)  
 
 ### `adr15_compacts_fixnum_locals_but_keeps_an_escaped_generic_boundary`
 
@@ -108,6 +125,8 @@ fn adr15_compacts_fixnum_locals_but_keeps_an_escaped_generic_boundary()
 
 *test; its name states the checked behavior.*
 
+**Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs), [`IrExperiment`](clojure-codegen-src-options_rs), [`IrOptimizationMode`](clojure-codegen-src-options_rs)  
+
 ### `adr15_compiles_every_raw_fixnum_operation_and_loop_slot`
 
 **test** · `private` · [lines 231–303](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L231-L303)
@@ -117,6 +136,8 @@ fn adr15_compiles_every_raw_fixnum_operation_and_loop_slot()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (9): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs), [`IrExperiment`](clojure-codegen-src-options_rs), [`IrOptimizationMode`](clojure-codegen-src-options_rs)  
 
 ### `default_optimization_remains_unoptimized_until_the_speed_gate_passes`
 
@@ -128,6 +149,8 @@ fn default_optimization_remains_unoptimized_until_the_speed_gate_passes()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`CodegenOptions`](clojure-codegen-src-options_rs), [`OptimizationLevel`](clojure-codegen-src-options_rs), [`optimized_for_speed`](clojure-codegen-src-options_rs), [`unoptimized`](clojure-codegen-src-options_rs)  
+
 ### `adr18_d1_gc_sp_flushed_once_per_call_not_per_push`
 
 **test** · `private` · [lines 315–362](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L315-L362)
@@ -138,6 +161,8 @@ fn adr18_d1_gc_sp_flushed_once_per_call_not_per_push()
 
 *test; its name states the checked behavior.*
 
+**Calls** (7): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs)  
+
 ### `codegen_diagnostics_use_stable_code`
 
 **test** · `private` · [lines 365–370](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L365-L370)
@@ -147,6 +172,8 @@ fn codegen_diagnostics_use_stable_code()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`single_d`](clojure-codegen-src-diagnostics_rs)  
 
 ### `runtime_calls_for_unary_body`
 
@@ -159,6 +186,9 @@ fn runtime_calls_for_unary_body(body: Ast) -> u64
 Runtime calls emitted for a program whose only function has one parameter
 and `body`.
 
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs)  
+**Exercised by tests** (6): `char_literal_is_an_immediate_without_a_runtime_call` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L407](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L407)), `persistent_vector_test_is_inline` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L432](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L432)), `map_test_is_inline` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L445](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L445)), `host_object_test_is_inline` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L456](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L456)), `equality_with_a_fixnum_literal_is_inline` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L556](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L556)), `dynamic_vector_literal_up_to_one_tail_is_built_by_one_call` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L587](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L587))  
+
 ### `char_of`
 
 **fn** · `private` · [lines 397–402](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L397-L402)
@@ -168,6 +198,9 @@ fn char_of(arg: Ast) -> Ast
 ```
 
 *undocumented.*
+
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs)  
+**Exercised by tests** (1): `char_literal_is_an_immediate_without_a_runtime_call` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L409](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L409))  
 
 ### `char_literal_is_an_immediate_without_a_runtime_call`
 
@@ -179,6 +212,8 @@ fn char_literal_is_an_immediate_without_a_runtime_call()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`char_of`](clojure-codegen-tests-unit-lib-mod_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)  
+
 ### `persistent_vector_test_is_inline`
 
 **test** · `private` · [lines 428–440](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L428-L440)
@@ -188,6 +223,8 @@ fn persistent_vector_test_is_inline()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`QueryOp`](clojure-analyzer-src-ast_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)  
 
 ### `map_test_is_inline`
 
@@ -199,6 +236,8 @@ fn map_test_is_inline()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)  
+
 ### `host_object_test_is_inline`
 
 **test** · `private` · [lines 454–462](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L454-L462)
@@ -208,6 +247,8 @@ fn host_object_test_is_inline()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (5): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`HostObjectOp`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)  
 
 ### `runtime_calls_for_call_with`
 
@@ -220,6 +261,9 @@ fn runtime_calls_for_call_with(callee: &str, function: Ast) -> u64
 Runtime calls emitted for a program whose main body calls `callee` with
 `function` and two immediates; `__lambda_0` is a capture-free binary lambda.
 
+**Calls** (6): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Dispatch`](clojure-analyzer-src-ast_rs), [`Program`](clojure-analyzer-src-ast_rs), [`compile_object_with_options_and_stats`](clojure-codegen-src-lib_rs), [`CodegenOptions`](clojure-codegen-src-options_rs)  
+**Exercised by tests** (1): `function_values_become_constants_where_identity_is_unobservable` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L522](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L522))  
+
 ### `lambda_with`
 
 **fn** · `private` · [lines 509–515](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L509-L515)
@@ -229,6 +273,9 @@ fn lambda_with(captures: Vec<Ast>) -> Ast
 ```
 
 *undocumented.*
+
+**Calls** (1): [`Ast`](clojure-analyzer-src-ast_rs)  
+**Exercised by tests** (1): `function_values_become_constants_where_identity_is_unobservable` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L530](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L530))  
 
 ### `function_values_become_constants_where_identity_is_unobservable`
 
@@ -240,6 +287,8 @@ fn function_values_become_constants_where_identity_is_unobservable()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`lambda_with`](clojure-codegen-tests-unit-lib-mod_rs), [`runtime_calls_for_call_with`](clojure-codegen-tests-unit-lib-mod_rs)  
+
 ### `equality`
 
 **fn** · `private` · [lines 545–550](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L545-L550)
@@ -249,6 +298,9 @@ fn equality(left: Ast, right: Ast) -> Ast
 ```
 
 *undocumented.*
+
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`Callee`](clojure-analyzer-src-ast_rs), [`Prim`](clojure-analyzer-src-ast_rs)  
+**Exercised by tests** (1): `equality_with_a_fixnum_literal_is_inline` in [mod.rs](clojure-codegen-tests-unit-lib-mod_rs) ([L558](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L558))  
 
 ### `equality_with_a_fixnum_literal_is_inline`
 
@@ -260,6 +312,8 @@ fn equality_with_a_fixnum_literal_is_inline()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`Ast`](clojure-analyzer-src-ast_rs), [`equality`](clojure-codegen-tests-unit-lib-mod_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)  
+
 ### `dynamic_vector_literal_up_to_one_tail_is_built_by_one_call`
 
 **test** · `private` · [lines 584–594](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-codegen/tests/unit/lib/mod.rs#L584-L594)
@@ -269,3 +323,5 @@ fn dynamic_vector_literal_up_to_one_tail_is_built_by_one_call()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`Ast`](clojure-analyzer-src-ast_rs), [`runtime_calls_for_unary_body`](clojure-codegen-tests-unit-lib-mod_rs)

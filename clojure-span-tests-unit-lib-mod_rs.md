@@ -8,6 +8,11 @@
 
 Unit tests for lib.rs.
 
+## At a glance
+
+- **Defines:** 9 test
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (34)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -34,6 +39,8 @@ fn line_col_basic()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`LineCol`](clojure-span-src-lib_rs), [`SourceMap`](clojure-span-src-lib_rs), [`line_col`](clojure-span-src-lib_rs), [`line_text`](clojure-span-src-lib_rs)  
+
 ### `span_union`
 
 **test** · `private` · [lines 18–22](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-span/tests/unit/lib/mod.rs#L18-L22)
@@ -43,6 +50,8 @@ fn span_union()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`Span`](clojure-span-src-lib_rs)  
 
 ### `snippet_extracts`
 
@@ -54,6 +63,8 @@ fn snippet_extracts()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`SourceMap`](clojure-span-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`snippet`](clojure-span-src-lib_rs)  
+
 ### `span_and_spanned_helpers_preserve_location`
 
 **test** · `private` · [lines 32–44](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-span/tests/unit/lib/mod.rs#L32-L44)
@@ -63,6 +74,8 @@ fn span_and_spanned_helpers_preserve_location()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (6): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`as_ref`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`point`](clojure-span-src-lib_rs)  
 
 ### `source_map_exposes_name_text_and_unicode_columns`
 
@@ -74,6 +87,8 @@ fn source_map_exposes_name_text_and_unicode_columns()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`LineCol`](clojure-span-src-lib_rs), [`SourceMap`](clojure-span-src-lib_rs), [`line_col`](clojure-span-src-lib_rs), [`line_text`](clojure-span-src-lib_rs), [`text`](clojure-span-src-lib_rs)  
+
 ### `source_map_handles_exact_line_boundaries_and_eof`
 
 **test** · `private` · [lines 59–65](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-span/tests/unit/lib/mod.rs#L59-L65)
@@ -83,6 +98,8 @@ fn source_map_handles_exact_line_boundaries_and_eof()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`LineCol`](clojure-span-src-lib_rs), [`SourceMap`](clojure-span-src-lib_rs), [`line_col`](clojure-span-src-lib_rs), [`line_text`](clojure-span-src-lib_rs)  
 
 ### `cr_lf_and_crlf_each_end_one_line`
 
@@ -94,6 +111,8 @@ fn cr_lf_and_crlf_each_end_one_line()
 
 *test; its name states the checked behavior.*
 
+**Calls** (5): [`LineCol`](clojure-span-src-lib_rs), [`SourceMap`](clojure-span-src-lib_rs), [`line_col`](clojure-span-src-lib_rs), [`line_text`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `line_col_of_matches_the_source_map_without_registering`
 
 **test** · `private` · [lines 86–97](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-span/tests/unit/lib/mod.rs#L86-L97)
@@ -104,6 +123,8 @@ fn line_col_of_matches_the_source_map_without_registering()
 
 *test; its name states the checked behavior.*
 
+**Calls** (4): [`SourceMap`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`line_col`](clojure-span-src-lib_rs), [`line_col_of`](clojure-span-src-lib_rs)  
+
 ### `line_col_of_moves_offsets_inside_a_character_back_to_its_start`
 
 **test** · `private` · [lines 100–106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-span/tests/unit/lib/mod.rs#L100-L106)
@@ -113,3 +134,5 @@ fn line_col_of_moves_offsets_inside_a_character_back_to_its_start()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`LineCol`](clojure-span-src-lib_rs), [`line_col_of`](clojure-span-src-lib_rs)

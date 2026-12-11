@@ -17,6 +17,12 @@ e os handlers :error dos interceptors já entrados rodam em ordem inversa; um
 handler pode recuperar produzindo um contexto (tipicamente com :response). Não
 há preguiça, threads ou async neste subconjunto P1.
 
+## At a glance
+
+- **Defines:** 1 defn, 2 defn-
+- **Entry points** (public or exported): `execute`
+- **Used by:** [connector.clj](stdlib-cljn-pedestal-connector_clj) (1), [service.clj](stdlib-cljn-pedestal-service_clj) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -40,6 +46,8 @@ Fase :enter: encadeia `ctx` pelos :enter de `interceptors` a partir do índice
 um :response está presente, quando um :enter lança (captura o erro no contexto) ou
 ao fim. Devolve {:ctx ... :stack ...}.
 
+**Used by** (1): `execute` in [chain.clj](stdlib-cljn-pedestal-chain_clj) ([L60](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/chain.clj#L60))  
+
 ### `leave-all`
 
 **defn-** · `private` · [lines 32–53](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/chain.clj#L32-L53)
@@ -53,6 +61,8 @@ contexto, roda o :leave de cada interceptor; com erro, roda o :error (que recebe
 [contexto erro] e pode recuperar devolvendo um contexto sem erro). Exceções em
 :leave/:error viram o erro do contexto.
 
+**Used by** (1): `execute` in [chain.clj](stdlib-cljn-pedestal-chain_clj) ([L61](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/chain.clj#L61))  
+
 ### `execute`
 
 **defn** · `public` · [lines 55–64](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/chain.clj#L55-L64)
@@ -63,3 +73,6 @@ contexto, roda o :leave de cada interceptor; com erro, roda o :error (que recebe
 
 Executa a `interceptors` (vetor) sobre o `context` (mapa). Devolve o contexto
 final. Se um erro permanecer não-recuperado ao fim, ele é relançado.
+
+**Used by** (2): `test-request` in [connector.clj](stdlib-cljn-pedestal-connector_clj) ([L48](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/connector.clj#L48)), `dispatch` in [service.clj](stdlib-cljn-pedestal-service_clj) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/stdlib/cljn/pedestal/service.clj#L19))  
+**Calls** (2): [`enter-all`](stdlib-cljn-pedestal-chain_clj), [`leave-all`](stdlib-cljn-pedestal-chain_clj)

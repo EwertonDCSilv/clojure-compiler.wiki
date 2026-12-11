@@ -15,6 +15,12 @@ as one translation unit for access to the internal handler stack. Build and run
 with `scripts/fuzz-runtime-reader.sh` under ASan and UBSan; the deterministic
 cases live in `tests/c/runtime_unit.c`.
 
+## At a glance
+
+- **Defines:** 1 c function
+- **Entry points** (public or exported): `LLVMFuzzerTestOneInput`
+- **Depends on:** [100_exceptions.c](clojure-codegen-runtime-100_exceptions_c) (1), [140_reader.c](clojure-codegen-runtime-140_reader_c) (1), [20_values_and_functions.c](clojure-codegen-runtime-20_values_and_functions_c) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -32,3 +38,5 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 ```
 
 *undocumented.*
+
+**Calls** (3): [`Handler`](clojure-codegen-runtime-100_exceptions_c), [`cljn_read_string`](clojure-codegen-runtime-140_reader_c), [`cljn_str_from`](clojure-codegen-runtime-20_values_and_functions_c)

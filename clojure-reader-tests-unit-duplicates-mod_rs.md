@@ -8,6 +8,11 @@
 
 Unit tests for duplicates.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 5 test
+- **Depends on:** [duplicates.rs](clojure-reader-src-duplicates_rs) (3), [lib.rs](clojure-reader-src-lib_rs) (2), [lib.rs](clojure-span-src-lib_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +36,9 @@ fn key(source: &str) -> Option<String>
 
 *undocumented.*
 
+**Calls** (2): [`value_key`](clojure-reader-src-duplicates_rs), [`read_all`](clojure-reader-src-lib_rs)  
+**Exercised by tests** (3): `equal_values_share_a_key` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L13](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L13)), `distinct_values_have_distinct_keys` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L30](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L30)), `regexes_and_collections_holding_them_have_no_key` in [mod.rs](clojure-reader-tests-unit-duplicates-mod_rs) ([L36](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L36))  
+
 ### `equal_values_share_a_key`
 
 **test** · `private` · [lines 12–19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L12-L19)
@@ -40,6 +48,8 @@ fn equal_values_share_a_key()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`key`](clojure-reader-tests-unit-duplicates-mod_rs)  
 
 ### `distinct_values_have_distinct_keys`
 
@@ -51,6 +61,8 @@ fn distinct_values_have_distinct_keys()
 
 *test; its name states the checked behavior.*
 
+**Calls** (3): [`key`](clojure-reader-tests-unit-duplicates-mod_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs)  
+
 ### `regexes_and_collections_holding_them_have_no_key`
 
 **test** · `private` · [lines 35–39](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L35-L39)
@@ -60,6 +72,8 @@ fn regexes_and_collections_holding_them_have_no_key()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`key`](clojure-reader-tests-unit-duplicates-mod_rs)  
 
 ### `first_duplicate_returns_the_earliest_repeat`
 
@@ -71,6 +85,8 @@ fn first_duplicate_returns_the_earliest_repeat()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`first_duplicate`](clojure-reader-src-duplicates_rs), [`read_all`](clojure-reader-src-lib_rs)  
+
 ### `line_column_counts_characters_after_the_last_newline`
 
 **test** · `private` · [lines 51–58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/duplicates/mod.rs#L51-L58)
@@ -80,3 +96,5 @@ fn line_column_counts_characters_after_the_last_newline()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`line_column`](clojure-reader-src-duplicates_rs)

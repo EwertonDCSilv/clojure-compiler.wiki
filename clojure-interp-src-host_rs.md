@@ -21,6 +21,12 @@ call by its name, so these natives are installed under their simple names:
 Configuration is therefore read at build time, once, from the build environment.
 The module also provides `boolean?`, `qualified-symbol?` and the `when-let` macro.
 
+## At a glance
+
+- **Defines:** 4 fn
+- **Used by:** [lib.rs](clojure-interp-src-lib_rs) (1)
+- **Depends on:** [lib.rs](clojure-value-src-lib_rs) (7), [lib.rs](clojure-span-src-lib_rs) (5), [lib.rs](clojure-syntax-src-lib_rs) (3), [lib.rs](clojure-interp-src-lib_rs) (2), [strings.rs](clojure-interp-src-strings_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +52,8 @@ fn install(
 
 *undocumented.*
 
+**Calls** (4): [`Interp`](clojure-interp-src-lib_rs), [`Native`](clojure-interp-src-strings_rs), [`NativeFn`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `one`
 
 **fn** · `pub(in ::host)` · [lines 29–37](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L29-L37)
@@ -56,6 +64,8 @@ fn one<'a>(name: &str, args: &'a [Value]) -> Result<&'a Value, String>
 
 *undocumented.*
 
+**Calls** (2): [`len`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+
 ### `install_natives`
 
 **fn** · `pub(crate)` · [lines 40–72](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/host.rs#L40-L72)
@@ -65,6 +75,9 @@ pub(crate) fn install_natives(it: &mut Interp)
 ```
 
 Installs the build-time host natives into `it`.
+
+**Used by** (1): `with_gensym` in [lib.rs](clojure-interp-src-lib_rs) ([L121](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L121))  
+**Calls** (5): [`Interp`](clojure-interp-src-lib_rs), [`as_ref`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
 
 ### `expand_macro`
 
@@ -77,3 +90,5 @@ pub(crate) fn expand_macro(name: &str, args: &[SForm], span: Span, temp: String)
 Expands the build-time macros this module owns, or returns `None`.
 
 `(when-let [b v] body...)` becomes `(let* [t v] (if t (let [b t] body...) nil))`.
+
+**Calls** (7): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)

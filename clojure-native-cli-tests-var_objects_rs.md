@@ -15,6 +15,10 @@ process, the build diagnostics of `var` operands without a Var, and the
 native `with-bindings` rules (#380): any `def` can be bound, as with
 `binding`, and every key is checked before any Var changes.
 
+## At a glance
+
+- **Defines:** 2 fn, 4 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

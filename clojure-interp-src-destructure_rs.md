@@ -28,6 +28,13 @@ Differences from the JVM: malformed patterns fail when evaluated rather than
 when compiled, qualified `:ns/keys` options are not supported, and an odd
 keyword-argument list reports the key without a value.
 
+## At a glance
+
+- **Defines:** 2 enum, 11 fn, 6 method, 3 struct, 1 type
+- **Used by:** [lib.rs](clojure-interp-src-lib_rs) (3)
+- **Depends on:** [lib.rs](clojure-syntax-src-lib_rs) (38), [lib.rs](clojure-value-src-lib_rs) (28), [lib.rs](clojure-span-src-lib_rs) (11), [lib.rs](clojure-interp-src-lib_rs) (10), [pattern.rs](clojure-interp-src-pattern_rs) (1), [primitives.rs](clojure-interp-src-primitives_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) (8)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -68,6 +75,8 @@ type Bound = Result<Option<Rc<Scope>>, Control>;
 
 *undocumented.*
 
+**Calls** (2): [`Control`](clojure-interp-src-lib_rs), [`Scope`](clojure-value-src-lib_rs)  
+
 ### `Element`
 
 **enum** · `pub(crate)` · [lines 33–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L33-L40)
@@ -77,6 +86,8 @@ pub(crate) enum Element<'f>
 ```
 
 One element of a vector pattern, in source order.
+
+**Calls** (1): [`SForm`](clojure-syntax-src-lib_rs)  
 
 | Member | Description |
 | --- | --- |
@@ -94,6 +105,10 @@ pub(crate) enum Key<'f>
 
 Where a map-pattern read finds its key.
 
+**Used by** (4): `Read` in [destructure.rs](clojure-interp-src-destructure_rs) ([L57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L57)), `named_read` in [destructure.rs](clojure-interp-src-destructure_rs) ([L141](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L141)), `map_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L211](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L211)), `bind_map` in [destructure.rs](clojure-interp-src-destructure_rs) ([L367](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L367))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `map_pattern_collects_named_reads_defaults_and_whole_name` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L58](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L58))  
+
 | Member | Description |
 | --- | --- |
 | `Literal` | A key built from a `:keys`/`:strs`/`:syms` entry. |
@@ -109,6 +124,9 @@ pub(crate) struct Read<'f>
 
 One read of a map pattern: the binding target and the key it reads.
 
+**Used by** (3): `MapPattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L68](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L68)), `named_read` in [destructure.rs](clojure-interp-src-destructure_rs) ([L128](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L128)), `map_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L209](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L209))  
+**Calls** (2): [`Key`](clojure-interp-src-destructure_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 | Member | Description |
 | --- | --- |
 | `target` | The simple symbol or nested pattern receiving the value. |
@@ -123,6 +141,9 @@ pub(crate) struct MapPattern<'f>
 ```
 
 A parsed map pattern.
+
+**Used by** (2): `map_option` in [destructure.rs](clojure-interp-src-destructure_rs) ([L149](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L149)), `map_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L193](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L193))  
+**Calls** (2): [`Read`](clojure-interp-src-destructure_rs), [`SForm`](clojure-syntax-src-lib_rs)  
 
 | Member | Description |
 | --- | --- |
@@ -140,6 +161,9 @@ fn invalid(message: impl Into<String>, span: Span) -> EvalError
 
 *undocumented.*
 
+**Used by** (8): `vector_elements` in [destructure.rs](clojure-interp-src-destructure_rs) ([L106](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L106)), `operand` in [destructure.rs](clojure-interp-src-destructure_rs) ([L124](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L124)), `named_read` in [destructure.rs](clojure-interp-src-destructure_rs) ([L131](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L131)), `map_option` in [destructure.rs](clojure-interp-src-destructure_rs) ([L159](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L159)), `map_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L204](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L204)), `keyword_arguments` in [destructure.rs](clojure-interp-src-destructure_rs) ([L234](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L234)), `bind_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L316](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L316)), `bind_vector` in [destructure.rs](clojure-interp-src-destructure_rs) ([L333](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L333))  
+**Calls** (2): [`EvalError`](clojure-interp-src-lib_rs), [`Span`](clojure-span-src-lib_rs)  
+
 ### `simple_name`
 
 **fn** · `pub(in ::destructure)` · [lines 75–80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L75-L80)
@@ -150,6 +174,9 @@ fn simple_name(form: &SForm) -> Option<&str>
 
 *undocumented.*
 
+**Used by** (4): `vector_elements` in [destructure.rs](clojure-interp-src-destructure_rs) ([L101](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L101)), `map_option` in [destructure.rs](clojure-interp-src-destructure_rs) ([L158](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L158)), `name` in [destructure.rs](clojure-interp-src-destructure_rs) ([L270](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L270)), `default_for` in [destructure.rs](clojure-interp-src-destructure_rs) ([L387](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L387))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `keyword_named`
 
 **fn** · `pub(in ::destructure)` · [lines 82–87](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L82-L87)
@@ -159,6 +186,9 @@ fn keyword_named(form: &SForm) -> Option<&str>
 ```
 
 *undocumented.*
+
+**Used by** (1): `vector_elements` in [destructure.rs](clojure-interp-src-destructure_rs) ([L103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L103))  
+**Calls** (3): [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
 
 ### `vector_elements`
 
@@ -176,6 +206,10 @@ Returns a `destructuring:` error at the offending element when `&` or `:as`
 lacks its operand, `:as` names no simple symbol, or a positional binding or a
 second `&` follows the rest binding.
 
+**Used by** (1): `bind_vector` in [destructure.rs](clojure-interp-src-destructure_rs) ([L331](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L331))  
+**Calls** (7): [`invalid`](clojure-interp-src-destructure_rs), [`keyword_named`](clojure-interp-src-destructure_rs), [`simple_name`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (2): `vector_elements_classify_positions_rest_and_as` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L27)), `vector_elements_reject_missing_operands_and_bindings_after_rest` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L38](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L38))  
+
 ### `operand`
 
 **fn** · `pub(in ::destructure)` · [lines 118–125](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L118-L125)
@@ -189,6 +223,8 @@ fn operand<'f>(
 
 The form after the `&` or `:as` marker `at`.
 
+**Calls** (3): [`invalid`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs)  
+
 ### `named_read`
 
 **fn** · `pub(in ::destructure)` · [lines 128–143](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L128-L143)
@@ -198,6 +234,9 @@ fn named_read<'f>(option: &str, entry: &SForm) -> Result<Read<'f>, EvalError>
 ```
 
 Builds the key and local symbol of one `:keys`/`:strs`/`:syms` entry.
+
+**Used by** (1): `map_option` in [destructure.rs](clojure-interp-src-destructure_rs) ([L154](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L154))  
+**Calls** (12): [`Key`](clojure-interp-src-destructure_rs), [`Read`](clojure-interp-src-destructure_rs), [`invalid`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`str`](clojure-value-src-lib_rs)  
 
 ### `map_option`
 
@@ -213,6 +252,9 @@ fn map_option<'f>(
 
 Parses one keyword option (`:keys`, `:strs`, `:syms`, `:as`, `:or`) into `pattern`.
 
+**Used by** (1): `map_pattern` in [destructure.rs](clojure-interp-src-destructure_rs) ([L197](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L197))  
+**Calls** (8): [`MapPattern`](clojure-interp-src-destructure_rs), [`invalid`](clojure-interp-src-destructure_rs), [`named_read`](clojure-interp-src-destructure_rs), [`simple_name`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+
 ### `map_pattern`
 
 **fn** · `pub(crate)` · [lines 193–215](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L193-L215)
@@ -227,6 +269,10 @@ Parses the entries of a map pattern.
 
 Returns a `destructuring:` error for a malformed option, an unsupported
 keyword option, or a binding target that is neither a symbol nor a pattern.
+
+**Used by** (1): `bind_map` in [destructure.rs](clojure-interp-src-destructure_rs) ([L359](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L359))  
+**Calls** (9): [`Key`](clojure-interp-src-destructure_rs), [`MapPattern`](clojure-interp-src-destructure_rs), [`Read`](clojure-interp-src-destructure_rs), [`invalid`](clojure-interp-src-destructure_rs), [`map_option`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (2): `map_pattern_collects_named_reads_defaults_and_whole_name` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L50](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L50)), `map_pattern_rejects_malformed_options_and_targets` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L79](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L79))  
 
 ### `keyword_arguments`
 
@@ -246,6 +292,10 @@ values are returned unchanged.
 
 Returns an error naming the last key when the list has an odd length.
 
+**Used by** (1): `bind_map` in [destructure.rs](clojure-interp-src-destructure_rs) ([L360](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L360))  
+**Calls** (9): [`invalid`](clojure-interp-src-destructure_rs), [`EvalError`](clojure-interp-src-lib_rs), [`hash_map_of`](clojure-interp-src-primitives_rs), [`Span`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs), [`pr_str`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `keyword_arguments_coerce_lists_and_keep_other_values` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L94](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L94))  
+
 ### `lookup`
 
 **fn** · `pub(in ::destructure)` · [lines 243–245](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L243-L245)
@@ -256,6 +306,8 @@ fn lookup(map: &Value, key: &Value) -> Option<Value>
 
 The value at `key` in `map`, or `None` when the key is absent.
 
+**Calls** (1): [`Value`](clojure-value-src-lib_rs)  
+
 ### `remaining`
 
 **fn** · `pub(in ::destructure)` · [lines 248–253](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L248-L253)
@@ -265,6 +317,8 @@ fn remaining(items: &[Value], index: usize) -> Value
 ```
 
 The remaining items after `index`, as a list, or nil when none remain.
+
+**Calls** (3): [`List`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`from_vec`](clojure-value-src-lib_rs)  
 
 ### `ParameterPatterns`
 
@@ -278,6 +332,10 @@ Rewrites destructured `fn` parameters into generated simple parameters.
 
 Each pattern parameter is replaced by a generated name; `Self::wrap` then
 destructures every generated name in a `let*` around the method body.
+
+**Used by** (2): `(top level)` in [destructure.rs](clojure-interp-src-destructure_rs) ([L264](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L264)), `parse_method` in [lib.rs](clojure-interp-src-lib_rs) ([L786](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L786))  
+**Calls** (1): [`SForm`](clojure-syntax-src-lib_rs)  
+**Exercised by tests** (1): `parameter_patterns_wrap_only_when_a_pattern_was_seen` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L113](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L113))  
 
 | Member | Description |
 | --- | --- |
@@ -296,6 +354,8 @@ Returns the parameter name for `param`, recording it when it is a pattern.
 INVARIANT: generated names contain a space, so no symbol the reader
 produces can capture or shadow them.
 
+**Calls** (7): [`simple_name`](clojure-interp-src-destructure_rs), [`Spanned`](clojure-span-src-lib_rs), [`len`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`Name`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`simple`](clojure-syntax-src-lib_rs)  
+
 ### `ParameterPatterns::wrap`
 
 **method** · `pub(crate)` · in `impl ParameterPatterns` · [lines 280–290](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L280-L290)
@@ -305,6 +365,10 @@ pub(crate) fn wrap(self, body: &[SForm], span: Span) -> Vec<SForm>
 ```
 
 Returns `body`, wrapped in a destructuring `let*` when a pattern was recorded.
+
+**Used by** (1): `parse_method` in [lib.rs](clojure-interp-src-lib_rs) ([L802](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L802))  
+**Calls** (6): [`Span`](clojure-span-src-lib_rs), [`Spanned`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`List`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `parameter_patterns_wrap_only_when_a_pattern_was_seen` in [mod.rs](clojure-interp-tests-unit-destructure-mod_rs) ([L115](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/tests/unit/destructure/mod.rs#L115))  
 
 ### `crate::Interp::bind_pattern`
 
@@ -330,6 +394,9 @@ Returns a `destructuring:` error for a malformed pattern, a non-sequential
 value under a vector pattern, or odd keyword arguments; evaluation errors
 of keys and defaults propagate.
 
+**Used by** (3): `bind_vector` in [destructure.rs](clojure-interp-src-destructure_rs) ([L341](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L341)), `bind_map` in [destructure.rs](clojure-interp-src-destructure_rs) ([L374](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L374)), `sf_let` in [lib.rs](clojure-interp-src-lib_rs) ([L368](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/lib.rs#L368))  
+**Calls** (7): [`invalid`](clojure-interp-src-destructure_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`strip_meta`](clojure-syntax-src-lib_rs), [`Scope`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`child`](clojure-value-src-lib_rs)  
+
 ### `crate::Interp::bind_vector`
 
 **method** · `pub(in ::destructure)` · in `impl crate::Interp` · [lines 324–350](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L324-L350)
@@ -345,6 +412,8 @@ fn bind_vector(
 ```
 
 *undocumented.*
+
+**Calls** (10): [`bind_pattern`](clojure-interp-src-destructure_rs), [`invalid`](clojure-interp-src-destructure_rs), [`vector_elements`](clojure-interp-src-destructure_rs), [`seq_items`](clojure-interp-src-lib_rs), [`Span`](clojure-span-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`Scope`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`child`](clojure-value-src-lib_rs), [`type_name`](clojure-value-src-lib_rs)  
 
 ### `crate::Interp::bind_map`
 
@@ -362,6 +431,8 @@ fn bind_map(
 
 *undocumented.*
 
+**Calls** (11): [`Key`](clojure-interp-src-destructure_rs), [`bind_pattern`](clojure-interp-src-destructure_rs), [`default_for`](clojure-interp-src-destructure_rs), [`keyword_arguments`](clojure-interp-src-destructure_rs), [`map_pattern`](clojure-interp-src-destructure_rs), [`Span`](clojure-span-src-lib_rs), [`Form`](clojure-syntax-src-lib_rs), [`SForm`](clojure-syntax-src-lib_rs), [`Scope`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`child`](clojure-value-src-lib_rs)  
+
 ### `crate::Interp::default_for`
 
 **method** · `pub(in ::destructure)` · in `impl crate::Interp` · [lines 380–392](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L380-L392)
@@ -376,3 +447,6 @@ fn default_for(
 ```
 
 Evaluates the `:or` default of a simple-symbol `target`, or returns nil.
+
+**Used by** (1): `bind_map` in [destructure.rs](clojure-interp-src-destructure_rs) ([L372](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-interp/src/destructure.rs#L372))  
+**Calls** (7): [`simple_name`](clojure-interp-src-destructure_rs), [`Control`](clojure-interp-src-lib_rs), [`find`](clojure-interp-src-pattern_rs), [`SForm`](clojure-syntax-src-lib_rs), [`Scope`](clojure-value-src-lib_rs), [`Value`](clojure-value-src-lib_rs), [`iter`](clojure-value-src-lib_rs)

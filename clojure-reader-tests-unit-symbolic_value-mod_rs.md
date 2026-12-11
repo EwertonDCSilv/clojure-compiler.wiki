@@ -8,6 +8,11 @@
 
 Unit tests for symbolic_value.rs.
 
+## At a glance
+
+- **Defines:** 2 test
+- **Depends on:** [symbolic_value.rs](clojure-reader-src-symbolic_value_rs) (2)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -27,6 +32,8 @@ fn maps_the_three_documented_names()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`symbolic_value`](clojure-reader-src-symbolic_value_rs)  
+
 ### `rejects_other_spellings`
 
 **test** · `private` · [lines 13–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/symbolic_value/mod.rs#L13-L17)
@@ -36,3 +43,5 @@ fn rejects_other_spellings()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (1): [`symbolic_value`](clojure-reader-src-symbolic_value_rs)

@@ -11,6 +11,10 @@
 Syntax quote qualifies every core reference, so macro output depends on this.
 The expected output was produced by Clojure/JVM 1.12.5 from the same fixture.
 
+## At a glance
+
+- **Defines:** 2 fn, 2 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

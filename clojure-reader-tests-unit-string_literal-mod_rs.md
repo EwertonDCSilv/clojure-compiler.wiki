@@ -8,6 +8,11 @@
 
 Unit tests for string_literal.rs.
 
+## At a glance
+
+- **Defines:** 1 fn, 4 test
+- **Depends on:** [string_literal.rs](clojure-reader-src-string_literal_rs) (8), [lib.rs](clojure-reader-src-lib_rs) (1), [lib.rs](clojure-span-src-lib_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -30,6 +35,8 @@ fn span(start: u32, end: u32) -> Span
 
 *undocumented.*
 
+**Calls** (1): [`Span`](clojure-span-src-lib_rs)  
+
 ### `surrogate_pairs_combine_into_one_scalar`
 
 **test** · `private` · [lines 10–17](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/string_literal/mod.rs#L10-L17)
@@ -39,6 +46,8 @@ fn surrogate_pairs_combine_into_one_scalar()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (2): [`StringText`](clojure-reader-src-string_literal_rs), [`Unit`](clojure-reader-src-string_literal_rs)  
 
 ### `isolated_surrogates_report_the_first_unpaired_escape`
 
@@ -50,6 +59,8 @@ fn isolated_surrogates_report_the_first_unpaired_escape()
 
 *test; its name states the checked behavior.*
 
+**Calls** (2): [`StringText`](clojure-reader-src-string_literal_rs), [`Unit`](clojure-reader-src-string_literal_rs)  
+
 ### `escape_digits_stop_at_separators_and_macro_characters`
 
 **test** · `private` · [lines 50–57](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/string_literal/mod.rs#L50-L57)
@@ -60,6 +71,8 @@ fn escape_digits_stop_at_separators_and_macro_characters()
 
 *test; its name states the checked behavior.*
 
+**Calls** (1): [`ends_escape_digits`](clojure-reader-src-string_literal_rs)  
+
 ### `escape_digits_accumulate_up_to_the_limit`
 
 **test** · `private` · [lines 60–75](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-reader/tests/unit/string_literal/mod.rs#L60-L75)
@@ -69,3 +82,5 @@ fn escape_digits_accumulate_up_to_the_limit()
 ```
 
 *test; its name states the checked behavior.*
+
+**Calls** (4): [`Reader`](clojure-reader-src-lib_rs), [`OCTAL`](clojure-reader-src-string_literal_rs), [`UNICODE`](clojure-reader-src-string_literal_rs), [`read_escape_digits`](clojure-reader-src-string_literal_rs)

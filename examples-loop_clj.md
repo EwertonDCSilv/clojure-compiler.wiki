@@ -8,6 +8,11 @@
 
 *This file has no file-level documentation comment.*
 
+## At a glance
+
+- **Defines:** 4 defn
+- **Entry points** (public or exported): `soma-ate`, `conta`, `faixa`, `-main`
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -29,6 +34,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L25](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L25))  
+
 ### `conta`
 
 **defn** · `public` · [lines 12–15](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L12-L15)
@@ -38,6 +45,8 @@
 ```
 
 *undocumented.*
+
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L26](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L26))  
 
 ### `faixa`
 
@@ -49,6 +58,8 @@
 
 *undocumented.*
 
+**Used by** (1): `-main` in [loop.clj](examples-loop_clj) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L27))  
+
 ### `-main`
 
 **defn** · `public` · [lines 24–28](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/examples/loop.clj#L24-L28)
@@ -58,3 +69,5 @@
 ```
 
 *undocumented.*
+
+**Calls** (3): [`conta`](examples-loop_clj), [`faixa`](examples-loop_clj), [`soma-ate`](examples-loop_clj)

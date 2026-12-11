@@ -8,6 +8,11 @@
 
 Registers delivered syntax-quote and regex fixtures without moving their definitions.
 
+## At a glance
+
+- **Defines:** 1 fn
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (1)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -25,3 +30,5 @@ pub(super) fn append_to(cases: Vec<Fixture>) -> Vec<Fixture>
 ```
 
 Appends the delivered macro-family fixtures to the existing suite.
+
+**Calls** (1): [`Fixture`](clojure-test-support-examples-generate_suite_rs)

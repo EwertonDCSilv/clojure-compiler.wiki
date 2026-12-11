@@ -21,6 +21,13 @@ The JDK is `$JAVA_HOME`, else the installation that owns `javac` on `PATH`.
 `--jvm-interop`, the runtime and the link are unchanged, so default builds
 never contain the bridge and never need a JDK.
 
+## At a glance
+
+- **Defines:** 6 fn, 2 struct
+- **Used by:** [main.rs](clojure-native-cli-src-main_rs) (2)
+- **Depends on:** [lib.rs](clojure-span-src-lib_rs) (4), [jvm_bridge.rs](clojure-codegen-src-jvm_bridge_rs) (2), [lib.rs](clojure-value-src-lib_rs) (2), [lib.rs](clojure-codegen-src-lib_rs) (1)
+- **Exercised by tests in:** [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) (7)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -46,6 +53,9 @@ pub(crate) struct JvmOptions
 
 The JVM-bridge options of one `build`.
 
+**Used by** (2): `take_options` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L43](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L43)), `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L69))  
+**Exercised by tests** (2): `take_options_defaults_to_no_bridge` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L29](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L29)), `runtime_without_bridge_is_the_plain_runtime` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L42))  
+
 | Member | Description |
 | --- | --- |
 | `enabled` | `--jvm-interop`: lower unregistered interop to the bridge and link it. |
@@ -60,6 +70,8 @@ pub(crate) struct RuntimeLink
 ```
 
 The runtime source to compile and the extra C compiler arguments.
+
+**Used by** (1): `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L69](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L69))  
 
 | Member | Description |
 | --- | --- |
@@ -82,6 +94,10 @@ remaining arguments in order and the parsed options.
 A Portuguese message for `--jvm-classpath` without a value or without
 `--jvm-interop`.
 
+**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L194](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L194))  
+**Calls** (2): [`JvmOptions`](clojure-native-cli-src-jvm_link_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (3): `take_options_extracts_bridge_flags_and_keeps_the_rest_in_order` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L19](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L19)), `take_options_defaults_to_no_bridge` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L27](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L27)), `take_options_rejects_a_classpath_without_value_or_bridge` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L34](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L34))  
+
 ### `runtime`
 
 **fn** · `pub(crate)` · [lines 69–89](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L69-L89)
@@ -97,6 +113,10 @@ when `options.enabled`. `scratch` is a temporary directory for `javac`.
 
 A Portuguese message when the JDK or `javac` is unavailable or fails.
 
+**Used by** (1): `cmd_build` in [main.rs](clojure-native-cli-src-main_rs) ([L418](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/main.rs#L418))  
+**Calls** (7): [`JVM_BRIDGE_C`](clojure-codegen-src-jvm_bridge_rs), [`RUNTIME_C`](clojure-codegen-src-lib_rs), [`JvmOptions`](clojure-native-cli-src-jvm_link_rs), [`RuntimeLink`](clojure-native-cli-src-jvm_link_rs), [`bridge_prelude`](clojure-native-cli-src-jvm_link_rs), [`compile_invoke`](clojure-native-cli-src-jvm_link_rs), [`jdk_home`](clojure-native-cli-src-jvm_link_rs)  
+**Exercised by tests** (1): `runtime_without_bridge_is_the_plain_runtime` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L42](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L42))  
+
 ### `jdk_home`
 
 **fn** · `pub(in ::jvm_link)` · [lines 92–103](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L92-L103)
@@ -106,6 +126,9 @@ fn jdk_home() -> Result<PathBuf, String>
 ```
 
 `$JAVA_HOME`, else the parent of the `bin` directory holding `javac`.
+
+**Used by** (1): `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L77](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L77))  
+**Calls** (1): [`map`](clojure-span-src-lib_rs)  
 
 ### `compile_invoke`
 
@@ -117,6 +140,9 @@ fn compile_invoke(jdk: &Path, dir: &Path) -> Result<Vec<u8>, String>
 
 The bytes of `cljn/bridge/Invoke.class`, compiled with the JDK in `jdk`
 inside the scratch directory `dir`, which is removed afterwards.
+
+**Used by** (1): `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L78](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L78))  
+**Calls** (1): [`JVM_BRIDGE_JAVA`](clojure-codegen-src-jvm_bridge_rs)  
 
 ### `bridge_prelude`
 
@@ -130,6 +156,10 @@ The C definitions the bridge fragment expects before it: the class bytes
 (`cljn_bridge_class`, `cljn_bridge_class_len`) and the recorded classpath
 (`cljn_jvm_classpath`, empty when none).
 
+**Used by** (1): `runtime` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L80](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L80))  
+**Calls** (4): [`c_string_body`](clojure-native-cli-src-jvm_link_rs), [`len`](clojure-span-src-lib_rs), [`map`](clojure-span-src-lib_rs), [`iter`](clojure-value-src-lib_rs)  
+**Exercised by tests** (1): `bridge_prelude_defines_bytes_length_and_escaped_classpath` in [mod.rs](clojure-native-cli-tests-unit-jvm_link-mod_rs) ([L49](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/tests/unit/jvm_link/mod.rs#L49))  
+
 ### `c_string_body`
 
 **fn** · `pub(in ::jvm_link)` · [lines 143–152](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L143-L152)
@@ -140,3 +170,6 @@ fn c_string_body(text: &str) -> String
 
 `text` escaped for a C string literal: backslash, quote and every byte
 outside printable ASCII as an octal escape.
+
+**Used by** (1): `bridge_prelude` in [jvm_link.rs](clojure-native-cli-src-jvm_link_rs) ([L137](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-native-cli/src/jvm_link.rs#L137))  
+**Calls** (1): [`map`](clojure-span-src-lib_rs)

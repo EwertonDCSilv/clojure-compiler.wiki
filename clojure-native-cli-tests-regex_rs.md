@@ -10,6 +10,10 @@ CLI regex reading, bootstrap data, and native compilation of regex literals:
 a literal in the ADR-0022 dialect builds into a Pattern, and one outside it
 or invalid is a build error at the literal (E0150, E0151).
 
+## At a glance
+
+- **Defines:** 2 fn, 5 test
+
 ## Contents
 
 | Line | Kind | Name | Summary |

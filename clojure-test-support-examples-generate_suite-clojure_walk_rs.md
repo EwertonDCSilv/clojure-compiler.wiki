@@ -12,6 +12,11 @@ Active cases of the native `clojure.walk` namespace (issue #262).
 Expected outputs were produced by Clojure/JVM 1.12.5 from the same inputs; the
 data avoids sets and records, which native `clojure.walk` treats as leaves.
 
+## At a glance
+
+- **Defines:** 2 fn
+- **Depends on:** [generate_suite.rs](clojure-test-support-examples-generate_suite_rs) (4)
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -31,6 +36,8 @@ pub(super) fn append_to(mut cases: Vec<Fixture>) -> Vec<Fixture>
 
 Appends the active `clojure.walk` cases.
 
+**Calls** (2): [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`walk_case`](clojure-test-support-examples-generate_suite-clojure_walk_rs)  
+
 ### `walk_case`
 
 **fn** · `pub(in ::clojure_walk)` · [lines 21–40](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_walk.rs#L21-L40)
@@ -40,3 +47,6 @@ fn walk_case(behavior: &'static str, input: &'static str, expected: &'static str
 ```
 
 One build-run case of `clojure.walk/<behavior>` compared with the JVM.
+
+**Used by** (1): `append_to` in [clojure_walk.rs](clojure-test-support-examples-generate_suite-clojure_walk_rs) ([L12](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/src/compiler/clojure-test-support/examples/generate_suite/clojure_walk.rs#L12))  
+**Calls** (3): [`Expected`](clojure-test-support-examples-generate_suite_rs), [`Fixture`](clojure-test-support-examples-generate_suite_rs), [`leak`](clojure-test-support-examples-generate_suite_rs)

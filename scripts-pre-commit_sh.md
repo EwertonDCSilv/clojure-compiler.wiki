@@ -8,6 +8,10 @@
 
 Orchestrate repository checks based on the files staged for commit.
 
+## At a glance
+
+- **Defines:** 2 shell function
+
 ## Contents
 
 | Line | Kind | Name | Summary |
@@ -27,6 +31,8 @@ run_step()
 
 *undocumented.*
 
+**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L153](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L153))  
+
 ### `lint_shell_files`
 
 **shell function** · [lines 145–151](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L145-L151)
@@ -36,3 +42,5 @@ lint_shell_files()
 ```
 
 *undocumented.*
+
+**Used by** (1): `(top level)` in [pre-commit.sh](scripts-pre-commit_sh) ([L164](https://github.com/EwertonDCSilv/clojure-compiler/blob/7da6c85e79a293e349e688ecb8c7389f608f3496/scripts/pre-commit.sh#L164))
